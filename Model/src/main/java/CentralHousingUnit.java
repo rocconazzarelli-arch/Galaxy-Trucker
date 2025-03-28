@@ -30,6 +30,15 @@ public class CentralHousingUnit extends Tile{
             System.out.println("number illegal");
         }
     }
+    public void epidemicAstronauts() {
+        if (numAstronauts>0) {
+            numAstronauts -= 1;
+            System.out.println("1 astronaut eliminated from "+ row + " " + column);
+        } else{
+            System.out.println("No passangers in this housing unit");
+        }
+    }
+
     public int[] getSides() {
         return this.connectors;
     }

@@ -21,6 +21,25 @@ public class PlayerBoardTestTest extends TestCase {
 
         playerBoard.addTile(tile, 1, 1);
     }
+
+    public void testCheckCabinConnection() {
+        Rocket rocket = new Rocket(null, 5, 1, 0);
+        Player player = new Player("Rocky", 0.0, "green", null, rocket);
+        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        player.setMyBoard(playerBoard);
+
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        playerBoard.addTile(tile, 7, 7);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile1, 7, 8);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile2, 8, 5);
+        Tile tile3= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile3, 8, 4);
+
+        List<Tile> connectedCabins= playerBoard.checkCabinConnection();
+        System.out.println(connectedCabins);
+    }
     /**
      * Test that verifies the addition of cargo to the playerboard
      * 1: The storages are empty and there is a red one

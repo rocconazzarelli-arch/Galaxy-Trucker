@@ -90,6 +90,18 @@ public class HousingUnit extends Tile {
             return false;
         }
     }
+    public void epidemicAstronauts() {
+        if (numAstronauts>0) {
+            numAstronauts -= 1;
+            System.out.println("1 astronaut eliminated from "+ row + " " + column);
+        } else if(numAlien>0) {
+            numAlien -= 1;
+            alien=null;
+            System.out.println("1 alien eliminated from "+ row + " " + column);
+        } else{
+            System.out.println("No passangers in this housing unit");
+        }
+    }
 
     // Aggiunge un alieno se c'è un Add-On
     public void addAlien() {

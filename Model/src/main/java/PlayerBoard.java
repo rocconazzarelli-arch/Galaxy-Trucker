@@ -281,50 +281,45 @@ public class PlayerBoard {
         return  col;
     } //controller
 
-    public int checkCabinConnection() { //conta quante HousingUnit sono connesse direttamente tra loro
-        int connection=1;
-        boolean[][] visited = new boolean[numRows][numColumns]; // Matrice per tracciare le HousingUnit già visitate
+    //Restituisce la lista di Tile che sono cabine connesse direttamente
+    // a cui quindi bisogna togliere un personaggio
+    public List<Tile> checkCabinConnection() {
+        List<Tile> connectedCabins = new ArrayList<>();
+        boolean[][] visited = new boolean[numRows][numColumns];
+
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 if (!visited[i][j] && (matrixBoard[i][j] instanceof HousingUnit || matrixBoard[i][j] instanceof CentralHousingUnit)) {
-                    visited[i][j] = true; // Segna come visitata
-                    // Sx
-                    if (matrixBoard[i][j - 1] != null) { //controllo se c'è una tile
-                        Tile nextTile = matrixBoard[i][j - 1];
-                        if (!visited[i][j-1] && (nextTile instanceof HousingUnit || nextTile instanceof CentralHousingUnit)) {
-                            connection++;
-                        }
+                    List<Tile> group = new ArrayList<>();
+                    exploreConnectedCabins(i, j, visited, group);
+                    if (group.size() > 1) { // solo se almeno 2 cabine collegate
+                        connectedCabins.addAll(group);
                     }
-                    // Dx
-                    if (matrixBoard[i][j + 1] != null) {
-                        Tile nextTile = matrixBoard[i][j + 1];
-                        if (!visited[i][j + 1] && (nextTile instanceof HousingUnit || nextTile instanceof CentralHousingUnit)) {
-                            connection++;
-                        }
-                    }
-                    // Up
-                    if (matrixBoard[i - 1][j] != null) {
-                        Tile nextTile = matrixBoard[i - 1][j];
-                        if (!visited[i - 1][j] && (nextTile instanceof HousingUnit || nextTile instanceof CentralHousingUnit)) {
-                            connection++;
-                        }
-                    }
-                    // Down
-                    if (matrixBoard[i + 1][j] != null) {
-                        Tile nextTile = matrixBoard[i + 1][j];
-                        if (!visited[i + 1][j] && (nextTile instanceof HousingUnit || nextTile instanceof CentralHousingUnit)) {
-                            connection++;
-                        }
-                    }
-
-
                 }
             }
         }
-        if (connection==1){ //because I initialized it to 1
-            return 0;
+
+        return connectedCabins;
+    }
+    private void exploreConnectedCabins(int i, int j, boolean[][] visited, List<Tile> group) {
+        if (i < 0 || i >= numRows || j < 0 || j >= numColumns) {
+            return;
         }
-        return connection;
+        if (visited[i][j]) {
+            return;
+        }
+        Tile tile = matrixBoard[i][j];
+        if (!(tile instanceof HousingUnit || tile instanceof CentralHousingUnit)) {
+            return;
+        }
+
+        visited[i][j] = true;
+        group.add(tile);
+
+        exploreConnectedCabins(i - 1, j, visited, group); // up
+        exploreConnectedCabins(i + 1, j, visited, group); // down
+        exploreConnectedCabins(i, j - 1, visited, group); // left
+        exploreConnectedCabins(i, j + 1, visited, group); // right
     }
 
     public void checkStorage(List<Integer> load){
@@ -431,7 +426,7 @@ public class PlayerBoard {
             int col = -1;
 
             if (direction == 1) { // sinistra
-                if (dice>3 && dice<10){ // se no so già che non colpisce niente
+                if (dice>4 && dice<10){ // se no so già che non colpisce niente
                     row = dice;
                     for (col = 0; col < numColumns; col++) {
                         if (matrixBoard[row][col] != null) {
@@ -453,7 +448,7 @@ public class PlayerBoard {
                     }
                 }
             } else if (direction == 3) { // destra
-                if (dice>3 && dice<10){
+                if (dice>4 && dice<10){
                     row = dice;
                     for (col = numColumns - 1; col >= 0; col--) {
                         if (matrixBoard[row][col] != null) {
