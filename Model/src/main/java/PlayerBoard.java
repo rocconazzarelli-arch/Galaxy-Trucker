@@ -68,18 +68,6 @@ public class PlayerBoard {
     }
 
 
-
-    // Metodo per rimuovere una tessera
-    public void removeTile(int row, int col) {
-        if(matrixBoard[row][col] != null) {
-            matrixBoard[row][col] = null;
-            numberTile--;
-        } else {
-            System.out.println("Tile Not Found");
-        }
-    }
-
-
     // Metodo per contare i connettori aperti
     public int countOpenConnectors() {
         int openConnectors = 0;
@@ -167,6 +155,8 @@ public class PlayerBoard {
 
 
     // Metodo che elimina una tile quando non è connessa bene
+    /** Bisogna rimandare il check della board?
+     * C'è che se si toglie l'alien add-on, si toglie l'alieno associato? */
     public void deleteTile(Tile tile, int row, int col) {
         if (matrixBoard[row][col] == null) return;
 
@@ -177,13 +167,9 @@ public class PlayerBoard {
         tile.accept(removalVisitor);
     }
 
-    public void decreaseFirePower(int amount) {
-        this.firePowerPlayer -= amount;
-    }
+    public void decreaseFirePower(int amount) { this.firePowerPlayer -= amount; }
 
-    public void decreasePassengersPower(int amount) {
-        this.passengersPower -= amount;
-    }
+    public void decreasePassengersPower(int amount) { this.passengersPower -= amount; }
 
     public void decreaseHeaterPower(int amount) {
         this.heaterPowerPlayer -= amount;

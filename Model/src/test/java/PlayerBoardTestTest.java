@@ -10,7 +10,6 @@ public class PlayerBoardTestTest extends TestCase {
      * Crea un giocatore con un razzo, una plancia 9x11 e una tessera Pipe,
      * poi tenta di aggiungere la tessera nella posizione (1,1) della plancia.
      */
-    int a =1;
     public void testAddTile() {
         Rocket rocket = new Rocket(null, 5, 1, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
@@ -21,7 +20,9 @@ public class PlayerBoardTestTest extends TestCase {
 
         playerBoard.addTile(tile, 1, 1);
     }
-
+    /**
+     * Test that verifies the correct count of cabin directly connected
+     */
     public void testCheckCabinConnection() {
         Rocket rocket = new Rocket(null, 5, 1, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
