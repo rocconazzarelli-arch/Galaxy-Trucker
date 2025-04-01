@@ -6,7 +6,7 @@ public class AbandonedShip extends Card{
         this.passengerLoss = passengerLoss;
     }
 
-    public void AbandonedShip( Gameboard gameBoard) {
+    public void playCard( Gameboard gameBoard) {
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             if(rocket.getRocketPlayer().getMyBoard().checkPassengersPower()>passengerLoss){//maggiore perchè ti deve rimanere almeno un astronauta
@@ -21,5 +21,10 @@ public class AbandonedShip extends Card{
     }
     public boolean ask(){ //giusto per non fare errore
         return true;
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

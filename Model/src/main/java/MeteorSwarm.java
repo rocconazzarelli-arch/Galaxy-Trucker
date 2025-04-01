@@ -13,7 +13,7 @@ public class MeteorSwarm extends Card {
     }
 
     //
-    public void meteorSwarm (Gameboard gameBoard) {
+    public void playCard(Gameboard gameBoard) {
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Pair pair : meteoriteMap) {
             Integer size = pair.first;
@@ -31,7 +31,9 @@ public class MeteorSwarm extends Card {
 
     }
 
-
-
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
+    }
 
 }

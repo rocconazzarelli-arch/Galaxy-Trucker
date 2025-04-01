@@ -11,7 +11,7 @@ public class Slavers extends Enemies {
         this.passengerLoss = passengerLoss;
     }
 
-    public void slavers(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard){
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
@@ -24,5 +24,10 @@ public class Slavers extends Enemies {
                 rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss);
             }
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

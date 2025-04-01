@@ -11,7 +11,7 @@ public class Planets extends Card{
         planetCargo = planetCargo;
     }
 
-    public void planets (Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard){
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
             if (ask()) {
@@ -30,5 +30,10 @@ public class Planets extends Card{
     }
     public int askWhich(){ //giusto per non fare errore
         return 1;
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

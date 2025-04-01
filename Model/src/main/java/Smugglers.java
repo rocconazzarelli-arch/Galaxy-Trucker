@@ -12,7 +12,7 @@ public class Smugglers extends Enemies{
         this.loadLoss = loadLoss;
     }
 
-    public void smugglers(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard){
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
@@ -25,5 +25,10 @@ public class Smugglers extends Enemies{
                 rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
             }
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

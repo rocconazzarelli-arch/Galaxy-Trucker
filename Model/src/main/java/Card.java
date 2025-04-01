@@ -76,4 +76,9 @@ public class Card {
 
                 '}';
     }
+
+    //VISITOR
+    public void accept(CardVisitor visitor, Gameboard gameboard){
+    };
+
 }

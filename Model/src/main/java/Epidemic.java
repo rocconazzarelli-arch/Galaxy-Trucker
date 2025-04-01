@@ -6,7 +6,7 @@ public class Epidemic extends Card{
         super(deck, credit, steps); // Chiamata esplicita al costruttore di Card
     }
 
-    public void epidemic(Gameboard gameBoard) {
+    public void playCard(Gameboard gameBoard) {
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             List<Tile> connectedCabins = rocket.getRocketPlayer().getMyBoard().checkCabinConnection();
@@ -27,5 +27,10 @@ public class Epidemic extends Card{
             }
             rocket.getRocketPlayer().getMyBoard().setPassengerPower(); // resets the attribute in PlayerBoard
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

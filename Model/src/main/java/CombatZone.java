@@ -11,7 +11,7 @@ public class CombatZone extends  Card{
         super(deck, credit, steps);
         actions = new ArrayList<>();
     }
-    public void combatZone(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard){
         Rocket rocketsArray[]=gameBoard.getRocketArray();
         Rocket loser = null;
         for (Action action : actions) {
@@ -69,5 +69,10 @@ public class CombatZone extends  Card{
                 loser.getRocketPlayer().getMyBoard().shoot(shootsMap);
             }
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }
