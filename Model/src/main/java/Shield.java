@@ -11,9 +11,5 @@ public class Shield extends Tile {
     public int[] getDefence() {
         return defence;
     }
-
-    public int[] getConnectors() {
-        return this.connectors;
-    }
 }
 

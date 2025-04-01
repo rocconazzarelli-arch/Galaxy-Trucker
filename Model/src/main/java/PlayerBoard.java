@@ -7,14 +7,10 @@ public class PlayerBoard {
     private int numColumns;
     private Tile[][] matrixBoard;
     private Player player;
-    private double firePowerPlayer;
     private int passengersPower;
     private int numberTile;
     private int numberBatteries;
     private Tile[] stockInitialArray;
-    private int heaterPowerPlayer;
-    private int numberAliens;
-
 
 
     // Costruttore
@@ -23,12 +19,9 @@ public class PlayerBoard {
         this.numColumns = numColumns;
         this.matrixBoard = new Tile[numRows][numColumns];
         this.player = player;
-        this.firePowerPlayer = 0;
         this.passengersPower = 0;
         this.numberTile = 0;
         this.numberBatteries = 0;
-        this.heaterPowerPlayer = 0;
-        this.numberAliens = 0;
         this.stockInitialArray = new Tile[2];
     }
 
@@ -47,7 +40,7 @@ public class PlayerBoard {
                 "7,3", "7,4", "7,10", "7,11",
                 "8,3", "8,11",
                 "9,3", "9,11", "9,7"
-        ));
+        )); //la board della nuova versione mi sa che è diversa
 
         String pos = row + "," + col;
 
@@ -155,28 +148,27 @@ public class PlayerBoard {
 
 
     // Metodo che elimina una tile quando non è connessa bene
-    /** Bisogna rimandare il check della board?
-     * C'è che se si toglie l'alien add-on, si toglie l'alieno associato? */
     public void deleteTile(Tile tile, int row, int col) {
         if (matrixBoard[row][col] == null) return;
 
+        //if an AlienAddOn gets deleted then the Alien dies and the number of passengers decreases
+        if (matrixBoard[row][col] instanceof AlienAddOn) {
+            AlienColor color = ((AlienAddOn) matrixBoard[row][col]).getColor();
+            if(matrixBoard[row+1][col] instanceof HousingUnit && ((HousingUnit) matrixBoard[row][col]).getAlienColor()==color ) {
+                ((HousingUnit) matrixBoard[row][col]).removeAliens();
+                passengersPower= passengersPower-2;
+            }
+        }
+        if (matrixBoard[row][col] instanceof HousingUnit) {
+            passengersPower = passengersPower - ((HousingUnit) matrixBoard[row][col]).countPassengers();
+        }
+        if (matrixBoard[row][col] instanceof PowerCenter) {
+            numberBatteries = numberBatteries - ((PowerCenter) matrixBoard[row][col]).checkBattery();
+        }
+
         matrixBoard[row][col] = null;
         this.player.addScore(-1);
-
-        TileRemovalVisitor removalVisitor = new TileRemovalVisitor(this, this.player);
-        tile.accept(removalVisitor);
-    }
-
-    public void decreaseFirePower(int amount) { this.firePowerPlayer -= amount; }
-
-    public void decreasePassengersPower(int amount) { this.passengersPower -= amount; }
-
-    public void decreaseHeaterPower(int amount) {
-        this.heaterPowerPlayer -= amount;
-    }
-
-    public void decreaseBatteries(int amount) {
-        this.numberBatteries -= amount;
+        checkBoardConnections();
     }
 
 
@@ -205,12 +197,12 @@ public class PlayerBoard {
                   if( this.matrixBoard[i][j] instanceof Drill) {
                       power = power + ((Drill) matrixBoard[i][j]).getPower();
                   }
+                  else if( this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.PURPLE) {
+                      power= power +2;
+                  }
             }
         }
         return power;
-    }
-    public void setFirePower(){
-        this.firePowerPlayer = checkFirePower();
     }
 
     //HEATER:
@@ -221,12 +213,12 @@ public class PlayerBoard {
                 if( this.matrixBoard[i][j] instanceof Heater) {
                     power = power + ((Heater) matrixBoard[i][j]).getValue();
                 }
+                else if( this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.BROWN) {
+                    power= power +2;
+                }
             }
         }
         return power;
-    }
-    public void setHeaterPower(){
-        this.heaterPowerPlayer = checkHeaterPower();
     }
 
     //PASSENGER:
@@ -546,5 +538,8 @@ public class PlayerBoard {
     }
     public Tile[][] getMatrixBoard(){
         return matrixBoard;
+    }
+    public int getNumberBatteries() {
+        return numberBatteries;
     }
 }

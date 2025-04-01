@@ -7,11 +7,6 @@ public class CentralHousingUnit extends Tile{
         this.numAstronauts = 2;
     }
 
-
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
-    }
-
     //metodo per contare gli astronauti a bordo
     public int countPassengers() {
         return numAstronauts;
@@ -37,9 +32,5 @@ public class CentralHousingUnit extends Tile{
         } else{
             System.out.println("No passangers in this housing unit");
         }
-    }
-
-    public int[] getSides() {
-        return this.connectors;
     }
 }

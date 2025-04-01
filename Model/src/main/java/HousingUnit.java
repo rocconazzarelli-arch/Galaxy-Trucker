@@ -6,7 +6,6 @@ public class HousingUnit extends Tile {
     private int numAstronauts;
     private boolean alienAddOn;
     private Alien alien; // L'alieno associato (se presente)
-    private int numAlien;
 
     // Costruttore
     public HousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard,  Alien alien, int numAstronauts, boolean alienAddOn, int numAlien) {
@@ -14,12 +13,14 @@ public class HousingUnit extends Tile {
         this.numAstronauts = 0;
         this.alienAddOn = false;
         this.alien = null;
-        this.numAlien = 0;
     }
 
     // Conta i passeggeri (astronauti o alieni)
     public int countPassengers() {
-        return (numAlien > 0) ? numAlien : numAstronauts;
+        if(alien!=null){
+            return 2;
+        }
+        return numAstronauts;
     }
 
     public boolean hasAlien() {
@@ -29,6 +30,9 @@ public class HousingUnit extends Tile {
     // Restituisce il colore dell'alieno se presente
     public AlienColor getAlienColor() {
         return (alien != null) ? alien.getColor() : null;
+    }
+    public Alien getAlien() {
+        return alien;
     }
 
     //checks if this HousingUnit has an AlienAddOn near , if it does it returns the color
@@ -94,8 +98,7 @@ public class HousingUnit extends Tile {
         if (numAstronauts>0) {
             numAstronauts -= 1;
             System.out.println("1 astronaut eliminated from "+ row + " " + column);
-        } else if(numAlien>0) {
-            numAlien -= 1;
+        } else if(alien!=null) {
             alien=null;
             System.out.println("1 alien eliminated from "+ row + " " + column);
         } else{
@@ -108,11 +111,9 @@ public class HousingUnit extends Tile {
         List<AlienColor> color = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
         if (color.size() == 1) { //se esiste e se è solo uno
             AlienColor col= color.get(0);
-            this.numAlien = 1;
             this.alien = new Alien(this, col); //Crea un nuovo alieno
         }else if (color.size() > 1) { //se esiste ed è maggiore di uno
             AlienColor col= askColor(); //sceglie quale mettere
-            this.numAlien = 1;
             this.alien = new Alien(this, col);
         }
         else {
@@ -126,19 +127,9 @@ public class HousingUnit extends Tile {
     // Rimuove l'alieno
     public void removeAliens() {
         if (this.alien != null) { // Controlla se c'è un alieno prima di rimuoverlo
-            this.numAlien = 0;
             this.alien = null;
         } else {
             System.out.println("No alien to remove");
         }
-    }
-
-
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
-    }
-
-    public int[] getConnectors() {
-        return connectors;
     }
 }

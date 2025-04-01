@@ -11,9 +11,7 @@ public class Tile {
         this.playerBoard = playerBoard;
     }
 
-    public int[] getConnectors()
-    {
-
+    public int[] getConnectors() {
         return this.connectors;
     }
 
@@ -72,6 +70,4 @@ public class Tile {
         this.column = column;
     }
 
-    public void accept(TileRemovalVisitor removalVisitor) {
-    }
 }

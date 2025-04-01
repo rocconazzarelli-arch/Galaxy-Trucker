@@ -21,20 +21,47 @@ public class Drill extends Tile {
 
     //returns the power of the Drill
     public double getPower(){
+        if (directions[1] == 1 && value == 2) {
+            if(ask()){ //se vuole usare la batteria
+                int batteries= getPlayerBoard().getNumberBatteries();
+                if(batteries == 0){
+                    System.out.println("you don't have enough batteries");
+                    return 0;
+                }
+                else{
+                    batteries = batteries -1;
+                    return value;
+                }
+            }else {
+                return 0;
+            }
+        }
+        if ((directions[0] == 1 || directions[2] == 1) && value == 2) {
+            if(ask()){ //se vuole usare la batteria
+                int batteries= getPlayerBoard().getNumberBatteries();
+                if(batteries == 0){
+                    System.out.println("you don't have enough batteries");
+                    return 0;
+                }
+                else{
+                    batteries = batteries -1;
+                    return value;
+                }
+            }else {
+                return 0;
+            }
+        }
         return value;
     }
 
     public int[] getDirections(){
         return this.directions;
     }
-    public int[] getSides(){
-        return this.connectors;
-    }
 
 
-
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
-    }
+    public boolean ask(){
+        return true;
+        //chiede se vuole usare la batteria per questa tile
+    }; //finto
 
 }
