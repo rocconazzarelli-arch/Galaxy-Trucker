@@ -1,6 +1,6 @@
 public class OpenSpace extends Card{
     // Costruttore che chiama il costruttore di Card
-    public OpenSpace(Deck deck, int credit, int steps, int cardLevel) {
+    public OpenSpace(Deck deck, int credit, int steps) {
         super(deck, credit, steps); // Chiamata esplicita al costruttore di Card
     }
 
