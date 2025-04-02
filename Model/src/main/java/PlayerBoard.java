@@ -28,34 +28,25 @@ public class PlayerBoard {
 
     // Metodo per aggiungere una tessera
     public void addTile(Tile tile, int row, int col) {
-
-        //Set the row and column of the tile as the ones in input
         tile.setRow(row);
         tile.setCol(col);
 
         Set<String> posVietate = new HashSet<>(List.of(
-                "4,3", "4,4", "4,5", "4,6", "4,8", "4,9", "4,10", "4,11",
-                "5,3", "5,4", "5,5", "5,9", "5,10", "5,11",
-                "6,3", "6,4", "6,10", "6,11",
-                "7,3", "7,4", "7,10", "7,11",
-                "8,3", "8,11",
-                "9,3", "9,11", "9,7"
-        )); //la board della nuova versione mi sa che è diversa
-
+                "5,4", "5,5","5,7", "5,9", "5,10", "6,4", "6,10", "9,7"));
         String pos = row + "," + col;
 
         if (row >= 0 && row < numRows && col >= 0 && col < numColumns && matrixBoard[row][col] == null) {
-            if (row >= 4 && row <= 9 && col >= 3 && col <= 11) {
+            if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
                 if (!posVietate.contains(pos))
                 {matrixBoard[row][col] = tile;
                     numberTile++;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                 }
                 else {
-                    System.out.println("You are not allowed to insert a cell in that position 2 if!!!!");
+                    System.out.println("You are not allowed to insert a cell in that position");
                 }
             } else {
-                System.out.println("You are not allowed to insert a cell in that position 1 if!!!!");
+                System.out.println("You are not allowed to insert a cell in that position");
             }
         }
     }
@@ -140,16 +131,122 @@ public class PlayerBoard {
                             return this.checkBoardConnections();
                         }
                     }
+
+                    //Se tutti i connettori sono giusti controlla i tipi
+                    //Drill
+                    if (currentTile instanceof Drill) {
+                        int[] direction = ((Drill) currentTile).getDirections();
+                        if (direction[1]==1){ // se punta in alto
+                            if (matrixBoard[i - 1][j] != null) { //se sopra la drill c'è una tile
+                                System.out.println("You can't position a tile in front of a drill. Error in position (" + i + ", " + j + ")");
+                                deleteTile(matrixBoard[i][j], i, j);
+                                return this.checkBoardConnections();
+                            }
+                        }else if (direction[0]==1){ //sx
+                            if (matrixBoard[i][j-1] != null) {
+                                System.out.println("You can't position a tile in front of a drill. Error in position (" + i + ", " + j + ")");
+                                deleteTile(matrixBoard[i][j], i, j);
+                                return this.checkBoardConnections();
+                            }
+                        }else if (direction[2]==1){//dx
+                            if (matrixBoard[i][j+1] != null) {
+                                System.out.println("You can't position a tile in front of a drill. Error in position (" + i + ", " + j + ")");
+                                deleteTile(matrixBoard[i][j], i, j);
+                                return this.checkBoardConnections();
+                            }
+                        }else if (direction[3]==1){//down
+                            if (matrixBoard[i + 1][j] != null) { //se sopra la drill c'è una tile
+                                System.out.println("You can't position a tile in front of a drill. Error in position (" + i + ", " + j + ")");
+                                deleteTile(matrixBoard[i][j], i, j);
+                                return this.checkBoardConnections();
+                            }
+                        }
+                    }
+                    //Heater
+                    if (currentTile instanceof Heater) {
+                        int[] direction = ((Heater) currentTile).getDirections();
+                        if (direction[3]!=1){ //se non è verso il basso non va bene
+                            System.out.println("You have to position an heater facing down. Error in position (" + i + ", " + j + ")");
+                            deleteTile(matrixBoard[i][j], i, j);
+                            return this.checkBoardConnections();
+                        }
+                        //controllo non ci sia niente dietro
+                        if (matrixBoard[i + 1][j] != null) {
+                            System.out.println("You can't position a tile behind of a heater. Error in position (" + i + ", " + j + ")");
+                            deleteTile(matrixBoard[i][j], i, j);
+                            return this.checkBoardConnections();
+                        }
+                    }
                 }
             }
         }
+        // Mappa delle tile connesse alla centrale
+        boolean[][] connected = new boolean[numRows][numColumns];
+        markConnectedTiles(7, 7, connected); // DFS a partire da (7,7)
+
+        // Rimuovi tutte le tile non connesse
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                if (matrixBoard[i][j] != null && !connected[i][j]) {
+                    System.out.println("Error: Tile not connected properly in (" + i + ", " + j + "), deleted.");
+                    deleteTile(matrixBoard[i][j], i, j);
+                    return this.checkBoardConnections(); // ripeti dopo modifica
+                }
+            }
+        }
+
         return true;
+    }
+    public boolean matchesConnectorHor(Tile tileleft, Tile tileright) {
+        if (tileleft.getConnectors()[2] == tileright.getConnectors()[0] || (tileleft.getConnectors()[2]==3 && tileright.getConnectors()[0] !=0) ||(tileleft.getConnectors()[2]!=0 && tileright.getConnectors()[0] ==3)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean matchesConnectorVer(Tile tiledown, Tile tileup) {
+        if (tiledown.getConnectors()[1] == tileup.getConnectors()[3] || (tiledown.getConnectors()[1]==3 && tileup.getConnectors()[3] !=0) || (tiledown.getConnectors()[1]!=0 && tileup.getConnectors()[3] ==3)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private void markConnectedTiles(int i, int j, boolean[][] connected) {
+        if (i < 0 || i >= numRows || j < 0 || j >= numColumns) return;
+        if (connected[i][j] || matrixBoard[i][j] == null) return;
+
+        connected[i][j] = true;
+        Tile current = matrixBoard[i][j];
+
+        // sinistra
+        if (j > 0 && matrixBoard[i][j - 1] != null && matchesConnectorHor(matrixBoard[i][j - 1], current)) {
+            markConnectedTiles(i, j - 1, connected);
+        }
+        // destra
+        if (j < numColumns - 1 && matrixBoard[i][j + 1] != null && matchesConnectorHor(current, matrixBoard[i][j + 1])) {
+            markConnectedTiles(i, j + 1, connected);
+        }
+        // sopra
+        if (i > 0 && matrixBoard[i - 1][j] != null && matchesConnectorVer(current, matrixBoard[i - 1][j])) {
+            markConnectedTiles(i - 1, j, connected);
+        }
+        // sotto
+        if (i < numRows - 1 && matrixBoard[i + 1][j] != null && matchesConnectorVer(matrixBoard[i + 1][j], current)) {
+            markConnectedTiles(i + 1, j, connected);
+        }
     }
 
 
     // Metodo che elimina una tile quando non è connessa bene
     public void deleteTile(Tile tile, int row, int col) {
         if (matrixBoard[row][col] == null) return;
+
+        if(matrixBoard[row][col] instanceof CentralHousingUnit){
+            System.out.println("Central Housing Unit deleted, you lost the game");
+            //metodo che fa perdere il giocatore
+        }
 
         //if an AlienAddOn gets deleted then the Alien dies and the number of passengers decreases
         if (matrixBoard[row][col] instanceof AlienAddOn) {
@@ -172,21 +269,6 @@ public class PlayerBoard {
     }
 
 
-    public boolean matchesConnectorHor(Tile tileleft, Tile tileright) {
-        if (tileleft.getConnectors()[2] == tileright.getConnectors()[0]) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public boolean matchesConnectorVer(Tile tiledown, Tile tileup) {
-        if (tiledown.getConnectors()[1] == tileup.getConnectors()[3]) {
-            return true;
-        } else {
-            return false;
-        }
-    }
     //FIREPOWER:
     //Check the fire power of the playerBoard
     //attenzione a quando bisogna vedere se uno vuole usare le batterie o no e bisogna fare scegliere ai giocatori in ordine

@@ -1,5 +1,5 @@
 public class Heater extends Tile {
-    private int[] sides;
+    private int[] directions;//il motore punta dove c'è 1
     private int heaterType; //1 se singolo, 2 se doppio (e a batteria)
     private int value; // 1 se singolo, 2 se doppio (se si usa la batteria)
 
@@ -33,6 +33,9 @@ public class Heater extends Tile {
         return 0;
     }
 
+    public int[] getDirections() {
+        return directions;
+    }
     public int getHeaterType() {
         return this.heaterType;
     }

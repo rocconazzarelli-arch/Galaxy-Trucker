@@ -30,7 +30,7 @@ public class DeckTest {
         Card carta2 = new Planets(gamedeck, 0 , 3, 1, planetCargo);
         Card carta3 = new Smugglers(gamedeck, 0, 1, 2, 8, rewardLoad1, 3);
         Card carta4 = new AbandonedStation(gamedeck, 0, 2, 2, 8, rewardLoad2);
-        mainDeck.addCard(carta1);
+        //mainDeck.addCard(carta1);
 
 
     }

@@ -20,6 +20,47 @@ public class PlayerBoardTestTest extends TestCase {
 
         playerBoard.addTile(tile, 1, 1);
     }
+
+    /**
+     * Test that ...
+     */
+    public void testCountOpenConnectors() {
+        Rocket rocket = new Rocket(null, 5, 1, 0);
+        Player player = new Player("Rocky", 0.0, "green", null, rocket);
+        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        player.setMyBoard(playerBoard);
+
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        playerBoard.addTile(tile, 7, 7);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 0}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile1, 7, 8);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile2, 7, 6);
+
+        int n= playerBoard.countOpenConnectors();
+        System.out.println("open connectors: "+ n);
+    }
+    /**
+     * Test that ...
+     */
+    public void testCheckBoardConnections() {
+        Rocket rocket = new Rocket(null, 5, 1, 0);
+        Player player = new Player("Rocky", 0.0, "green", null, rocket);
+        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        player.setMyBoard(playerBoard);
+
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        playerBoard.addTile(tile, 7, 7);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 1}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile1, 7, 8);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
+        playerBoard.addTile(tile2, 5, 6);
+        Tile tile3= new Drill (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1, 1, new int[]{0, 1, 0, 0});
+        playerBoard.addTile(tile3, 8, 8);
+
+
+        playerBoard.checkBoardConnections();
+    }
     /**
      * Test that verifies the correct count of cabin directly connected
      */
@@ -83,8 +124,8 @@ public class PlayerBoardTestTest extends TestCase {
     }
     /**
      * Test that verifies the addition of cargo to the playerboard
-     * 3: The storages are full, so it checks if the less valueable
-     * cargo do get deleted in favor of the new more valueable ones
+     * 3: The storages are full, so it checks if the less valuable
+     * cargo do get deleted in favor of the new more valuable ones
      */
     public void testCheckStorage3(){
         Rocket rocket = new Rocket(null, 5, 1, 0);
@@ -163,7 +204,7 @@ public class PlayerBoardTestTest extends TestCase {
 
         playerBoard.meteorShoot(size1, direction, dice1); //small, bounces off
         playerBoard.meteorShoot(size1, direction, dice2); //small, protected with shield
-        playerBoard.meteorShoot(size2, direction, dice3); //big, shooted
+        playerBoard.meteorShoot(size2, direction, dice3); //big, shot
         playerBoard.meteorShoot(size2, direction, dice1); //deletes tile
     }
 }
