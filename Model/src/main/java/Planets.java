@@ -12,7 +12,7 @@ public class Planets extends Card{
     }
 
     public void playCard(Gameboard gameBoard){
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
             if (ask()) {
                 int planet= askWhich();

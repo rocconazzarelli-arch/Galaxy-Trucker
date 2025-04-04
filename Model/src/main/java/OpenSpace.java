@@ -5,10 +5,10 @@ public class OpenSpace extends Card{
     }
 
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             int steps = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(); // Calcola gli step da fare
-            gameBoard.movePlayer(rocket, steps); //controllare che il metodo richeda questo
+            gameBoard.movePlayer(rocket, steps); //controllare che il metodo richieda questo
         }
     }
 

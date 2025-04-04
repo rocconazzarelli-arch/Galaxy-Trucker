@@ -6,8 +6,8 @@ public class Sabotage extends Card{
         super(deck, credit, steps);
     }
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[] = gameBoard.getRocketArray();
-        int min = 0;
+        Rocket[] rocketsArray = gameBoard.getRocketArray();
+        int min = 1000;
         Rocket loser=null;
         for (Rocket rocket : rocketsArray) {
             int current= rocket.getRocketPlayer().getMyBoard().checkPassengersPower();
@@ -16,7 +16,7 @@ public class Sabotage extends Card{
                 loser= rocket;
             }
         } //in loser ho salvato il rocket del giocatore con minor equipaggio
-        Tile matrix[][] = loser.getRocketPlayer().getMyBoard().getMatrixBoard(); // matrice del loser
+        Tile[][] matrix = loser.getRocketPlayer().getMyBoard().getMatrixBoard(); // matrice del loser
         Random random = new Random();
         for (int attempt = 0; attempt < 3; attempt++) {
             // Tiro due dadi per la colonna
@@ -30,7 +30,7 @@ public class Sabotage extends Card{
             int row = die3 + die4;
             if (matrix[row][col] != null) {
                 System.out.println("Sabotage: tile hit in (" + row + ", " + col + ")");
-                loser.getRocketPlayer().getMyBoard().deleteTile(matrix[row][col], row, col);
+                loser.getRocketPlayer().getMyBoard().deleteTile(row, col);
                 loser.getRocketPlayer().getMyBoard().checkBoardConnections();
                 return;
             } else {

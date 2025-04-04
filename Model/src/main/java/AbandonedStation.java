@@ -15,7 +15,7 @@ public class AbandonedStation extends Card {
     }
 
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             if (rocket.getRocketPlayer().getMyBoard().checkPassengersPower() > requiredPassengers) {
                 if (ask()) { // controller per chiedere se il player vuole

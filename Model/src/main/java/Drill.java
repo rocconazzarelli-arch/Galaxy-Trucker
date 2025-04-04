@@ -29,7 +29,7 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    batteries = batteries -1;
+                    getPlayerBoard().removeBatteries(); //removes 1 battery
                     return value;
                 }
             }else {
@@ -44,7 +44,7 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    batteries = batteries -1;
+                    getPlayerBoard().removeBatteries(); //removes 1 battery
                     return value;
                 }
             }else {
@@ -57,11 +57,14 @@ public class Drill extends Tile {
     public int[] getDirections(){
         return this.directions;
     }
+    public void setDirections(int[] directions) {
+        this.directions = directions;
+    }
 
 
     public boolean ask(){
         return true;
         //chiede se vuole usare la batteria per questa tile
-    }; //finto
+    } //finto
 
 }

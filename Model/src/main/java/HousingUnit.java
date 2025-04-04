@@ -35,9 +35,9 @@ public class HousingUnit extends Tile {
         return alien;
     }
 
-    //checks if this HousingUnit has an AlienAddOn near , if it does it returns the color
+    //checks if this HousingUnit has an AlienAddOn near , if it does it return the color
     public List<AlienColor> checkAlienAddOn() {
-        List<AlienColor> color= new ArrayList<>();; //creo una lista perchè magari c'è più di un AddOn attaccato
+        List<AlienColor> color= new ArrayList<>(); //creo una lista perchè magari c'è più di un AddOn attaccato
         Tile[][] matrix = getPlayerBoard().getMatrixBoard(); //this player PlayerBoard
         int row = getRow(); //row and col of this housing unit
         int col = getCol();
@@ -70,16 +70,13 @@ public class HousingUnit extends Tile {
                 color.add(((AlienAddOn) nextTile).getColor());
             }
         }
+        if(!color.isEmpty()){
+            this.alienAddOn=true;
+        }
         return color;
     }
 
-
-    // Imposta alienAddOn a true se esiste un Add-On
-    public void setAlienAddOn() {
-        this.alienAddOn = checkAlienAddOn() != null;
-    }
-
-    // Aggiunge astronauti (ad inizio gioco)
+    // Aggiunge astronauti (a inizio gioco)
     public void addAstronauts() {
         this.numAstronauts = 2;
     }
@@ -102,7 +99,7 @@ public class HousingUnit extends Tile {
             alien=null;
             System.out.println("1 alien eliminated from "+ row + " " + column);
         } else{
-            System.out.println("No passangers in this housing unit");
+            System.out.println("No passengers in this housing unit");
         }
     }
 

@@ -6,8 +6,13 @@ public class Heater extends Tile {
     // Costruttore
     public Heater(int[] connectors, int row, int column, PlayerBoard playerBoard, int heaterType, int value) {
         super(connectors, row, column, playerBoard);
+        this.directions = directions;
         this.heaterType = heaterType;
         this.value = value;
+    }
+
+    public void setDirections(int[] directions) {
+        this.directions = directions;
     }
 
     //sempre 1 se singolo, 2 solo se doppio e si usa la batteria
@@ -23,7 +28,7 @@ public class Heater extends Tile {
                     return 0;
                 }
                 else{
-                    batteries = batteries -1;
+                    getPlayerBoard().removeBatteries(); //removes 1 battery
                     return value;
                 }
             }else {
@@ -43,6 +48,6 @@ public class Heater extends Tile {
     public boolean ask(){
         return true;
         //chiede se vuole usare la batteria per questa tile
-    }; //finto
+    } //finto
 }
 
