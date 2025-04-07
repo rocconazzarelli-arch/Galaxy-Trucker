@@ -1,0 +1,58 @@
+package Message;
+
+import java.util.ArrayList;
+
+/**
+ * Message which contains the coordinates of the object picked from the board.
+ */
+public class PickTileMessage extends Message{
+    private boolean fromFaceUp;     // true se vuole pescare tra quelle visibili
+    private int faceUpIndex;        // indice della tile tra quelle visibili (valido solo se fromFaceUp == true)
+    private boolean fromStock;
+    private int stockIndex;
+
+
+    // Costruttore per pesca da face-down (nessun parametro)
+    public PickTileMessage(String sender) {
+        super(sender, MessageType.PICK_TILE);
+        this.fromFaceUp = false;
+        this.faceUpIndex = -1;
+        this.fromStock = false;
+        this.stockIndex = -1;
+    }
+
+    // Costruttore per prendere da face-up
+    public PickTileMessage(String sender, int faceUpIndex) {
+        super(sender, MessageType.PICK_TILE);
+        this.fromFaceUp = true;
+        this.faceUpIndex = faceUpIndex;
+        this.fromStock = false;
+        this.stockIndex = -1;
+    }
+
+    // Costruttore per prendere dallo stock
+    public PickTileMessage(String sender, int stockIndex, boolean fromStock) {
+        super(sender, MessageType.PICK_TILE);
+        this.fromFaceUp = false;
+        this.faceUpIndex = -1;
+        this.fromStock = fromStock;
+        this.stockIndex = stockIndex;
+    }
+
+
+    public boolean isFromFaceUp() {
+        return fromFaceUp;
+    }
+
+    public int getFaceUpIndex() {
+        return faceUpIndex;
+    }
+    public boolean isFromStock() {
+        return fromStock;
+    }
+
+    public int getStockIndex() {
+        return stockIndex;
+    }
+
+}
