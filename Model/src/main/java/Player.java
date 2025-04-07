@@ -39,6 +39,7 @@ public class Player {
 
 
     public boolean isFirstPlayer() {
+        return true;
     }
 
     public void setAsFirst() {
