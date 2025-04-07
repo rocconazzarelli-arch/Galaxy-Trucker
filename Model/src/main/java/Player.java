@@ -38,4 +38,9 @@ public class Player {
     }
 
 
+    public boolean isFirstPlayer() {
+    }
+
+    public void setAsFirst() {
+    }
 }
