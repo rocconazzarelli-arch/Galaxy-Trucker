@@ -23,7 +23,7 @@ public class PlayerBoard {
         this.numberTile = 0;
         this.numberBatteries = 0;
         this.stockInitialArray = new Tile[2];
-    }
+    } //
 
 
     // Metodo per aggiungere una tessera
