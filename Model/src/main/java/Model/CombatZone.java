@@ -7,8 +7,8 @@ import java.util.List;
 public class CombatZone extends Card {
     private List<Action> actions;
 
-    public CombatZone(Deck deck, int credit, int steps, List<Action>  actions) { //aggiungere le map
-        super(deck, credit, steps);
+    public CombatZone(Deck deck, int credit, int steps, List<Action>  actions, int cardLevel) { //aggiungere le map
+        super(deck, credit, steps, cardLevel);
         actions = new ArrayList<>();
     }
     public void playCard(Gameboard gameBoard){

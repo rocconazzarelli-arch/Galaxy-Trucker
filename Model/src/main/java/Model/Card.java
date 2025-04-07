@@ -16,8 +16,6 @@ public class Card {
         this.credit = credit;
         this.steps = steps;
         this.cardLevel = cardLevel;
-
-
     }
 
     public Card(List<Card> gameDeck) {
@@ -29,7 +27,7 @@ public class Card {
 
     // metodi getter e setter
     public int getLevel() {
-        return cardLevel;
+        return this.cardLevel;
     }
 
 
@@ -67,17 +65,6 @@ public class Card {
 
 
 
-
-    // metodo toString (facoltativo ma utile)
-    @Override
-    public String toString() {
-        return "Card{" +
-                "deck=" + deck +
-                ", credit=" + credit +
-                ", steps=" + steps +
-
-                '}';
-    }
 
     //VISITOR
     public void accept(CardVisitor visitor, Gameboard gameboard){

@@ -5,8 +5,9 @@ import java.util.Random;
 public class Sabotage extends Card {
     // Constructor
     public Sabotage(Deck deck, int credit, int steps, int cardLevel) {
-        super(deck, credit, steps);
+        super(deck, credit, steps, cardLevel);
     }
+
     public void playCard(Gameboard gameBoard) {
         Rocket[] rocketsArray = gameBoard.getRocketArray();
         int min = 1000;
