@@ -5,7 +5,7 @@ public class Rocket {
     private int boardLocation;
 
     // Costruttore
-    public Rocket(Player rocketPlayer, int boardLocation, int order, int numRounds) {
+    public Rocket(Player rocketPlayer, int boardLocation, int numRounds) {
         this.boardLocation = boardLocation;
         this.rocketPlayer = rocketPlayer;
         this.numRounds = numRounds;
