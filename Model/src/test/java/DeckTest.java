@@ -43,7 +43,7 @@ public class DeckTest {
         Card carta5 = new MeteorSwarm(gamedeck, 0, 3, 2, meteoriteMap);
         Card carta6 = new Slavers(gamedeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(gamedeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(gamedeck, 0, 5);
+        Card carta8 = new OpenSpace(gamedeck, 0, 5, 1);
         Card carta9 = new Sabotage(gamedeck, 2, 5, 1);
         Card carta10 = new Pirates(gamedeck, 3, 4, 1, 1, shootsPower);
         Card Carta11 = new Slavers(gamedeck, 3, 4, 1, 5,  3);
@@ -88,9 +88,9 @@ public class DeckTest {
         Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(mainDeck, 0, 5);
-        Card carta9 = new Sabotage(mainDeck, 2, 5, 1);
-        Card carta10 = new Pirates(mainDeck, 3, 4, 1, 1, null);
+        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2);
+        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
+        Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
         Card carta12 = new Stardust(mainDeck, 2, 5, 1);
 
@@ -107,7 +107,9 @@ public class DeckTest {
         mainDeck.addToMainDeck(carta11);
         mainDeck.addToMainDeck(carta12);
 
-        mainDeck.shuffleMainDeck();
+        System.out.println("Lunghezza main deck: " + mainDeck.mainDeck.size());
+
+        //mainDeck.shuffleMainDeck();
         mainDeck.create4SubDecks();
 
     }
