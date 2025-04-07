@@ -8,10 +8,10 @@ public class Game {
     private Gameboard gameBoard;
 
     // Costruttore
-    public Game(int numPlayers) {
+    public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
         this.numPlayers = numPlayers;
-        this.deckGame = new Deck();
-        this.gameBoard = new Gameboard(deckGame);
+        this.deckGame = deckGame;
+        this.gameBoard = gameBoard;
     }
 
     // Metodo per iniziare il gioco,
@@ -40,7 +40,7 @@ public class Game {
     // Metodo per verificare il vincitore
     //da implementare il caso in cui un giocatore viene eliminato (probabilmente non sarebbe più segnato sul rocketArray)
     public Player checkWinner() {
-        Rocket rocketsArray[] = gameBoard.getRocketArray();
+        Rocket[] rocketsArray = gameBoard.getRocketArray();
         double max = 0;
         Player winner = null;
         for (Rocket rocket : rocketsArray) {

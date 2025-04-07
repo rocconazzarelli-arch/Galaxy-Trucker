@@ -11,7 +11,7 @@ public class Storage extends Tile {
         this.capacity = capacity;
         this.numCargo = 0;
         this.canRed = canRed;
-        this.cargoValues = new ArrayList<>(); //max 3 cargo
+        this.cargoValues = cargoValues; //max 3 cargo
     }
 
     //method that checks the capacity of the storage unit left
@@ -48,8 +48,9 @@ public class Storage extends Tile {
 
         // Controllo se c'è spazio disponibile
         if (checkCapacity() > 0) {
-            cargoValues.add(type);
+            cargoValues.add(type); //aggiungo alla lista
             numCargo++;
+            System.out.println("Cargo " + type);
             return true;
         } else {
             System.out.println("Error: Not enough space to add cargo.");
@@ -70,13 +71,5 @@ public class Storage extends Tile {
 
     public List<Integer> getCargoValues() {
         return cargoValues;
-    }
-
-    public int[] getConnectors() {
-        return this.connectors;
-    }
-
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
     }
 }

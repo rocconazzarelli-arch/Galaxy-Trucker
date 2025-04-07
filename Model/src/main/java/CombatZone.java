@@ -7,17 +7,17 @@ import java.util.Map;
 public class CombatZone extends  Card{
     private List<Action> actions;
 
-    public CombatZone(Deck deck, int credit, int steps) { //aggiungere le map
+    public CombatZone(Deck deck, int credit, int steps, List<Action>  actions) { //aggiungere le map
         super(deck, credit, steps);
         actions = new ArrayList<>();
     }
-    public void combatZone(Gameboard gameBoard){
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+    public void playCard(Gameboard gameBoard){
+        Rocket[] rocketsArray=gameBoard.getRocketArray();
         Rocket loser = null;
         for (Action action : actions) {
             //finding the loser based on the condition
             String targetCondition= action.getTargetCondition(); //"passenger", "heater", "drill"
-            if (targetCondition == "drill"){
+            if (targetCondition.equals("drill")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentFirePower = rocket.getRocketPlayer().getMyBoard().checkFirePower();
@@ -28,7 +28,7 @@ public class CombatZone extends  Card{
                 }
             }
 
-            else if (targetCondition == "heater"){
+            else if (targetCondition.equals("heater")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentHeaterPower = rocket.getRocketPlayer().getMyBoard().checkHeaterPower();
@@ -39,7 +39,7 @@ public class CombatZone extends  Card{
                 }
             }
 
-            else if (targetCondition == "passenger"){
+            else if (targetCondition.equals("passenger")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentPassengerPower = rocket.getRocketPlayer().getMyBoard().checkPassengersPower();
@@ -53,15 +53,15 @@ public class CombatZone extends  Card{
             //penalty
             String penaltyType = action.getPenaltyType();// "days", "passenger", "cargo"
             int penaltyValue = action.getPenaltyValue();
-            Map<Integer, Integer> shootsMap= action.getShootsMap();//size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
+            List<Pair> shootsMap= action.getShootsMap();//size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
             if (penaltyType != null && shootsMap == null) { //action 1 or 2
-                if (penaltyType == "days"){
+                if (penaltyType.equals("days")){
                     gameBoard.movePlayer(loser, penaltyValue);
                 }
-                else if (penaltyType == "passenger"){
+                else if (penaltyType.equals("passenger")){
                     loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue);
                 }
-                else if (penaltyType == "cargo"){
+                else if (penaltyType.equals("cargo")){
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
                 }
             }
@@ -69,5 +69,10 @@ public class CombatZone extends  Card{
                 loser.getRocketPlayer().getMyBoard().shoot(shootsMap);
             }
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

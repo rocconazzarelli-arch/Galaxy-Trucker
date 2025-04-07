@@ -4,12 +4,17 @@ public class Stardust extends Card {
         super(deck, credit, steps); // Chiamata esplicita al costruttore di Card
     }
 
-    public void stardust(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+    public void playCard(Gameboard gameBoard) {
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             int steps= rocket.getRocketPlayer().getMyBoard().countOpenConnectors();
             gameBoard.movePlayer(rocket, steps);
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 
 }

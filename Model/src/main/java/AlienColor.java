@@ -1,4 +1,4 @@
 public enum AlienColor {
-    PURPLE, BROWN;
+    PURPLE, BROWN
 }
 

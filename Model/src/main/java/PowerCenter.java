@@ -14,20 +14,15 @@ public class PowerCenter extends Tile{
         return availableBattery;
     }
 
-    //removes n batteries
-    public void removeBattery(int n){
-        if (n > 0 && availableBattery + n <= capacityBattery ){
-            availableBattery -= n;
-        } else {
-            System.out.println("Invalid number");
+    //removes battery
+    public Boolean removeBattery(){
+        if (availableBattery>0 ){
+            availableBattery --;
+            return true;
+        }else {
+            System.out.println("Not enough batteries in this tile");
+            return false;
         }
     }
 
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
-    }
-
-    public int[] getSides() {
-        return this.connectors;
-    }
 }

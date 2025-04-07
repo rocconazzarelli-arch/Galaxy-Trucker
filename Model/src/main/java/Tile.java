@@ -5,14 +5,13 @@ public class Tile {
     public int[] connectors; //[sx, up, dx, down]
 
     public Tile(int[] connectors, int row, int column, PlayerBoard playerBoard) {
-        this.connectors = new int[4];
+        this.connectors = connectors;
         this.row = row;
         this.column = column;
         this.playerBoard = playerBoard;
     }
 
-    public int[] getConnectors()
-    {
+    public int[] getConnectors() {
         return this.connectors;
     }
 
@@ -71,6 +70,4 @@ public class Tile {
         this.column = column;
     }
 
-    public void accept(TileRemovalVisitor removalVisitor) {
-    }
 }
