@@ -11,12 +11,11 @@ public class AbandonedStation extends Card {
     public AbandonedStation(Deck deck, int credit, int steps, int cardLevel, int requiredPassengers,  List<Integer> rewardLoad) {
     super(deck, credit, steps);
         this.requiredPassengers = requiredPassengers;
-        this.rewardLoad =new ArrayList<>();
-
+        this.rewardLoad =rewardLoad;
     }
 
-    public void AbandonedStation(Storage storage, Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+    public void playCard(Gameboard gameBoard) {
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             if (rocket.getRocketPlayer().getMyBoard().checkPassengersPower() > requiredPassengers) {
                 if (ask()) { // controller per chiedere se il player vuole
@@ -32,5 +31,10 @@ public class AbandonedStation extends Card {
 
     public boolean ask(){ //giusto per non fare errore
         return true;
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

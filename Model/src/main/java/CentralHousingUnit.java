@@ -4,12 +4,7 @@ public class CentralHousingUnit extends Tile{
     //costruttore
     public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, int numAstronauts) {
         super(connectors, row, column, playerBoard);
-        this.numAstronauts = 0;
-    }
-
-
-    public void accept(TileVisitor visitor) {
-        visitor.visit(this);
+        this.numAstronauts = 2;
     }
 
     //metodo per contare gli astronauti a bordo
@@ -18,19 +13,26 @@ public class CentralHousingUnit extends Tile{
     }
 
     //metodo per aggiungere astronauti
-    public void setAstronauts(int n){
+    public void setAstronauts(){
         numAstronauts+= 2;
     }
 
-    //metodo per togliere astronauti
-    public void removeAstronauts(int n){
-        if (n>0 && n<=numAstronauts) {
-            numAstronauts -= n;
+    // Removes 1 astronaut
+    public boolean removeAstronauts(){
+        if (numAstronauts>0) {
+            numAstronauts -= 1;
+            return true;
         } else {
-            System.out.println("number illegal");
+            System.out.println("Not enough astronauts");
+            return false;
         }
     }
-    public int[] getSides() {
-        return this.connectors;
+    public void epidemicAstronauts() {
+        if (numAstronauts>0) {
+            numAstronauts -= 1;
+            System.out.println("1 astronaut eliminated from "+ row + " " + column);
+        } else{
+            System.out.println("No passengers in this housing unit");
+        }
     }
 }

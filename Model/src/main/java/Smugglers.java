@@ -8,12 +8,12 @@ public class Smugglers extends Enemies{
     //costruttore
     public Smugglers(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Integer> rewardLoad, int loadLoss) {
         super(deck, credit, steps, cardLevel, firePower);
-        this.rewardLoad = new ArrayList<>();
+        this.rewardLoad = rewardLoad;
         this.loadLoss = loadLoss;
     }
 
-    public void smugglers(Gameboard gameBoard){
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+    public void playCard(Gameboard gameBoard){
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
             if(passengerPower>firePower){
@@ -25,5 +25,10 @@ public class Smugglers extends Enemies{
                 rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
             }
         }
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }

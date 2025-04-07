@@ -55,6 +55,14 @@ public class Card {
         this.steps = steps;
     }
 
+    public boolean isAccessible() {
+        return isAccessible;
+    }
+
+    public void setAccessible(boolean accessible) {
+        this.isAccessible = accessible;
+    }
+
 
 
 
@@ -68,4 +76,9 @@ public class Card {
 
                 '}';
     }
+
+    //VISITOR
+    public void accept(CardVisitor visitor, Gameboard gameboard){
+    }
+
 }

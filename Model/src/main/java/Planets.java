@@ -8,11 +8,11 @@ public class Planets extends Card{
     //costruttore
     public Planets(Deck deck, int credit, int steps, int cardLevel, Map<Integer, List<Integer>> planetCargo){
         super(deck, credit, steps);
-        planetCargo = new HashMap<Integer, List<Integer>>();
+        planetCargo = planetCargo;
     }
 
-    public void planets (Gameboard gameBoard){
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+    public void playCard(Gameboard gameBoard){
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
             if (ask()) {
                 int planet= askWhich();
@@ -30,5 +30,10 @@ public class Planets extends Card{
     }
     public int askWhich(){ //giusto per non fare errore
         return 1;
+    }
+
+    @Override
+    public void accept(CardVisitor visitor, Gameboard gameboard) {
+        visitor.visit(this, gameboard);
     }
 }
