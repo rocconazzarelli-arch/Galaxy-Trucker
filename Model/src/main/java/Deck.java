@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.Random;
 
 public class Deck {
@@ -40,9 +42,11 @@ public class Deck {
 
 
         //metodo per creare 4 subdeck dalle 12 carte prelevate da MainDeck
-        public void createSubDecks() {
+        public void create4SubDecks() {
+
                 List<Card> level1Cards = new ArrayList<>();
                 List<Card> level2Cards = new ArrayList<>();
+
                 //seleziona 8 carte di livello II e 4 di livello 1 da MainDeck
                 for (Card c : mainDeck) {
                         if (c.getLevel() == 1 && level1Cards.size() < 4) {
@@ -54,57 +58,77 @@ public class Deck {
                         if (level1Cards.size() == 4 && level2Cards.size() == 8 ) {
                                 break;
                         }
+                }
 
-                        //unisco e le mischio
-                        List<Card> twelveCards = new ArrayList<>();
-                        twelveCards.addAll(level1Cards);
-                        twelveCards.addAll(level2Cards);
-                        Collections.shuffle(twelveCards, random);
-
-                List<Card> tempDeck = new ArrayList<> ();
+                Map<Card, Boolean> twelveCards = new LinkedHashMap<>();
+                level1Cards.forEach(card -> twelveCards.put(card, false));
+                level2Cards.forEach(card -> twelveCards.put(card, false));
+                Collections.shuffle(this.gameDeck, random);
 
                 // Divido in 4 subdecks con 2 carte di livello 2 + 1 di livello 1
-                List<List<Card>> subDecks = List.of(deck1, deck2, deck3, deck4);
+                List<List<Card>> subDecks = List.of(this.deck1, this.deck2, this.deck3, this.deck4);
+
                 for (List<Card> subDeck : subDecks) {
-                        int level1 = 0;
-                        int level2 = 0;
+                    int level1 = 0;
+                    int level2 = 0;
 
-                        while (subDeck.size() < 3 && !twelveCards.isEmpty()) {
-                                Card card = twelveCards.remove(0);
-                                if (c.getLevel() == 1 && level1 < 1 ) {
-                                        subDeck.add(c);
-                                        level1++;
-                                } else if (c.getLevel() == 2 && level2 < 1 ) {
-                                        subDeck.add(c);
-                                        level2++;
-                                } else {
-                                        twelveCards.add(card); //altrimenti
+                    while (subDeck.size() < 3) {
+                        for (Map.Entry<Card, Boolean> entry : twelveCards.entrySet()) {
+                            Card card = entry.getKey();
+                            boolean used = entry.getValue();
+
+                            if (!used) {
+                                if (card.getLevel() == 1 && level1 < 1) {
+                                    subDeck.add(card);
+                                    twelveCards.put(card, true);
+                                    level1++;
+                                } else if (card.getLevel() == 2 && level2 < 2) {
+                                    subDeck.add(card);
+                                    twelveCards.put(card, true);
+                                    level2++;
                                 }
+                            }
 
-
+                            if (subDeck.size() == 3) {
+                                break;
+                            }
                         }
+                    }
                 }
-                for (Card card : deck4) {
+
+
+                // Verifica che tutte le carte siano state usate (tutti i boolean siano true)
+                for (Map.Entry<Card, Boolean> entry : twelveCards.entrySet()) {
+                    if (!entry.getValue()) {
+                        throw new IllegalStateException("La carta " + entry.getKey() + " non è stata assegnata a nessun subdeck.");
+                    }
+                }
+
+                for ( int i = 0; i <4; i++)
+                {
+                        List<List<Card>> decks = List.of(this.deck1, this.deck2, this.deck3, this.deck4);
+                        System.out.println("La lunghezza del deck " + (i+1) + " è :" + decks.size());
+                }
+
+                for (Card card : this.deck4)
+                {
                         card.setAccessible(false);
                 }
 
-                }
-
-
         }
 
-        //unisco i subdecks e mischio fino a che la prima carta è livello II
-        public void mergeSubDecks() {
-                gameDeck.clear();
-                gameDeck.addAll(deck1);
-                gameDeck.addAll(deck2);
-                gameDeck.addAll(deck3);
-                gameDeck.addAll(deck4);
+        public void initializeGameDeck() {
+
+                for (Card card : this.gameDeck)
+                {
+                        card.setAccessible(true);
+                }
+
+                Collections.shuffle(gameDeck, random);
 
                 do {
                         Collections.shuffle(gameDeck, random);
                 } while (!gameDeck.isEmpty() && gameDeck.get(0).getLevel() != 2);
-
 
         }
 
@@ -128,8 +152,31 @@ public class Deck {
         public void addCard() {
         }
 
+        // Ritorna 4 subdeck da 2 carte: 1 di livello 1 e 1 di livello 2 ciascuno
+        public List<List<Card>> splitInto4MiniDecks() {
+            List<Card> level1 = new ArrayList<>();
+            List<Card> level2 = new ArrayList<>();
 
+            for (Card c : gameDeck) {
+                if (c.getLevel() == 1) {
+                    level1.add(c);
+                } else if (c.getLevel() == 2) {
+                    level2.add(c);
+                }
+            }
+
+            if (level1.size() < 4 || level2.size() < 4) {
+                throw new IllegalStateException("Servono almeno 4 carte di livello 1 e 4 di livello 2 per dividere in 4 mini-deck.");
+            }
+
+            List<List<Card>> miniDecks = new ArrayList<>();
+            for (int i = 0; i < 4; i++) {
+                List<Card> mini = new ArrayList<>();
+                mini.add(level1.get(i));
+                mini.add(level2.get(i));
+                miniDecks.add(mini);
+            }
+
+            return miniDecks;
         }
-
-
-
+}
