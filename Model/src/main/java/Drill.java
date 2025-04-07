@@ -14,7 +14,7 @@ public class Drill extends Tile {
     public void setValue(){
         if (directions[1] == 1) { // if the drill points up
             this.value = drillType;
-        } else if (directions[0] == 1 || directions[2] == 1) { // If the drill is orizontal
+        } else {
             this.value = drillType / 2.0;
         }
     }
@@ -29,14 +29,14 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    batteries = batteries -1;
+                    getPlayerBoard().removeBatteries(); //removes 1 battery
                     return value;
                 }
             }else {
                 return 0;
             }
         }
-        if ((directions[0] == 1 || directions[2] == 1) && value == 2) {
+        if ((directions[0] == 1 || directions[2] == 1 || directions[3]==1) && value == 2) {
             if(ask()){ //se vuole usare la batteria
                 int batteries= getPlayerBoard().getNumberBatteries();
                 if(batteries == 0){
@@ -44,7 +44,7 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    batteries = batteries -1;
+                    getPlayerBoard().removeBatteries(); //removes 1 battery
                     return value;
                 }
             }else {
@@ -57,11 +57,14 @@ public class Drill extends Tile {
     public int[] getDirections(){
         return this.directions;
     }
+    public void setDirections(int[] directions) {
+        this.directions = directions;
+    }
 
 
     public boolean ask(){
         return true;
         //chiede se vuole usare la batteria per questa tile
-    }; //finto
+    } //finto
 
 }

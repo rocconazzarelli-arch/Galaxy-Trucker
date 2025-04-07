@@ -5,7 +5,7 @@ public class Stardust extends Card {
     }
 
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             int steps= rocket.getRocketPlayer().getMyBoard().countOpenConnectors();
             gameBoard.movePlayer(rocket, steps);

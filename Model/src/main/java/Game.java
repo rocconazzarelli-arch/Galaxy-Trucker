@@ -40,7 +40,7 @@ public class Game {
     // Metodo per verificare il vincitore
     //da implementare il caso in cui un giocatore viene eliminato (probabilmente non sarebbe più segnato sul rocketArray)
     public Player checkWinner() {
-        Rocket rocketsArray[] = gameBoard.getRocketArray();
+        Rocket[] rocketsArray = gameBoard.getRocketArray();
         double max = 0;
         Player winner = null;
         for (Rocket rocket : rocketsArray) {

@@ -234,7 +234,7 @@ public class Gameboard {
                 timerRunning = false;
                 System.out.println("La clessidra è finita. Si gira automaticamente di nuovo.");
             }
-        ;};
+        };
     }
 }
 

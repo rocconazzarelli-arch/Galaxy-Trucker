@@ -12,12 +12,12 @@ public class CombatZone extends  Card{
         actions = new ArrayList<>();
     }
     public void playCard(Gameboard gameBoard){
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray=gameBoard.getRocketArray();
         Rocket loser = null;
         for (Action action : actions) {
             //finding the loser based on the condition
             String targetCondition= action.getTargetCondition(); //"passenger", "heater", "drill"
-            if (targetCondition == "drill"){
+            if (targetCondition.equals("drill")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentFirePower = rocket.getRocketPlayer().getMyBoard().checkFirePower();
@@ -28,7 +28,7 @@ public class CombatZone extends  Card{
                 }
             }
 
-            else if (targetCondition == "heater"){
+            else if (targetCondition.equals("heater")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentHeaterPower = rocket.getRocketPlayer().getMyBoard().checkHeaterPower();
@@ -39,7 +39,7 @@ public class CombatZone extends  Card{
                 }
             }
 
-            else if (targetCondition == "passenger"){
+            else if (targetCondition.equals("passenger")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
                     double currentPassengerPower = rocket.getRocketPlayer().getMyBoard().checkPassengersPower();
@@ -55,13 +55,13 @@ public class CombatZone extends  Card{
             int penaltyValue = action.getPenaltyValue();
             List<Pair> shootsMap= action.getShootsMap();//size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
             if (penaltyType != null && shootsMap == null) { //action 1 or 2
-                if (penaltyType == "days"){
+                if (penaltyType.equals("days")){
                     gameBoard.movePlayer(loser, penaltyValue);
                 }
-                else if (penaltyType == "passenger"){
+                else if (penaltyType.equals("passenger")){
                     loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue);
                 }
-                else if (penaltyType == "cargo"){
+                else if (penaltyType.equals("cargo")){
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
                 }
             }

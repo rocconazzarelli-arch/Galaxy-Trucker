@@ -7,7 +7,7 @@ public class AbandonedShip extends Card{
     }
 
     public void playCard( Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             if(rocket.getRocketPlayer().getMyBoard().checkPassengersPower()>passengerLoss){//maggiore perchè ti deve rimanere almeno un astronauta
                 if(ask()){//chiede al giocatore se vuole giocare la carta

@@ -14,10 +14,10 @@ public class MeteorSwarm extends Card {
 
     //
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Pair pair : meteoriteMap) {
-            Integer size = pair.first;
-            Integer direction = pair.second;
+            int size = pair.first;
+            int direction = pair.second;
             //roll dice
 
             int dice = 6; //esempio

@@ -7,12 +7,12 @@ public class Epidemic extends Card{
     }
 
     public void playCard(Gameboard gameBoard) {
-        Rocket rocketsArray[]=gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             List<Tile> connectedCabins = rocket.getRocketPlayer().getMyBoard().checkCabinConnection();
             for (int i = 0; i < 10; i++) {
                 for (int j = 0; j < 10; j++) {
-                    Tile matrixBoard[][] = rocket.getRocketPlayer().getMyBoard().getMatrixBoard();
+                    Tile[][] matrixBoard = rocket.getRocketPlayer().getMyBoard().getMatrixBoard();
                     for (Tile cabin : connectedCabins) {
                         if (matrixBoard[i][j].equals(cabin)){
                             if(cabin instanceof HousingUnit) {
