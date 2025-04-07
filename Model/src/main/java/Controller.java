@@ -2,6 +2,37 @@ public class Controller {
     private Game game;
     private Player winner;
 
+    public Game getGame(){return game;}
+
+
+    public void onMessageReceived(Message receivedMessage) {
+        //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
+        switch (receivedMessage.getType()) {
+            case MAX_PLAYERS_FOR_GAME:
+                //...
+                break;
+            case USER_INFO:
+                //...
+                break;
+            case PICK_OBJECT:
+                //...
+                break;
+            case PUT_OBJECT:
+                break;
+            //case CHAT:
+            // ChatMessage ncm = (ChatMessage) receivedMessage;
+            // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
+            // this.update(ncm);
+            // break;
+            //case CHATLOG:
+            // ChatLogMessage clm = (ChatLogMessage)receivedMessage;
+            // this.update(new ChatLogMessage(clm.getSender(),game.getChatLog(),clm.getTurnState()));
+            // break;
+            // default:
+            // this.update(new GenericErrorMessage(game.getPlayerInTurn().getNickname().concat(":GENERIC"), "Message type: " + receivedMessage.getType().toString() + " is not valid."));
+        }
+    }
+
 
 
 
