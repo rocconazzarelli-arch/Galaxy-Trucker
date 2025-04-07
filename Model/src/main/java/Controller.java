@@ -2,6 +2,9 @@ public class Controller {
     private Game game;
     private Player winner;
 
+
+
+
     public void calcPoints() {
         int[] arrivalPoints = {8, 6, 4, 2};
         int index = 0;
