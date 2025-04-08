@@ -29,7 +29,6 @@ public class Gameboard {
 
     public void locatePlayersStart()
     {
-        //Rocket [] vector = this.reverseArray(this.rocketArray.clone());
 
         for (int i = 0; i < this.rocketArray.length; i++)
         {
@@ -47,6 +46,7 @@ public class Gameboard {
 
         int direction = steps > 0 ? 1 : -1;
         int remainingSteps = Math.abs(steps);
+        int oldLocation = location;
 
         while (remainingSteps > 0) {
             location = (location + direction + pathArray.length) % pathArray.length;
@@ -56,6 +56,14 @@ public class Gameboard {
             }
 
             remainingSteps--;
+
+            if (direction > 0 && oldLocation > location) {
+                rocket.setNumRounds(rocket.getNumRounds() + 1);
+            } else if (direction < 0 && oldLocation < location) {
+                rocket.setNumRounds(rocket.getNumRounds() + 1);
+            }
+
+            oldLocation = location;
         }
 
         rocket.setBoardLocation(location);
@@ -89,12 +97,28 @@ public class Gameboard {
             numRounds.add(rocket.getNumRounds());
         }
 
+        List<Rocket> toEliminate = new ArrayList<>();
+
         for (int i = 0; i < this.rocketArray.length; i++) {
-            for (int j = 0; j < i; j++) {
-                if (this.rocketArray[j].getNumRounds() > this.rocketArray[i].getNumRounds()) {
-                    deletePlayer(this.rocketArray[i].getRocketPlayer());
-                    System.out.println("Player: " + this.rocketArray[i].getRocketPlayer() + " eliminated!!!");
+            Rocket current = this.rocketArray[i];
+
+            for (int j = 0; j < this.rocketArray.length; j++) {
+                if (i != j && this.rocketArray[j] != null && this.rocketArray[j].getNumRounds() > current.getNumRounds()) {
+                    toEliminate.add(current);
+                    break;
                 }
+            }
+        }
+
+        for (Rocket r : toEliminate) {
+            if (r != null)
+            {
+                deletePlayer(r.getRocketPlayer());
+                System.out.println("The Player " + r.getRocketPlayer() + " is eliminated!!!");
+
+            }
+            else {
+                System.out.println("The Player is eliminated!!!");
             }
         }
 
@@ -130,7 +154,8 @@ public class Gameboard {
 
         for (int i = 0; i < this.rocketArray.length; i++)
         {
-            if (this.rocketArray[i].equals(player.getMyRocket()))
+
+            if (this.rocketArray[i]!= null && this.rocketArray[i].equals(player.getMyRocket()))
             {
                 this.rocketArray[i] = null;
             }
@@ -138,7 +163,7 @@ public class Gameboard {
 
         for ( int i = 0; i < this.pathArray.length; i++)
         {
-            if ( this.pathArray[i].equals(player.getColor()))
+            if ( this.pathArray[i] != null && this.pathArray[i].equals(player.getColor()))
             {
                 this.pathArray[i] = null;
             }
