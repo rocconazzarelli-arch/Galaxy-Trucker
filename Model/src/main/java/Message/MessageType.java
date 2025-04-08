@@ -8,6 +8,11 @@ public enum MessageType {
     ASK_TILE_DECISION, //
     TILE_DECISION, //
     ASK_TILE_PLACEMENT, //
+    DRAW_CARD, //
+    ASK_DRAW_CARD, //
+    ASK_EXPLORE, //
+    ASK_WHICH_PLANET, //
+    WHICH_PLANET_RESPONSE,//
     BOARD_ERROR,
     LIBRARY_ERROR,
     GENERIC_ERROR,
@@ -27,7 +32,7 @@ public enum MessageType {
     PING,
     GAME_CLOSED,
     SHOW_LOBBY,
-    END_GAME,
+    END_GAME, //
     ASK_MAX_PLAYER,
     ASK_BOARD_MOVE,
     ASK_LIBRARY_MOVE,

@@ -1,5 +1,7 @@
 package Model;
 
+import Controller.Controller;
+
 import java.util.List;
 
 public class Pirates extends Enemies {
@@ -11,23 +13,24 @@ public class Pirates extends Enemies {
         this.shootsMap = shootsMap;
     }
 
-    public void playCard(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
             if(passengerPower>firePower){
                 rocket.getRocketPlayer().addScore(credit);
                 gameBoard.movePlayer(rocket, steps);
-                return;
+                controller.startNextAdventureCard();
             }
             else if(passengerPower<firePower){
                rocket.getRocketPlayer().getMyBoard().shoot(shootsMap);
             }
         }
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }

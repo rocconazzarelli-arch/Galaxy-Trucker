@@ -1,5 +1,7 @@
 package Model;
 
+import Controller.Controller;
+
 // Classe Slavers
 public class Slavers extends Enemies {
     private int passengerLoss;
@@ -10,23 +12,24 @@ public class Slavers extends Enemies {
         this.passengerLoss = passengerLoss;
     }
 
-    public void playCard(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard, Controller controller){
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
             if(passengerPower>firePower){
                 rocket.getRocketPlayer().addScore(credit);
                 gameBoard.movePlayer(rocket, steps);
-                return;
+                controller.startNextAdventureCard();
             }
             else if(passengerPower<firePower){
                 rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss);
             }
         }
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }

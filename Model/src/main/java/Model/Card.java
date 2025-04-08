@@ -1,4 +1,5 @@
 package Model;
+import Controller.*;
 
 import java.util.List;
 
@@ -65,9 +66,8 @@ public class Card {
 
 
 
-
     //VISITOR
-    public void accept(CardVisitor visitor, Gameboard gameboard){
+    public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller){
     }
 
 }

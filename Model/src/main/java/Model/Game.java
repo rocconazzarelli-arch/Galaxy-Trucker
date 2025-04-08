@@ -2,24 +2,14 @@ package Model;
 
 import java.util.*;
 
-/**
- * This class represents the game. It will contain the main components for the game, such as:
- * <ul>
- *     <li>A {@link PlayerBoard board};</li>
- *     <li>An {@link ArrayList} of {@link Player players};</li>
- *     <li>The {@link Deck deck} of object cards;</li>
- * </ul>
- */
-
 public class Game {
     private int clessidraRound;
     private GameState gameState;
     public static int MAX_PLAYERS = 4;
     private int chosenPlayersNumber = 1;
     private final ArrayList<Player> players;
-    private Player playerInTurn;
     private Deck deckGame;
-    private final Gameboard gameBoard;
+    private Gameboard gameBoard;
     //private final ArrayList<ChatMessage> chatLog = new ArrayList<>();
     private List<Tile> faceDownTiles;
     private List<Tile> faceUpTiles;
@@ -39,7 +29,9 @@ public class Game {
         deckGame.shuffleMainDeck();
         System.out.println("Deck created");
         return deckGame;
-
+    }
+    public Deck getDeck() {
+        return deckGame;
     }
 
     //TILE
@@ -133,21 +125,6 @@ public class Game {
         return this.gameState;
     }
 
-    /**
-     * Getter method that returns the player currently in turn.
-     * @return the {@link Player player} that is in turn.
-     */
-    public Player getPlayerInTurn() {
-        return playerInTurn;
-    }
-
-    /**
-     * Setter method that changes the player in turn.
-     * @param playerInTurn is the new player in turn.
-     */
-    public void setPlayerInTurn(Player playerInTurn) {
-        this.playerInTurn = playerInTurn;
-    }
 
     /**
      * Getter method that will return the maximum number of player for this game.
@@ -163,38 +140,5 @@ public class Game {
      */
     public Gameboard getBoard() {
         return this.gameBoard;
-    }
-
-    /**
-     *Returns the player who has to play next
-     * @return the next player in the game
-     */
-    public Player getNextPlayer() {
-        int currPlayerIndex = -1;
-
-        // Iterate over the rocketArray to find the index of the current player
-        Rocket[] rocketArray = gameBoard.getRocketArray();
-        for (int i = 0; i < rocketArray.length; i++) {
-            if (rocketArray[i].getRocketPlayer().equals(playerInTurn)) {
-                currPlayerIndex = i;
-                break;
-            }
-        }
-
-        // If we didn't find the player (currPlayerIndex == -1), handle the error
-        if (currPlayerIndex == -1) {
-            throw new IllegalStateException("Current player not found in rocketArray");
-        }
-
-        // Return the next player in the array, wrapping around to the start
-        return rocketArray[(currPlayerIndex + 1) % rocketArray.length].getRocketPlayer();
-    }
-
-    /**
-     *Setter of the playerInTurn with the player who has to play next
-     */
-    public void setNextPlayer(){
-        this.playerInTurn = getNextPlayer();
-        //notifyObserver(new NextTurnMessage());
     }
 }

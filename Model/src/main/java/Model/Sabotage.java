@@ -1,4 +1,5 @@
 package Model;
+import Controller.*;
 
 import java.util.Random;
 
@@ -8,7 +9,7 @@ public class Sabotage extends Card {
         super(deck, credit, steps, cardLevel);
     }
 
-    public void playCard(Gameboard gameBoard) {
+    public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray = gameBoard.getRocketArray();
         int min = 1000;
         Rocket loser=null;
@@ -40,10 +41,11 @@ public class Sabotage extends Card {
                 System.out.println("No tile in (" + row + ", " + col + ")");
             }
         }
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }
