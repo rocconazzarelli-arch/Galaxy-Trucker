@@ -1,4 +1,5 @@
-import Model.*;
+package Model;
+
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

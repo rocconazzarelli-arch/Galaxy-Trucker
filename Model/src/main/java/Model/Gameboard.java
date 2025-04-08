@@ -12,11 +12,11 @@ public class Gameboard {
     private Deck deck;
     private int start_path;
     private int end_path;
-     //volte clessidra girata
+    //volte clessidra girata
     private boolean timerRunning = false;
 
 
-    //Costruttore
+    //Builder
     public Gameboard (Rocket[] rocketArray, int hourglassClock, int hourglassRound, Deck deck) {
         this.pathArray = new String[40];
         this.rocketArray = rocketArray;
@@ -27,6 +27,7 @@ public class Gameboard {
         this.end_path = 39;
     }
 
+    // Locate the players at the beginning
     public void locatePlayersStart()
     {
 
@@ -49,6 +50,7 @@ public class Gameboard {
         int oldLocation = location;
 
         while (remainingSteps > 0) {
+
             location = (location + direction + pathArray.length) % pathArray.length;
 
             while (!isFree(location)) {
