@@ -24,7 +24,7 @@ public class Planets extends Card {
                     response -> {
                        if(response){
                            List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
-                           controller.askPlayer(rocket.getRocketPlayer().getNickname(),
+                           controller.askPlanetChoice(rocket.getRocketPlayer().getNickname(),
                                    new AskWhichPlanetMessage(rocket.getRocketPlayer().getNickname(), availablePlanets),
                                    whichPlanet -> {
                                        rocket.getRocketPlayer().getMyBoard().checkStorage(planetCargo.get(whichPlanet)); //la posizione è giusta?

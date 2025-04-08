@@ -1,4 +1,5 @@
 package Model;
+import Controller.*;
 
 public class Drill extends Tile {
     private int[] directions;//array di 4 elementi che ha la punta dove c'è 1
@@ -22,7 +23,7 @@ public class Drill extends Tile {
     }
 
     //returns the power of the Drill
-    public double getPower(){
+    public double getPower(Controller controller){
         if (directions[1] == 1 && value == 2) {
             if(ask()){ //se vuole usare la batteria
                 int batteries= getPlayerBoard().getNumberBatteries();
@@ -31,7 +32,7 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    getPlayerBoard().removeBatteries(); //removes 1 battery
+                    getPlayerBoard().removeBatteries(controller); //removes 1 battery
                     return value;
                 }
             }else {
@@ -46,7 +47,7 @@ public class Drill extends Tile {
                     return 0;
                 }
                 else{
-                    getPlayerBoard().removeBatteries(); //removes 1 battery
+                    getPlayerBoard().removeBatteries(controller); //removes 1 battery
                     return value;
                 }
             }else {

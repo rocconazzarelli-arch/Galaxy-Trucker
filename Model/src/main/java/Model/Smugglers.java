@@ -18,14 +18,19 @@ public class Smugglers extends Enemies {
     public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
-            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
+            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
             if(passengerPower>firePower){
                 rocket.getRocketPlayer().getMyBoard().checkStorage(rewardLoad);
                 gameBoard.movePlayer(rocket, steps);
                 controller.startNextAdventureCard();
             }
             else if(passengerPower<firePower){
-                rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
+                int n= rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
+                //se rimangono ancora cargo da togliere, tolgo quel numero di batterie
+                while(n>0){
+                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                }
+
             }
         }
         controller.startNextAdventureCard();

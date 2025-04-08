@@ -23,7 +23,7 @@ public class CombatZone extends Card {
             if (targetCondition.equals("drill")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
-                    double currentFirePower = rocket.getRocketPlayer().getMyBoard().checkFirePower();
+                    double currentFirePower = rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
                     if(currentFirePower<min){ //if two players have the same power only the first one loses
                         min = currentFirePower;
                         loser = rocket;
@@ -34,7 +34,7 @@ public class CombatZone extends Card {
             else if (targetCondition.equals("heater")){
                 double min = 0;
                 for (Rocket rocket : rocketsArray){
-                    double currentHeaterPower = rocket.getRocketPlayer().getMyBoard().checkHeaterPower();
+                    double currentHeaterPower = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(controller);
                     if(currentHeaterPower<min){
                         min = currentHeaterPower;
                         loser = rocket;

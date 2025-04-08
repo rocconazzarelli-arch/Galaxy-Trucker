@@ -11,7 +11,7 @@ public class OpenSpace extends Card {
     public void playCard(Gameboard gameBoard,  Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
-            int steps = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(); // Calcola gli step da fare
+            int steps = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(controller); // Calcola gli step da fare
             gameBoard.movePlayer(rocket, steps); //controllare che il metodo richieda questo
         }
         controller.startNextAdventureCard();

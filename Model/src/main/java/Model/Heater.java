@@ -1,4 +1,5 @@
 package Model;
+import Controller.*;
 
 public class Heater extends Tile {
     private int[] directions;//il motore punta dove c'è 1
@@ -18,7 +19,7 @@ public class Heater extends Tile {
     }
 
     //sempre 1 se singolo, 2 solo se doppio e si usa la batteria
-    public int getValue() {
+    public int getValue(Controller controller) {
         if (heaterType == 1) {
             return value;
         }
@@ -30,7 +31,7 @@ public class Heater extends Tile {
                     return 0;
                 }
                 else{
-                    getPlayerBoard().removeBatteries(); //removes 1 battery
+                    getPlayerBoard().removeBatteries(controller); //removes 1 battery
                     return value;
                 }
             }else {

@@ -15,7 +15,7 @@ public class Slavers extends Enemies {
     public void playCard(Gameboard gameBoard, Controller controller){
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
-            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
+            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
             if(passengerPower>firePower){
                 rocket.getRocketPlayer().addScore(credit);
                 gameBoard.movePlayer(rocket, steps);

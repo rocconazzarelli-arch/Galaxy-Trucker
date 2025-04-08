@@ -13,6 +13,7 @@ public enum MessageType {
     ASK_EXPLORE, //
     ASK_WHICH_PLANET, //
     WHICH_PLANET_RESPONSE,//
+    REMOVE_BATTERY_TILE,//
     BOARD_ERROR,
     LIBRARY_ERROR,
     GENERIC_ERROR,

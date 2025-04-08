@@ -7,7 +7,9 @@ import java.util.function.Consumer;
 
 public class Controller implements CardVisitor{
     private Game game;
-    private final Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
+    private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
+    private Map<String, Consumer<Integer>> planetChoices;
+    private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
 
     //Constructor
     public Controller(Game game){
@@ -127,6 +129,7 @@ public class Controller implements CardVisitor{
                 }
                 break;
             case PLACE_TILE:
+                //aggiungere se si vuole girare!!
                 TilePlacementResponseMessage placementMessage = (TilePlacementResponseMessage) receivedMessage;
                 Player placingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToPlace = placingPlayer.getTileInHand();
@@ -186,6 +189,11 @@ public class Controller implements CardVisitor{
                 drawnCard.accept(this, game.getBoard(), this);
 
                 break;
+            case REMOVE_BATTERY_TILE:
+                TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
+                Consumer<TilePlacementResponseMessage> callback = pendingTileResponses.remove(response.getSender());
+                if (callback != null) callback.accept(response);
+                break;
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
 
@@ -225,6 +233,14 @@ public class Controller implements CardVisitor{
         pendingYesNoResponses.put(playerNickname, onResponse);
         // Invia la domanda
         this.update(question);
+    }
+    public void askPlanetChoice(String nickname, AskWhichPlanetMessage message, Consumer<Integer> callback) {
+        planetChoices.put(nickname, callback);
+        update(message);
+    }
+    public void askBatteryTile(String nickname, AskBatteryTileMessage msg, Consumer<TilePlacementResponseMessage> callback) {
+        pendingTileResponses.put(nickname, callback);
+        this.update(msg);
     }
 
     public void calcPoints() {
@@ -299,6 +315,15 @@ public class Controller implements CardVisitor{
             case ASK_DRAW_CARD:
                 AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
                 System.out.println("Player " + drawMsg.getSender() + ", please draw the next adventure card.");
+                break;
+            case REMOVE_BATTERY_TILE:
+                TilePlacementResponseMessage response = (TilePlacementResponseMessage) message;
+                Consumer<TilePlacementResponseMessage> callback = pendingTileResponses.remove(response.getSender());
+                if (callback != null) {
+                    callback.accept(response);
+                } else {
+                    System.out.println("No pending callback found for " + response.getSender());
+                }
                 break;
 
             default:
