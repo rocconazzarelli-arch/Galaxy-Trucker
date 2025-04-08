@@ -3,6 +3,8 @@ package Message;
 public enum MessageType {
     MAX_PLAYERS_FOR_GAME,
     USER_INFO,
+    JOIN_GAME,
+    START_GAME,
     PICK_TILE, //
     PLACE_TILE, //
     ASK_TILE_DECISION, //

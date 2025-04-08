@@ -1,5 +1,7 @@
 package Model;
 
+import Exceptions.Game.TooManyPlayersException;
+
 import java.util.*;
 
 public class Game {
@@ -7,16 +9,17 @@ public class Game {
     private GameState gameState;
     public static int MAX_PLAYERS = 4;
     private int chosenPlayersNumber = 1;
-    private final ArrayList<Player> players;
+    private final ArrayList<String> players;
     private Deck deckGame;
     private Gameboard gameBoard;
     //private final ArrayList<ChatMessage> chatLog = new ArrayList<>();
     private List<Tile> faceDownTiles;
     private List<Tile> faceUpTiles;
+    private Player playerInTurn;
 
     // Constructor
     public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
-        this.players = new ArrayList<>();
+        this.players = new ArrayList<String>();
         this.deckGame = deckGame;
         this.gameBoard = gameBoard;
         this.faceDownTiles = new ArrayList<>();
@@ -72,7 +75,7 @@ public class Game {
     }
 
     public Player getPlayerByNickname(String nickname) {
-        for (Player p : players) {
+        for (String p : players) {
             if (p.getNickname().equals(nickname)) {
                 return p;
             }
@@ -107,8 +110,6 @@ public class Game {
     }
 
 
-
-
     /**
      * Setter method for the state of the game.
      * @param gameState is the new state of the game.
@@ -136,9 +137,67 @@ public class Game {
 
     /**
      * Getter method that returns this board.
+     *
      * @return will return the board of this game.
      */
     public Gameboard getBoard() {
         return this.gameBoard;
     }
+
+    public boolean isNicknameTaken(String playerNickname){
+    }
+
+    public void addToGame(String player) throws TooManyPlayersException {
+        if(players.size() >= chosenPlayersNumber){
+            throw new TooManyPlayersException();
+        } else if (player.getNickname() == null) {
+            throw new NullPointerException();
+        } else {
+            players.add(player);
+        }
+    }
+
+    /**
+     * This method sets the first player of the game.
+     */
+    public void setFirstPlayer(){
+    }
+
+    /**
+     * This method returns the first player of the game.
+     *
+     * @return the first {@link Player player} of the game.
+     */
+    public Player getFirstPlayer() {
+    }
+
+    /**
+     *Returns the player who has to play next
+     * @return the next player in the game
+     */
+    public Player getNextPlayer(){}
+
+    public void setNextPlayer(){
+        this.playerInTurn = getNextPlayer();
+        //notifyObserver(new NextTurnMessage());
+    }
+
+    public Player getPlayerInTurn() {
+        return playerInTurn;
+    }
+
+    /**
+     * Setter method that changes the player in turn.
+     * @param playerInTurn is the new player in turn.
+     */
+    public void setPlayerInTurn(Player playerInTurn) {
+        this.playerInTurn = playerInTurn;
+    }
+
+    public void restoreBoard(Gameboard playerBoard) {
+        //notifyObserver(new GenericModelChangeMessage());
+    }
+
+
+
 }

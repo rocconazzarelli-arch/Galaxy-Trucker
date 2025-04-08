@@ -40,5 +40,7 @@ public class Rocket {
         this.boardLocation = boardLocation;
     }
 
+    public void resetState() {
+    }
 }
 

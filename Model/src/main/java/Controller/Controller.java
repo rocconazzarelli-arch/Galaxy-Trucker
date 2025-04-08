@@ -1,13 +1,19 @@
 package Controller;
 
+import Exceptions.Game.TooManyPlayersException;
 import Message.*;
 import Model.*;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
+import java.util.List;
+
+
 
 public class Controller implements CardVisitor{
     private Game game;
     private final Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
+    boolean allGood;
 
     //Constructor
     public Controller(Game game){
@@ -24,10 +30,85 @@ public class Controller implements CardVisitor{
         //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
-                //...
+                MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
+                if (game.getGameState() == GameState.LOGIN) {
+                    if (game.getMaxPlayers() > 1) {
+                        this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":GENERIC"), "The players for this game are already set."));
+                    } else if (!game.isInBounds(maxPlayersMessage.getPlayers())) {
+                        allGood = false;
+                        this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":OUT_OF_BOUNDS"), "The number is not within the correct bounds. It must be 2 <= players <= " + Game.MAX_PLAYERS));
+                    } else {
+                        game.setMaxPlayers(maxPlayersMessage.getPlayers());
+                        allGood = true;
+                        ArrayList<String> players = new ArrayList<>();
+                        for (Rocket p : game.getPlayers()) players.add(p.getRocketPlayer().getNickname());
+                        this.update(new ShowLobbyMessage(players));
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":GENERIC"), "This message type: " + receivedMessage.getType().toString() + " is not available for this game state: " + game.getGameState().toString()));
+                }
+                System.out.println("allGood is" + allGood);
                 break;
             case USER_INFO:
-                //...
+                UserInfoForLoginMessage userInfoForLoginMessage = (UserInfoForLoginMessage) receivedMessage;
+
+                if (game.getGameState() == GameState.LOGIN) {
+                    if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
+                        this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"), "Username is already taken."));
+                        this.update(new AskNicknameMessage("Controller"));
+                    } else {
+                        try {
+                            game.addToGame(String.valueOf(new Player(userInfoForLoginMessage.getUsername())));
+                        } catch (TooManyPlayersException exception) {
+                            this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"), exception.getMessage()));
+                        }
+
+                        if (game.getMaxPlayers() != 1 && game.getPlayers().length == game.getMaxPlayers()) {
+                            initGame(game);
+                            this.update(new GenericModelChangeMessage());
+                        }
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
+                            "This message type: " + receivedMessage.getType().toString()
+                                    + " is not available for this game state: "
+                                    + game.getGameState().toString()));
+                }
+                break;
+            case JOIN_GAME:
+                JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
+
+                if (game.getGameState() == GameState.LOGIN) {
+                    String nickname = joinMessage.getNickname();
+
+                    if (game.isNicknameTaken(nickname)) {
+                        this.update(new GenericErrorMessage(joinMessage.getSender().concat(":NICKNAME_TAKEN"),
+                                "The nickname '" + nickname + "' is already taken."));
+                    } else if (game.getPlayers().length >= game.getMaxPlayers()) {
+                        this.update(new GenericErrorMessage(joinMessage.getSender().concat(":GAME_FULL"),
+                                "The game is already full."));
+                    } else {
+                        game.addToGame(nickname); // This will create the Rocket or Player and add it to the game.
+                        System.out.println("Player " + nickname + " added to the game.");
+
+                        // Notify all players in the lobby
+                        // List<String> players = game.getPlayers().stream() // Assuming game.getPlayers() returns a List<Player> or similar
+                        //         .map(r -> r.getNickname()) // Get the nickname of each player
+                        //         .collect(Collectors.toList()); // Collect into a List<String>
+
+                        this.update(new ShowLobbyMessage((ArrayList<String>) players )); // Send the list of players to the ShowLobbyMessage
+
+                        // Check if we now have enough players to start the game
+                        if (players.size() == game.getMaxPlayers()) {
+                            game.setGameState(GameState.STARTING);
+                            this.update(new StartGameMessage(players)); // or whatever message you use to begin the game
+                            System.out.println("Game is starting!");
+                        }
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(joinMessage.getSender().concat(":INVALID_STATE"),
+                            "Cannot join. Current game state: " + game.getGameState()));
+                }
                 break;
             case PICK_TILE: // if the message received is to pick a tile
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
@@ -214,6 +295,38 @@ public class Controller implements CardVisitor{
         }
     }
 
+    private void initGame(Game game){
+        // Step 1: Set the First Player
+        game.setFirstPlayer();
+        game.setPlayerInTurn(game.getFirstPlayer());
+
+        // Step 2: Initialize the Board (if needed)
+        // Assuming your game has a space-themed board with tiles and components
+        game.restoreBoard(game.getBoard());
+
+        // Step 3: Reset Players' State
+        // Reset each player's state (ship, resources, etc.)
+        for (Rocket player : game.getPlayers()) {
+            player.resetState();
+        }
+
+        // Step 4: Send Information About the Players' Ships or Resources
+        // If you have specific ship setup (like ships having resources, fuel, etc.), set them up here
+        //sendOtherPlayersShipStatus(game);
+
+        // Step 5: Debug Print (Optional)
+        System.out.println("Player in turn is: " + game.getPlayerInTurn().getNickname());
+
+        // Step 6: Set Game State to IN_GAME
+        game.setGameState(GameState.IN_GAME);
+
+        // Step 7: Notify All Players that the Game is Starting
+        // Notify players that the game has started and they can begin their actions
+        //List<String> players = game.getPlayers().stream()
+        //        .map(player -> player.getNickname()) // Assuming each player has a nickname
+        //        .collect(Collectors.toList());
+        // this.update(new StartGameMessage(players)); // Custom message to start the game
+    }
 
     public void startNextAdventureCard() {
         Player firstPlayer = game.getPlayers()[0].getRocketPlayer();
