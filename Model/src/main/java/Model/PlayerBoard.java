@@ -17,7 +17,7 @@ public class PlayerBoard {
 
     // Costruttore
     public PlayerBoard(Player player) {
-        this.numRows = 10;
+        this.numRows = 11;
         this.numColumns = 9;
         this.matrixBoard = new Tile[numRows][numColumns];
         this.player = player;

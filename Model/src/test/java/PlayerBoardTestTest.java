@@ -14,7 +14,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testAddTile() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile = new Pipe(new int[4], 9, 4, playerBoard);
 
         player.setMyBoard(playerBoard);
@@ -28,7 +28,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCountOpenConnectors() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
@@ -47,7 +47,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCheckBoardConnections() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
@@ -68,7 +68,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCheckCabinConnection() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
@@ -90,7 +90,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCheckStorage1(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
@@ -113,7 +113,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCheckStorage2(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
@@ -131,7 +131,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testCheckStorage3(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
@@ -151,7 +151,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testShoot(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         //shootsMap
@@ -185,7 +185,7 @@ public class PlayerBoardTestTest extends TestCase {
     public void testMeteorShoot(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(9, 11, player);
+        PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
         //shootsMap

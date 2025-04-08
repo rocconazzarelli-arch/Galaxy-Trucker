@@ -17,7 +17,7 @@ public class Gameboard {
 
 
     //Costruttore
-    public Gameboard (Rocket[] rocketArray, int hourglassClock, int hourglassRound, Deck deck,) {
+    public Gameboard (Rocket[] rocketArray, int hourglassClock, int hourglassRound, Deck deck) {
         this.pathArray = new String[40];
         this.rocketArray = rocketArray;
         this.hourglassClock = hourglassClock;
@@ -40,118 +40,28 @@ public class Gameboard {
     //Metodo per muovere un giocatore
 
     public void movePlayer(Rocket rocket, int steps) {
-        int stepsHelp = steps;
-        int index_rocket = 0;
+        int location = rocket.getBoardLocation();
+        this.pathArray[location] = null;
 
-        for (int i = 0; i < rocketArray.length; i++) {
-            if (rocketArray[i].equals(rocket)) {
-                index_rocket = i;
+        int direction = steps > 0 ? 1 : -1;
+        int remainingSteps = Math.abs(steps);
+
+        while (remainingSteps > 0) {
+            location = (location + direction + pathArray.length) % pathArray.length;
+
+            while (!isFree(location)) {
+                location = (location + direction + pathArray.length) % pathArray.length;
+                if (checkNumRounds(direction > 0 ? (location - 1 + pathArray.length) % pathArray.length
+                                                  : (location + 1) % pathArray.length)) {
+                    deletePlayer();
+                }
             }
+
+            remainingSteps--;
         }
 
-        //Implementa il cambio ordine nel sorpasso
-
-        //Fai ciclo anche per steps negativi
-        if (stepsHelp > 0) {
-            while (stepsHelp > 0) {
-                if (rocket.getBoardLocation() + 1 != (this.end_path + 1)) {
-                    if (isFree(rocket.getBoardLocation() + 1)) {
-                        this.pathArray[rocket.getBoardLocation()] = null;
-                        rocket.setBoardLocation(rocket.getBoardLocation() + 1);
-                        this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-                    } else {
-                        int start_jump_index = rocket.getBoardLocation();
-                        this.pathArray[start_jump_index] = null;
-
-                        while (!isFree(rocket.getBoardLocation())) {
-                            if (rocket.getBoardLocation() + 1 == this.end_path + 1) {
-                                rocket.setBoardLocation(this.start_path);
-                                if (this.checkNumRounds(this.end_path)) {
-                                    this.deletePlayer();
-                                }
-                            } else {
-                                rocket.setBoardLocation(rocket.getBoardLocation() + 1);
-                                if (this.checkNumRounds(rocket.getBoardLocation() - 1)) {
-                                    this.deletePlayer();
-                                }
-                            }
-                        }
-                        this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-                    }
-                }
-                //manca la connessione con il controller per chiedere ai giocatori se girare la clessidra o no!
-
-                if (rocket.getBoardLocation() + 1 == this.end_path + 1) {
-                    rocket.setBoardLocation(this.start_path);
-                    this.pathArray[this.end_path] = null;
-
-                    while (!isFree(rocket.getBoardLocation())) {
-                        if (rocket.getBoardLocation() + 1 == this.end_path + 1) {
-                            rocket.setBoardLocation(this.start_path);
-                            if (this.checkNumRounds(this.end_path)) {
-                                this.deletePlayer();
-                            }
-                        } else {
-                            rocket.setBoardLocation(rocket.getBoardLocation() + 1);
-                            if (this.checkNumRounds(rocket.getBoardLocation() - 1)) {
-                                this.deletePlayer();
-                            }
-                        }
-                    }
-                    this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-                }
-                stepsHelp--;
-            }
-        } else {
-            while (stepsHelp < 0) {
-                if (rocket.getBoardLocation() - 1 != (this.start_path - 1)) {
-                    if (isFree(rocket.getBoardLocation() - 1)) {
-                        this.pathArray[rocket.getBoardLocation()] = null;
-                        rocket.setBoardLocation(rocket.getBoardLocation() - 1);
-                        this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-
-                    } else {
-                        int start_jump_index = rocket.getBoardLocation();
-                        this.pathArray[start_jump_index] = null;
-
-                        while (!isFree(rocket.getBoardLocation() - 1)) {
-                            if (rocket.getBoardLocation() - 1 == this.start_path - 1) {
-                                rocket.setBoardLocation(this.end_path);
-                                if (this.checkNumRounds(this.start_path)) {
-                                    this.deletePlayer();
-                                }
-                            } else {
-                                rocket.setBoardLocation(rocket.getBoardLocation() - 1);
-                                if (this.checkNumRounds(rocket.getBoardLocation() + 1)) {
-                                    this.deletePlayer();
-                                }
-                            }
-                        }
-                        this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-                    }
-                }
-
-                if (rocket.getBoardLocation() - 1 == this.start_path - 1) {
-                    rocket.setBoardLocation(this.start_path);
-                    this.pathArray[this.end_path] = null;
-                    while (!isFree(rocket.getBoardLocation())) {
-                        if (rocket.getBoardLocation() - 1 == this.start_path - 1) {
-                            rocket.setBoardLocation(this.start_path);
-                            if (this.checkNumRounds(this.end_path)) {
-                                this.deletePlayer();
-                            }
-                        } else {
-                            rocket.setBoardLocation(rocket.getBoardLocation() - 1);
-                            if (this.checkNumRounds(rocket.getBoardLocation() + 1)) {
-                                this.deletePlayer();
-                            }
-                        }
-                    }
-                    this.pathArray[rocket.getBoardLocation()] = rocket.getRocketPlayer().getColor();
-                }
-                stepsHelp++;
-            }
-        }
+        rocket.setBoardLocation(location);
+        this.pathArray[location] = rocket.getRocketPlayer().getColor();
     }
 
 
@@ -176,9 +86,11 @@ public class Gameboard {
 
 
     public Rocket[] orderPlayer() {
+
         List<Rocket> list = new ArrayList<>();
 
         for (String s : this.pathArray) {
+
             if (s != null) { // Evita il blocco vuoto
                 for (Rocket r : this.rocketArray) {
                     if (s.equals(r.getRocketPlayer().getColor())) {
@@ -187,10 +99,17 @@ public class Gameboard {
                 }
             }
         }
-        Rocket[] arrayRockets = (Rocket[]) list.toArray();
-        reverseArray(arrayRockets);
-        return arrayRockets; // Converte la lista in un array tipizzato
+
+        Rocket[] arrayRockets = list.toArray(new Rocket[0]); // Use correct array type
+        Rocket[] rockets = reverseArray(arrayRockets);
+
+        for (Rocket ro : rockets) {
+            System.out.println(ro);
+        }
+
+        return rockets;
     }
+
 
     public boolean isFree(int i) {
         if (pathArray[i] != null) {
@@ -254,5 +173,3 @@ public class Gameboard {
         };
     }
 }
-
-

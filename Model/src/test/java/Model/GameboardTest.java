@@ -87,7 +87,7 @@ public class GameboardTest extends TestCase {
         //First player
         PlayerBoard playerBoard1 = new PlayerBoard(null);
         Rocket rocket1 = new Rocket(null, 0, 0);
-        Player player1 = new Player("Rocky", 0, "green", playerBoard1, rocket1);
+        Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
         playerBoard1.setPlayer(player1);
         rocket1.setRocketPlayer(player1);
         rocketArray[0] = rocket1;
@@ -95,7 +95,7 @@ public class GameboardTest extends TestCase {
         //Second player
         PlayerBoard playerBoard2 = new PlayerBoard(null);
         Rocket rocket2 = new Rocket(null, 1, 0);
-        Player player2 = new Player("David", 0, "yellow", playerBoard2, rocket2);
+        Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
         playerBoard2.setPlayer(player2);
         rocket2.setRocketPlayer(player2);
         rocketArray[1] = rocket2;
@@ -103,7 +103,7 @@ public class GameboardTest extends TestCase {
         //Third player
         PlayerBoard playerBoard3 = new PlayerBoard(null);
         Rocket rocket3 = new Rocket(null, 2, 0);
-        Player player3 = new Player("Nicolas", 0, "red", playerBoard3, rocket3);
+        Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
         playerBoard3.setPlayer(player3);
         rocket3.setRocketPlayer(player3);
         rocketArray[2] = rocket3;
@@ -111,7 +111,7 @@ public class GameboardTest extends TestCase {
         //Fourth player
         PlayerBoard playerBoard4 = new PlayerBoard(null);
         Rocket rocket4 = new Rocket(null, 2, 0);
-        Player player4 = new Player("Anita", 0, "blue", playerBoard4, rocket4);
+        Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
         playerBoard4.setPlayer(player4);
         rocket4.setRocketPlayer(player4);
         rocketArray[3] = rocket4;
@@ -120,6 +120,25 @@ public class GameboardTest extends TestCase {
 
         Gameboard gameboard = new Gameboard(rocketArray, 60, 0, mainDeck);
 
+        gameboard.locatePlayersStart();
+
+        for ( Rocket ro : gameboard.getRocketArray())
+        {
+            System.out.println(ro.getBoardLocation());
+        }
+
+        gameboard.orderPlayer();
+
+        gameboard.movePlayer(rocket3, 10);
+
+        System.out.println("--------");
+
+        gameboard.orderPlayer();
+
+        for ( Rocket ro : gameboard.getRocketArray())
+        {
+            System.out.println(ro.getBoardLocation());
+        }
 
 
 

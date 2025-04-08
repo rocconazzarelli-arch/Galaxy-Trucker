@@ -14,6 +14,10 @@ public class Controller implements CardVisitor{
         this.game = game;
     }
 
+    public Controller() {
+
+    }
+
     public Game getGame(){return game;}
 
     public void onMessageReceived(Message receivedMessage) {
