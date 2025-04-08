@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class Gameboard {
     private String[] pathArray; // 40 caselle sulla board
-    private Rocket[] rocketArray; // Posizione dei 4 giocatori (inizialmente a 0)
+    private Rocket[] rocketArray; // Posizione dei 4 giocatori (inizialmente a 0),    Il primo si troverà in posizione 4
     private int hourglassClock;
     private int hourglassRound;
     private Deck deck;
@@ -29,16 +29,18 @@ public class Gameboard {
 
     public void locatePlayersStart()
     {
-        Rocket [] vector = this.reverseArray(this.rocketArray).clone();
+        //Rocket [] vector = this.reverseArray(this.rocketArray.clone());
 
-        for (int i = 0; i< vector.length; i++)
+        for (int i = 0; i < this.rocketArray.length; i++)
         {
+            this.rocketArray[i].setBoardLocation(i);
             this.pathArray[i] = this.rocketArray[i].getRocketPlayer().getColor();
         }
+
+
     }
 
     //Metodo per muovere un giocatore
-
     public void movePlayer(Rocket rocket, int steps) {
         int location = rocket.getBoardLocation();
         this.pathArray[location] = null;
@@ -51,10 +53,6 @@ public class Gameboard {
 
             while (!isFree(location)) {
                 location = (location + direction + pathArray.length) % pathArray.length;
-                if (checkNumRounds(direction > 0 ? (location - 1 + pathArray.length) % pathArray.length
-                                                  : (location + 1) % pathArray.length)) {
-                    deletePlayer();
-                }
             }
 
             remainingSteps--;
@@ -64,50 +62,46 @@ public class Gameboard {
         this.pathArray[location] = rocket.getRocketPlayer().getColor();
     }
 
-
-    public Rocket[] reverseArray(Rocket[] ar) {
-
-        int left = 0, right = ar.length - 1;
-
-        Rocket[] array = ar.clone();
-
-        while (left < right) {
-            // Scambio
-            Rocket temp = array[left];
-            array[left] = array[right];
-            array[right] = temp;
-
-            left++;
-            right--;
-        }
-
-        return array;
-    }
-
-
-    public Rocket[] orderPlayer() {
+   // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori ed eventualmente elimina un giocatore che viene doppiato da un altro
+    public void orderPlayer() {
 
         List<Rocket> list = new ArrayList<>();
+        List<Integer> numRounds = new ArrayList<>();
+
+        for ( int i =0; i < this.rocketArray.length; i++)
+        {
+            numRounds.set(i, this.rocketArray[i].getNumRounds());
+        }
 
         for (String s : this.pathArray) {
 
             if (s != null) { // Evita il blocco vuoto
+
                 for (Rocket r : this.rocketArray) {
-                    if (s.equals(r.getRocketPlayer().getColor())) {
+
+                    if (s.equals(r.getRocketPlayer().getColor()))
+                    {
                         list.add(r);
                     }
                 }
             }
         }
 
-        Rocket[] arrayRockets = list.toArray(new Rocket[0]); // Use correct array type
-        Rocket[] rockets = reverseArray(arrayRockets);
-
-        for (Rocket ro : rockets) {
-            System.out.println(ro);
+        for (int i = 0; i< this.rocketArray.length; i++)
+        {
+            for ( int j = 0; j > i; j++)
+            {
+                if (this.rocketArray[j].getNumRounds() > this.rocketArray[i].getNumRounds())
+                {
+                    deletePlayer(this.rocketArray[i].getRocketPlayer());
+                    System.out.println("Player: " + this.rocketArray[i].getRocketPlayer() + " eliminated!!!");
+                }
+            }
         }
 
-        return rockets;
+        for (Rocket ro : this.rocketArray) {
+            System.out.println(ro);
+        }
     }
 
 
@@ -118,10 +112,6 @@ public class Gameboard {
         return true;
     }
 
-    public boolean checkNumRounds(int index) {
-        return true;
-
-    }
 
     // Metodi getter per accedere ai dati
     public Deck getDeck() {
@@ -136,8 +126,8 @@ public class Gameboard {
         return rocketArray;
     }
 
-    public void deletePlayer() {
-
+    public Boolean deletePlayer(Player player) {
+       return false;
     }
 
     public void startHourglass() {
