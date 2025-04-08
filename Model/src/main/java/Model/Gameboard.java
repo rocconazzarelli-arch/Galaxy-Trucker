@@ -203,7 +203,7 @@ public class Gameboard {
             return;
         }
 
-        hourglassFlip++;
+        hourglassFlip++; //
         timerRunning = true;
         System.out.println("Hourglass flipped by " +player.getNickname() + "Flip number " + hourglassFlip);
         startHourglass();

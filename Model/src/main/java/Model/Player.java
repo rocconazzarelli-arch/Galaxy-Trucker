@@ -57,6 +57,7 @@ public class Player {
     public boolean hasCompletedAssembly() {
         return hasCompletedAssembly;
     }
+    //
 
     public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
         this.hasCompletedAssembly = hasCompletedAssembly;
