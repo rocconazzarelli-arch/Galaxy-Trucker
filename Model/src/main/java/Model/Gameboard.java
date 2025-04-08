@@ -12,8 +12,11 @@ public class Gameboard {
     private Deck deck;
     private int start_path;
     private int end_path;
-     //volte clessidra girata
     private boolean timerRunning = false;
+    private int hourglassFlip = 0;
+    private final int MAX_FLIPS = 2; // dopo 2 flip il gioco inizia in automatico
+
+
 
 
     //Costruttore
@@ -170,36 +173,77 @@ public class Gameboard {
         }
     }
 
-    public void startHourglass() {
-        int Iteration = 0;
-        if (Iteration >= 2) {
-            System.out.println("Game Starts!");
-            return;
-            //connessione con controller per iniziare il gioco (CONTROLLER)
-        }
-        if (timerRunning) {
-            System.out.println("Timer already running.");
+    public void startFirstHourglass() {
+        if(timerRunning) {
+            System.out.println("Timer is already running");
             return;
         }
-        System.out.println("Hourglass flipped, 90 seconds ");
-        timerRunning = true;
-        Iteration++;
 
-        Runnable timerTask = new Runnable() {
-            @Override
-            public void run() {
-                for (int i = 90; i > 0; i--) {
-                    System.out.println("Secondo: " + i);
-                    try {
-                        Thread.sleep(1000); // Aspetta 1 secondo
-                    } catch (InterruptedException e) {
-                        System.out.println("Il timer è stato interrotto.");
-                        return;
-                    }
-                }
-                timerRunning = false;
-                System.out.println("La clessidra è finita. Si gira automaticamente di nuovo.");
-            }
-        };
+        hourglassFlip = 1;
+        timerRunning = true;
+        System.out.println("First hourglass started ! ");
+        startHourglass();
     }
+
+    public void optionalFlipByPLayer (Rocket rocket) {
+        if(timerRunning) {
+            System.out.println("Timer is already running");
+            return;
+
+        }
+
+        if (hourglassFlip >= MAX_FLIPS) {
+            System.out.println("THe hourglass has been flipped too many times");
+            return;
+        }
+        Player player = rocket.getRocketPlayer();
+
+        if (hourglassFlip == MAX_FLIPS - 1 && !player.hasCompletedAssembly()) {
+            System.out.println("Only who has finished the spacecraft can flip the final hourglass !");
+            return;
+        }
+
+        hourglassFlip++;
+        timerRunning = true;
+        System.out.println("Hourglass flipped by " +player.getNickname() + "Flip number " + hourglassFlip);
+        startHourglass();
+    }
+
+    public void startHourglass() {
+        Runnable timerTask = new Runnable() {
+            public void run() {
+                try {
+                    for (int i = 90; i > 0; i--) {
+                        Thread.sleep(1000); // 1 sec
+                    }
+                } catch (InterruptedException e) {
+                    System.out.println("The hourglass has been interrupted");
+                    return;
+                }
+
+                timerRunning = false;
+                if (hourglassFlip < MAX_FLIPS) {
+                    System.out.println("The hourglass can be flipped again");
+
+                } else {
+                    System.out.println("Last flip done ! The game starts !");
+                }
+            }
+
+        };
+
+        Thread t = new Thread(timerTask);
+        t.start();
+
+
+    }
+    public boolean isTimerRunning() {
+        return timerRunning;
+    }
+
+    public int getHourglassFlip() {
+        return hourglassFlip;
+}
+
+
 }

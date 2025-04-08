@@ -8,6 +8,7 @@ public class Player {
     private PlayerBoard myBoard;
     private Rocket myRocket;
     private Tile tileInHand;
+    private boolean hasCompletedAssembly;
 
 
     public Player(String nickname, Double score, String color, PlayerBoard myBoard, Rocket myRocket) {
@@ -51,5 +52,13 @@ public class Player {
     }
     public void setTileInHand(Tile tile) {
         this.tileInHand = tile;
+    }
+
+    public boolean hasCompletedAssembly() {
+        return hasCompletedAssembly;
+    }
+
+    public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
+        this.hasCompletedAssembly = hasCompletedAssembly;
     }
 }
