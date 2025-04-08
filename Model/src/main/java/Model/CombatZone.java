@@ -1,4 +1,7 @@
 package Model;
+import Controller.*;
+import Message.*;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +14,7 @@ public class CombatZone extends Card {
         super(deck, credit, steps, cardLevel);
         actions = new ArrayList<>();
     }
-    public void playCard(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray=gameBoard.getRocketArray();
         Rocket loser = null;
         for (Action action : actions) {
@@ -69,10 +72,11 @@ public class CombatZone extends Card {
                 loser.getRocketPlayer().getMyBoard().shoot(shootsMap);
             }
         }
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }

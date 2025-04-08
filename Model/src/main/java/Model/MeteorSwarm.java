@@ -1,6 +1,8 @@
 package Model;
+import Controller.*;
 
 import java.util.List;
+import java.util.Random;
 
 public class MeteorSwarm extends Card {
     private List<Pair> meteoriteMap; // size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
@@ -12,27 +14,26 @@ public class MeteorSwarm extends Card {
     }
 
     //
-    public void playCard(Gameboard gameBoard) {
+    public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Pair pair : meteoriteMap) {
             int size = pair.first;
             int direction = pair.second;
-            //roll dice
+            int dice1 = new Random().nextInt(6) + 1;
+            int dice2 = new Random().nextInt(6) + 1;
+            int dice = dice1 + dice2;
+            System.out.println("The number rolled is: "+ dice);
 
-            int dice = 6; //esempio
             for (Rocket rocket : rocketsArray) {
                 rocket.getRocketPlayer().getMyBoard().meteorShoot(size, direction, dice);
             }
-
-
-
         }
-
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
+        visitor.visit(this, gameboard,  controller);
     }
 
 }

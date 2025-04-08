@@ -1,13 +1,16 @@
+package Controller;
+
 import Message.*;
 import Model.*;
 import java.util.*;
+import java.util.function.Consumer;
 
-public class Controller {
+public class Controller implements CardVisitor{
     private Game game;
-    private Player winner;
+    private final Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
 
     //Constructor
-    public Controller(Game game, Player winner){
+    public Controller(Game game){
         this.game = game;
     }
 
@@ -55,6 +58,10 @@ public class Controller {
 
                 // If the player wants to pick from face-up tiles
                 else if (pickTileMessage.isFromFaceUp()) {
+                    if (!game.hasFaceUpTiles()){
+                        System.out.println("No face-up tiles available.");
+                        break;
+                    }
                     int index = pickTileMessage.getFaceUpIndex();
                     if (index < 0 || index >= game.getFaceUpTiles().size()) {
                         System.out.println("Invalid index for face-up tiles.");
@@ -150,6 +157,45 @@ public class Controller {
 
                 System.out.println("Tile placed at position: " + pos);
                 break;
+
+            case DRAW_CARD:
+
+                if (game.getGameState() != GameState.FLIGHT) {
+                    System.out.println("Cannot start adventure phase, game is not in FLIGHT state.");
+                    break;
+                }
+
+                Card drawnCard = game.getDeck().drawCard();
+                if (drawnCard == null) {
+                    System.out.println("No more cards to draw.");
+                    // Move to END phase
+                    game.setGameState(GameState.END);
+                    this.onMessageReceived(new Message("SYSTEM", MessageType.END_GAME)); // Trigghera manualmente il case END
+
+                    break;
+                }
+
+                // Showing the card to everyone (con grafica)
+                System.out.println("Card drawn: " + drawnCard);
+
+                // Playing the card
+                drawnCard.accept(this, game.getBoard(), this);
+
+                break;
+            case END_GAME:
+                System.out.println("=== END OF THE GAME ===");
+
+                calcPoints();
+
+                // Showing final score
+                System.out.println("=== FINAL SCORES ===");
+                for (Rocket rocket : game.getPlayers()) {
+                    Player p = rocket.getRocketPlayer();
+                    System.out.println(p.getNickname() + ": " + p.getScore() + " points");
+                }
+
+                //altro?
+                break;
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
             // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
@@ -165,7 +211,17 @@ public class Controller {
     }
 
 
+    public void startNextAdventureCard() {
+        Player firstPlayer = game.getPlayers()[0].getRocketPlayer();
+        this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
+    }
 
+    public void askPlayer(String playerNickname, Message question, Consumer<Boolean> onResponse) {
+        // Salva la callback
+        pendingYesNoResponses.put(playerNickname, onResponse);
+        // Invia la domanda
+        this.update(question);
+    }
 
     public void calcPoints() {
         int[] arrivalPoints = {8, 6, 4, 2};
@@ -207,56 +263,102 @@ public class Controller {
         }
     }
 
-    public void setWinner(){
-        Player winnerCandidate = null;
-        double maxScore = 0;
-        for (Rocket rocket : game.getPlayers()) {
-            Player player = rocket.getRocketPlayer();
-            double playerScore = player.getScore();  // presumo ci sia un getScore()
-
-            if (playerScore > maxScore) {
-                maxScore = playerScore;
-                winnerCandidate = player;
-            }
-        }
-        if (winnerCandidate != null) {
-            this.winner = winnerCandidate;
-        }
-    }
-
     //da modificare ogni volta che si usa con un nuovo caso
     public void update(Message message) {
         switch (message.getType()) {
 
             case ASK_TILE_DECISION:
-                AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage) message;
-                System.out.println("Player " + askTileDecisionMessage.getSender() +
-                        ", you drew the tile: " + askTileDecisionMessage.getTile() +
-                        ". Do you want to place it, discard it, or reserve it?");
-                break;
-
-            case TILE_DECISION:
-                TileDecisionResponseMessage decisionMsg = (TileDecisionResponseMessage) message;
-                System.out.println("Player " + decisionMsg.getSender() + " decided to: " +
-                        decisionMsg.getDecision());
+                AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;
+                System.out.println("Player " + tileDecisionMsg.getSender() +
+                        ", do you want to PLACE, DISCARD, or RESERVE this tile: " +
+                        tileDecisionMsg.getTile());
                 break;
 
             case ASK_TILE_PLACEMENT:
-                AskTilePlacementMessage placementRequest = (AskTilePlacementMessage) message;
-                System.out.println("Player " + placementRequest.getSender() +
-                        ", choose a position to place the tile: " + placementRequest.getTile());
+                AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
+                System.out.println("Player " + placementMsg.getSender() +
+                        ", choose where to place the tile: " + placementMsg.getTile());
                 break;
 
-            case PLACE_TILE:
-                TilePlacementResponseMessage placementResponse = (TilePlacementResponseMessage) message;
-                System.out.println("Player " + placementResponse.getSender() +
-                        " chose to place the tile at position: (" +
-                        placementResponse.getRow() + ", " + placementResponse.getCol() + ")");
+            case ASK_EXPLORE:
+                AskExploreMessage exploreMsg = (AskExploreMessage) message;
+                System.out.println("Player " + exploreMsg.getSender() +
+                        ", do you want to explore?");
+                break;
+
+            case ASK_WHICH_PLANET:
+                AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
+                System.out.println("Player " + whichPlanetMsg.getSender() +
+                        ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
+                break;
+
+            case ASK_DRAW_CARD:
+                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
+                System.out.println("Player " + drawMsg.getSender() + ", please draw the next adventure card.");
                 break;
 
             default:
-                System.out.println("Message received of type: " + message.getType() +
-                        " from " + message.getSender());
+                System.out.println("Message received of type: " + message.getType());
         }
+    }
+
+    @Override
+    public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {
+        abandonedShip.playCard(gameboard,controller );
+    }
+
+    @Override
+    public void visit(AbandonedStation abandonedStation, Gameboard gameboard,  Controller controller) {
+        abandonedStation.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(CombatZone combatZone, Gameboard gameboard,  Controller controller) {
+        combatZone.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Epidemic epidemic, Gameboard gameboard,  Controller controller) {
+        epidemic.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(MeteorSwarm meteorSwarm, Gameboard gameboard,  Controller controller) {
+        meteorSwarm.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(OpenSpace openSpace, Gameboard gameboard,  Controller controller) {
+        openSpace.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Pirates pirates, Gameboard gameboard,  Controller controller) {
+        pirates.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Planets planets, Gameboard gameboard,  Controller controller) {
+        planets.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Slavers slavers, Gameboard gameboard,  Controller controller) {
+        slavers.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Smugglers smugglers, Gameboard gameboard,  Controller controller) {
+        smugglers.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Sabotage sabotage, Gameboard gameboard,  Controller controller) {
+        sabotage.playCard(gameboard, controller);
+    }
+
+    @Override
+    public void visit(Stardust stardust, Gameboard gameboard,  Controller controller) {
+        stardust.playCard(gameboard, controller);
     }
 }

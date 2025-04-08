@@ -1,5 +1,9 @@
 package Model;
 
+import Controller.Controller;
+import Message.*;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -12,29 +16,35 @@ public class Planets extends Card {
         planetCargo = planetCargo;
     }
 
-    public void playCard(Gameboard gameBoard){
+    public void playCard(Gameboard gameBoard, Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
-            if (ask()) {
-                int planet= askWhich();
-                rocket.getRocketPlayer().getMyBoard().checkStorage(planetCargo.get(planet-1)); //planet in prima posizione sarà 1 quindi metto "-1" per estrarlo
-                planetCargo.remove(planet-1);
-                gameBoard.movePlayer(rocket, steps);
-                if (planetCargo.isEmpty()) {
-                    break; // Esce dal ciclo
-                }
-            }
+            controller.askPlayer(rocket.getRocketPlayer().getNickname(),
+                    new AskExploreMessage(rocket.getRocketPlayer().getNickname()),
+                    response -> {
+                       if(response){
+                           List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
+                           controller.askPlayer(rocket.getRocketPlayer().getNickname(),
+                                   new AskWhichPlanetMessage(rocket.getRocketPlayer().getNickname(), availablePlanets),
+                                   whichPlanet -> {
+                                       rocket.getRocketPlayer().getMyBoard().checkStorage(planetCargo.get(whichPlanet)); //la posizione è giusta?
+                                       planetCargo.remove(whichPlanet);
+                                       gameBoard.movePlayer(rocket, steps);
+                                       if (planetCargo.isEmpty()) {
+                                           controller.startNextAdventureCard(); // Esce dal ciclo
+                                       }
+                                   }
+
+                           );
+                       }
+                    }
+            );
         }
-    }
-    public boolean ask(){ //giusto per non fare errore
-        return true;
-    }
-    public int askWhich(){ //giusto per non fare errore
-        return 1;
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }

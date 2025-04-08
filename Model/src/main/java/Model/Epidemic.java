@@ -1,4 +1,6 @@
 package Model;
+import Controller.*;
+import Message.*;
 
 import java.util.List;
 
@@ -8,7 +10,7 @@ public class Epidemic extends Card {
         super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
     }
 
-    public void playCard(Gameboard gameBoard) {
+    public void playCard(Gameboard gameBoard,  Controller controller) {
         Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             List<Tile> connectedCabins = rocket.getRocketPlayer().getMyBoard().checkCabinConnection();
@@ -29,10 +31,11 @@ public class Epidemic extends Card {
             }
             rocket.getRocketPlayer().getMyBoard().setPassengerPower(); // resets the attribute in PlayerBoard
         }
+        controller.startNextAdventureCard();
     }
 
     @Override
-    public void accept(CardVisitor visitor, Gameboard gameboard) {
-        visitor.visit(this, gameboard);
+    public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
+        visitor.visit(this, gameboard, controller);
     }
 }
