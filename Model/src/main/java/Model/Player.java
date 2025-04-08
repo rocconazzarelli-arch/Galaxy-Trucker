@@ -17,6 +17,7 @@ public class Player {
         this.color = color;
         this.myBoard = myBoard;
         this.myRocket = myRocket;
+        this.hasCompletedAssembly = false;
     }
 
     public String getNickname() {

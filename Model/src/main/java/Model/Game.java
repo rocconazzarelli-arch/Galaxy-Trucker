@@ -115,6 +115,9 @@ public class Game {
      */
     public void setGameState(GameState gameState){
         this.gameState = gameState;
+        if (gameState == GameState.BUILDING) {
+            gameBoard.startFirstHourglass(); // qui parte il timer
+        }
     }
 
     /**
