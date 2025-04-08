@@ -27,6 +27,16 @@ public class Gameboard {
         this.end_path = 39;
     }
 
+    public void locatePlayersStart()
+    {
+        Rocket [] vector = this.reverseArray(this.rocketArray).clone();
+
+        for (int i = 0; i< vector.length; i++)
+        {
+            this.pathArray[i] = this.rocketArray[i].getRocketPlayer().getColor();
+        }
+    }
+
     //Metodo per muovere un giocatore
 
     public void movePlayer(Rocket rocket, int steps) {
@@ -145,8 +155,11 @@ public class Gameboard {
     }
 
 
-    public void reverseArray(Rocket[] array) {
-        int left = 0, right = array.length - 1;
+    public Rocket[] reverseArray(Rocket[] ar) {
+
+        int left = 0, right = ar.length - 1;
+
+        Rocket[] array = ar.clone();
 
         while (left < right) {
             // Scambio
@@ -157,6 +170,8 @@ public class Gameboard {
             left++;
             right--;
         }
+
+        return array;
     }
 
 
