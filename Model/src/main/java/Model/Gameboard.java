@@ -65,13 +65,9 @@ public class Gameboard {
    // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori ed eventualmente elimina un giocatore che viene doppiato da un altro
     public void orderPlayer() {
 
-        List<Rocket> list = new ArrayList<>();
         List<Integer> numRounds = new ArrayList<>();
+        List<Rocket> rockets = new ArrayList<>();
 
-        for ( int i =0; i < this.rocketArray.length; i++)
-        {
-            numRounds.set(i, this.rocketArray[i].getNumRounds());
-        }
 
         for (String s : this.pathArray) {
 
@@ -81,18 +77,21 @@ public class Gameboard {
 
                     if (s.equals(r.getRocketPlayer().getColor()))
                     {
-                        list.add(r);
+                        rockets.add(r);
                     }
                 }
             }
         }
 
-        for (int i = 0; i< this.rocketArray.length; i++)
-        {
-            for ( int j = 0; j > i; j++)
-            {
-                if (this.rocketArray[j].getNumRounds() > this.rocketArray[i].getNumRounds())
-                {
+        this.rocketArray = rockets.toArray(new Rocket[0]);
+
+        for (Rocket rocket : this.rocketArray) {
+            numRounds.add(rocket.getNumRounds());
+        }
+
+        for (int i = 0; i < this.rocketArray.length; i++) {
+            for (int j = 0; j < i; j++) {
+                if (this.rocketArray[j].getNumRounds() > this.rocketArray[i].getNumRounds()) {
                     deletePlayer(this.rocketArray[i].getRocketPlayer());
                     System.out.println("Player: " + this.rocketArray[i].getRocketPlayer() + " eliminated!!!");
                 }
@@ -126,8 +125,24 @@ public class Gameboard {
         return rocketArray;
     }
 
-    public Boolean deletePlayer(Player player) {
-       return false;
+    //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
+    public void deletePlayer(Player player) {
+
+        for (int i = 0; i < this.rocketArray.length; i++)
+        {
+            if (this.rocketArray[i].equals(player.getMyRocket()))
+            {
+                this.rocketArray[i] = null;
+            }
+        }
+
+        for ( int i = 0; i < this.pathArray.length; i++)
+        {
+            if ( this.pathArray[i].equals(player.getColor()))
+            {
+                this.pathArray[i] = null;
+            }
+        }
     }
 
     public void startHourglass() {
