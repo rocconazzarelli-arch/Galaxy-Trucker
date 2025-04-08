@@ -54,10 +54,12 @@ public class Player {
         this.tileInHand = tile;
     }
 
+
     public boolean hasCompletedAssembly() {
         return hasCompletedAssembly;
     }
-    //
+
+
 
     public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
         this.hasCompletedAssembly = hasCompletedAssembly;

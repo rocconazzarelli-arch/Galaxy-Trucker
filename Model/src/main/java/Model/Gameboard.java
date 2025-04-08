@@ -173,6 +173,7 @@ public class Gameboard {
         }
     }
 
+    //method that flips the hourglass automatically for the first time
     public void startFirstHourglass() {
         if(timerRunning) {
             System.out.println("Timer is already running");
@@ -185,6 +186,7 @@ public class Gameboard {
         startHourglass();
     }
 
+    //method that allows the player to flip the hourglass optionally
     public void optionalFlipByPLayer (Rocket rocket) {
         if(timerRunning) {
             System.out.println("Timer is already running");
