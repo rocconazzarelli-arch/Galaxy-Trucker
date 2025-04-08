@@ -17,9 +17,9 @@ public class Gameboard {
 
 
     //Costruttore
-    public Gameboard (String[] pathArray, Rocket[] rocketArray, int hourglassClock, int hourglassRound, Deck deck, int start_path, int end_path, boolean timerRunning) {
+    public Gameboard (Rocket[] rocketArray, int hourglassClock, int hourglassRound, Deck deck,) {
         this.pathArray = new String[40];
-        this.rocketArray = new Rocket[4];
+        this.rocketArray = rocketArray;
         this.hourglassClock = hourglassClock;
         this.hourglassRound = hourglassRound;
         this.deck = deck;
