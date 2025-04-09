@@ -1,5 +1,7 @@
 package Model;
-
+import Controller.*;
+import Message.*;
+import Model.*;
 import junit.framework.TestCase;
 
 import java.util.*;
@@ -96,14 +98,14 @@ public class PlayerBoardTestTest extends TestCase {
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2, 0, false, new ArrayList<>() );
+        Tile tile1= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2, false, new ArrayList<>() );
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1, 0, true, new ArrayList<>() );
+        Tile tile2= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1,  true, new ArrayList<>() );
         playerBoard.addTile(tile2, 8, 7);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        playerBoard.checkStorage(load);
+        playerBoard.addStorage(load,new Controller());
     }
     /**
      * Test that verifies the addition of cargo to the playerboard
@@ -119,10 +121,10 @@ public class PlayerBoardTestTest extends TestCase {
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        Tile tile3= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2, 0, false, new ArrayList<>() );
+        Tile tile3= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2,  false, new ArrayList<>() );
         playerBoard.addTile(tile3, 7, 8);
 
-        playerBoard.checkStorage(load);
+        playerBoard.addStorage(load, new Controller());
     }
     /**
      * Test that verifies the addition of cargo to the playerboard
@@ -137,14 +139,14 @@ public class PlayerBoardTestTest extends TestCase {
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        Tile tile4= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2, 0, false, new ArrayList<>() );
+        Tile tile4= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2,  false, new ArrayList<>() );
         playerBoard.addTile(tile4, 7, 8);
-        Tile tile5= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1, 0, true, new ArrayList<>() );
+        Tile tile5= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1,  true, new ArrayList<>() );
         playerBoard.addTile(tile5, 8, 7);
 
         List<Integer> load1 = new ArrayList<>(Arrays.asList(1,1,1));
-        playerBoard.checkStorage(load1);
-        playerBoard.checkStorage(load);
+        playerBoard.addStorage(load1, new Controller() );
+        playerBoard.addStorage(load, new Controller());
     }
     /**
      * This test verifies that the tile hit is actually removed, unless it is protected by a shield
@@ -175,7 +177,7 @@ public class PlayerBoardTestTest extends TestCase {
         Tile tile2= new Shield (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, new int[]{1, 1, 0, 0}); //scudo attivo sx e up
         playerBoard.addTile(tile2, 7, 6);
 
-        playerBoard.shoot(shootsMap);
+        playerBoard.shoot(shootsMap, new Controller());
     }
 
     /**
@@ -204,10 +206,10 @@ public class PlayerBoardTestTest extends TestCase {
         Tile tile2= new Shield (new int[]{0, 0, 3, 0}, -1,-1, playerBoard, new int[]{1, 1, 0, 0}); //scudo attivo sx e up
         playerBoard.addTile(tile2, 7, 6); // rimbalzo dall'alto
 
-        playerBoard.meteorShoot(size1, direction, dice1); //small, bounces off
-        playerBoard.meteorShoot(size1, direction, dice2); //small, protected with shield
-        playerBoard.meteorShoot(size2, direction, dice3); //big, shot
-        playerBoard.meteorShoot(size2, direction, dice1); //deletes tile
+        playerBoard.meteorShoot(size1, direction, dice1, new Controller()); //small, bounces off
+        playerBoard.meteorShoot(size1, direction, dice2, new Controller()); //small, protected with shield
+        playerBoard.meteorShoot(size2, direction, dice3, new Controller()); //big, shot
+        playerBoard.meteorShoot(size2, direction, dice1, new Controller()); //deletes tile
     }
 
     public static class GameboardTest extends TestCase {

@@ -20,7 +20,7 @@ public class Smugglers extends Enemies {
         for (Rocket rocket : rocketsArray) {
             double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
             if(passengerPower>firePower){
-                rocket.getRocketPlayer().getMyBoard().checkStorage(rewardLoad);
+                rocket.getRocketPlayer().getMyBoard().addStorage(rewardLoad, controller);
                 gameBoard.movePlayer(rocket, steps);
                 controller.startNextAdventureCard();
             }

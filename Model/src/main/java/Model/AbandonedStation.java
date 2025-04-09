@@ -26,7 +26,7 @@ public class AbandonedStation extends Card {
                         response -> {
                             if (response) {
                                 gameBoard.movePlayer(rocket, steps);
-                                rocket.getRocketPlayer().getMyBoard().checkStorage(rewardLoad);
+                                rocket.getRocketPlayer().getMyBoard().addStorage(rewardLoad, controller);
                                 controller.startNextAdventureCard();
                             }
                         });

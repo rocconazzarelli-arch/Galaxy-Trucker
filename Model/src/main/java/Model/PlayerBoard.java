@@ -332,33 +332,41 @@ public class PlayerBoard {
         this.passengersPower = checkPassengersPower();
     }
     //During the game to modify the attribute and the tiles
-    public void modifyPassengerPower(int passengerLoss){
-        this.passengersPower = this.passengersPower - passengerLoss;
-        while(passengerLoss > 0){
-            int row = askrow(); // chiedo al player da che housing unit vuole togliere un passenger
-            int col = askcol();
-            if(matrixBoard[row][col] instanceof HousingUnit){
-                if(((HousingUnit) matrixBoard[row][col]).removeAstronauts()) {//I'm removing 1 astronaut form the selected housing unit
-                    passengerLoss--;
-                }
-            }else if (matrixBoard[row][col] instanceof CentralHousingUnit){
-                if(((CentralHousingUnit) matrixBoard[row][col]).removeAstronauts()) {
-                    passengerLoss--;
-                }
-            } else{
-                System.out.println("Tile requested isn't a housing unit");
-            }
-
-        }
+    public void modifyPassengerPower(int passengerLoss, Controller controller){
+        deletePassenger(passengerLoss, controller);
+        setPassengerPower();
     }
-    public int askrow(){
-        int row = 0;
-        return  row;
-    } //controller
-    public int askcol(){
-        int col = 0;
-        return  col;
-    } //controller
+    public void deletePassenger(int remaining,Controller controller){
+        if (remaining <= 0) return;
+
+        controller.askTilePlacement(player.getNickname(), "PASSENGER", new AskPassengerTileMessage(player.getNickname()), tileResponse -> {
+            int row = tileResponse.getRow();
+            int col = tileResponse.getCol();
+
+            int removed = tryRemovePassengerAt(row, col);
+            if (removed > 0) {
+                deletePassenger(remaining - removed, controller);  // continua ricorsivamente
+            } else {
+                System.out.println("Invalid or empty tile. Asking again...");
+                deletePassenger(remaining, controller); // riprova
+            }
+        });
+    }
+    private int tryRemovePassengerAt(int row, int col) {
+        Tile tile = matrixBoard[row][col];
+        if (tile == null) return 0;
+
+        if (tile instanceof HousingUnit) {
+            HousingUnit unit = (HousingUnit) tile;
+            if (!unit.hasAlien() && unit.removeAstronauts()) return 1;
+            if (unit.hasAlien() && unit.removeAliens()) return 2;
+        } else if (tile instanceof CentralHousingUnit) {
+            if (((CentralHousingUnit) tile).removeAstronauts()) return 1;
+        }
+
+        return 0;
+    }
+
 
     //Restituisce la lista di Tile che sono cabine connesse direttamente
     // a cui quindi bisogna togliere un personaggio
@@ -401,84 +409,89 @@ public class PlayerBoard {
         exploreConnectedCabins(i, j + 1, visited, group); // right
     }
 
-    //modificare perchè il giocatore deve scegliere dove posizionare il cargo
-    public void checkStorage(List<Integer> load){
-        int row;
-        int col;
 
-        while (!load.isEmpty()) {
-            boolean added = false;
-            int cargo = load.get(0); // sempre il primo
+    public void addStorage(List<Integer> load, Controller controller){
+        String playerName = getPlayer().getNickname();
 
-            for (row = 0; row < numRows; row++) {
-                for (col = 0; col < numColumns; col++) {
-                    Tile tile = matrixBoard[row][col];
+        // when the list is empty
+        if (load.isEmpty()) {
+            System.out.println("All cargo have been processed.");
+            return;
+        }
+        int cargo = load.get(0);  // first cargo to process
+        // Chiediamo al giocatore se vuole tenere questo cargo
+        controller.askPlayer(playerName, new AskKeepCargoMessage(playerName, cargo), response -> {
+                    if (!response) {
+                        System.out.println("Player discarded cargo " + cargo);
+                        load.remove(0);
+                        addStorage(load, controller);  // passa al prossimo
+                        return;
+                    }
+            // Se il player vuole tenere il cargo: chiedi dove piazzarlo
+            controller.askTilePlacement(playerName, "CARGO", new AskCargoPlacementMessage(playerName, cargo), tileResponse -> {
+                int row = tileResponse.getRow();
+                int col = tileResponse.getCol();
 
-                    if (tile instanceof Storage) {
-                        Storage storage = (Storage) tile;
+                Tile tile = matrixBoard[row][col];
 
-                        // Se c'è spazio e si può aggiungere
-                        if (storage.checkCapacity()> 0){
-                            System.out.println("capacity: " + storage.checkCapacity());
-                            if(storage.addCargo(cargo)) {
-                                System.out.println("added in " + row + " " + col);
-                                load.remove(0);
-                                added = true;
-                                break;
-                            }
-                        }
+                if (!(tile instanceof Storage)) {
+                    System.out.println("Invalid tile selected. Asking again...");
+                    addStorage(load, controller);  // Riproponi
+                    return;
+                }
 
-                        // Altrimenti: valutiamo se sostituire un cargo meno prezioso
-                        List<Integer> values = storage.getCargoValues();
-                        if (!values.isEmpty()) {
-                            Collections.sort(values);
-                            if (values.get(0) < cargo) {
-                                storage.removeCargo(values.get(0));
-                                if(storage.addCargo(cargo)) {
-                                    System.out.println("replaced in " + row + " " + col);
-                                    load.remove(0);
-                                    added = true;
-                                    break;
-                                }
+                Storage storage = (Storage) tile;
 
-                            }
-                        }
+                if (storage.checkCapacity() > 0) {
+                    if (storage.addCargo(cargo)) {
+                        System.out.println("Cargo placed in " + row + "," + col);
+                        load.remove(0);
+                        addStorage(load, controller); //starting again with the next cargo
+                        return;
                     }
                 }
-                if (added) break; // esci dai due for se è stato inserito
-            }
 
-            if (!added) {
-                System.out.println("Cargo " + cargo + " scartato.");
-                load.remove(0); // non è stato inserito, rimuovilo lo stesso
-            }
-        }
+                // Se pieno: valutiamo la sostituzione
+                List<Integer> values = new ArrayList<>(storage.getCargoValues());
+                values.sort(Integer::compareTo);  // ordina valori crescenti
+
+                if (!values.isEmpty() && values.get(0) < cargo) {
+                    storage.removeCargo(values.get(0));
+                    if (storage.addCargo(cargo)) {
+                        System.out.println("Replaced cargo in " + row + "," + col);
+                        load.remove(0);
+                        addStorage(load, controller);
+                        return;
+                    }
+                }
+
+                // Se arrivo qui, qualcosa è andato storto, si riprova
+                System.out.println("Couldn't place cargo. Asking again...");
+                addStorage(load, controller);
+            });
+        });
     }
 
     //rimuove n cargo più importanti, se il giocatore non ha n cargo,
     // ritorna il numero di cargo che ancora non ha tolto
-    // (che verrà sostituito da batterie
+    // (che verrà sostituito da batterie)
     public int removeStorage(int n){
-        int row;
-        int col;
-        while(n>0){
-            for(int j=4; j>0;j--){
-                for(row=0; row<numRows;row++){
-                    for(col=0; col<numColumns; col++){
-                        Tile tile = matrixBoard[row][col];
-                        if(tile instanceof Storage){
-                            for(int i=0; i<n; i++){
-                                if(((Storage)tile).removeCargo(j)){
-                                    n--;
-                                }
+        for (int j = 4; j > 0; j--) {
+            for (int row = 0; row < numRows; row++) {
+                for (int col = 0; col < numColumns; col++) {
+                    Tile tile = matrixBoard[row][col];
+                    if (tile instanceof Storage) {
+                        for (int i = 0; i < n; i++) {
+                            if (((Storage) tile).removeCargo(j)) {
+                                n--;
+                                if (n == 0) return 0;
                             }
                         }
                     }
                 }
             }
-            return n;
         }
-        return 0;
+        return n; // valore rimanente non rimosso
     }
     private boolean hasShield(int direction) {
         for (int i = 0; i < numRows; i++) {
@@ -497,7 +510,7 @@ public class PlayerBoard {
 
     //implementare che quando c'è uno shield si controlla se c'è batterie
     // per usarlo e se si, si chiede se si vuole
-    public void shoot (List<Pair> shootsMap){
+    public void shoot (List<Pair> shootsMap, Controller controller){
         Random random = new Random(); //dadi
 
         for (Pair pair : shootsMap) {
@@ -514,9 +527,29 @@ public class PlayerBoard {
                     row = dice;
                     for (col = 0; col < numColumns; col++) {
                         if (matrixBoard[row][col] != null) {
-                            if (size == 1 && hasShield(0)) return; // protetta da sinistra
-                            System.out.println("Shield covered from sx");
-                            deleteTile(row, col);
+                            if (size == 1 && hasShield(0)) {
+                                if (numberBatteries > 0) {
+                                    int finalRow = row;
+                                    int finalCol = col;
+                                    controller.askUseShield(player.getNickname(), direction, response -> {
+                                                if (response) {
+                                                    removeBatteries(controller);
+                                                    System.out.println("Shield used to block the meteor.");
+                                                    // Non colpisce la tile
+                                                } else {
+                                                    System.out.println("Player refused to use battery, tile will be hit.");
+                                                    deleteTile(finalRow, finalCol);
+                                                    checkBoardConnections();
+                                                }
+                                            });
+                                    return; // Attendi risposta, interrompi flusso
+                                } else {
+                                    System.out.println("No batteries available, tile will be hit.");
+                                    deleteTile(row, col);
+                                }
+                            } else {
+                                deleteTile(row, col);
+                            }
                         }
                     }
                 }
@@ -525,9 +558,29 @@ public class PlayerBoard {
                     col = dice;
                     for (row = 0; row < numRows; row++) {
                         if (matrixBoard[row][col] != null) {
-                            if (size == 1 && hasShield(1)) return; // protetta da sopra
-                            System.out.println("Shield covered from up");
-                            deleteTile(row, col);
+                            if (size == 1 && hasShield(1)){
+                                if (numberBatteries > 0) {
+                                    int finalRow = row;
+                                    int finalCol = col;
+                                    controller.askUseShield(player.getNickname(), direction, response -> {
+                                        if (response) {
+                                            removeBatteries(controller);
+                                            System.out.println("Shield used to block the shot.");
+                                            // Non colpisce la tile
+                                        } else {
+                                            System.out.println("Player refused to use battery, tile will be hit.");
+                                            deleteTile(finalRow, finalCol);
+                                            checkBoardConnections();
+                                        }
+                                    });
+                                    return;
+                                } else {
+                                    System.out.println("No batteries available, tile will be hit.");
+                                    deleteTile(row, col);
+                                }
+                            } else {
+                                deleteTile(row, col);
+                            }
                         }
                     }
                 }
@@ -536,9 +589,29 @@ public class PlayerBoard {
                     row = dice;
                     for (col = numColumns - 1; col >= 0; col--) {
                         if (matrixBoard[row][col] != null) {
-                            if (size == 1 && hasShield(2)) return; // protetta da destra
-                            System.out.println("Shield covered from dx");
-                            deleteTile(row, col);
+                            if (size == 1 && hasShield(2)){
+                                if (numberBatteries > 0) {
+                                    int finalRow = row;
+                                    int finalCol = col;
+                                    controller.askUseShield(player.getNickname(), direction, response -> {
+                                        if (response) {
+                                            removeBatteries(controller);
+                                            System.out.println("Shield used to block the shot.");
+                                            // Non colpisce la tile
+                                        } else {
+                                            System.out.println("Player refused to use battery, tile will be hit.");
+                                            deleteTile(finalRow, finalCol);
+                                            checkBoardConnections();
+                                        }
+                                    });
+                                    return;
+                                } else {
+                                    System.out.println("No batteries available, tile will be hit.");
+                                    deleteTile(row, col);
+                                }
+                            } else {
+                                deleteTile(row, col);
+                            }
                         }
                     }
                 }
@@ -547,9 +620,29 @@ public class PlayerBoard {
                     col = dice;
                     for (row = numRows - 1; row >= 0; row--) {
                         if (matrixBoard[row][col] != null) {
-                            if (size == 1 && hasShield(3)) return; // protetta da sotto
-                            System.out.println("Shield covered from down");
-                            deleteTile(row, col);
+                            if (size == 1 && hasShield(3)){
+                                if (numberBatteries > 0) {
+                                    int finalRow = row;
+                                    int finalCol = col;
+                                    controller.askUseShield(player.getNickname(), direction, response -> {
+                                        if (response) {
+                                            removeBatteries(controller);
+                                            System.out.println("Shield used to block the shot.");
+                                            // Non colpisce la tile
+                                        } else {
+                                            System.out.println("Player refused to use battery, tile will be hit.");
+                                            deleteTile(finalRow, finalCol);
+                                            checkBoardConnections();
+                                        }
+                                    });
+                                    return;
+                                } else {
+                                    System.out.println("No batteries available, tile will be hit.");
+                                    deleteTile(row, col);
+                                }
+                            } else {
+                                deleteTile(row, col);
+                            }
                         }
                     }
                 }
@@ -562,7 +655,7 @@ public class PlayerBoard {
 
     //implementare che quando c'è uno shield si controlla se c'è batterie
     // per usarlo e se si, si chiede se si vuole
-    public void meteorShoot (int size, int direction, int dice){
+    public void meteorShoot (int size, int direction, int dice, Controller controller) {
         int row;
         int col;
 
@@ -573,7 +666,17 @@ public class PlayerBoard {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[0] == 0) return; // rimbalza
-                        if (hasShield(0)) return; // scudo
+                        if (hasShield(0)){
+                            if (numberBatteries > 0) {
+                                controller.askUseShield(player.getNickname(), direction, response -> {
+                                    if (response) {
+                                        removeBatteries(controller);
+                                        System.out.println("Shield used to block the meteor.");
+                                    }
+                                });
+                                return;
+                            }
+                        }
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[0] == 1) return; // gli sparo
                     }
@@ -593,8 +696,15 @@ public class PlayerBoard {
                             return;
                         }
                         if (hasShield(1)) {
-                            System.out.println("there is a shield");
-                            return;
+                            if (numberBatteries > 0) {
+                                controller.askUseShield(player.getNickname(), direction, response -> {
+                                    if (response) {
+                                        removeBatteries(controller);
+                                        System.out.println("Shield used to block the meteor.");
+                                    }
+                                });
+                                return;
+                            }
                         }
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[1] == 1){
@@ -614,7 +724,17 @@ public class PlayerBoard {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[2] == 0) return;
-                        if (hasShield(2)) return;
+                        if (hasShield(2)){
+                            if (numberBatteries > 0) {
+                                controller.askUseShield(player.getNickname(), direction, response -> {
+                                    if (response) {
+                                        removeBatteries(controller);
+                                        System.out.println("Shield used to block the meteor.");
+                                    }
+                                });
+                                return;
+                            }
+                        }
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[2] == 1) return;
                     }
@@ -629,7 +749,17 @@ public class PlayerBoard {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[3] == 0) return;
-                        if (hasShield(3)) return;
+                        if (hasShield(3)){
+                            if (numberBatteries > 0) {
+                                controller.askUseShield(player.getNickname(), direction, response -> {
+                                    if (response) {
+                                        removeBatteries(controller);
+                                        System.out.println("Shield used to block the meteor.");
+                                    }
+                                });
+                                return;
+                            }
+                        }
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[3] == 1) return;
                     }
@@ -669,7 +799,7 @@ public class PlayerBoard {
     public void removeBatteries(Controller controller) {
         String playerName= getPlayer().getNickname();
 
-        controller.askBatteryTile(playerName, new AskBatteryTileMessage(playerName), response -> {
+        controller.askTilePlacement(playerName,"BATTERY", new AskBatteryTileMessage(playerName), response -> {
             int row = response.getRow();
             int col = response.getCol();
 

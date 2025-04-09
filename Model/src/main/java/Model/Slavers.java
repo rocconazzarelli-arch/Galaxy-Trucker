@@ -22,7 +22,7 @@ public class Slavers extends Enemies {
                 controller.startNextAdventureCard();
             }
             else if(passengerPower<firePower){
-                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss);
+                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss, controller);
             }
         }
         controller.startNextAdventureCard();

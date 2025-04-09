@@ -23,7 +23,7 @@ public class Pirates extends Enemies {
                 controller.startNextAdventureCard();
             }
             else if(passengerPower<firePower){
-               rocket.getRocketPlayer().getMyBoard().shoot(shootsMap);
+               rocket.getRocketPlayer().getMyBoard().shoot(shootsMap, controller);
             }
         }
         controller.startNextAdventureCard();

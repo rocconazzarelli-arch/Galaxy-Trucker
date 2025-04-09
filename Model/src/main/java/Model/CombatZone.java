@@ -62,14 +62,14 @@ public class CombatZone extends Card {
                     gameBoard.movePlayer(loser, penaltyValue);
                 }
                 else if (penaltyType.equals("passenger")){
-                    loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue);
+                    loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
                 }
                 else if (penaltyType.equals("cargo")){
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
                 }
             }
             else if (penaltyType == null && shootsMap != null) { //action 3
-                loser.getRocketPlayer().getMyBoard().shoot(shootsMap);
+                loser.getRocketPlayer().getMyBoard().shoot(shootsMap, controller);
             }
         }
         controller.startNextAdventureCard();

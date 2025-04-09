@@ -189,10 +189,41 @@ public class Controller implements CardVisitor{
                 drawnCard.accept(this, game.getBoard(), this);
 
                 break;
-            case REMOVE_BATTERY_TILE:
+            case BOOLEAN_RESPONSE:
+                BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
+                String sender = booleanResponse.getSender();
+
+                if (pendingYesNoResponses.containsKey(sender)) {
+                    Consumer<Boolean> callback = pendingYesNoResponses.remove(sender);
+                    callback.accept(booleanResponse.getAnswer());
+                } else {
+                    System.out.println("No pending yes/no response expected from " + sender);
+                }
+                break;
+            case TILE_PLACEMENT:
                 TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
-                Consumer<TilePlacementResponseMessage> callback = pendingTileResponses.remove(response.getSender());
-                if (callback != null) callback.accept(response);
+                String p = response.getSender();
+
+                // BATTERY
+                String batteryKey = makeKey(p, "BATTERY");
+                if (pendingTileResponses.containsKey(batteryKey)) {
+                    pendingTileResponses.remove(batteryKey).accept(response);
+                    break;
+                }
+                // CARGO
+                String cargoKey = makeKey(p, "CARGO");
+                if (pendingTileResponses.containsKey(cargoKey)) {
+                    pendingTileResponses.remove(cargoKey).accept(response);
+                    break;
+                }
+                //PASSENGER
+                String passengerKey = makeKey(p, "PASSENGER");
+                if (pendingTileResponses.containsKey(passengerKey)) {
+                    pendingTileResponses.remove(passengerKey).accept(response);
+                    break;
+                }
+
+                System.out.println("No pending tile placement action found for: " + p);
                 break;
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
@@ -202,8 +233,8 @@ public class Controller implements CardVisitor{
                 // Showing final score
                 System.out.println("=== FINAL SCORES ===");
                 for (Rocket rocket : game.getPlayers()) {
-                    Player p = rocket.getRocketPlayer();
-                    System.out.println(p.getNickname() + ": " + p.getScore() + " points");
+                    Player pl = rocket.getRocketPlayer();
+                    System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
                 }
 
                 //altro?
@@ -238,9 +269,20 @@ public class Controller implements CardVisitor{
         planetChoices.put(nickname, callback);
         update(message);
     }
-    public void askBatteryTile(String nickname, AskBatteryTileMessage msg, Consumer<TilePlacementResponseMessage> callback) {
-        pendingTileResponses.put(nickname, callback);
-        this.update(msg);
+    public void askTilePlacement(String player, String actionType, Message message, Consumer<TilePlacementResponseMessage> callback) {
+        pendingTileResponses.put(makeKey(player, actionType), callback);
+        this.update(message);
+    }
+    public void askKeepCargo(String nickname, AskKeepCargoMessage message, Consumer<Boolean> callback) {
+        pendingYesNoResponses.put(nickname, callback);
+        this.update(message);
+    }
+    public void askUseShield(String player, int direction, Consumer<Boolean> callback) {
+        pendingYesNoResponses.put(player, callback);
+        this.update(new AskUseBatteryShieldMessage(player, direction));
+    }
+    private String makeKey(String player, String actionType) {
+        return player + "_" + actionType;
     }
 
     public void calcPoints() {
@@ -299,7 +341,14 @@ public class Controller implements CardVisitor{
                 System.out.println("Player " + placementMsg.getSender() +
                         ", choose where to place the tile: " + placementMsg.getTile());
                 break;
-
+            case TILE_PLACEMENT:
+                TilePlacementResponseMessage tileResp = (TilePlacementResponseMessage) message;
+                System.out.println("Player " + tileResp.getSender() + " chose to place a tile at: (" + tileResp.getRow() + ", " + tileResp.getCol() + ")");
+                break;
+            case ASK_DRAW_CARD:
+                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
+                System.out.println("Player " + drawMsg.getSender() + ", draw the next adventure card.");
+                break;
             case ASK_EXPLORE:
                 AskExploreMessage exploreMsg = (AskExploreMessage) message;
                 System.out.println("Player " + exploreMsg.getSender() +
@@ -312,18 +361,24 @@ public class Controller implements CardVisitor{
                         ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
                 break;
 
-            case ASK_DRAW_CARD:
-                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                System.out.println("Player " + drawMsg.getSender() + ", please draw the next adventure card.");
+            case ASK_CARGO_TILE:
+                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
+                System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
                 break;
-            case REMOVE_BATTERY_TILE:
-                TilePlacementResponseMessage response = (TilePlacementResponseMessage) message;
-                Consumer<TilePlacementResponseMessage> callback = pendingTileResponses.remove(response.getSender());
-                if (callback != null) {
-                    callback.accept(response);
-                } else {
-                    System.out.println("No pending callback found for " + response.getSender());
-                }
+
+            case ASK_BATTERY_TILE:
+                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
+                System.out.println("Player " + batteryMsg.getSender() + ", choose the tile from which to remove a battery.");
+                break;
+            case ASK_PASSENGER_TILE:
+                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
+                System.out.println("Player " + passMsg.getSender() +
+                        ", choose a tile to remove a passenger from.");
+                break;
+
+            case ASK_USE_BATTERY_SHIELD:
+                AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
+                System.out.println("Player " + shieldMsg.getSender() + ", do you want to use a battery to activate your shield from direction " + shieldMsg.getDirection() + "?");
                 break;
 
             default:

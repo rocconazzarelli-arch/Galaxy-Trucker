@@ -27,7 +27,7 @@ public class Planets extends Card {
                            controller.askPlanetChoice(rocket.getRocketPlayer().getNickname(),
                                    new AskWhichPlanetMessage(rocket.getRocketPlayer().getNickname(), availablePlanets),
                                    whichPlanet -> {
-                                       rocket.getRocketPlayer().getMyBoard().checkStorage(planetCargo.get(whichPlanet)); //la posizione è giusta?
+                                       rocket.getRocketPlayer().getMyBoard().addStorage(planetCargo.get(whichPlanet), controller); //la posizione è giusta?
                                        planetCargo.remove(whichPlanet);
                                        gameBoard.movePlayer(rocket, steps);
                                        if (planetCargo.isEmpty()) {

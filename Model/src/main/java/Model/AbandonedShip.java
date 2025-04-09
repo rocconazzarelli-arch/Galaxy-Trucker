@@ -18,7 +18,7 @@ public class AbandonedShip extends Card {
                         new AskExploreMessage(rocket.getRocketPlayer().getNickname()),
                         response -> {
                             if(response){
-                                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss);
+                                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss, controller);
                                 rocket.getRocketPlayer().addScore(credit);
                                 gameBoard.movePlayer(rocket, steps);
                                 controller.startNextAdventureCard();
