@@ -16,24 +16,32 @@ public class Smugglers extends Enemies {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket : rocketsArray) {
-            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
-            if(passengerPower>firePower){
-                rocket.getRocketPlayer().getMyBoard().addStorage(rewardLoad, controller);
-                gameBoard.movePlayer(rocket, steps);
-                controller.startNextAdventureCard();
-            }
-            else if(passengerPower<firePower){
-                int n= rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
-                //se rimangono ancora cargo da togliere, tolgo quel numero di batterie
-                while(n>0){
-                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
-                }
-
-            }
+        List<Rocket> rockets =gameBoard.getRocketArray();
+        processSmugglersEffect(rockets, 0, gameBoard, controller);
+    }
+    private void processSmugglersEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        if (index >= rockets.size()) {
+            controller.startNextAdventureCard();
+            return;
         }
-        controller.startNextAdventureCard();
+
+        Rocket rocket = rockets.get(index);
+        Player player = rocket.getRocketPlayer();
+
+        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
+            if (firePowerResult >= firePower) {
+                player.getMyBoard().addStorage(rewardLoad, controller);
+                gameBoard.movePlayer(rocket, steps);
+                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+            } else if (firePowerResult < firePower) {
+                int leftToRemove = player.getMyBoard().removeStorage(loadLoss); // cargo non rimossi
+                while(leftToRemove>0){
+                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                    leftToRemove--;
+                }
+                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+            }
+        });
     }
 
     @Override

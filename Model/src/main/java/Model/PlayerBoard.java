@@ -4,6 +4,7 @@ import Message.*;
 
 import java.util.List;
 import java.util.*;
+import java.util.function.Consumer;
 
 public class PlayerBoard {
     // Attributi privati
@@ -282,35 +283,78 @@ public class PlayerBoard {
     //FIREPOWER:
     //Check the fire power of the playerBoard
     //attenzione a quando bisogna vedere se uno vuole usare le batterie o no e bisogna fare scegliere ai giocatori in ordine
-    public double checkFirePower(Controller controller){
-        double power = 0;
+    public void checkFirePower(Controller controller, Consumer<Double> callback) {
+        double[] power = {0}; // wrapper per variabile mutabile
+        List<Drill> drillsToProcess = new ArrayList<>();
+
+        // Trova tutti i drill da elaborare
         for (int i = 0; i < this.numRows; i++) {
-            for (int j = 0; j < this.numColumns; j ++) {
-                  if( this.matrixBoard[i][j] instanceof Drill) {
-                      power = power + ((Drill) matrixBoard[i][j]).getPower(controller);
-                  }
-                  else if( this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.PURPLE) {
-                      power= power +2;
-                  }
+            for (int j = 0; j < this.numColumns; j++) {
+                Tile tile = matrixBoard[i][j];
+
+                if (tile instanceof Drill) {
+                    drillsToProcess.add((Drill) tile);
+                } else if (this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.PURPLE) {
+                    power[0] += 2;
+                }
             }
         }
-        return power;
+
+        // Se non ci sono drill, restituisci subito il valore
+        if (drillsToProcess.isEmpty()) {
+            callback.accept(power[0]);
+            return;
+        }
+
+        // Elabora i drill uno per uno
+        processDrillPowerRecursive(drillsToProcess, controller, 0, power, callback);
+    }
+    private void processDrillPowerRecursive(List<Drill> drills, Controller controller, int index, double[] power, Consumer<Double> callback) {
+        if (index >= drills.size()) {
+            callback.accept(power[0]); // tutti i drill sono stati processati
+            return;
+        }
+
+        Drill currentDrill = drills.get(index);
+        currentDrill.getPower(controller, drillPower -> {
+            power[0] += drillPower;
+            processDrillPowerRecursive(drills, controller, index + 1, power, callback); // ricorsione
+        });
     }
 
     //HEATER:
-    public int checkHeaterPower(Controller controller){
-        int power = 0;
-        for (int i = 0; i < this.numRows; i++) {
-            for (int j = 0; j < this.numColumns; j ++) {
-                if( this.matrixBoard[i][j] instanceof Heater) {
-                    power = power + ((Heater) matrixBoard[i][j]).getValue(controller);
-                }
-                else if( this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.BROWN) {
-                    power= power +2;
+    public void checkHeaterPower(Controller controller, Consumer<Double> callback) {
+        double[] totalPower = {0.0};
+        int totalTiles = numRows * numColumns;
+        int[] processed = {0};
+
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                Tile tile = matrixBoard[i][j];
+
+                if (tile instanceof Heater) {
+                    ((Heater)tile).getValue(controller, value -> {
+                        totalPower[0] += value;
+                        processed[0]++;
+                        if (processed[0] == totalTiles) {
+                            callback.accept(totalPower[0]);
+                        }
+                    });
+                } else if (this.matrixBoard[i][j] instanceof HousingUnit && ((HousingUnit) matrixBoard[i][j]).getAlien()!= null && ((HousingUnit) matrixBoard[i][j]).getAlienColor()==AlienColor.BROWN) {
+                    totalPower[0] += 2;
+                    processed[0]++;
+                    if (processed[0] == totalTiles) {
+                        callback.accept(totalPower[0]);
+                    }
+
+                } else {
+                    processed[0]++;
+                    if (processed[0] == totalTiles) {
+                        callback.accept(totalPower[0]);
+                    }
                 }
             }
         }
-        return power;
     }
 
     //PASSENGER:
@@ -812,6 +856,7 @@ public class PlayerBoard {
                 if (((PowerCenter) matrixBoard[row][col]).removeBattery()) {
                     this.numberBatteries--;
                     System.out.println("Battery removed from tile at " + row + "," + col);
+                    return;
                 } else {
                     removeBatteries(controller); // Ask again
                 }

@@ -14,19 +14,29 @@ public class Pirates extends Enemies {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket : rocketsArray) {
-            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
-            if(passengerPower>firePower){
-                rocket.getRocketPlayer().addScore(credit);
-                gameBoard.movePlayer(rocket, steps);
-                controller.startNextAdventureCard();
-            }
-            else if(passengerPower<firePower){
-               rocket.getRocketPlayer().getMyBoard().shoot(shootsMap, controller);
-            }
+        List<Rocket> rockets =gameBoard.getRocketArray();
+        processRocketFirepower(rockets, 0, gameBoard, controller);
+    }
+    private void processRocketFirepower(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        if (index >= rockets.size()) {
+            controller.startNextAdventureCard(); // tutti i giocatori processati
+            return;
         }
-        controller.startNextAdventureCard();
+
+        Rocket rocket = rockets.get(index);
+        Player player = rocket.getRocketPlayer();
+
+        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
+            if (firePowerResult > firePower) {
+                player.addScore(credit);
+                gameBoard.movePlayer(rocket, steps);
+            } else if (firePowerResult < firePower) {
+                player.getMyBoard().shoot(shootsMap, controller);
+            }
+
+            // Passa al prossimo rocket
+            processRocketFirepower(rockets, index + 1, gameBoard, controller);
+        });
     }
 
     @Override

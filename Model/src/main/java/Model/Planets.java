@@ -17,7 +17,7 @@ public class Planets extends Card {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
+        List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
             controller.askPlayer(rocket.getRocketPlayer().getNickname(),
                     new AskExploreMessage(rocket.getRocketPlayer().getNickname()),

@@ -59,7 +59,7 @@ public class PlayerBoardTestTest extends TestCase {
         playerBoard.addTile(tile1, 7, 8);
         Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
         playerBoard.addTile(tile2, 5, 6);
-        Tile tile3= new Drill(new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1, 1, new int[]{0, 1, 0, 0});
+        Tile tile3= new Drill(new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1, new int[]{0, 1, 0, 0});
         playerBoard.addTile(tile3, 8, 8);
 
 
@@ -172,7 +172,7 @@ public class PlayerBoardTestTest extends TestCase {
         //creo una PlayerBoard per testare
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new Drill (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1, 1, new int[]{0, 1, 0, 0});
+        Tile tile1= new Drill (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1, new int[]{0, 1, 0, 0});
         playerBoard.addTile(tile1, 7, 8);
         Tile tile2= new Shield (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, new int[]{1, 1, 0, 0}); //scudo attivo sx e up
         playerBoard.addTile(tile2, 7, 6);
@@ -201,7 +201,7 @@ public class PlayerBoardTestTest extends TestCase {
         //creo una PlayerBoard per testare
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
         playerBoard.addTile(tile, 7, 7); //connettore esposto dall'alto
-        Tile tile1= new Drill (new int[]{3, 0, 3, 3}, -1,-1, playerBoard, 1, 1, new int[]{0, 1, 0, 0});
+        Tile tile1= new Drill (new int[]{3, 0, 3, 3}, -1,-1, playerBoard, 1,  new int[]{0, 1, 0, 0});
         playerBoard.addTile(tile1, 7, 8);
         Tile tile2= new Shield (new int[]{0, 0, 3, 0}, -1,-1, playerBoard, new int[]{1, 1, 0, 0}); //scudo attivo sx e up
         playerBoard.addTile(tile2, 7, 6); // rimbalzo dall'alto

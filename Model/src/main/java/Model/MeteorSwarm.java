@@ -15,7 +15,7 @@ public class MeteorSwarm extends Card {
 
     //
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
+        List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Pair pair : meteoriteMap) {
             int size = pair.first;
             int direction = pair.second;

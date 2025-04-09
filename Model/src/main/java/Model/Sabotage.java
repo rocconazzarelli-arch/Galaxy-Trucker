@@ -1,6 +1,7 @@
 package Model;
 import Controller.*;
 
+import java.util.List;
 import java.util.Random;
 
 public class Sabotage extends Card {
@@ -10,7 +11,7 @@ public class Sabotage extends Card {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray = gameBoard.getRocketArray();
+        List<Rocket> rocketsArray = gameBoard.getRocketArray();
         int min = 1000;
         Rocket loser=null;
         for (Rocket rocket : rocketsArray) {

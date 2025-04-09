@@ -255,7 +255,7 @@ public class Controller implements CardVisitor{
 
 
     public void startNextAdventureCard() {
-        Player firstPlayer = game.getPlayers()[0].getRocketPlayer();
+        Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 
@@ -379,6 +379,14 @@ public class Controller implements CardVisitor{
             case ASK_USE_BATTERY_SHIELD:
                 AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
                 System.out.println("Player " + shieldMsg.getSender() + ", do you want to use a battery to activate your shield from direction " + shieldMsg.getDirection() + "?");
+                break;
+            case ASK_USE_BATTERY_DRILL:
+                AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;
+                System.out.println("Player " + drillMsg.getSender() + ", do you want to use a battery to power the drill?");
+                break;
+            case ASK_USE_BATTERY_HEATER:
+                AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
+                System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
                 break;
 
             default:

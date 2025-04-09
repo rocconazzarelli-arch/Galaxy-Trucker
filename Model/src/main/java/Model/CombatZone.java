@@ -5,6 +5,7 @@ import Message.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 // Classe Combat Zone
 public class CombatZone extends Card {
@@ -14,66 +15,117 @@ public class CombatZone extends Card {
         super(deck, credit, steps, cardLevel);
         actions = new ArrayList<>();
     }
+
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray=gameBoard.getRocketArray();
-        Rocket loser = null;
-        for (Action action : actions) {
-            //finding the loser based on the condition
-            String targetCondition= action.getTargetCondition(); //"passenger", "heater", "drill"
-            if (targetCondition.equals("drill")){
-                double min = 0;
-                for (Rocket rocket : rocketsArray){
-                    double currentFirePower = rocket.getRocketPlayer().getMyBoard().checkFirePower(controller);
-                    if(currentFirePower<min){ //if two players have the same power only the first one loses
-                        min = currentFirePower;
-                        loser = rocket;
-                    }
-                }
-            }
+        List<Rocket> rockets = gameBoard.getRocketArray();
+        processAction(actions, 0, rockets, gameBoard, controller);
+    }
+    private void processAction(List<Action> actions, int index, List<Rocket> rockets, Gameboard board, Controller controller) {
+        if (index >= actions.size()) {
+            controller.startNextAdventureCard(); // Quando tutte le azioni sono terminate
+            return;
+        }
 
-            else if (targetCondition.equals("heater")){
-                double min = 0;
-                for (Rocket rocket : rocketsArray){
-                    double currentHeaterPower = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(controller);
-                    if(currentHeaterPower<min){
-                        min = currentHeaterPower;
-                        loser = rocket;
-                    }
-                }
-            }
+        Action action = actions.get(index);
+        String condition = action.getTargetCondition();
 
-            else if (targetCondition.equals("passenger")){
-                double min = 0;
-                for (Rocket rocket : rocketsArray){
-                    double currentPassengerPower = rocket.getRocketPlayer().getMyBoard().checkPassengersPower();
-                    if(currentPassengerPower<min){
-                        min = currentPassengerPower;
-                        loser = rocket;
-                    }
-                }
-            }
-            //loser found
-            //penalty
-            String penaltyType = action.getPenaltyType();// "days", "passenger", "cargo"
+        // Callback da eseguire una volta identificato il perdente
+        Consumer<Rocket> handleLoser = loser -> {
+            String penaltyType = action.getPenaltyType();
             int penaltyValue = action.getPenaltyValue();
-            List<Pair> shootsMap= action.getShootsMap();//size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
-            if (penaltyType != null && shootsMap == null) { //action 1 or 2
-                if (penaltyType.equals("days")){
-                    gameBoard.movePlayer(loser, penaltyValue);
-                }
-                else if (penaltyType.equals("passenger")){
+            List<Pair> shoots = action.getShootsMap();
+
+            if (penaltyType != null && shoots == null) {
+                if (penaltyType.equals("days")) {
+                    board.movePlayer(loser, penaltyValue);
+                } else if (penaltyType.equals("passenger")) {
                     loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
-                }
-                else if (penaltyType.equals("cargo")){
+                } else if (penaltyType.equals("cargo")) {
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
                 }
+                processAction(actions, index + 1, rockets, board, controller);
+            } else if (penaltyType == null && shoots != null) {
+                loser.getRocketPlayer().getMyBoard().shoot(shoots, controller);
+                processAction(actions, index + 1, rockets, board, controller);
+            } else {
+                // caso imprevisto
+                processAction(actions, index + 1, rockets, board, controller);
             }
-            else if (penaltyType == null && shootsMap != null) { //action 3
-                loser.getRocketPlayer().getMyBoard().shoot(shootsMap, controller);
+        };
+
+        // Selezione della condizione (chi ha meno potenza)
+        if (condition.equals("drill")) {
+            findRocketWithMinFirePower(rockets, controller, handleLoser);
+        } else if (condition.equals("heater")) {
+            findRocketWithMinHeaterPower(rockets, controller, handleLoser);
+        } else if (condition.equals("passenger")) {
+            Rocket loser = findRocketWithMinPassengerPower(rockets);
+            handleLoser.accept(loser);
+        } else {
+            processAction(actions, index + 1, rockets, board, controller); // ignora se condizione sconosciuta
+        }
+    }
+
+    private void findRocketWithMinFirePower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
+        double[] minPower = {Double.MAX_VALUE};
+        Rocket[] loser = {null};
+        processFirePower(rockets, controller, 0, minPower, loser, onComplete);
+    }
+    private void processFirePower(List<Rocket> rockets, Controller controller, int index,
+                                  double[] minPower, Rocket[] loser, Consumer<Rocket> onComplete) {
+        if (index >= rockets.size()) {
+            onComplete.accept(loser[0]);
+            return;
+        }
+
+        Rocket current = rockets.get(index);
+        current.getRocketPlayer().getMyBoard().checkFirePower(controller, power -> {
+            if (power < minPower[0]) {
+                minPower[0] = power;
+                loser[0] = current;
+            }
+            processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
+        });
+    }
+
+    private void findRocketWithMinHeaterPower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
+        double[] minPower = {Double.MAX_VALUE};
+        Rocket[] loser = {null};
+        processHeater(rockets, controller, 0, minPower, loser, onComplete);
+    }
+    private void processHeater(List<Rocket> rockets, Controller controller, int index,
+                               double[] min, Rocket[] loser, Consumer<Rocket> onComplete) {
+        if (index >= rockets.size()) {
+            onComplete.accept(loser[0]);
+            return;
+        }
+
+        Rocket current = rockets.get(index);
+        current.getRocketPlayer().getMyBoard().checkHeaterPower(controller, power -> {
+            if (power < min[0]) {
+                min[0] = power;
+                loser[0] = current;
+            }
+            processHeater(rockets, controller, index + 1, min, loser, onComplete);
+        });
+    }
+
+    private Rocket findRocketWithMinPassengerPower(List<Rocket> rockets) {
+        Rocket loser = null;
+        int min = Integer.MAX_VALUE;
+
+        for (Rocket rocket : rockets) {
+            int passengerPower = rocket.getRocketPlayer().getMyBoard().checkPassengersPower();
+            if (passengerPower < min) {
+                min = passengerPower;
+                loser = rocket;
             }
         }
-        controller.startNextAdventureCard();
+
+        return loser;
     }
+
+
 
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
