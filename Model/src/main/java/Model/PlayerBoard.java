@@ -211,6 +211,7 @@ public class PlayerBoard {
         } while (modified);
 
 
+
         // Controllo connessione alla centrale
         boolean[][] connected = new boolean[numRows][numColumns];
         markConnectedTiles(7, 7, connected);
@@ -224,7 +225,6 @@ public class PlayerBoard {
                 }
             }
         }
-
 
         return true;
     }

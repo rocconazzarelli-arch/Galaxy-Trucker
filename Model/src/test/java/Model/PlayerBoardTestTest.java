@@ -15,17 +15,25 @@ public class PlayerBoardTestTest extends TestCase {
      * poi tenta di aggiungere la tessera nella posizione (1,1) della plancia.
      */
     public void testAddTileAndConnectorMethods() {
+
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
-        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 4, playerBoard);
-        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 4, playerBoard);
+        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
+        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard, 4);
+        Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
+
 
         player.setMyBoard(playerBoard);
 
-        playerBoard.addTile(tile1, 9, 10);
-        playerBoard.addTile(tile2, 9, 9);
-
+        playerBoard.addTile(centralHouseUnit, 7,7);
+        playerBoard.addTile(tile1, 8, 8);
+        playerBoard.addTile(tile2, 7, 9);
+        playerBoard.addTile(shield1, 7, 8);
+        playerBoard.addTile(shield2, 7, 6);
+        playerBoard.addTile(shield2, 9, 7);
 
         boolean connectionsOK = playerBoard.checkBoardConnections();
 
