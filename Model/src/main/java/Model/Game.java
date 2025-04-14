@@ -3,7 +3,6 @@ package Model;
 import java.util.*;
 
 public class Game {
-    private int clessidraRound;
     private GameState gameState;
     public static int MAX_PLAYERS = 4;
     private int chosenPlayersNumber = 1;
@@ -67,8 +66,8 @@ public class Game {
 
 
     // Method to get Player
-    public Rocket[] getPlayers() {
-        return gameBoard.getRocketArray().toArray(new Rocket[0]);
+    public List<Rocket> getPlayers() {
+        return gameBoard.getRocketArray();
     }
 
     public Player getPlayerByNickname(String nickname) {

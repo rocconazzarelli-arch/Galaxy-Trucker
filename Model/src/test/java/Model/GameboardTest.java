@@ -119,7 +119,7 @@ public class GameboardTest extends TestCase {
 
 
 
-        Gameboard gameboard = new Gameboard( rocketArray, 60, 0, mainDeck);
+        Gameboard gameboard = new Gameboard( rocketArray, mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -171,7 +171,7 @@ public class GameboardTest extends TestCase {
 
     }
 
-    public void testGameBoardSorpassi() {
+    public void testGameBoardSoprassi() {
 
         Map<Integer, List<Integer>> planetCargo = new HashMap<>();
         planetCargo.put(1, List.of(1, 2, 3));
@@ -280,7 +280,7 @@ public class GameboardTest extends TestCase {
 
 
 
-        Gameboard gameboard = new Gameboard(List.of(rocketArray), 60, 0, mainDeck);
+        Gameboard gameboard = new Gameboard(List.of(rocketArray), mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -336,7 +336,7 @@ public class GameboardTest extends TestCase {
      * verifica il primo flip della clessidra quando il gioco è in stato di BUILDING
      *
      */
-    public void testFirstHourglassStart() {
+    public void testFirstHourglassStart() throws InterruptedException {
 
         Deck deck = new Deck();
         Rocket rocket = new Rocket(null, 0, 0);
@@ -344,22 +344,18 @@ public class GameboardTest extends TestCase {
         rocket.setRocketPlayer(player);
         //array che contiene un rocket per semplicità
         List<Rocket> rocketArray = new ArrayList<>();
+        rocketArray.add(rocket);
 
         //credo gameboard con 1 rocket
-        Gameboard gameboard = new Gameboard(rocketArray, 0,0, deck) {
+        Gameboard gameboard = new Gameboard(rocketArray, deck) {
 
-        //override per evitare che il timer sia di 90s reali
-
-        @Override
-                public void startHourglass() {
-            //simulo la fine del timer
-            System.out.println("Timer simulato primo flip");
-            }
         };
         // avvio primo giro di clessidra
         gameboard.startFirstHourglass();
+        Thread.sleep(2000);
 
         // verifiche
+        Thread.sleep(350);
         assertTrue("La clessidra dovrebbe essere attiva", gameboard.isTimerRunning());
         assertEquals("La clessidra dovrebbe essere alla fase 1", 1, gameboard.getHourglassFlip());
 
@@ -367,6 +363,68 @@ public class GameboardTest extends TestCase {
 
 
     }
+
+    /**
+     * Simulo primo flip automatico
+     * Attendo che finisca
+     * Simulo secondo flip valido effettuato da un giocatore che ha completato assemblaggio
+     * verifica che il numero di flip sia 2
+     * e che il timer non sia piu attivo
+     */
+
+    public void testOptionalFlipValid() throws InterruptedException {
+        Deck deck = new Deck();
+        Rocket rocket = new Rocket(null, 0, 0);
+        Player player = new Player("Nick", 0.0, "red", null, rocket);
+        rocket.setRocketPlayer(player);
+        player.setHasCompletedAssembly(true); // Consente il flip finale
+        List<Rocket> rockets = new ArrayList<>();
+        rockets.add(rocket);
+
+        Gameboard gameboard = new Gameboard(rockets, deck);
+
+        // Simula già 1 flip
+        gameboard.startFirstHourglass();
+        Thread.sleep(4000); // aspetta la fine del primo timer
+
+        // Ora flip del giocatore
+        gameboard.optionalFlipByPlayer(rocket);
+        Thread.sleep(4000); // aspetta la fine del secondo timer
+
+        // Verifica che ora siamo al secondo flip e il timer non è più attivo
+        assertEquals(2, gameboard.getHourglassFlip());
+        assertFalse("Timer should have finished", gameboard.isTimerRunning());
+    }
+
+    /**
+     *
+     * Simula flip finale da parte di giocatore che ha terminato assemblaggio nave
+     */
+    public void testFinalFlipByCompletedPlayer() throws InterruptedException {
+        Deck deck = new Deck();
+        Rocket rocket = new Rocket(null, 0, 0);
+        Player player = new Player("Nick", 0.0, "red", null, rocket);
+        rocket.setRocketPlayer(player);
+        player.setHasCompletedAssembly(true); // finito la nave
+        List<Rocket> rockets = List.of(rocket);
+
+        Gameboard gameboard = new Gameboard(rockets, deck);
+
+        gameboard.startFirstHourglass(); // Flip 1
+        Thread.sleep(4000);
+
+        gameboard.optionalFlipByPlayer(rocket); // Flip 2
+        Thread.sleep(4000);
+
+        // Ora simuliamo il click del giocatore che ha finito la nave
+        gameboard.optionalFlipByPlayer(rocket); // Flip 3
+        Thread.sleep(4000);
+
+        assertEquals("Il gioco deve essere alla fase finale", 3, gameboard.getHourglassFlip());
+        assertFalse("Il timer deve essere finito", gameboard.isTimerRunning());
+    }
+
+
 
 
 
