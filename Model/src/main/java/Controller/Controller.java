@@ -255,7 +255,7 @@ public class Controller implements CardVisitor{
 
 
     public void startNextAdventureCard() {
-        Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
+        Player firstPlayer = game.getPlayers()[0].getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 

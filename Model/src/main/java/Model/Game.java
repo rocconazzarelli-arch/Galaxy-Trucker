@@ -68,7 +68,7 @@ public class Game {
 
     // Method to get Player
     public Rocket[] getPlayers() {
-        return gameBoard.getRocketArray();
+        return gameBoard.getRocketArray().toArray(new Rocket[0]);
     }
 
     public Player getPlayerByNickname(String nickname) {

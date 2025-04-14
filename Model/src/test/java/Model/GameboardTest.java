@@ -83,7 +83,7 @@ public class GameboardTest extends TestCase {
 
 
 
-        Rocket[] rocketArray = new Rocket[4];
+        List<Rocket> rocketArray = new ArrayList<>(4);
 
         //First player
         PlayerBoard playerBoard1 = new PlayerBoard(null);
@@ -91,7 +91,7 @@ public class GameboardTest extends TestCase {
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
         playerBoard1.setPlayer(player1);
         rocket1.setRocketPlayer(player1);
-        rocketArray[0] = rocket1;
+        rocketArray.add(rocket1);
 
         //Second player
         PlayerBoard playerBoard2 = new PlayerBoard(null);
@@ -99,7 +99,7 @@ public class GameboardTest extends TestCase {
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
         playerBoard2.setPlayer(player2);
         rocket2.setRocketPlayer(player2);
-        rocketArray[1] = rocket2;
+        rocketArray.add(rocket2);
 
         //Third player
         PlayerBoard playerBoard3 = new PlayerBoard(null);
@@ -107,7 +107,7 @@ public class GameboardTest extends TestCase {
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
         playerBoard3.setPlayer(player3);
         rocket3.setRocketPlayer(player3);
-        rocketArray[2] = rocket3;
+        rocketArray.add(rocket3);
 
         //Fourth player
         PlayerBoard playerBoard4 = new PlayerBoard(null);
@@ -115,11 +115,11 @@ public class GameboardTest extends TestCase {
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
         playerBoard4.setPlayer(player4);
         rocket4.setRocketPlayer(player4);
-        rocketArray[3] = rocket4;
+        rocketArray.add(rocket4);
 
 
 
-        Gameboard gameboard = new Gameboard(rocketArray, 60, 0, mainDeck);
+        Gameboard gameboard = new Gameboard( rocketArray, 60, 0, mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -280,7 +280,7 @@ public class GameboardTest extends TestCase {
 
 
 
-        Gameboard gameboard = new Gameboard(rocketArray, 60, 0, mainDeck);
+        Gameboard gameboard = new Gameboard(List.of(rocketArray), 60, 0, mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -343,10 +343,10 @@ public class GameboardTest extends TestCase {
         Player player = new Player("Nick", 0.0, "red", null, rocket);
         rocket.setRocketPlayer(player);
         //array che contiene un rocket per semplicità
-        Rocket[] rockets = {rocket};
+        List<Rocket> rocketArray = new ArrayList<>();
 
         //credo gameboard con 1 rocket
-        Gameboard gameboard = new Gameboard(rockets, 0,0, deck) {
+        Gameboard gameboard = new Gameboard(rocketArray, 0,0, deck) {
 
         //override per evitare che il timer sia di 90s reali
 
