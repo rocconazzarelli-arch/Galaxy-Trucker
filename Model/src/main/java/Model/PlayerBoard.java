@@ -152,7 +152,7 @@ public class PlayerBoard {
                     // Check connessioni con tile adiacenti
                     if (j > 0 && matrixBoard[i][j - 1] != null &&
                             !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
-                        System.out.println("Errore connessione sinistra in (" + i + ", " + j + ")");
+                        System.out.println("Errore connessione sinistra in (" + i + ", " + (j) + ")");
                         deleteTile(i, j);
                         modified = true;
                         continue;
@@ -160,7 +160,7 @@ public class PlayerBoard {
 
                     if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
                             !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
-                        System.out.println("Errore connessione destra in (" + i + ", " + j + ")");
+                        System.out.println("Errore connessione destra in (" + i + ", " + (j) + ")");
                         deleteTile(i, j);
                         modified = true;
                         continue;
@@ -168,16 +168,16 @@ public class PlayerBoard {
 
                     if (i > 0 && matrixBoard[i - 1][j] != null &&
                             !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
-                        System.out.println("Errore connessione sopra in (" + i + ", " + j + ")");
-                        deleteTile(i, j);
+                        System.out.println("Errore connessione sopra in (" + (i - 1) + ", " + j + ")");
+                        deleteTile((i-1), j);
                         modified = true;
                         continue;
                     }
 
                     if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
                             !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
-                        System.out.println("Errore connessione sotto in (" + i + ", " + j + ")");
-                        deleteTile(i, j);
+                        System.out.println("Errore connessione sotto in (" + (i) + ", " + j + ")");
+                        deleteTile((i), j);
                         modified = true;
                         continue;
                     }
@@ -214,8 +214,9 @@ public class PlayerBoard {
 
         // Controllo connessione alla centrale
         boolean[][] connected = new boolean[numRows][numColumns];
-        markConnectedTiles(7, 7, connected);
+        connected = markConnectedTiles(7, 7, connected);
 
+        // Controllo disconnessioni
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 if (matrixBoard[i][j] != null && !connected[i][j]) {
@@ -245,29 +246,30 @@ public class PlayerBoard {
         }
     }
 
-    private void markConnectedTiles(int i, int j, boolean[][] connected) {
-        if (i < 0 || i >= numRows || j < 0 || j >= numColumns) return;
-        if (connected[i][j] || matrixBoard[i][j] == null) return;
+    private boolean[][] markConnectedTiles(int i, int j, boolean[][] connected) {
+
+        if (connected[i][j] || matrixBoard[i][j] == null) return connected;
 
         connected[i][j] = true;
         Tile current = matrixBoard[i][j];
 
         // sinistra
         if (j > 0 && matrixBoard[i][j - 1] != null && matchesConnectorHor(matrixBoard[i][j - 1], current)) {
-            markConnectedTiles(i, j - 1, connected);
+            return markConnectedTiles(i, j - 1, connected);
         }
         // destra
         if (j < numColumns - 1 && matrixBoard[i][j + 1] != null && matchesConnectorHor(current, matrixBoard[i][j + 1])) {
-            markConnectedTiles(i, j + 1, connected);
+            return markConnectedTiles(i, j + 1, connected);
         }
         // sopra
         if (i > 0 && matrixBoard[i - 1][j] != null && matchesConnectorVer(current, matrixBoard[i - 1][j])) {
-            markConnectedTiles(i - 1, j, connected);
+            return markConnectedTiles(i - 1, j, connected);
         }
         // sotto
         if (i < numRows - 1 && matrixBoard[i + 1][j] != null && matchesConnectorVer(matrixBoard[i + 1][j], current)) {
-            markConnectedTiles(i + 1, j, connected);
+            return markConnectedTiles(i + 1, j, connected);
         }
+        return connected;
     }
 
 

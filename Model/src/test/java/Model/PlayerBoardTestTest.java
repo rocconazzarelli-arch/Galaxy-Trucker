@@ -11,7 +11,7 @@ public class PlayerBoardTestTest extends TestCase {
 
     /**
      * Test che verifica l'aggiunta di una tessera (Tile) alla plancia del giocatore (PlayerBoard).
-     * Crea un giocatore con un razzo, una plancia 9x11 e una tessera Pipe,
+     * Crea un giocatore con un razzo, una plancia 10x11 e una tessera Pipe,
      * poi tenta di aggiungere la tessera nella posizione (1,1) della plancia.
      */
     public void testAddTileAndConnectorMethods() {
@@ -21,19 +21,19 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
-        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard, 4);
-        Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 2, 1}, 7, 7, playerBoard, 4);
+        Tile shield1 = new Shield(new int[]{3, 2, 3, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
         Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
 
 
         player.setMyBoard(playerBoard);
 
         playerBoard.addTile(centralHouseUnit, 7,7);
+
         playerBoard.addTile(tile1, 8, 8);
-        playerBoard.addTile(tile2, 7, 9);
         playerBoard.addTile(shield1, 7, 8);
         playerBoard.addTile(shield2, 7, 6);
-        playerBoard.addTile(shield2, 9, 7);
+        playerBoard.addTile(shield2, 7, 9);
 
         boolean connectionsOK = playerBoard.checkBoardConnections();
 
@@ -209,10 +209,6 @@ public class PlayerBoardTestTest extends TestCase {
 
 
     public void testMeteorShoot(){
-        Rocket rocket = new Rocket(null, 5, 0);
-        Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
-        player.setMyBoard(playerBoard);
 
         //shootsMap
         int size1= 1;
@@ -221,13 +217,35 @@ public class PlayerBoardTestTest extends TestCase {
         int dice1= 6;
         int dice2= 7;
         int dice3= 8;
-        //creo una PlayerBoard per testare
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
-        playerBoard.addTile(tile, 7, 7); //connettore esposto dall'alto
-        Tile tile1= new Drill (new int[]{3, 0, 3, 3}, -1,-1, playerBoard, 1,  new int[]{0, 1, 0, 0});
-        playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new Shield (new int[]{0, 0, 3, 0}, -1,-1, playerBoard, new int[]{1, 1, 0, 0}); //scudo attivo sx e up
-        playerBoard.addTile(tile2, 7, 6); // rimbalzo dall'alto
+
+        Rocket rocket = new Rocket(null, 5, 0);
+        Player player = new Player("Rocky", 0.0, "green", null, rocket);
+        PlayerBoard playerBoard = new PlayerBoard(player);
+        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
+        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard, 4);
+        Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
+
+
+
+        playerBoard.addTile(centralHouseUnit, 7,7);
+        playerBoard.addTile(tile1, 8, 8);
+        playerBoard.addTile(tile2, 7, 9);
+        playerBoard.addTile(shield1, 7, 8);
+        playerBoard.addTile(shield2, 7, 6);
+        playerBoard.addTile(shield2, 9, 7);
+
+        boolean connectionsOK = playerBoard.checkBoardConnections();
+
+        System.out.println("BOARDCONNECTIONS: " + connectionsOK );
+
+        playerBoard.printGameBoard();
+
+        int connections = playerBoard.countOpenConnectors();
+
+        System.out.println("OpenConnectors:" + connections);
+
 
         playerBoard.meteorShoot(size1, direction, dice1, new Controller()); //small, bounces off
         playerBoard.meteorShoot(size1, direction, dice2, new Controller()); //small, protected with shield
