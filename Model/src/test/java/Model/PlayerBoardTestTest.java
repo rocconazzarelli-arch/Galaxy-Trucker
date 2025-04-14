@@ -14,15 +14,22 @@ public class PlayerBoardTestTest extends TestCase {
      * Crea un giocatore con un razzo, una plancia 9x11 e una tessera Pipe,
      * poi tenta di aggiungere la tessera nella posizione (1,1) della plancia.
      */
-    public void testAddTileAndOtherMethods() {
+    public void testAddTileAndConnectorMethods() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
-        Tile tile = new Pipe(new int[4], 9, 4, playerBoard);
+        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 4, playerBoard);
+        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 4, playerBoard);
 
         player.setMyBoard(playerBoard);
 
-        playerBoard.addTile(tile, 6, 6);
+        playerBoard.addTile(tile1, 9, 10);
+        playerBoard.addTile(tile2, 9, 9);
+
+
+        boolean connectionsOK = playerBoard.checkBoardConnections();
+
+        System.out.println("BOARDCONNECTIONS: " + connectionsOK );
 
         playerBoard.printGameBoard();
 
