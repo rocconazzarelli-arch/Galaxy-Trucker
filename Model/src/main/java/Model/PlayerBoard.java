@@ -20,8 +20,8 @@ public class PlayerBoard {
 
     // Costruttore
     public PlayerBoard(Player player) {
-        this.numRows = 11;
-        this.numColumns = 9;
+        this.numRows = 10;
+        this.numColumns = 11;
         this.matrixBoard = new Tile[numRows][numColumns];
         this.player = player;
         this.passengersPower = 0;
@@ -30,6 +30,38 @@ public class PlayerBoard {
         this.stockInitialArray = new Tile[2];
     }
 
+
+    public void printGameBoard() {
+        Set<String> posVietate = new HashSet<>(List.of(
+                "0,0", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7", "0,8", "0,9", "0,10",
+                "1,0", "1,1", "1,2", "1,3", "1,4", "1,5", "1,6", "1,7", "1,8", "1,9", "1,10",
+                "2,0", "2,1", "2,2", "2,3", "2,4", "2,5", "2,6", "2,7", "2,8", "2,9", "2,10",
+                "3,0", "3,1", "3,2", "3,3", "3,4", "3,5", "3,6", "3,7", "3,8", "3,9", "3,10",
+                "4,0", "4,1", "4,2", "4,3", "4,4", "4,5", "4,6", "4,7", "4,8", "4,9", "4,10",
+                "5,4", "5,5", "5,7", "5,9", "5,10", "6,4", "6,10", "9,7",
+                "5,0", "5,1", "5,2", "5,3",
+                "6,0", "6,1", "6,2", "6,3",
+                "7,0", "7,1", "7,2", "7,3",
+                "8,0", "8,1", "8,2", "8,3",
+                "9,0", "9,1", "9,2", "9,3"
+                ));
+
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                String pos = i + "," + j;
+
+                if (posVietate.contains(pos)
+                ) {
+                    System.out.print(" X ");
+                } else if (matrixBoard[i][j] == null) {
+                    System.out.print(" 0 ");
+                } else {
+                    System.out.print(" " + matrixBoard[i][j].getClass().getSimpleName().charAt(0) + " ");
+                }
+            }
+            System.out.println();
+        }
+    }
 
 
     public void setPlayer (Player player)
@@ -71,7 +103,9 @@ public class PlayerBoard {
             for (int j = 0; j < numColumns; j++) {
                 if (matrixBoard[i][j] != null) {
                     Tile currentTile = matrixBoard[i][j];
+
                     int[] connectors = currentTile.getConnectors();
+
                     //Sx check
                     if (j == 0 || matrixBoard[i][j - 1] == null) {
                         if (connectors[0] != 0) {
@@ -209,6 +243,7 @@ public class PlayerBoard {
 
         return true;
     }
+
     public boolean matchesConnectorHor(Tile tileleft, Tile tileright) {
         if (tileleft.getConnectors()[2] == tileright.getConnectors()[0] || (tileleft.getConnectors()[2]==3 && tileright.getConnectors()[0] !=0) ||(tileleft.getConnectors()[2]!=0 && tileright.getConnectors()[0] ==3)) {
             return true;

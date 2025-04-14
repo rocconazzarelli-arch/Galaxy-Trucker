@@ -14,7 +14,7 @@ public class PlayerBoardTestTest extends TestCase {
      * Crea un giocatore con un razzo, una plancia 9x11 e una tessera Pipe,
      * poi tenta di aggiungere la tessera nella posizione (1,1) della plancia.
      */
-    public void testAddTile() {
+    public void testAddTileAndOtherMethods() {
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
@@ -22,7 +22,13 @@ public class PlayerBoardTestTest extends TestCase {
 
         player.setMyBoard(playerBoard);
 
-        playerBoard.addTile(tile, 1, 1);
+        playerBoard.addTile(tile, 6, 6);
+
+        playerBoard.printGameBoard();
+
+        int connections = playerBoard.countOpenConnectors();
+
+        System.out.println("OpenConnectors:" + connections);
     }
 
     /**
@@ -186,7 +192,7 @@ public class PlayerBoardTestTest extends TestCase {
      * or (for size 2) there is a drill in that direction
      */
 
-    
+
     public void testMeteorShoot(){
         Rocket rocket = new Rocket(null, 5, 0);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
