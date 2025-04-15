@@ -22,7 +22,7 @@ public class PlayerBoardTestTest extends TestCase {
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
         Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 2, 1}, 7, 7, playerBoard, 4);
-        Tile shield1 = new Shield(new int[]{3, 2, 3, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield1 = new Shield(new int[]{3, 2, 3, 2}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
         Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
 
 
