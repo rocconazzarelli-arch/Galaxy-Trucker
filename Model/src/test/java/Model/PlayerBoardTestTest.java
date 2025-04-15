@@ -22,8 +22,10 @@ public class PlayerBoardTestTest extends TestCase {
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
         Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 2, 1}, 7, 7, playerBoard, 4);
-        Tile shield1 = new Shield(new int[]{3, 2, 3, 2}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield1 = new Shield(new int[]{3, 2, 3, 1}, 7, 8, playerBoard, new int[]{0, 1, 1, 0});
         Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield3 = new Shield(new int[]{1, 3, 3, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
+        Tile shield4 = new Shield(new int[]{3, 3, 2, 3}, 7, 6, playerBoard, new int[]{0, 1, 1, 0});
 
 
         player.setMyBoard(playerBoard);
@@ -33,7 +35,8 @@ public class PlayerBoardTestTest extends TestCase {
         playerBoard.addTile(tile1, 8, 8);
         playerBoard.addTile(shield1, 7, 8);
         playerBoard.addTile(shield2, 7, 6);
-        playerBoard.addTile(shield2, 7, 9);
+        playerBoard.addTile(shield4, 7, 9);
+        playerBoard.addTile(shield3, 7, 10);
 
         boolean connectionsOK = playerBoard.checkBoardConnections();
 
