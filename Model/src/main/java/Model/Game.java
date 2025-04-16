@@ -12,9 +12,11 @@ public class Game {
     //private final ArrayList<ChatMessage> chatLog = new ArrayList<>();
     private List<Tile> faceDownTiles;
     private List<Tile> faceUpTiles;
+    private int numPlayers ;
 
     // Constructor
     public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
+        this.numPlayers = numPlayers;
         this.players = new ArrayList<>();
         this.deckGame = deckGame;
         this.gameBoard = gameBoard;
@@ -23,11 +25,10 @@ public class Game {
     }
 
     // Method for the deck initiation
-    public Deck setDeck() {
-        this.deckGame = new Deck();
-        deckGame.shuffleMainDeck();
-        System.out.println("Deck created");
-        return deckGame;
+    public void setDeck(Deck deck) {
+        this.deckGame =  deck;
+        this.deckGame.shuffleMainDeck();
+        System.out.println("Deck created and shuffled");
     }
     public Deck getDeck() {
         return deckGame;
