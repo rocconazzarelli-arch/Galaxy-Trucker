@@ -121,14 +121,15 @@ public class GameboardTest extends TestCase {
 
 
 
-        Gameboard gameboard = new Gameboard( rocketArray, mainDeck);
+        Gameboard gameboard = new Gameboard(rocketArray, mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
 
 
 
-        Game game = new Game();
+
+
 
 
 

@@ -147,8 +147,8 @@ public class PlayerBoard {
                 if (j > 0 && matrixBoard[i][j - 1] != null &&
                         !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
                     System.out.println("Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")");
-                    deleteTile(i, j - 1);
-                    deleteTile(i, j);
+                    if (!(i == 7 && j - 1 == 7)) deleteTile(i, j - 1);
+                    if (!(i == 7 && j == 7)) deleteTile(i, j);
                     return checkBoardConnections();
                 }
 
@@ -156,8 +156,8 @@ public class PlayerBoard {
                 if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
                         !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
                     System.out.println("Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")");
-                    deleteTile(i, j);
-                    deleteTile(i, j + 1);
+                    if (!(i == 7 && j == 7)) deleteTile(i, j);
+                    if (!(i == 7 && j + 1 == 7)) deleteTile(i, j + 1);
                     return checkBoardConnections();
                 }
 
@@ -165,8 +165,8 @@ public class PlayerBoard {
                 if (i > 0 && matrixBoard[i - 1][j] != null &&
                         !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
                     System.out.println("Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")");
-                    deleteTile(i, j);
-                    deleteTile(i - 1, j);
+                    if (!(i == 7 && j == 7)) deleteTile(i, j);
+                    if (!(i - 1 == 7 && j == 7)) deleteTile(i - 1, j);
                     return checkBoardConnections();
                 }
 
@@ -174,8 +174,8 @@ public class PlayerBoard {
                 if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
                         !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
                     System.out.println("Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")");
-                    deleteTile(i + 1, j);
-                    deleteTile(i, j);
+                    if (!(i + 1 == 7 && j == 7)) deleteTile(i + 1, j);
+                    if (!(i == 7 && j == 7)) deleteTile(i, j);
                     return checkBoardConnections();
                 }
 
@@ -187,7 +187,7 @@ public class PlayerBoard {
                             (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
                             (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
                         System.out.println("Tile davanti a un drill in (" + i + ", " + j + ")");
-                        deleteTile(i, j);
+                        if (!(i == 7 && j == 7)) deleteTile(i, j);
                         return checkBoardConnections();
                     }
                 }
@@ -197,7 +197,7 @@ public class PlayerBoard {
                     int[] dir = ((Heater) currentTile).getDirections();
                     if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
                         System.out.println("Errore heater in (" + i + ", " + j + ")");
-                        deleteTile(i, j);
+                        if (!(i == 7 && j == 7)) deleteTile(i, j);
                         return checkBoardConnections();
                     }
                 }
@@ -206,12 +206,13 @@ public class PlayerBoard {
 
         // Controllo connessioni alla centrale
         boolean[][] connected = new boolean[numRows][numColumns];
-        markConnectedTiles(7, 7, connected);  // la funzione ora elimina le tile mal collegate
+        markConnectedTiles(7, 7, connected);
 
         // Rimuovi solo una tile scollegata alla volta
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 if (matrixBoard[i][j] != null && !connected[i][j]) {
+                    if (i == 7 && j == 7) continue; // non rimuovere la centrale
                     System.out.println("Tile scollegata in (" + i + ", " + j + "), rimossa");
                     deleteTile(i, j);
                     return checkBoardConnections();
@@ -577,6 +578,8 @@ public class PlayerBoard {
         }
         return n; // valore rimanente non rimosso
     }
+
+
     private boolean hasShield(int direction) {
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
@@ -871,14 +874,14 @@ public class PlayerBoard {
         }
     }
     public Tile[][] getMatrixBoard(){
-        return matrixBoard;
+        return this.matrixBoard;
     }
     public Player getPlayer(){
-        return player;
+        return this.player;
     }
 
     public int getNumberBatteries() {
-        return numberBatteries;
+        return this.numberBatteries;
     }
     public void removeBatteries(Controller controller) {
         String playerName= getPlayer().getNickname();

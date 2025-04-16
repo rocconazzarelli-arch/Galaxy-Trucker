@@ -98,7 +98,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard, 2);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, null, 2, false, 0 );
         playerBoard.addTile(tile1, 7, 8);
@@ -109,6 +109,17 @@ public class PlayerBoardTestTest extends TestCase {
 
         List<Tile> connectedCabins= playerBoard.checkCabinConnection();
         System.out.println(connectedCabins);
+
+        playerBoard.printGameBoard();
+
+
+        playerBoard.checkBoardConnections();
+
+
+        playerBoard.printGameBoard();
+
+
+
     }
     /**
      * Test that verifies the addition of cargo to the playerboard

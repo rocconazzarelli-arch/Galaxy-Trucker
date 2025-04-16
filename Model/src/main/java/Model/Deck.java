@@ -14,7 +14,7 @@ public class Deck {
     // Costruttore: inizializza i mazzi e l'oggetto Random
     public Deck (){
         this.mainDeck = new ArrayList<>();
-        this.subdecks = new ArrayList[4];
+        this.subdecks = (List<Card>[]) new ArrayList[4];
         for (int i = 0; i < 4; i++) {
             this.subdecks[i] = new ArrayList<>();
         }

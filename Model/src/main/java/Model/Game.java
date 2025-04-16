@@ -30,9 +30,11 @@ public class Game {
         this.deckGame.shuffleMainDeck();
         System.out.println("Deck created and shuffled");
     }
+
     public Deck getDeck() {
         return deckGame;
     }
+
 
     //TILE
     //Methods that populates the face down list

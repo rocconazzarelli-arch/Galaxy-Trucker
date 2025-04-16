@@ -9,7 +9,7 @@ public class Heater extends Tile {
     private int heaterType; //1 se singolo, 2 se doppio (e a batteria)
 
     // Costruttore
-    public Heater(int[] connectors, int row, int column, PlayerBoard playerBoard, int heaterType) {
+    public Heater(int[] connectors, int row, int column, int[] directions, PlayerBoard playerBoard, int heaterType) {
         super(connectors, row, column, playerBoard);
         this.directions = directions;
         this.heaterType = heaterType;
