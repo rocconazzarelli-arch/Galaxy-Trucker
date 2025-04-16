@@ -133,14 +133,19 @@ public class PlayerBoardTestTest extends TestCase {
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2, false, new ArrayList<>() );
+        Tile tile1= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2, false, new ArrayList<>());
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1,  true, new ArrayList<>() );
+        Tile tile2= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 1,  true, new ArrayList<>());
         playerBoard.addTile(tile2, 8, 7);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
         playerBoard.addStorage(load,new Controller());
+
+
+        int totcargo = playerBoard.countTotalCargo();
+
+        System.out.println("Number of cargo: " + totcargo);
     }
     /**
      * Test that verifies the addition of cargo to the playerboard

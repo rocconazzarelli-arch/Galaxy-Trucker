@@ -595,6 +595,21 @@ public class PlayerBoard {
         return false;
     }
 
+    public int countTotalCargo() {
+        int totalCargo = 0;
+
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                Tile tile = matrixBoard[i][j];
+                if (tile instanceof Storage) {
+                    totalCargo += ((Storage) tile).getCargoValues().size();
+                }
+            }
+        }
+
+        return totalCargo;
+    }
+
     //implementare che quando c'è uno shield si controlla se c'è batterie
     // per usarlo e se si, si chiede se si vuole
     public void shoot (List<Pair> shootsMap, Controller controller){
