@@ -48,6 +48,7 @@ public class Controller implements CardVisitor{
 
                 // If the player wants to pick from their personal stock
                 if (pickTileMessage.isFromStock()) {
+
                     int stockIndex = pickTileMessage.getStockIndex();
 
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
@@ -172,6 +173,7 @@ public class Controller implements CardVisitor{
                 }
 
                 Card drawnCard = game.getDeck().drawCard();
+
                 if (drawnCard == null) {
                     System.out.println("No more cards to draw.");
                     // Move to END phase
@@ -230,7 +232,7 @@ public class Controller implements CardVisitor{
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
 
-                calcPoints();
+                this.calcPoints();
 
                 // Showing final score
                 System.out.println("=== FINAL SCORES ===");

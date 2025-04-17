@@ -8,13 +8,9 @@ public class Gameboard {
     private String[] pathArray; // 40 caselle sulla board
     private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
     private Deck deck;
-    private int start_path;
-    private int end_path;
     private boolean timerRunning = false;
     private int hourglassFlip = 0;
     private int MAX_FLIPS = 3; // dopo 3 flip il gioco inizia in automatico
-
-
 
 
     //Costruttore
@@ -22,16 +18,17 @@ public class Gameboard {
         this.pathArray = new String[40];
         this.rocketArray = rocketArray;
         this.deck = deck;
-        this.start_path = 0;
-        this.end_path = 39;
     }
 
+
+    //Locate the player initially
     public void locatePlayersStart() {
         for (int i = 0; i < this.rocketArray.size(); i++) {
             this.rocketArray.get(i).setBoardLocation(i);
             this.pathArray[i] = this.rocketArray.get(i).getRocketPlayer().getColor();
         }
     }
+
 
     //Metodo per muovere un giocatore
     public void movePlayer(Rocket rocket, double steps) {
@@ -63,7 +60,23 @@ public class Gameboard {
 
         rocket.setBoardLocation(location);
         this.pathArray[location] = rocket.getRocketPlayer().getColor();
+
+        System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps.");
+        System.out.print("Gameboard: [");
+        for (int i = 0; i < pathArray.length; i++) {
+            if (pathArray[i] != null) {
+                System.out.print(pathArray[i]);
+            } else {
+                System.out.print(" ");
+            }
+
+            if (i < pathArray.length - 1) {
+                System.out.print("|");
+            }
+        }
+        System.out.println("]");
     }
+
 
    // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori ed eventualmente elimina un giocatore che viene doppiato da un altro
     public void orderPlayer() {
@@ -143,11 +156,8 @@ public class Gameboard {
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
 
-        for (int i = 0; i < this.rocketArray.size(); i++) {
-            if (this.rocketArray.get(i)!= null && this.rocketArray.get(i).equals(player.getMyRocket())) {
-                this.rocketArray.remove(i);
-            }
-        }
+        this.rocketArray = new ArrayList<>(this.rocketArray); // Make it mutable
+        this.rocketArray.removeIf(r -> r != null && r.equals(player.getMyRocket()));
 
         for ( int i = 0; i < this.pathArray.length; i++) {
             if ( this.pathArray[i] != null && this.pathArray[i].equals(player.getColor())) {

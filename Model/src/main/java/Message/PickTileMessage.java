@@ -47,6 +47,7 @@ public class PickTileMessage extends Message{
     public int getFaceUpIndex() {
         return faceUpIndex;
     }
+
     public boolean isFromStock() {
         return fromStock;
     }
