@@ -8,18 +8,19 @@ public class Game {
     private int clessidraRound;
     private GameState gameState;
     public static int MAX_PLAYERS = 4;
-    private int chosenPlayersNumber = 1;
-    private final ArrayList<String> players;
+    private int chosenPlayersNumber = 0;
+    private final ArrayList<Player> players;
     private Deck deckGame;
     private Gameboard gameBoard;
     //private final ArrayList<ChatMessage> chatLog = new ArrayList<>();
     private List<Tile> faceDownTiles;
     private List<Tile> faceUpTiles;
     private Player playerInTurn;
+    private Player firstPlayer;
 
     // Constructor
     public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
-        this.players = new ArrayList<String>();
+        this.players = new ArrayList<Player>();
         this.deckGame = deckGame;
         this.gameBoard = gameBoard;
         this.faceDownTiles = new ArrayList<>();
@@ -75,7 +76,7 @@ public class Game {
     }
 
     public Player getPlayerByNickname(String nickname) {
-        for (String p : players) {
+        for (Player p : players) {
             if (p.getNickname().equals(nickname)) {
                 return p;
             }
@@ -144,10 +145,26 @@ public class Game {
         return this.gameBoard;
     }
 
-    public boolean isNicknameTaken(String playerNickname){
+
+    /**
+     * check if the name of the player has been taken already
+     * @return true
+     */
+    public boolean isNicknameTaken(String playerNickname) {
+        for (Player p : players) {
+            if (p.getNickname().equals(playerNickname)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public void addToGame(String player) throws TooManyPlayersException {
+    /**
+     * method to add a player in the list of players palying the game
+     * @param player
+     * @throws TooManyPlayersException
+     */
+    public void addToGame(Player player) throws TooManyPlayersException {
         if(players.size() >= chosenPlayersNumber){
             throw new TooManyPlayersException();
         } else if (player.getNickname() == null) {
@@ -157,10 +174,14 @@ public class Game {
         }
     }
 
+
     /**
      * This method sets the first player of the game.
      */
     public void setFirstPlayer(){
+        if (!players.isEmpty()) {
+            this.firstPlayer = players.get(0); // or random logic
+        }
     }
 
     /**
@@ -168,14 +189,20 @@ public class Game {
      *
      * @return the first {@link Player player} of the game.
      */
-    public Player getFirstPlayer() {
-    }
+    public Player getFirstPlayer() { return this.firstPlayer}
 
     /**
      *Returns the player who has to play next
      * @return the next player in the game
      */
-    public Player getNextPlayer(){}
+    public Player getNextPlayer() {
+        if (players.isEmpty() || playerInTurn == null) return null;
+
+        int currentIndex = players.indexOf(playerInTurn);
+        int nextIndex = (currentIndex + 1) % players.size();
+        return players.get(nextIndex);
+    }
+
 
     public void setNextPlayer(){
         this.playerInTurn = getNextPlayer();
