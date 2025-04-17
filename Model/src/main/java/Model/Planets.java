@@ -13,7 +13,7 @@ public class Planets extends Card {
     //costruttore
     public Planets(Deck deck, int credit, int steps, int cardLevel, Map<Integer, List<Integer>> planetCargo){
         super(deck, credit, steps, cardLevel);
-        planetCargo = planetCargo;
+        this.planetCargo = planetCargo;
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {

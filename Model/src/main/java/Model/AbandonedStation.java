@@ -12,7 +12,7 @@ public class AbandonedStation extends Card {
 
     //costruttore
     public AbandonedStation(Deck deck, int credit, int steps, int cardLevel, int requiredPassengers, List<Integer> rewardLoad) {
-    super(deck, credit, steps);
+    super(deck, credit, steps, cardLevel);
         this.requiredPassengers = requiredPassengers;
         this.rewardLoad =rewardLoad;
     }

@@ -1,6 +1,8 @@
 package Model;
 
 public class Shield extends Tile {
+
+
     private int[] defence; // 1 = scudo attivo su quel lato, 0 = nessuno scudo
 
     // Costruttore

@@ -331,4 +331,43 @@ public class GameboardTest extends TestCase {
         }
 
     }
+
+    /**
+     * verifica il primo flip della clessidra quando il gioco è in stato di BUILDING
+     *
+     */
+    public void testFirstHourglassStart() {
+
+        Deck deck = new Deck();
+        Rocket rocket = new Rocket(null, 0, 0);
+        Player player = new Player("Nick", 0.0, "red", null, rocket);
+        rocket.setRocketPlayer(player);
+        //array che contiene un rocket per semplicità
+        Rocket[] rockets = {rocket};
+
+        //credo gameboard con 1 rocket
+        Gameboard gameboard = new Gameboard(rockets, 0,0, deck) {
+
+        //override per evitare che il timer sia di 90s reali
+
+        @Override
+                public void startHourglass() {
+            //simulo la fine del timer
+            System.out.println("Timer simulato primo flip");
+            }
+        };
+        // avvio primo giro di clessidra
+        gameboard.startFirstHourglass();
+
+        // verifiche
+        assertTrue("La clessidra dovrebbe essere attiva", gameboard.isTimerRunning());
+        assertEquals("La clessidra dovrebbe essere alla fase 1", 1, gameboard.getHourglassFlip());
+
+
+
+
+    }
+
+
+
 }

@@ -3,26 +3,20 @@ package Model;
 import java.util.List;
 public class Storage extends Tile {
     private int capacity;
-    private int numCargo;
     private boolean canRed;
     private List<Integer> cargoValues; //4 rosso, 3 giallo, 2 verde, 1 blu
 
-    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, int numCargo, boolean canRed, List<Integer> cargoValues) {
+    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, boolean canRed, List<Integer> cargoValues) {
         super(connectors, row, column, playerBoard);
         this.capacity = capacity;
-        this.numCargo = 0;
         this.canRed = canRed;
         this.cargoValues = cargoValues; //max 3 cargo
     }
 
     //method that checks the capacity of the storage unit left
     public int checkCapacity() {
+        int numCargo= cargoValues.size();
         return capacity - numCargo;
-    }
-
-    //method for counting the number of cargo used
-    public int countCargo() {
-        return numCargo;
     }
 
     //boolean method to check if the cargo can contain red cargo
@@ -50,7 +44,6 @@ public class Storage extends Tile {
         // Controllo se c'è spazio disponibile
         if (checkCapacity() > 0) {
             cargoValues.add(type); //aggiungo alla lista
-            numCargo++;
             System.out.println("Cargo " + type);
             return true;
         } else {
@@ -62,7 +55,6 @@ public class Storage extends Tile {
     public boolean removeCargo(int type){
         if (cargoValues.contains(type)) {
             cargoValues.remove((Integer) type); // Rimuove il primo valore uguale a type
-            numCargo--;
             return true;
         } else {
             System.out.println("Error: No " + type + " cargo found.");
