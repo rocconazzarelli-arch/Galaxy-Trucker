@@ -1,29 +1,26 @@
 package Message;
 
-public class RocketMovedMessage {
-    private final String nickname;
-    private final int newPosition;
+public class RocketMovedMessage extends Message {
+    private final String playerNickname;
+    private final int stepsMoved;
 
-    // Constructor
-    public RocketMovedMessage(String nickname, int newPosition) {
-        this.nickname = nickname;
-        this.newPosition = newPosition;
+    public RocketMovedMessage(String playerNickname, int stepsMoved) {
+        super("someId", MessageType.valueOf("someSender")); // Example of calling a constructor in Message with parameters
+
+        this.playerNickname = playerNickname;
+        this.stepsMoved = stepsMoved;
     }
 
-    // Getters
-    public String getNickname() {
-        return nickname;
+    public String getPlayerNickname() {
+        return playerNickname;
     }
 
-    public int getNewPosition() {
-        return newPosition;
+    public int getStepsMoved() {
+        return stepsMoved;
     }
 
     @Override
-    public String toString() {
-        return "RocketMovedMessage{" +
-                "nickname='" + nickname + '\'' +
-                ", newPosition=" + newPosition +
-                '}';
+    public MessageType getType() {
+        return MessageType.ROCKET_MOVED;  // You will need to add this constant to your MessageType enum.
     }
 }

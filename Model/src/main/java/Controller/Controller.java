@@ -288,6 +288,34 @@ public class Controller implements CardVisitor{
 
                 break;
 
+            // Case for MOVE_ROCKET
+            case MOVE_ROCKET:
+                // Ensure the game is in the playing phase
+                if (game.getGameState() == GameState.IN_GAME) {
+
+                    // Get the current player
+                    currentPlayer = game.getPlayerInTurn(); // Get the current player based on the game state
+                    Rocket currentRocket = currentPlayer.getMyRocket(); // Get the rocket associated with the player
+
+                    // Assuming the current player has picked up a card that specifies a number of steps
+                    int steps = currentPlayer.getPickedCard().getSteps(); // Assuming 'getPickedCard' and 'getSteps' exist
+
+                    // Move the player based on the card value
+                    Gameboard.movePlayer(currentRocket, steps); // Move the player's rocket
+
+                    // Notify the players about the move
+                    this.update(new RocketMovedMessage(currentPlayer.getNickname(), steps)); // Assuming this message class exists
+
+                    // Optionally, update the turn
+                    this.update(new AskActionMessage(currentPlayer.getNickname())); // Prompt the next action or turn
+                } else {
+                    // If the game is not in playing state, notify the error
+                    this.update(new GenericErrorMessage("SYSTEM", "Cannot move the rocket. The game is not in PLAYING state."));
+                }
+                break;
+
+
+
             case NEXT_PLAYER:
                 // This message represents moving to the next player
                 if (game.getGameState() == GameState.IN_GAME) { // Ensure the game is in the playing phase
@@ -562,6 +590,12 @@ public class Controller implements CardVisitor{
             case ASK_DRAW_CARD:
                 AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
                 System.out.println("Player " + drawMsg.getSender() + ", please draw the next adventure card.");
+                break;
+
+            case ROCKET_MOVED: // Add this case
+                RocketMovedMessage rocketMovedMsg = (RocketMovedMessage) message;
+                System.out.println("Player " + rocketMovedMsg.getPlayerNickname() +
+                        " has moved their rocket by " + rocketMovedMsg.getStepsMoved() + " steps.");
                 break;
 
             default:
