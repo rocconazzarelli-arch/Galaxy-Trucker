@@ -79,7 +79,7 @@ public class Game {
                 return p;
             }
         }
-        return null; //mandare eccezione
+        throw new NoSuchElementException("No player found with nickname: " + nickname);
     }
 
     /**

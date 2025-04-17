@@ -16,9 +16,7 @@ public class Controller implements CardVisitor{
         this.game = game;
     }
 
-    public Controller() {
-
-    }
+    public Controller() {}
 
     public Game getGame(){return game;}
 
@@ -32,6 +30,7 @@ public class Controller implements CardVisitor{
                 //...
                 break;
             case PICK_TILE: // if the message received is to pick a tile
+
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -201,6 +200,7 @@ public class Controller implements CardVisitor{
                 }
                 break;
             case TILE_PLACEMENT:
+
                 TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
                 String p = response.getSender();
 
@@ -210,12 +210,14 @@ public class Controller implements CardVisitor{
                     pendingTileResponses.remove(batteryKey).accept(response);
                     break;
                 }
+
                 // CARGO
                 String cargoKey = makeKey(p, "CARGO");
                 if (pendingTileResponses.containsKey(cargoKey)) {
                     pendingTileResponses.remove(cargoKey).accept(response);
                     break;
                 }
+
                 //PASSENGER
                 String passengerKey = makeKey(p, "PASSENGER");
                 if (pendingTileResponses.containsKey(passengerKey)) {
