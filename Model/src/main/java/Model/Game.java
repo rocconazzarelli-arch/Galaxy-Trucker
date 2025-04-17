@@ -7,13 +7,13 @@ public class Game {
     private GameState gameState; // Current state of the game
     public static int MAX_PLAYERS = 4; // Maximum number of players allowed in the game
     private int chosenPlayersNumber; // Number of players chosen at game start
-    private final ArrayList<Player> players; // List of players in the game
+    private static ArrayList<Player> players = new ArrayList<>(); // List of players in the game
     private Deck deckGame; // The deck of event cards
-    private Gameboard gameBoard; // Gameboard containing rockets and other components
+    private static Gameboard gameBoard; // Gameboard containing rockets and other components
     private List<Tile> faceDownTiles; // Tiles available face down
     private List<Tile> faceUpTiles; // Tiles visible face up
     private Player playerInTurn; // The player whose turn it currently is
-    private int currentPlayerIndex = 0; // Index to track turn order
+    private static int currentPlayerIndex = 0; // Index to track turn order
     private boolean gameEnded = false;
 
 
@@ -79,7 +79,7 @@ public class Game {
     }
 
     // Returns the list of Rockets from the game board
-    public List<Rocket> getPlayers() {
+    public static List<Rocket> getPlayers() {
         return gameBoard.getRocketArray();
     }
 
@@ -163,12 +163,43 @@ public class Game {
         return null;
     }
 
-    // Returns the next player in the turn rotation
-    public Player getNextPlayer(){
-        if (players.isEmpty()) return null;
-        currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+    public static Player getCurrentPlayer() {
         return players.get(currentPlayerIndex);
     }
+
+
+    public Player getNextPlayer() {
+        // Get the current player's rocket position (single index)
+        int currentPlayerIndex = Game.getCurrentPlayer().getMyRocket().getBoardLocation();
+
+        // Initialize variables for the closest player
+        Player nextPlayer = null;
+        int minDistance = Integer.MAX_VALUE;
+
+        // Loop through all players to find the closest one
+        for (Rocket player : Game.getPlayers()) {
+            // Skip the current player
+            if (player.getBoardLocation() == currentPlayerIndex) {
+                continue;
+            }
+
+            // Get the position (index) of the current player's rocket
+            int playerIndex = player.getBoardLocation();
+
+            // Calculate the "distance" between currentPlayer and player by the difference of indices
+            int distance = Math.abs(playerIndex - currentPlayerIndex);
+
+            // Update nextPlayer if this player is closer
+            if (distance < minDistance) {
+                minDistance = distance;
+                nextPlayer = player.getRocketPlayer();
+            }
+        }
+
+        return nextPlayer;
+    }
+
+
 
     // Updates `playerInTurn` to the next player in the rotation
     public void setNextPlayer(){

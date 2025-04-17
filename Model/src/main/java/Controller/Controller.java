@@ -19,12 +19,22 @@ public class Controller implements CardVisitor{
      * This attribute indicates if a game has been re-entered after a disconnection of the server or not
      */
     private boolean refreshed = false;
+    /**
+     * Player who is playing his/her turn at this very moment
+     */
+    private Player activePlayer = null;
+    /**
+     * Maximum number of Players accepted in a game
+     */
+    private int maxPlayers;
 
     //Constructor
     public Controller(Game game){
         this.game = game;
         this.lobby = new ArrayList<>();
         this.refreshed = false;
+        this.activePlayer = activePlayer;
+        this.maxPlayers = maxPlayers;
     }
 
     public Controller(List<String> lobby) {
@@ -118,6 +128,7 @@ public class Controller implements CardVisitor{
                             "Cannot join. Current game state: " + game.getGameState()));
                 }
                 break;
+
             case PICK_TILE: // if the message received is to pick a tile
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
@@ -276,6 +287,34 @@ public class Controller implements CardVisitor{
                 drawnCard.accept(this, game.getBoard(), this);
 
                 break;
+
+            case NEXT_PLAYER:
+                // This message represents moving to the next player
+                if (game.getGameState() == GameState.IN_GAME) { // Ensure the game is in the playing phase
+
+                    // Get the current player
+                    Player activePlayer = game.getPlayerInTurn();
+
+                    // Use the getNextPlayer method to determine the next player
+                    Player nextPlayer = game.getNextPlayer();
+
+                    // Set the next player as the current player
+                    game.setPlayerInTurn(nextPlayer); // Assuming there is a method to update the player in turn
+
+                    // Notify everyone that it's the next player's turn
+                    this.update(new NextPlayerMessage(nextPlayer.getNickname()));
+
+                    System.out.println("Now it's " + nextPlayer.getNickname() + "'s turn.");
+
+                    // Optionally, ask for the next player's action
+                    this.update(new AskActionMessage(nextPlayer.getNickname()));
+                } else {
+                    // If the game is not in the playing phase, notify that moving to the next player is not allowed
+                    this.update(new GenericErrorMessage("SYSTEM", "Cannot move to next player. The game is not in PLAYING state."));
+                }
+                break;
+
+
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
 
@@ -384,8 +423,26 @@ public class Controller implements CardVisitor{
         // this.update(new StartGameMessage(players)); // Custom message to start the game
     }
 
+    /**
+     * getter method for lobby
+     *
+     * @return List of nicknames (players who are waiting in the lobby)
+     */
+    public List<String> getLobby() {
+        return lobby;
+    }
+
+    /**
+     * getter method for MaxPlayers
+     *
+     * @return maxPlayers
+     */
+    public int getMaxPlayers() {
+        return maxPlayers;
+    }
+
     public void startNextAdventureCard() {
-        Player firstPlayer = game.getPlayers()[0].getRocketPlayer();
+        Player firstPlayer = Game.getPlayers().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 
@@ -403,7 +460,7 @@ public class Controller implements CardVisitor{
         Player bestShipPlayer = null;
         int minOpenConnectors = Integer.MAX_VALUE;
 
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : Game.getPlayers()) {
             Player player = rocket.getRocketPlayer();
             // Assegna punti per ordine d'arrivo
             if (index < arrivalPoints.length) {
