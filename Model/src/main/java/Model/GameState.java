@@ -9,5 +9,5 @@ public enum GameState {
     IN_GAME,
     BUILDING, //costruendo la nave
     FLIGHT,
-    STARTING, END
+    STARTING, PRE_GAME, END
 }

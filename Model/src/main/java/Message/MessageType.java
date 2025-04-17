@@ -39,5 +39,5 @@ public enum MessageType {
     ASK_BOARD_MOVE,
     ASK_LIBRARY_MOVE,
     ASK_NICKNAME,
-    CHATLOG, CHAT
+    CHATLOG, RE_ENTER_GAME, CHAT
 }

@@ -12,16 +12,24 @@ import java.util.List;
 
 public class Controller implements CardVisitor{
     private Game game;
+    private final List<String> lobby;
     private final Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     boolean allGood;
+    /**
+     * This attribute indicates if a game has been re-entered after a disconnection of the server or not
+     */
+    private boolean refreshed = false;
 
     //Constructor
     public Controller(Game game){
         this.game = game;
+        this.lobby = new ArrayList<>();
+        this.refreshed = false;
     }
 
-    public Controller() {
+    public Controller(List<String> lobby) {
 
+        this.lobby = lobby;
     }
 
     public Game getGame(){return game;}
@@ -63,7 +71,7 @@ public class Controller implements CardVisitor{
                             this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"), exception.getMessage()));
                         }
 
-                        if (game.getMaxPlayers() != 1 && game.getPlayers().length == game.getMaxPlayers()) {
+                        if (game.getMaxPlayers() != 1 && game.getPlayers().size() == game.getMaxPlayers()) {
                             initGame(game);
                             this.update(new GenericModelChangeMessage());
                         }
@@ -84,7 +92,7 @@ public class Controller implements CardVisitor{
                     if (game.isNicknameTaken(nickname)) {
                         this.update(new GenericErrorMessage(joinMessage.getSender().concat(":NICKNAME_TAKEN"),
                                 "The nickname '" + nickname + "' is already taken."));
-                    } else if (game.getPlayers().length >= game.getMaxPlayers()) {
+                    } else if (game.getPlayers().size() >= game.getMaxPlayers()) {
                         this.update(new GenericErrorMessage(joinMessage.getSender().concat(":GAME_FULL"),
                                 "The game is already full."));
                     } else {
@@ -174,6 +182,7 @@ public class Controller implements CardVisitor{
                 this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
 
                 break;
+
             case TILE_DECISION:
                 TileDecisionResponseMessage decisionMessage = (TileDecisionResponseMessage) receivedMessage;
                 Player currentPlayer = game.getPlayerByNickname(receivedMessage.getSender());
@@ -281,6 +290,53 @@ public class Controller implements CardVisitor{
 
                 //altro?
                 break;
+
+            case RE_ENTER_GAME:
+                ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
+                String nickname = reEnterMessage.getNickname();
+
+                if (game.getGameState() == GameState.LOGIN || game.getGameState() == GameState.PRE_GAME) {
+                    // Check if the player is already in the game
+                    boolean playerInGame = false;
+                    Player existingPlayer = null;
+
+                    for (Rocket rocket : game.getPlayers()) {
+                        if (rocket.getRocketPlayer().getNickname().equals(nickname)) {
+                            playerInGame = true;  // Player is already in the game
+                            existingPlayer = rocket.getRocketPlayer(); // Store the existing player
+                            break;
+                        }
+                    }
+
+                    if (!playerInGame) {
+                        // If the player isn't in the game, add them back
+                        this.update(new GenericErrorMessage(nickname.concat(":NOT_IN_GAME"),
+                                "Player " + nickname + " was not in the game."));
+                    } else {
+                        // If player exists, just add them back to the lobby
+                        if (!lobby.contains(nickname)) {
+                            lobby.add(nickname);
+                            System.out.println(nickname + " has been added back to the lobby.");
+                        }
+
+                        // Notify all clients that the model has changed (i.e., player re-entered)
+                        this.update(new GenericModelChangeMessage());
+
+                        // Check if all players are in the game and the game is ready to start
+                        if (game.getMaxPlayers() == lobby.size() && !refreshed) {
+                            game.setGameState(GameState.STARTING);
+                            this.update(new StartGameMessage(lobby));  // Notify all players to start the game
+                            System.out.println("Game is starting!");
+                        }
+                    }
+                } else {
+                    // If re-entry is not allowed at this stage of the game
+                    this.update(new GenericErrorMessage(nickname.concat(":REENTER_FAILED"),
+                            "Re-entry not allowed at this stage of the game: " + game.getGameState()));
+                }
+                break;
+
+
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
             // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
@@ -377,6 +433,43 @@ public class Controller implements CardVisitor{
         //Assegna i punti bonus alla nave migliore
         if (bestShipPlayer != null) {
             bestShipPlayer.addScore(4);
+        }
+    }
+
+    /**
+     * getter method for PlayerByNickname
+     *
+     * @param nickname player's nickname
+     * @return player recognized by his nickname
+     */
+    public Player getPlayerByNickname(String nickname) {
+        return game.getPlayerByNickname(nickname);
+    }
+
+
+    /**
+     * Getter method for isGameEnded
+     *
+     * @return true if the game has ended, false otherwise
+     */
+    public boolean isGameEnded() {
+        if (game == null)
+            return false;
+        else return game.isGameEnded();
+    }
+
+    /**
+     * this method indicates if the game is completed
+     *
+     * @return false if game is null or isn't completed, true otherwise
+     */
+    public boolean isGameComplete() {
+        if (game == null)
+            return false;
+        else try {
+            return game.GameComplete();
+        } catch (Exception ignored) {
+            return false;
         }
     }
 
