@@ -281,7 +281,11 @@ public class GameboardTest extends TestCase {
 
         gameboard.movePlayer(rocket3, 30);
 
+
         gameboard.orderPlayer();
+
+
+        gameboard.movePlayer(rocket3, 0);
 
         for ( int i = 0; i < gameboard.getPathArray().length; i++)
         {

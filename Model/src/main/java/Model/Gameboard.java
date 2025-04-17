@@ -61,6 +61,8 @@ public class Gameboard {
         rocket.setBoardLocation(location);
         this.pathArray[location] = rocket.getRocketPlayer().getColor();
 
+
+
         System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps.");
         System.out.print("Gameboard: [");
         for (int i = 0; i < pathArray.length; i++) {
