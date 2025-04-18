@@ -10,7 +10,8 @@ public class Gameboard {
     private Deck deck;
     private boolean timerRunning = false;
     private int hourglassFlip = 0;
-    private int MAX_FLIPS = 3; // dopo 3 flip il gioco inizia in automatico
+    private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
+    private Runnable finalPhaseCallback;
 
 
     //Costruttore
@@ -174,6 +175,7 @@ public class Gameboard {
             System.out.println("Timer is already running");
             return;
         }
+       // this.finalPhaseCallback = onFinalFLip; //salva il codice da eseguire al terzo flip (da capire come collegare a controller)
 
         hourglassFlip = 1;
         timerRunning = true;
@@ -225,6 +227,9 @@ public class Gameboard {
 
                 } else {
                     System.out.println("Last flip done ! The game starts !");
+                    if(finalPhaseCallback != null) {
+                        finalPhaseCallback.run();
+                    }; // passaggio alla fase FLIGHT
                 }
             }
 
@@ -244,6 +249,7 @@ public class Gameboard {
     public int getHourglassFlip() {
         return hourglassFlip;
 }
+
 
 
 }

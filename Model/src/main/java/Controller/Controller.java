@@ -20,6 +20,35 @@ public class Controller implements CardVisitor{
 
     public Game getGame(){return game;}
 
+    public void startGame(){
+        //imposto lo stato in fase di costruzione
+        game.setGameState(GameState.BUILDING);
+
+        //parametri per il messaggio ai client
+        int hourglassTime = 90;//secondi
+        int maxFlips = 3;
+
+        //fa partire la prima clessidra all'avvio del gioco
+        game.getBoard().startFirstHourglass(() -> {
+
+           // blocco che parte dopo il terzo flip e avvia la fase FLIGHT
+            game.setGameState(GameState.FLIGHT);
+            for (Rocket rocket : game.getPlayers()) {
+                String nickname = rocket.getRocketPlayer().getNickname();
+                update(new StartFlightPhaseMessage(nickname));
+
+            }
+        });
+
+        //manda un messaggio ai giocatori per iniziare la costruzione
+        for(Rocket rocket : game.getPlayers()) {
+            String nickname = rocket.getRocketPlayer().getNickname();
+            update(new StartBuildPhaseMessage(nickname));
+        }
+        System.out.println("Costruzione Astronave Iniziata ! Timer partito.");
+
+    }
+
     public void onMessageReceived(Message receivedMessage) {
         //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
         switch (receivedMessage.getType()) {
@@ -392,15 +421,16 @@ public class Controller implements CardVisitor{
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
                 System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
                 break;
-
-            default:
-                System.out.println("Message received of type: " + message.getType());
+            case START_FLIGHT_PHASE:
+                System.out.println("Flight Phase Started !");
+                break;
         }
     }
 
     @Override
     public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {
         abandonedShip.playCard(gameboard,controller );
+
     }
 
     @Override
