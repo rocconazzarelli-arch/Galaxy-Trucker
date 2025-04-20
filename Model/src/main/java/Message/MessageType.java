@@ -1,6 +1,7 @@
 package Message;
 
 public enum MessageType {
+    START_FLIGHT_PHASE,
     MAX_PLAYERS_FOR_GAME,
     USER_INFO,
     PICK_TILE, //
@@ -8,6 +9,7 @@ public enum MessageType {
     ASK_TILE_DECISION, //
     TILE_DECISION, //
     ASK_TILE_PLACEMENT, //
+    ROTATE_TILE, //
     DRAW_CARD, //
     ASK_DRAW_CARD, //
     ASK_EXPLORE, //

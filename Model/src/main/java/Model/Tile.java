@@ -33,18 +33,15 @@ public class Tile {
         System.out.println("Error: the stock is full");
     }
 
-    //This rotates the tile towards the right n times
+    //This rotates the tile towards the right
     //[sx, up, dx, down] → [down, sx, up, dx]
-    public void rotateTile(int times) {
-        times = times % 4;
-        for (int i = 0; i < times; i++) {
-            int temp = connectors[3]; //saving the last value
-
-            connectors[3] = connectors[2]; // down ← dx
-            connectors[2] = connectors[1]; // dx ← up
-            connectors[1] = connectors[0]; // up ← sx
-            connectors[0] = temp;          // sx ← down
+    public void rotate() {
+        int[] connectors = getConnectors();
+        int last = connectors[connectors.length - 1];
+        for (int i = connectors.length - 1; i > 0; i--) {
+            connectors[i] = connectors[i - 1];
         }
+        connectors[0] = last;
     }
 
 

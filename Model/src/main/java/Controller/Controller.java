@@ -124,6 +124,20 @@ public class Controller implements CardVisitor{
                 this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
 
                 break;
+            case ROTATE_TILE:
+                Player rotatingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
+                Tile tileToRotate = rotatingPlayer.getTileInHand();
+
+                if (tileToRotate == null) {
+                    System.out.println("Error: no tile in hand to rotate.");
+                    break;
+                }
+
+                // Shift right
+                tileToRotate.rotate();
+
+                System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
+                break;
             case TILE_DECISION:
                 TileDecisionResponseMessage decisionMessage = (TileDecisionResponseMessage) receivedMessage;
                 Player currentPlayer = game.getPlayerByNickname(receivedMessage.getSender());
