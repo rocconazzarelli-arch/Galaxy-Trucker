@@ -12,6 +12,10 @@ public class Sabotage extends Card {
 
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rocketsArray = gameBoard.getRocketArray();
+        if (rocketsArray.size() == 1) { //if there's only one player, this card is skippable
+            controller.startNextAdventureCard();
+            return;
+        }
         int min = 1000;
         Rocket loser=null;
         for (Rocket rocket : rocketsArray) {

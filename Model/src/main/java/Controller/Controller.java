@@ -10,6 +10,7 @@ public class Controller implements CardVisitor{
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices;
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
+    private List<Player> eliminatedPlayers = new ArrayList<>();
 
     //Constructor
     public Controller(Game game){
@@ -215,14 +216,15 @@ public class Controller implements CardVisitor{
                     break;
                 }
 
+                checkPlayersToEliminate();
+                askAllPlayersIfTheyWantToRetire();
+
                 Card drawnCard = game.getDeck().drawCard();
 
                 if (drawnCard == null) {
                     System.out.println("No more cards to draw.");
                     // Move to END phase
-                    game.setGameState(GameState.END);
-                    this.onMessageReceived(new Message("SYSTEM", MessageType.END_GAME)); // Trigghera manualmente il case END
-
+                    endGame();
                     break;
                 }
 
@@ -272,20 +274,7 @@ public class Controller implements CardVisitor{
 
                 System.out.println("No pending tile placement action found for: " + p);
                 break;
-            case END_GAME:
-                System.out.println("=== END OF THE GAME ===");
 
-                this.calcPoints();
-
-                // Showing final score
-                System.out.println("=== FINAL SCORES ===");
-                for (Rocket rocket : game.getPlayers()) {
-                    Player pl = rocket.getRocketPlayer();
-                    System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
-                }
-
-                //altro?
-                break;
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
             // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
@@ -330,6 +319,98 @@ public class Controller implements CardVisitor{
     }
     private String makeKey(String player, String actionType) {
         return player + "_" + actionType;
+    }
+
+    private void checkPlayersToEliminate() {
+        List<Rocket> rockets = game.getPlayers();
+        List<Player> toEliminate = new ArrayList<>();
+
+        if (rockets.isEmpty()){
+            endGame();
+            return;
+        }
+
+        Rocket leader = rockets.get(0);  // Il primo è quello più avanti
+        int leaderPos = rockets.get(0).getNumRounds();
+
+        for (int i = 0; i < rockets.size(); i++) {
+            Rocket rocket = rockets.get(i);
+            Player player = rocket.getRocketPlayer();
+            PlayerBoard board = player.getMyBoard();
+
+            //Controllo se la CHU ha ancora almeno un umano
+            boolean hasAstronauts = false;
+            Tile[][] matrix = board.getMatrixBoard();
+            Tile cHU = matrix[7][7];
+            if (cHU instanceof CentralHousingUnit && ((CentralHousingUnit)cHU).countPassengers() > 0) {
+                hasAstronauts = true;
+            }
+
+            // Verifica doppiaggio (non per il primo)
+            boolean isDoubled = false;
+            if (rockets.get(i).getNumRounds() < leaderPos) {
+                isDoubled = true;
+            }
+
+            if (!hasAstronauts || isDoubled) {
+                toEliminate.add(player);
+            }
+        }
+
+        for (Player p : toEliminate) {
+            eliminatedPlayer(p);
+        }
+    }
+
+    public void askAllPlayersIfTheyWantToRetire() {
+        for (Rocket rocket : game.getPlayers()) {
+            Player player = rocket.getRocketPlayer();
+            this.askPlayer(player.getNickname(), new AskRetireMessage(player.getNickname()), answer -> {
+                if (answer) {
+                    eliminatedPlayer(player);
+                }
+            });
+        }
+    }
+    public void eliminatedPlayer(Player player) {
+        System.out.println(player.getNickname() + " is eliminated from the game.");
+
+        //punti: he can only sell his cargo at half the price
+        Tile[][] matrixBoard = player.getMyBoard().getMatrixBoard();
+        for (int row = 0; row < matrixBoard.length; row++) {
+            for (int col = 0; col < matrixBoard[0].length; col++) {
+                Tile tile = matrixBoard[row][col];
+                if (tile instanceof Storage) {
+                    Storage storage = (Storage) tile;
+                    int value = (storage.checkTotalValue())/2; //così è intero non decimale!
+                    player.addScore(value);
+                }
+            }
+        }
+        // Salva il giocatore nella lista separata
+        eliminatedPlayers.add(player);
+        // Rimuove il suo Rocket dalla lista dei giocatori attivi
+        game.getPlayers().removeIf(rocket -> rocket.getRocketPlayer().equals(player));
+        System.out.println("The score is: " + player.getScore());
+    }
+
+    public void endGame() {
+        game.setGameState(GameState.END);
+
+        System.out.println("=== END OF THE GAME ===");
+        this.calcPoints();
+
+        System.out.println("=== FINAL SCORES ===");
+        for (Rocket rocket : game.getPlayers()) {
+            Player pl = rocket.getRocketPlayer();
+            System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
+        }
+        if (!eliminatedPlayers.isEmpty()) {
+            System.out.println("=== ELIMINATED PLAYERS SCORES===");
+            for (Player retired : eliminatedPlayers) {
+                System.out.println(retired.getNickname() + " (eliminated) - " + retired.getScore() + " points");
+            }
+        }
     }
 
     public void calcPoints() {

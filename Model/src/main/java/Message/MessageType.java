@@ -39,7 +39,7 @@ public enum MessageType {
     PING,
     GAME_CLOSED,
     SHOW_LOBBY,
-    END_GAME, //
+    ASK_RETIRE, //
     ASK_MAX_PLAYER,
     ASK_BOARD_MOVE,
     ASK_LIBRARY_MOVE,

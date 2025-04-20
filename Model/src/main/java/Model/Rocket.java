@@ -3,7 +3,7 @@ package Model;
 public class Rocket {
 
     private Player rocketPlayer;
-    private int numRounds;
+    private int numRounds; //da modificare da qualche parte
     private int boardLocation;
 
     // Costruttore
