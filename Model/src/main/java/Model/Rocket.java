@@ -10,7 +10,7 @@ public class Rocket {
     public Rocket(Player rocketPlayer, int boardLocation, int numRounds) {
         this.boardLocation = boardLocation;
         this.rocketPlayer = rocketPlayer;
-        this.numRounds = numRounds;
+        this.numRounds = 0;
     }
 
     // Getter e Setter per rocketPlayer

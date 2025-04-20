@@ -110,6 +110,9 @@ public class Gameboard {
     public String[] getPathArray() {
         return pathArray;
     }
+    public void setPathArray(int position, String color){
+        this.pathArray[position] = color;
+    }
 
     public List<Rocket> getRocketArray() {
         return rocketArray;

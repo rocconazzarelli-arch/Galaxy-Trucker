@@ -11,6 +11,7 @@ public class Controller implements CardVisitor{
     private Map<String, Consumer<Integer>> planetChoices;
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
+    private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
 
     //Constructor
     public Controller(Game game){
@@ -173,7 +174,6 @@ public class Controller implements CardVisitor{
                 }
                 break;
             case PLACE_TILE:
-                //aggiungere se si vuole girare!!
                 TilePlacementResponseMessage placementMessage = (TilePlacementResponseMessage) receivedMessage;
                 Player placingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToPlace = placingPlayer.getTileInHand();
@@ -275,7 +275,17 @@ public class Controller implements CardVisitor{
 
                 System.out.println("No pending tile placement action found for: " + p);
                 break;
+            case PASSENGER_TYPE_RESPONSE:
+                PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
+                String sender2 = response1.getSender();
+                String choice = response1.getChoice();
 
+                if (pendingPassengerTypeResponses.containsKey(sender2)) {
+                    pendingPassengerTypeResponses.remove(sender2).accept(choice);
+                } else {
+                    System.out.println("No pending passenger type response for " + sender2);
+                }
+                break;
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
             // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
@@ -290,6 +300,37 @@ public class Controller implements CardVisitor{
         }
     }
 
+    //metodo da usare per ogni giocatore che finisce la playerBoard
+    // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
+    public void preparePlayerForGame(Player player) {
+        int position;
+        switch (game.getBoard().getRocketArray().size()) {
+            case 0 -> position = 0;
+            case 1 -> position = 3;
+            case 2 -> position = 5;
+            case 3 -> position = 6;
+            default -> {
+                System.out.println("Error: too many players");
+                return;
+            }
+        }
+
+        Rocket rocket = player.getMyRocket();
+        rocket.setBoardLocation(position);
+        rocket.setNumRounds(0);
+
+        // Inserisci colore nel path
+        game.getBoard().setPathArray(position, player.getColor());
+
+        // Aggiungi rocket all’array (in ordine)
+        game.getBoard().getRocketArray().add(rocket);
+
+        // Setup della board del giocatore
+        PlayerBoard board = player.getMyBoard();
+        board.checkBoardConnections();
+        board.setNumberBatteries();
+        board.setPassengerPower(this); // va a chiedere anche alieni ecc
+    }
 
     public void startNextAdventureCard() {
         Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
@@ -320,6 +361,10 @@ public class Controller implements CardVisitor{
     }
     private String makeKey(String player, String actionType) {
         return player + "_" + actionType;
+    }
+    public void askPassengerType(String player, AskPassengerTypeMessage message, Consumer<String> callback) {
+        pendingPassengerTypeResponses.put(player, callback);
+        this.update(message);
     }
 
     private void checkPlayersToEliminate() {
@@ -520,6 +565,16 @@ public class Controller implements CardVisitor{
                 break;
             case START_FLIGHT_PHASE:
                 System.out.println("Flight Phase Started !");
+                break;
+
+                //per settare i passengers
+            case ASK_PASSENGER_TYPE:
+                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
+                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE.");
+                break;
+            case PASSENGER_TYPE_RESPONSE:
+                PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;
+                System.out.println("Player " + reply.getSender() + " chose passenger type: " + reply.getChoice());
                 break;
         }
     }
