@@ -216,6 +216,7 @@ public class Controller implements CardVisitor{
                     break;
                 }
 
+                game.getBoard().orderPlayer(); //riordino il rocketArray
                 checkPlayersToEliminate();
                 askAllPlayersIfTheyWantToRetire();
 
@@ -390,11 +391,12 @@ public class Controller implements CardVisitor{
         // Salva il giocatore nella lista separata
         eliminatedPlayers.add(player);
         // Rimuove il suo Rocket dalla lista dei giocatori attivi
-        game.getPlayers().removeIf(rocket -> rocket.getRocketPlayer().equals(player));
+        game.getBoard().deletePlayer(player);
         System.out.println("The score is: " + player.getScore());
     }
 
     public void endGame() {
+        game.getBoard().orderPlayer();
         game.setGameState(GameState.END);
 
         System.out.println("=== END OF THE GAME ===");

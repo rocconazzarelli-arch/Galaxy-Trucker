@@ -50,9 +50,9 @@ public class Gameboard {
 
             remainingSteps--;
 
-            if (direction > 0 && oldLocation > location) {
+            if (direction > 0 && oldLocation >= location) {
                 rocket.setNumRounds(rocket.getNumRounds() + 1);
-            } else if (direction < 0 && oldLocation < location) {
+            } else if (direction < 0 && oldLocation <= location) {
                 rocket.setNumRounds(rocket.getNumRounds() + 1);
             }
 
@@ -81,57 +81,16 @@ public class Gameboard {
     }
 
 
-   // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori ed eventualmente elimina un giocatore che viene doppiato da un altro
+   // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori
+    //lo utilizzo ogni fine carta
     public void orderPlayer() {
+        rocketArray.sort((r1, r2) -> {
+            int loc1 = r1.getBoardLocation();
+            int loc2 = r2.getBoardLocation();
 
-        List<Integer> numRounds = new ArrayList<>();
-        List<Rocket> rockets = new ArrayList<>();
-
-
-        for (String s : this.pathArray) {
-
-            if (s != null) { // Evita il blocco vuoto
-
-                for (Rocket r : this.rocketArray) {
-                    if (s.equals(r.getRocketPlayer().getColor())) {
-                        rockets.add(r);
-                    }
-                }
-            }
-        }
-
-        this.rocketArray = List.of(rockets.toArray(new Rocket[0]));
-
-        for (Rocket rocket : this.rocketArray) {
-            numRounds.add(rocket.getNumRounds());
-        }
-
-        List<Rocket> toEliminate = new ArrayList<>();
-
-        for (int i = 0; i < this.rocketArray.size(); i++) {
-            Rocket current = this.rocketArray.get(i);
-
-            for (int j = 0; j < this.rocketArray.size(); j++) {
-                if (i != j && this.rocketArray.get(j) != null && this.rocketArray.get(j).getNumRounds() > current.getNumRounds()) {
-                    toEliminate.add(current);
-                    break;
-                }
-            }
-        }
-
-        for (Rocket r : toEliminate) {
-            if (r != null) {
-                deletePlayer(r.getRocketPlayer());
-                System.out.println("The Player " + r.getRocketPlayer() + " is eliminated!!!");
-
-            } else {
-                System.out.println("The Player is eliminated!!!");
-            }
-        }
-
-        for (Rocket ro : this.rocketArray) {
-            System.out.println(ro);
-        }
+            // Ordinamento decrescente: chi è più avanti viene prima
+            return Integer.compare(loc2, loc1);
+        });
     }
 
 
@@ -158,8 +117,6 @@ public class Gameboard {
 
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
-
-        this.rocketArray = new ArrayList<>(this.rocketArray); // Make it mutable
         this.rocketArray.removeIf(r -> r != null && r.equals(player.getMyRocket()));
 
         for ( int i = 0; i < this.pathArray.length; i++) {
