@@ -22,34 +22,89 @@ public class Controller implements CardVisitor{
 
     public Game getGame(){return game;}
 
-    public void startGame(){
-        //imposto lo stato in fase di costruzione
+    //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
+    //(da collegare all'RMI)
+    public void startBuildPhase() {
+        // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
 
-        //parametri per il messaggio ai client
-        int hourglassTime = 90;//secondi
-        int maxFlips = 3;
+        // 2. Collega il controller alla board (serve per il passaggio a fase FLIGHT)
+        game.getBoard().setController(this);
 
-        //fa partire la prima clessidra all'avvio del gioco
-        game.getBoard().startFirstHourglass(() -> {
+        // 3. Avvia la prima clessidra
+        game.getBoard().startFirstHourglass();
 
-           // blocco che parte dopo il terzo flip e avvia la fase FLIGHT
-            game.setGameState(GameState.FLIGHT);
-            for (Rocket rocket : game.getPlayers()) {
-                String nickname = rocket.getRocketPlayer().getNickname();
-                update(new StartFlightPhaseMessage(nickname));
+        // 4. Invia a ciascun giocatore il messaggio di inizio costruzione
+        int hourglassTime = 90; // secondi
+        int maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
 
-            }
-        });
-
-        //manda un messaggio ai giocatori per iniziare la costruzione
-        for(Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getPlayers()) {
             String nickname = rocket.getRocketPlayer().getNickname();
-            update(new StartBuildPhaseMessage(nickname));
+            update(new StartBuildPhaseMessage(nickname, hourglassTime, maxFlips));
         }
-        System.out.println("Costruzione Astronave Iniziata ! Timer partito.");
 
+        System.out.println("Building Phase Started !");
     }
+    //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
+    //
+    public void startFlightPhase() {
+        // Imposta lo stato su FLIGHT
+        game.setGameState(GameState.FLIGHT);
+
+        //lista giocatori che non hanno finito la nave
+        List<Player> incompletes = new ArrayList<>();
+
+        // Prepara i giocatori che hanno finito la nave (dalla GUI)
+        for (Rocket rocket : game.getPlayers()) {
+            Player player = rocket.getRocketPlayer();
+            if (player.hasCompletedAssembly()) {
+                System.out.println(player.getNickname() + " ha completato la nave.");
+            } else {
+                incompletes.add(player);
+            }
+
+
+            update(new StartFlightPhaseMessage(player.getNickname()));
+        }
+
+        //mischio i giocatori incompleti
+        Collections.shuffle(incompletes);
+
+        //preparo i giocatori che al termine della clessidra non hanno finito la nave
+        for(Player p : incompletes){
+            preparePlayerForGame(p);
+            System.out.println(p.getNickname() + " didn't complete his ship. Player put in the Gameboard Randomly!.");
+        }
+
+        System.out.println("Flight Phase Started !");
+    }
+//Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
+    public void onPlayerFinished(String nickname) {
+        Player player = game.getPlayerByNickname(nickname);
+        player.setHasCompletedAssembly(true);
+        preparePlayerForGame(player);
+
+        int flips = game.getBoard().getHourglassFlip();
+
+        if (flips == 1) {
+            System.out.println(nickname + " è il primo a finire! Fa partire subito due clessidre.");
+            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
+
+            // Dopo il secondo, fai partire anche il 3° subito
+            new Timer().schedule(new TimerTask() {
+                @Override
+                public void run() {
+                    game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip → startFlightPhase()
+                }
+            }, 90_000); // 90 secondi dopo
+        } else if (flips == 2) {
+            System.out.println(nickname + " ha finito e fa partire l'ultimo flip.");
+            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+        }
+    }
+
+
+
 
     public void onMessageReceived(Message receivedMessage) {
         //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
@@ -286,6 +341,11 @@ public class Controller implements CardVisitor{
                     System.out.println("No pending passenger type response for " + sender2);
                 }
                 break;
+            case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
+                FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
+                onPlayerFinished(msg.getSender());
+                break;
+
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
             // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);

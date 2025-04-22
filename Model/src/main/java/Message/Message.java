@@ -1,5 +1,7 @@
 package Message;
 
+import RMI.GameClientHandler;
+
 public class Message {
     private final String sender;
     private final MessageType messageType;
@@ -29,4 +31,6 @@ public class Message {
     public MessageType getType(){
         return this.messageType;
     }
+
+
 }

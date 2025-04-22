@@ -1,7 +1,6 @@
 package Message;
 
 public enum MessageType {
-    START_FLIGHT_PHASE,
     MAX_PLAYERS_FOR_GAME,
     USER_INFO,
     PICK_TILE, //
@@ -46,5 +45,9 @@ public enum MessageType {
     ASK_BOARD_MOVE,
     ASK_LIBRARY_MOVE,
     ASK_NICKNAME,
-    CHATLOG, CHAT
+    CHATLOG, CHAT,
+    START_BUILD_PHASE,
+    START_FLIGHT_PHASE,
+    FINISHED_BUILDING
+
 }

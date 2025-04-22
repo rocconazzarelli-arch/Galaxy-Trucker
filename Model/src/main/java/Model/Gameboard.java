@@ -1,5 +1,7 @@
 package Model;
 
+import Controller.Controller;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -12,6 +14,7 @@ public class Gameboard {
     private int hourglassFlip = 0;
     private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
     private Runnable finalPhaseCallback;
+    private Controller controller;
 
 
     //Costruttore
@@ -209,6 +212,9 @@ public class Gameboard {
     public int getHourglassFlip() {
         return hourglassFlip;
 }
+    public void setController(Controller controller) {
+        this.controller = controller;
+    }
 
 
 
