@@ -6,7 +6,8 @@ package Model;
 public enum GameState {
     LOGIN,
     START,
+    IN_GAME,
     BUILDING, //costruendo la nave
     FLIGHT,
-    END
+    STARTING, PRE_GAME, END
 }

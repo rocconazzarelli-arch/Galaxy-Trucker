@@ -16,32 +16,19 @@ public class Smugglers extends Enemies {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rockets =gameBoard.getRocketArray();
-        processSmugglersEffect(rockets, 0, gameBoard, controller);
-    }
-    private void processSmugglersEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
-        if (index >= rockets.size()) {
-            controller.startNextAdventureCard();
-            return;
-        }
-
-        Rocket rocket = rockets.get(index);
-        Player player = rocket.getRocketPlayer();
-
-        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
-            if (firePowerResult >= firePower) {
-                player.getMyBoard().addStorage(rewardLoad, controller);
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
+        for (Rocket rocket : rocketsArray) {
+            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
+            if(passengerPower>firePower){
+                rocket.getRocketPlayer().getMyBoard().checkStorage(rewardLoad);
                 gameBoard.movePlayer(rocket, steps);
-                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
-            } else if (firePowerResult < firePower) {
-                int leftToRemove = player.getMyBoard().removeStorage(loadLoss); // cargo non rimossi
-                while(leftToRemove>0){
-                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
-                    leftToRemove--;
-                }
-                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+                controller.startNextAdventureCard();
             }
-        });
+            else if(passengerPower<firePower){
+                rocket.getRocketPlayer().getMyBoard().removeStorage(loadLoss);
+            }
+        }
+        controller.startNextAdventureCard();
     }
 
     @Override

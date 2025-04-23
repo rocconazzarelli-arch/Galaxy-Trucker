@@ -17,17 +17,17 @@ public class Planets extends Card {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket: rocketsArray) {
             controller.askPlayer(rocket.getRocketPlayer().getNickname(),
                     new AskExploreMessage(rocket.getRocketPlayer().getNickname()),
                     response -> {
                        if(response){
                            List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
-                           controller.askPlanetChoice(rocket.getRocketPlayer().getNickname(),
+                           controller.askPlayer(rocket.getRocketPlayer().getNickname(),
                                    new AskWhichPlanetMessage(rocket.getRocketPlayer().getNickname(), availablePlanets),
                                    whichPlanet -> {
-                                       rocket.getRocketPlayer().getMyBoard().addStorage(planetCargo.get(whichPlanet), controller); //la posizione è giusta?
+                                       rocket.getRocketPlayer().getMyBoard().checkStorage(planetCargo.get(whichPlanet)); //la posizione è giusta?
                                        planetCargo.remove(whichPlanet);
                                        gameBoard.movePlayer(rocket, steps);
                                        if (planetCargo.isEmpty()) {

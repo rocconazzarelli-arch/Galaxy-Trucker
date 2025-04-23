@@ -69,7 +69,7 @@ public class Game {
 
 
     // Method to get Player
-    public List<Rocket> getPlayers() {
+    public static List<Rocket> getPlayers() {
         return gameBoard.getRocketArray();
     }
 
@@ -79,7 +79,7 @@ public class Game {
                 return p;
             }
         }
-        throw new NoSuchElementException("No player found with nickname: " + nickname);
+        return null; //mandare eccezione
     }
 
     /**
@@ -143,7 +143,19 @@ public class Game {
      * Getter method that returns this board.
      * @return will return the board of this game.
      */
-    public Gameboard getBoard() {
+    public static Gameboard getBoard() {
         return this.gameBoard;
+    }
+
+    public boolean isNicknameTaken(String username) {
+    }
+
+    public void addToGame(String s) {
+    }
+
+    public Player getPlayerInTurn() {
+    }
+
+    public void setPlayerInTurn(Player nextPlayer) {
     }
 }

@@ -15,7 +15,7 @@ public class MeteorSwarm extends Card {
 
     //
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Pair pair : meteoriteMap) {
             int size = pair.first;
             int direction = pair.second;
@@ -25,7 +25,7 @@ public class MeteorSwarm extends Card {
             System.out.println("The number rolled is: "+ dice);
 
             for (Rocket rocket : rocketsArray) {
-                rocket.getRocketPlayer().getMyBoard().meteorShoot(size, direction, dice, controller);
+                rocket.getRocketPlayer().getMyBoard().meteorShoot(size, direction, dice);
             }
         }
         controller.startNextAdventureCard();

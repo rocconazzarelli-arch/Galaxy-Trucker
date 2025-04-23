@@ -1,6 +1,5 @@
 package Message;
 
-
 public class AskUseBatteryShieldMessage extends Message {
     private final int direction;
 
@@ -12,6 +11,4 @@ public class AskUseBatteryShieldMessage extends Message {
     public int getDirection() {
         return direction;
     }
-
-
 }

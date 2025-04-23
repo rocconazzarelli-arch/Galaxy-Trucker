@@ -1,7 +1,5 @@
 package Model;
 
-import Controller.Controller;
-
 import java.util.List;
 import java.util.ArrayList;
 
@@ -10,11 +8,13 @@ public class Gameboard {
     private String[] pathArray; // 40 caselle sulla board
     private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
     private Deck deck;
+    private int start_path;
+    private int end_path;
     private boolean timerRunning = false;
     private int hourglassFlip = 0;
-    private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
-    private Runnable finalPhaseCallback;
-    private Controller controller;
+    private int MAX_FLIPS = 3; // dopo 3 flip il gioco inizia in automatico
+
+
 
 
     //Costruttore
@@ -22,10 +22,10 @@ public class Gameboard {
         this.pathArray = new String[40];
         this.rocketArray = rocketArray;
         this.deck = deck;
+        this.start_path = 0;
+        this.end_path = 39;
     }
 
-
-    //Locate the player initially
     public void locatePlayersStart() {
         for (int i = 0; i < this.rocketArray.size(); i++) {
             this.rocketArray.get(i).setBoardLocation(i);
@@ -33,9 +33,8 @@ public class Gameboard {
         }
     }
 
-
     //Metodo per muovere un giocatore
-    public void movePlayer(Rocket rocket, double steps) {
+    public static void movePlayer(Rocket rocket, double steps) {
         int step= (int) Math.floor(steps);
         int location = rocket.getBoardLocation();
         this.pathArray[location] = null;
@@ -53,9 +52,9 @@ public class Gameboard {
 
             remainingSteps--;
 
-            if (direction > 0 && oldLocation >= location) {
+            if (direction > 0 && oldLocation > location) {
                 rocket.setNumRounds(rocket.getNumRounds() + 1);
-            } else if (direction < 0 && oldLocation <= location) {
+            } else if (direction < 0 && oldLocation < location) {
                 rocket.setNumRounds(rocket.getNumRounds() + 1);
             }
 
@@ -64,36 +63,59 @@ public class Gameboard {
 
         rocket.setBoardLocation(location);
         this.pathArray[location] = rocket.getRocketPlayer().getColor();
-
-
-
-        System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps.");
-        System.out.print("Gameboard: [");
-        for (int i = 0; i < pathArray.length; i++) {
-            if (pathArray[i] != null) {
-                System.out.print(pathArray[i]);
-            } else {
-                System.out.print(" ");
-            }
-
-            if (i < pathArray.length - 1) {
-                System.out.print("|");
-            }
-        }
-        System.out.println("]");
     }
 
-
-   // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori
-    //lo utilizzo ogni fine carta
+   // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori ed eventualmente elimina un giocatore che viene doppiato da un altro
     public void orderPlayer() {
-        rocketArray.sort((r1, r2) -> {
-            int loc1 = r1.getBoardLocation();
-            int loc2 = r2.getBoardLocation();
 
-            // Ordinamento decrescente: chi è più avanti viene prima
-            return Integer.compare(loc2, loc1);
-        });
+        List<Integer> numRounds = new ArrayList<>();
+        List<Rocket> rockets = new ArrayList<>();
+
+
+        for (String s : this.pathArray) {
+
+            if (s != null) { // Evita il blocco vuoto
+
+                for (Rocket r : this.rocketArray) {
+                    if (s.equals(r.getRocketPlayer().getColor())) {
+                        rockets.add(r);
+                    }
+                }
+            }
+        }
+
+        this.rocketArray = List.of(rockets.toArray(new Rocket[0]));
+
+        for (Rocket rocket : this.rocketArray) {
+            numRounds.add(rocket.getNumRounds());
+        }
+
+        List<Rocket> toEliminate = new ArrayList<>();
+
+        for (int i = 0; i < this.rocketArray.size(); i++) {
+            Rocket current = this.rocketArray.get(i);
+
+            for (int j = 0; j < this.rocketArray.size(); j++) {
+                if (i != j && this.rocketArray.get(j) != null && this.rocketArray.get(j).getNumRounds() > current.getNumRounds()) {
+                    toEliminate.add(current);
+                    break;
+                }
+            }
+        }
+
+        for (Rocket r : toEliminate) {
+            if (r != null) {
+                deletePlayer(r.getRocketPlayer());
+                System.out.println("The Player " + r.getRocketPlayer() + " is eliminated!!!");
+
+            } else {
+                System.out.println("The Player is eliminated!!!");
+            }
+        }
+
+        for (Rocket ro : this.rocketArray) {
+            System.out.println(ro);
+        }
     }
 
 
@@ -113,9 +135,6 @@ public class Gameboard {
     public String[] getPathArray() {
         return pathArray;
     }
-    public void setPathArray(int position, String color){
-        this.pathArray[position] = color;
-    }
 
     public List<Rocket> getRocketArray() {
         return rocketArray;
@@ -123,7 +142,12 @@ public class Gameboard {
 
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
-        this.rocketArray.removeIf(r -> r != null && r.equals(player.getMyRocket()));
+
+        for (int i = 0; i < this.rocketArray.size(); i++) {
+            if (this.rocketArray.get(i)!= null && this.rocketArray.get(i).equals(player.getMyRocket())) {
+                this.rocketArray.remove(i);
+            }
+        }
 
         for ( int i = 0; i < this.pathArray.length; i++) {
             if ( this.pathArray[i] != null && this.pathArray[i].equals(player.getColor())) {
@@ -138,7 +162,6 @@ public class Gameboard {
             System.out.println("Timer is already running");
             return;
         }
-       // this.finalPhaseCallback = onFinalFLip; //salva il codice da eseguire al terzo flip (da capire come collegare a controller)
 
         hourglassFlip = 1;
         timerRunning = true;
@@ -190,9 +213,6 @@ public class Gameboard {
 
                 } else {
                     System.out.println("Last flip done ! The game starts !");
-                    if(finalPhaseCallback != null) {
-                        finalPhaseCallback.run();
-                    }; // passaggio alla fase FLIGHT
                 }
             }
 
@@ -212,10 +232,11 @@ public class Gameboard {
     public int getHourglassFlip() {
         return hourglassFlip;
 }
+
+
     public void setController(Controller controller) {
-        this.controller = controller;
     }
 
-
-
+    public void setPathArray(int position, String color) {
+    }
 }

@@ -1,5 +1,6 @@
 package Controller;
 
+import Exceptions.Game.TooManyPlayersException;
 import Message.*;
 import Model.*;
 import RMI.GameClientInterface;
@@ -7,21 +8,42 @@ import RMI.GameClientInterface;
 import java.rmi.RemoteException;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
+import java.util.List;
+
+
 
 public class Controller implements CardVisitor{
     private Game game;
-    private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
-    private Map<String, Consumer<Integer>> planetChoices;
-    private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
-    private List<Player> eliminatedPlayers = new ArrayList<>();
-    private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
+    private final List<String> lobby;
+    private final Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
+    boolean allGood;
+    /**
+     * This attribute indicates if a game has been re-entered after a disconnection of the server or not
+     */
+    private boolean refreshed = false;
+    /**
+     * Player who is playing his/her turn at this very moment
+     */
+    private Player activePlayer = null;
+    /**
+     * Maximum number of Players accepted in a game
+     */
+    private int maxPlayers;
 
     //Constructor
     public Controller(Game game){
         this.game = game;
+        this.lobby = new ArrayList<>();
+        this.refreshed = false;
+        this.activePlayer = activePlayer;
+        this.maxPlayers = maxPlayers;
     }
 
-    public Controller() {}
+    public Controller(List<String> lobby) {
+
+        this.lobby = lobby;
+    }
 
     public Game getGame(){return game;}
 
@@ -114,11 +136,87 @@ public class Controller implements CardVisitor{
         //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
-                //...
+                MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
+                if (game.getGameState() == GameState.LOGIN) {
+                    if (game.getMaxPlayers() > 1) {
+                        this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":GENERIC"), "The players for this game are already set."));
+                    } else if (!game.isInBounds(maxPlayersMessage.getPlayers())) {
+                        allGood = false;
+                        this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":OUT_OF_BOUNDS"), "The number is not within the correct bounds. It must be 2 <= players <= " + Game.MAX_PLAYERS));
+                    } else {
+                        game.setMaxPlayers(maxPlayersMessage.getPlayers());
+                        allGood = true;
+                        ArrayList<String> players = new ArrayList<>();
+                        for (Rocket p : game.getPlayers()) players.add(p.getRocketPlayer().getNickname());
+                        this.update(new ShowLobbyMessage(players));
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":GENERIC"), "This message type: " + receivedMessage.getType().toString() + " is not available for this game state: " + game.getGameState().toString()));
+                }
+                System.out.println("allGood is" + allGood);
                 break;
             case USER_INFO:
-                //...
+                UserInfoForLoginMessage userInfoForLoginMessage = (UserInfoForLoginMessage) receivedMessage;
+
+                if (game.getGameState() == GameState.LOGIN) {
+                    if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
+                        this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"), "Username is already taken."));
+                        this.update(new AskNicknameMessage("Controller"));
+                    } else {
+                        try {
+                            game.addToGame(String.valueOf(new Player(userInfoForLoginMessage.getUsername())));
+                        } catch (TooManyPlayersException exception) {
+                            this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"), exception.getMessage()));
+                        }
+
+                        if (game.getMaxPlayers() != 1 && game.getPlayers().size() == game.getMaxPlayers()) {
+                            initGame(game);
+                            this.update(new GenericModelChangeMessage());
+                        }
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
+                            "This message type: " + receivedMessage.getType().toString()
+                                    + " is not available for this game state: "
+                                    + game.getGameState().toString()));
+                }
                 break;
+            case JOIN_GAME:
+                JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
+
+                if (game.getGameState() == GameState.LOGIN) {
+                    String nickname = joinMessage.getNickname();
+
+                    if (game.isNicknameTaken(nickname)) {
+                        this.update(new GenericErrorMessage(joinMessage.getSender().concat(":NICKNAME_TAKEN"),
+                                "The nickname '" + nickname + "' is already taken."));
+                    } else if (game.getPlayers().size() >= game.getMaxPlayers()) {
+                        this.update(new GenericErrorMessage(joinMessage.getSender().concat(":GAME_FULL"),
+                                "The game is already full."));
+                    } else {
+                        game.addToGame(nickname); // This will create the Rocket or Player and add it to the game.
+                        System.out.println("Player " + nickname + " added to the game.");
+
+                        // Notify all players in the lobby
+                        // List<String> players = game.getPlayers().stream() // Assuming game.getPlayers() returns a List<Player> or similar
+                        //         .map(r -> r.getNickname()) // Get the nickname of each player
+                        //         .collect(Collectors.toList()); // Collect into a List<String>
+
+                        this.update(new ShowLobbyMessage((ArrayList<String>) players )); // Send the list of players to the ShowLobbyMessage
+
+                        // Check if we now have enough players to start the game
+                        if (players.size() == game.getMaxPlayers()) {
+                            game.setGameState(GameState.STARTING);
+                            this.update(new StartGameMessage(players)); // or whatever message you use to begin the game
+                            System.out.println("Game is starting!");
+                        }
+                    }
+                } else {
+                    this.update(new GenericErrorMessage(joinMessage.getSender().concat(":INVALID_STATE"),
+                            "Cannot join. Current game state: " + game.getGameState()));
+                }
+                break;
+
             case PICK_TILE: // if the message received is to pick a tile
 
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
@@ -199,6 +297,7 @@ public class Controller implements CardVisitor{
 
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
                 break;
+
             case TILE_DECISION:
                 TileDecisionResponseMessage decisionMessage = (TileDecisionResponseMessage) receivedMessage;
                 Player currentPlayer = game.getPlayerByNickname(receivedMessage.getSender());
@@ -302,6 +401,32 @@ public class Controller implements CardVisitor{
                 drawnCard.accept(this, game.getBoard(), this);
 
                 break;
+
+            // Case for MOVE_ROCKET
+            case MOVE_ROCKET:
+                // Ensure the game is in the playing phase
+                if (game.getGameState() == GameState.IN_GAME) {
+
+                    // Get the current player
+                    currentPlayer = game.getPlayerInTurn(); // Get the current player based on the game state
+                    Rocket currentRocket = currentPlayer.getMyRocket(); // Get the rocket associated with the player
+
+                    // Assuming the current player has picked up a card that specifies a number of steps
+                    int steps = currentPlayer.getPickedCard().getSteps(); // Assuming 'getPickedCard' and 'getSteps' exist
+
+                    // Move the player based on the card value
+                    Gameboard.movePlayer(currentRocket, steps); // Move the player's rocket
+
+                    // Notify the players about the move
+                    this.update(new RocketMovedMessage(currentPlayer.getNickname(), steps)); // Assuming this message class exists
+
+                    // Optionally, update the turn
+                    this.update(new AskActionMessage(currentPlayer.getNickname())); // Prompt the next action or turn
+                } else {
+                    System.out.println("No pending yes/no response expected from " + sender);
+                }
+                break;
+
             case BOOLEAN_RESPONSE:
                 BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
                 String sender = booleanResponse.getSender();
@@ -313,6 +438,7 @@ public class Controller implements CardVisitor{
                     System.out.println("No pending yes/no response expected from " + sender);
                 }
                 break;
+
             case TILE_PLACEMENT:
 
                 TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
@@ -339,8 +465,22 @@ public class Controller implements CardVisitor{
                     break;
                 }
 
-                System.out.println("No pending tile placement action found for: " + p);
+                    // Set the next player as the current player
+                    game.setPlayerInTurn(nextPlayer); // Assuming there is a method to update the player in turn
+
+                    // Notify everyone that it's the next player's turn
+                    this.update(new NextPlayerMessage(nextPlayer.getNickname()));
+
+                    System.out.println("Now it's " + nextPlayer.getNickname() + "'s turn.");
+
+                    // Optionally, ask for the next player's action
+                    this.update(new AskActionMessage(nextPlayer.getNickname()));
+                } else {
+                    // If the game is not in the playing phase, notify that moving to the next player is not allowed
+                    this.update(new GenericErrorMessage("SYSTEM", "Cannot move to next player. The game is not in PLAYING state."));
+                }
                 break;
+
             case PASSENGER_TYPE_RESPONSE:
                 PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
                 String sender2 = response1.getSender();
@@ -352,10 +492,87 @@ public class Controller implements CardVisitor{
                     System.out.println("No pending passenger type response for " + sender2);
                 }
                 break;
-            case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
+
+
+            case FINISHED_BUILDING:
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 onPlayerFinished(msg.getSender());
+            break;
+
+        case NEXT_PLAYER:
+            if (game.getGameState() == GameState.IN_GAME) {
+                Player activePlayer = game.getPlayerInTurn();
+                Player nextPlayer = game.getNextPlayer();
+                game.setPlayerInTurn(nextPlayer);
+
+                this.update(new NextPlayerMessage(nextPlayer.getNickname()));
+                System.out.println("Now it's " + nextPlayer.getNickname() + "'s turn.");
+                this.update(new AskActionMessage(nextPlayer.getNickname()));
+            } else {
+                this.update(new GenericErrorMessage("SYSTEM", "Cannot move to next player. The game is not in PLAYING state."));
+            }
+            break;
+
+            case END_GAME:
+                    System.out.println("=== END OF THE GAME ===");
+
+                    calcPoints();
+
+                // Showing final score
+                    System.out.println("=== FINAL SCORES ===");
+                    for (Rocket rocket : game.getPlayers()) {
+                        Player p = rocket.getRocketPlayer();
+                        System.out.println(p.getNickname() + ": " + p.getScore() + " points");
+                    }
+
+                //altro?
                 break;
+
+            case RE_ENTER_GAME:
+                ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
+                String nickname = reEnterMessage.getNickname();
+
+                if (game.getGameState() == GameState.LOGIN || game.getGameState() == GameState.PRE_GAME) {
+                    // Check if the player is already in the game
+                    boolean playerInGame = false;
+                    Player existingPlayer = null;
+
+                    for (Rocket rocket : game.getPlayers()) {
+                        if (rocket.getRocketPlayer().getNickname().equals(nickname)) {
+                            playerInGame = true;  // Player is already in the game
+                            existingPlayer = rocket.getRocketPlayer(); // Store the existing player
+                            break;
+                        }
+                    }
+
+                    if (!playerInGame) {
+                        // If the player isn't in the game, add them back
+                        this.update(new GenericErrorMessage(nickname.concat(":NOT_IN_GAME"),
+                                "Player " + nickname + " was not in the game."));
+                    } else {
+                        // If player exists, just add them back to the lobby
+                        if (!lobby.contains(nickname)) {
+                            lobby.add(nickname);
+                            System.out.println(nickname + " has been added back to the lobby.");
+                        }
+
+                        // Notify all clients that the model has changed (i.e., player re-entered)
+                        this.update(new GenericModelChangeMessage());
+
+                        // Check if all players are in the game and the game is ready to start
+                        if (game.getMaxPlayers() == lobby.size() && !refreshed) {
+                            game.setGameState(GameState.STARTING);
+                            this.update(new StartGameMessage(lobby));  // Notify all players to start the game
+                            System.out.println("Game is starting!");
+                        }
+                    }
+                } else {
+                    // If re-entry is not allowed at this stage of the game
+                    this.update(new GenericErrorMessage(nickname.concat(":REENTER_FAILED"),
+                            "Re-entry not allowed at this stage of the game: " + game.getGameState()));
+                }
+                break;
+
 
             //case CHAT:
             // ChatMessage ncm = (ChatMessage) receivedMessage;
@@ -371,7 +588,10 @@ public class Controller implements CardVisitor{
         }
     }
 
-    //metodo da usare per ogni giocatore che finisce la playerBoard
+    private void initGame(Game game) {
+    }
+
+//metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
         int[] possiblePositions = {0, 3, 5, 6};
@@ -404,7 +624,7 @@ public class Controller implements CardVisitor{
     }
 
     public void startNextAdventureCard() {
-        Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
+        Player firstPlayer = Game.getPlayers().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 
@@ -538,7 +758,7 @@ public class Controller implements CardVisitor{
         Player bestShipPlayer = null;
         int minOpenConnectors = Integer.MAX_VALUE;
 
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : Game.getPlayers()) {
             Player player = rocket.getRocketPlayer();
             // Assegna punti per ordine d'arrivo
             if (index < arrivalPoints.length) {
@@ -568,6 +788,43 @@ public class Controller implements CardVisitor{
         //Assegna i punti bonus alla nave migliore
         if (bestShipPlayer != null) {
             bestShipPlayer.addScore(4);
+        }
+    }
+
+    /**
+     * getter method for PlayerByNickname
+     *
+     * @param nickname player's nickname
+     * @return player recognized by his nickname
+     */
+    public Player getPlayerByNickname(String nickname) {
+        return game.getPlayerByNickname(nickname);
+    }
+
+
+    /**
+     * Getter method for isGameEnded
+     *
+     * @return true if the game has ended, false otherwise
+     */
+    public boolean isGameEnded() {
+        if (game == null)
+            return false;
+        else return game.isGameEnded();
+    }
+
+    /**
+     * this method indicates if the game is completed
+     *
+     * @return false if game is null or isn't completed, true otherwise
+     */
+    public boolean isGameComplete() {
+        if (game == null)
+            return false;
+        else try {
+            return game.GameComplete();
+        } catch (Exception ignored) {
+            return false;
         }
     }
 
@@ -610,14 +867,7 @@ public class Controller implements CardVisitor{
                 System.out.println("Player " + placementMsg.getSender() +
                         ", choose where to place the tile: " + placementMsg.getTile());
                 break;
-            case TILE_PLACEMENT:
-                TilePlacementResponseMessage tileResp = (TilePlacementResponseMessage) message;
-                System.out.println("Player " + tileResp.getSender() + " chose to place a tile at: (" + tileResp.getRow() + ", " + tileResp.getCol() + ")");
-                break;
-            case ASK_DRAW_CARD:
-                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                System.out.println("Player " + drawMsg.getSender() + ", draw the next adventure card.");
-                break;
+
             case ASK_EXPLORE:
                 AskExploreMessage exploreMsg = (AskExploreMessage) message;
                 System.out.println("Player " + exploreMsg.getSender() +
@@ -630,32 +880,15 @@ public class Controller implements CardVisitor{
                         ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
                 break;
 
-            case ASK_CARGO_TILE:
-                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
+            case ASK_DRAW_CARD:
+                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
+                System.out.println("Player " + drawMsg.getSender() + ", please draw the next adventure card.");
                 break;
 
-            case ASK_BATTERY_TILE:
-                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                System.out.println("Player " + batteryMsg.getSender() + ", choose the tile from which to remove a battery.");
-                break;
-            case ASK_PASSENGER_TILE:
-                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                System.out.println("Player " + passMsg.getSender() +
-                        ", choose a tile to remove a passenger from.");
-                break;
-
-            case ASK_USE_BATTERY_SHIELD:
-                AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
-                System.out.println("Player " + shieldMsg.getSender() + ", do you want to use a battery to activate your shield from direction " + shieldMsg.getDirection() + "?");
-                break;
-            case ASK_USE_BATTERY_DRILL:
-                AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;
-                System.out.println("Player " + drillMsg.getSender() + ", do you want to use a battery to power the drill?");
-                break;
-            case ASK_USE_BATTERY_HEATER:
-                AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
-                System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
+            case ROCKET_MOVED: // Add this case
+                RocketMovedMessage rocketMovedMsg = (RocketMovedMessage) message;
+                System.out.println("Player " + rocketMovedMsg.getPlayerNickname() +
+                        " has moved their rocket by " + rocketMovedMsg.getStepsMoved() + " steps.");
                 break;
 
             case START_FLIGHT_PHASE:
@@ -752,3 +985,4 @@ public class Controller implements CardVisitor{
         stardust.playCard(gameboard, controller);
     }
 }
+

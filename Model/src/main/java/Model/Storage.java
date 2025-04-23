@@ -15,8 +15,8 @@ public class Storage extends Tile {
 
     //method that checks the capacity of the storage unit left
     public int checkCapacity() {
-        int numCargo= this.cargoValues.size();
-        return (this.capacity - numCargo);
+        int numCargo= cargoValues.size();
+        return capacity - numCargo;
     }
 
     //boolean method to check if the cargo can contain red cargo
@@ -35,7 +35,6 @@ public class Storage extends Tile {
 
     //adding one cargo
     public boolean addCargo(int type){
-
         // Controllo per il cargo rosso
         if (type == 4 && !canRed) {
             System.out.println("Error: This storage can't contain a red cargo.");
@@ -43,8 +42,8 @@ public class Storage extends Tile {
         }
 
         // Controllo se c'è spazio disponibile
-        if (checkCapacity() >= type) {
-            this.cargoValues.add(type); //aggiungo alla lista
+        if (checkCapacity() > 0) {
+            cargoValues.add(type); //aggiungo alla lista
             System.out.println("Cargo " + type);
             return true;
         } else {

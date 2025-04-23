@@ -2,8 +2,6 @@ package Model;
 
 import Controller.Controller;
 
-import java.util.List;
-
 // Classe Slavers
 public class Slavers extends Enemies {
     private int passengerLoss;
@@ -15,28 +13,19 @@ public class Slavers extends Enemies {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller){
-        List<Rocket> rockets =gameBoard.getRocketArray();
-        processSlaversEffect(rockets, 0, gameBoard, controller);
-    }
-    private void processSlaversEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
-        if (index >= rockets.size()) {
-            controller.startNextAdventureCard(); // Tutti i rocket processati
-            return;
-        }
-
-        Rocket rocket = rockets.get(index);
-        Player player = rocket.getRocketPlayer();
-
-        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
-            if (firePowerResult > firePower) {
-                player.addScore(credit);
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
+        for (Rocket rocket : rocketsArray) {
+            double passengerPower= rocket.getRocketPlayer().getMyBoard().checkFirePower();
+            if(passengerPower>firePower){
+                rocket.getRocketPlayer().addScore(credit);
                 gameBoard.movePlayer(rocket, steps);
-            } else if (firePowerResult < firePower) {
-                player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                controller.startNextAdventureCard();
             }
-            // Prosegui col prossimo rocket
-            processSlaversEffect(rockets, index + 1, gameBoard, controller);
-        });
+            else if(passengerPower<firePower){
+                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss);
+            }
+        }
+        controller.startNextAdventureCard();
     }
 
     @Override

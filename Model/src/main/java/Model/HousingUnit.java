@@ -1,8 +1,5 @@
 package Model;
 
-import Controller.Controller;
-import Message.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -139,41 +136,5 @@ public class HousingUnit extends Tile {
         return null;
     }
 
-    public boolean addAlien(AlienColor color) {
-        List<AlienColor> colors = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
-
-        for (AlienColor col: colors) {
-            if (col.equals(color)) {
-                this.alien = new Alien(this, color); //Crea un nuovo alieno
-                return true;
-            }
-        }
-        System.out.println("No " + color + " alien add on");
-        return false;
-    }
-    public void setPassengers(Controller controller) {
-        Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
-        Tile tile = matrixBoard[row][column];
-        controller.askPlayer(
-                getPlayerBoard().getPlayer().getNickname(),
-                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column),
-                choice -> {
-                    boolean added = false;
-
-                    if (choice.equals("BROWN")) {
-                        added = ((HousingUnit) tile).addAlien(AlienColor.BROWN);
-                    } else if (choice.equals("PURPLE")) {
-                        added = ((HousingUnit) tile).addAlien(AlienColor.PURPLE);
-                    } else {
-                        ((HousingUnit) tile).addAstronauts();
-                        added = true;
-                    }
-
-                    if (!added) {
-                        setPassengers(controller); //asking again
-                    }
-                }
-        );
-    }
 
 }

@@ -73,16 +73,4 @@ public class Drill extends Tile {
     public void setDirections(int[] directions) {
         this.directions = directions;
     }
-    @Override
-    public void rotate() {
-        super.rotate(); // ruota i connectors
-
-        //rotates the direction of the drill
-        int[] directions = getDirections();
-        int last = directions[directions.length - 1];
-        for (int i = directions.length - 1; i > 0; i--) {
-            directions[i] = directions[i - 1];
-        }
-        directions[0] = last;
-    }
 }

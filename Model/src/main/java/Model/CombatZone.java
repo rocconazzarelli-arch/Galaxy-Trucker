@@ -18,10 +18,6 @@ public class CombatZone extends Card {
 
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets = gameBoard.getRocketArray();
-        if (rockets.size() == 1) { //if there's only one player, this card is skippable
-            controller.startNextAdventureCard();
-            return;
-        }
         processAction(actions, 0, rockets, gameBoard, controller);
     }
     private void processAction(List<Action> actions, int index, List<Rocket> rockets, Gameboard board, Controller controller) {

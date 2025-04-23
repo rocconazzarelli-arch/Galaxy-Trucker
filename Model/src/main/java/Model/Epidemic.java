@@ -11,7 +11,7 @@ public class Epidemic extends Card {
     }
 
     public void playCard(Gameboard gameBoard,  Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
+        Rocket[] rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             List<Tile> connectedCabins = rocket.getRocketPlayer().getMyBoard().checkCabinConnection();
             for (int i = 0; i < 10; i++) {
