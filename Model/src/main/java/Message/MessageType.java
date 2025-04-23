@@ -9,6 +9,7 @@ public enum MessageType {
     TILE_DECISION, //
     ASK_TILE_PLACEMENT, //
     ROTATE_TILE, //
+    FLIP_HOURGLASS,//
     DRAW_CARD, //
     ASK_DRAW_CARD, //
     ASK_EXPLORE, //
@@ -46,8 +47,8 @@ public enum MessageType {
     ASK_LIBRARY_MOVE,
     ASK_NICKNAME,
     CHATLOG, CHAT,
-    START_BUILD_PHASE,
-    START_FLIGHT_PHASE,
-    FINISHED_BUILDING
+    START_BUILD_PHASE,//
+    START_FLIGHT_PHASE,//
+    FINISHED_BUILDING //
 
 }

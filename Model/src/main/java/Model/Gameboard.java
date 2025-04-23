@@ -154,7 +154,7 @@ public class Gameboard {
         }
 
         if (hourglassFlip >= MAX_FLIPS) {
-            System.out.println("THe hourglass has been flipped too many times");
+            System.out.println("The hourglass has been flipped too many times");
             return;
         }
         Player player = rocket.getRocketPlayer();

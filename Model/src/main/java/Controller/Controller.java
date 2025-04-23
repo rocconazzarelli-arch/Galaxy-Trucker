@@ -267,6 +267,13 @@ public class Controller implements CardVisitor{
 
                 System.out.println("Tile placed at position: " + pos);
                 break;
+            case FLIP_HOURGLASS:
+                Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
+
+                Rocket rocket = playerFlipping.getMyRocket();
+                game.getBoard().optionalFlipByPlayer(rocket);
+
+                break;
 
             case DRAW_CARD:
 
