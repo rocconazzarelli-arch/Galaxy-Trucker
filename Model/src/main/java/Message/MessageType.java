@@ -3,6 +3,10 @@ package Message;
 public enum MessageType {
     MAX_PLAYERS_FOR_GAME,
     USER_INFO,
+    JOIN_GAME,
+    GENERIC,
+    RE_ENTER_GAME,
+    GAME,ROCKET_MOVED,
     PICK_TILE, //
     PLACE_TILE, //
     ASK_TILE_DECISION, //
@@ -25,6 +29,7 @@ public enum MessageType {
     ASK_PASSENGER_TILE,//
     TILE_PLACEMENT,//
     BOOLEAN_RESPONSE,//
+    ASK_KEEP_CARGO,
     ASK_PASSENGER_TYPE, //
     PASSENGER_TYPE_RESPONSE,//
     BOARD_ERROR,
@@ -49,6 +54,7 @@ public enum MessageType {
     CHATLOG, CHAT,
     START_BUILD_PHASE,//
     START_FLIGHT_PHASE,//
+    ACTION,
     FINISHED_BUILDING //
 
 }

@@ -8,7 +8,7 @@ public class Player {
     private PlayerBoard myBoard;
     private Rocket myRocket;
     private Tile tileInHand;
-    private Card pickedCard;
+    private boolean hasCompletedAssembly;
 
 
     public Player(String nickname, Double score, String color, PlayerBoard myBoard, Rocket myRocket) {
@@ -17,10 +17,8 @@ public class Player {
         this.color = color;
         this.myBoard = myBoard;
         this.myRocket = myRocket;
-        this.pickedCard = null;
+        this.hasCompletedAssembly = false;
     }
-
-
 
     public String getNickname() {
         return nickname;
@@ -57,19 +55,14 @@ public class Player {
         this.tileInHand = tile;
     }
 
-    // Method to set the picked card
-    public void pickCard(Card card) {
-        this.pickedCard = card;  // Store the picked card
-    }
-
-    // Getter method to retrieve the picked card
-    public Card getPickedCard() {
-        return this.pickedCard;
-    }
 
     public boolean hasCompletedAssembly() {
+        return hasCompletedAssembly;
     }
 
-    public void setHasCompletedAssembly(boolean b) {
+
+
+    public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
+        this.hasCompletedAssembly = hasCompletedAssembly;
     }
 }

@@ -43,7 +43,7 @@ public class GameboardTest extends TestCase {
         Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2);
+        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
         Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
@@ -170,7 +170,7 @@ public class GameboardTest extends TestCase {
         Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2);
+        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
         Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
@@ -332,7 +332,7 @@ public class GameboardTest extends TestCase {
         Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2);
+        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
         Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);

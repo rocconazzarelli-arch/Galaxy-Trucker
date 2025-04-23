@@ -18,7 +18,7 @@ public class AbandonedStation extends Card {
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
+        List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : gameBoard.getRocketArray()) {
             if (rocket.getRocketPlayer().getMyBoard().checkPassengersPower() > requiredPassengers) {
                 controller.askPlayer(rocket.getRocketPlayer().getNickname(),
@@ -26,7 +26,7 @@ public class AbandonedStation extends Card {
                         response -> {
                             if (response) {
                                 gameBoard.movePlayer(rocket, steps);
-                                rocket.getRocketPlayer().getMyBoard().checkStorage(rewardLoad);
+                                rocket.getRocketPlayer().getMyBoard().addStorage(rewardLoad, controller);
                                 controller.startNextAdventureCard();
                             }
                         });

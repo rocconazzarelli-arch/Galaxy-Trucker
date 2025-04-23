@@ -1,6 +1,7 @@
 package Network;
 
-import controller.ClientController;
+import Message.*;
+import Controller.*;
 //import javafx.application.Application;
 //import javafx.stage.Stage;
 //import view.Gui;
