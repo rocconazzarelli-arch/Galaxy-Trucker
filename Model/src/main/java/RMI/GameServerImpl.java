@@ -22,26 +22,37 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     }
 
     @Override
-    //posso registrare player nella partita
+    /**
+     * Salva il client nella mappa cosi puo essere usato per inviare messaggi in futuro
+     * Informa il controller che ora sa a chi inviare i messaggi
+     */
     public Map<String, GameClientInterface> registerClient(GameClientInterface client, String nickname) throws RemoteException {
 
         if (connectedClients.containsKey(nickname)) {
             System.out.println("Client is already connected: " + nickname);
         } else {
             connectedClients.put(nickname, client);
+            controller.registerClient(nickname, client); //passo client al controller
             System.out.println("Client registered: " + nickname);
         }
         return connectedClients;
+
     }
+
     @Override
+    /**
+     * Metodo chiamato dal client per inviare azione al server
+     * il controller riceve il messaggio e decide cosa fare
+     */
     public void sendMessage(Message message) throws RemoteException {
-        controller.onMessageReceived(message); // invia messaggio al controller
+        controller.onMessageReceived(message); //giro il messaggio al controller
+
     }
 
     @Override
-    public Map<String, GameClientInterface> getConnectedClients() throws RemoteException {
-        return connectedClients;
+    public void broadcast(Message message) throws RemoteException {
+        for(GameClientInterface client : connectedClients.values()){
+            client.notify(message);
+        }
     }
-
-
 }

@@ -8,11 +8,7 @@ import java.rmi.RemoteException;
 
 public interface GameClientInterface extends Remote {
 
-    //metodo per ricevere messaggio generico dal server che sarà collegato al controller
-    void update(Message message) throws RemoteException;
-
-
-
-
+   //chiamato dal server(contorller) quando vuole inviare un messaggio al client
+    void notify(Message message) throws RemoteException;
 
 }

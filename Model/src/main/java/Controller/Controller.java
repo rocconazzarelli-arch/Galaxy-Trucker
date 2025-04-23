@@ -3,6 +3,9 @@ package Controller;
 import Exceptions.Game.TooManyPlayersException;
 import Message.*;
 import Model.*;
+import RMI.GameClientInterface;
+
+import java.rmi.RemoteException;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -50,7 +53,7 @@ public class Controller implements CardVisitor{
         // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
 
-        // 2. Collega il controller alla board (serve per il passaggio a fase FLIGHT)
+        // 2. Collega il controller alla gameboard (serve per il passaggio a fase FLIGHT)
         game.getBoard().setController(this);
 
         // 3. Avvia la prima clessidra
@@ -67,6 +70,7 @@ public class Controller implements CardVisitor{
 
         System.out.println("Building Phase Started !");
     }
+
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     //
     public void startFlightPhase() {
@@ -583,27 +587,27 @@ public class Controller implements CardVisitor{
 //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
-        int position;
-        switch (Game.getBoard().getRocketArray().size()) {
-            case 0 -> position = 0;
-            case 1 -> position = 3;
-            case 2 -> position = 5;
-            case 3 -> position = 6;
-            default -> {
-                System.out.println("Error: too many players");
-                return;
+        int[] possiblePositions = {0, 3, 5, 6};
+        Integer chosenPosition = null;
+
+        for (int pos : possiblePositions) {
+            if (game.getBoard().getPathArray()[pos] == null) {
+                chosenPosition = pos;
+                break;
             }
         }
 
+        if (chosenPosition == null) {
+            System.out.println("Error: all starting positions are occupied.");
+            return;
+        }
+
         Rocket rocket = player.getMyRocket();
-        rocket.setBoardLocation(position);
+        rocket.setBoardLocation(chosenPosition);
         rocket.setNumRounds(0);
 
         // Inserisci colore nel path
-        Game.getBoard().setPathArray(position, player.getColor());
-
-        // Aggiungi rocket all’array (in ordine)
-        Game.getBoard().getRocketArray().add(rocket);
+        game.getBoard().setPathArray(chosenPosition, player.getColor());
 
         // Setup della board del giocatore
         PlayerBoard board = player.getMyBoard();
@@ -818,7 +822,30 @@ public class Controller implements CardVisitor{
     }
 
     //da modificare ogni volta che si usa con un nuovo caso
+
+    /**
+     * Chiamato dal controller ogni volta che vuole inviare un messaggio al client
+     * Usa la mappa connected clients e trova il destinatario e chiama il metodo notify sul client
+     * @param message
+     */
     public void update(Message message) {
+        String nickname = message.getSender(); //chi riceve il messaggio
+
+        //invio con RMI, ricevo un messaggio dal controller e lo invio al client corretto
+        GameClientInterface client = connectedClients.get(nickname);
+        if (client != null) {
+            try {
+                client.notify(message); // invio effettivo
+            } catch (RemoteException e) {
+                System.out.println("Error sending the message to " + nickname + ": " + e.getMessage());
+            }
+        } else {
+            System.out.println("NO such client registered with the name: " + nickname);
+        }
+        // per debug
+        System.out.println("Sent message type: " + message.getType() + " to " + nickname);
+
+
         switch (message.getType()) {
 
             case ASK_TILE_DECISION:
@@ -856,6 +883,7 @@ public class Controller implements CardVisitor{
                 System.out.println("Player " + rocketMovedMsg.getPlayerNickname() +
                         " has moved their rocket by " + rocketMovedMsg.getStepsMoved() + " steps.");
                 break;
+
             case START_FLIGHT_PHASE:
                 System.out.println("Flight Phase Started !");
                 break;
@@ -871,6 +899,23 @@ public class Controller implements CardVisitor{
                 break;
         }
     }
+
+
+    //PARTE RMI
+    private final Map<String, GameClientInterface> connectedClients = new HashMap<>();
+
+    /**
+     *
+     * @param nickname
+     * @param client
+     * Salva client anche nel controller che ha una mappa nickname e stub
+     * serve a rispondere al client dopo aver elaborato un messaggio.
+     */
+    public void registerClient(String nickname, GameClientInterface client) {
+        connectedClients.put(nickname, client);
+    }
+
+
 
     @Override
     public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {
@@ -934,5 +979,3 @@ public class Controller implements CardVisitor{
     }
 }
 
-public void main() {
-}
