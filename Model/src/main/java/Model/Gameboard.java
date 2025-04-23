@@ -35,7 +35,7 @@ public class Gameboard {
 
 
     //Metodo per muovere un giocatore
-    public void movePlayer(Rocket rocket, double steps) {
+    public static void movePlayer(Rocket rocket, double steps) {
         int step= (int) Math.floor(steps);
         int location = rocket.getBoardLocation();
         this.pathArray[location] = null;

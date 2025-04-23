@@ -13,6 +13,10 @@ public class Game {
     private List<Tile> faceDownTiles;
     private List<Tile> faceUpTiles;
     private int numPlayers ;
+    private List<String> lobby = new ArrayList<>();
+    private int currentPlayerIndex; // if you prefer working with indices
+
+
 
     // Constructor
     public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
@@ -22,6 +26,9 @@ public class Game {
         this.gameBoard = gameBoard;
         this.faceDownTiles = new ArrayList<>();
         this.faceUpTiles = new ArrayList<>();
+        this.lobby = new ArrayList<>();
+        this.currentPlayerIndex = 0; // if you prefer working with indices
+
     }
 
     // Method for the deck initiation
@@ -109,8 +116,6 @@ public class Game {
     }
 
 
-
-
     /**
      * Setter method for the state of the game.
      * @param gameState is the new state of the game.
@@ -146,4 +151,128 @@ public class Game {
     public Gameboard getBoard() {
         return this.gameBoard;
     }
+
+    /**
+     * inizialzating the game board
+     */
+    public void initializeGameBoard() {
+        this.gameBoard = new Gameboard(new ArrayList<Rocket>(), deckGame);
+
+        // Create a Rocket for each Player and add it to the rocketArray
+        for (Player player : players) {
+            Rocket rocket = new Rocket(player, 0, 0);  // Assuming 0 for initial position and rounds
+            gameBoard.getRocketArray().add(rocket);  // Add Rocket to the game board
+        }
+
+        // Initialize the game board with player positions
+        gameBoard.locatePlayersStart();
+        System.out.println("Game board initialized.");
+    }
+
+    /**
+     * inizializing the deck
+     */
+    public void initializeDeck() {
+        this.deckGame = new Deck();
+        // Additional setup for the deck, such as shuffling, setting up sub-decks, etc.
+        deckGame.shuffleMainDeck();
+        deckGame.create4SubDecks();
+        System.out.println("Deck initialized.");
+    }
+
+    /**
+     * creates a new player for the game
+     * @param nickname
+     * @return
+     */
+    public Player newPlayer(String nickname) {
+        // Provide values for the other parameters, such as score, color, etc.
+        Double score = 0.0; // or a default value
+        String color = "DefaultColor"; // or some logic to choose a color
+        PlayerBoard myBoard = new PlayerBoard(null); // assuming PlayerBoard has a default constructor
+        Rocket myRocket = new Rocket(null,0,0); // assuming Rocket has a default constructor
+
+        // Create a new player with the required parameters
+        Player player = new Player(nickname, score, color, myBoard, myRocket);
+
+        // Add the newly created player to the players list
+        players.add(player);
+        return player;
+    }
+
+
+    /**
+     * Check if a nickname is taken already or not
+     * @param username
+     * @return
+     */
+    public boolean isNicknameTaken(String username) {
+        return lobby.stream().anyMatch(nick -> nick.equalsIgnoreCase(username));
+    }
+
+    /**
+     * adds a specific player to the lobby
+     *
+     * @param nickname
+     */
+    public void addToLobby(String nickname) {
+        if (nickname == null || !nickname.matches("^[a-zA-Z0-9_]+$") || nickname.length() < 3) {
+            return;
+        }
+
+        if(lobby.size() >= chosenPlayersNumber){
+            return;
+        }
+
+        for (String existing : lobby) {
+            if (existing.equalsIgnoreCase(nickname)) {
+                return; // Prevent duplicates, case-insensitive
+            }
+        }
+
+        lobby.add(nickname);
+    }
+
+    /**
+     * Check if the lobby is full
+     * @return
+     */
+    public boolean checkFullLobby() {
+        return lobby.size() == chosenPlayersNumber;
+    }
+
+    /**
+     * Adds all the players from the lobby to the game ones it's full
+     * @throws Exception
+     */
+    public void addFromLobbyToGame() throws Exception {
+        if (!checkFullLobby()) {
+            throw new Exception("Lobby is not full yet. Cannot start the game.");
+        }
+
+        for (String nickname : lobby) {
+            Player player = newPlayer(nickname);
+            players.add(player);
+        }
+
+        lobby.clear(); // Clear the lobby after moving players to the game
+        System.out.println("All players moved from lobby to game.");
+    }
+
+    /**
+     * methods of the players
+     */
+    public Player getPlayerInTurn() {
+        return players.get(currentPlayerIndex);
+    }
+
+    public Player getNextPlayer() {
+        int nextIndex = (currentPlayerIndex + 1) % players.size();
+        return players.get(nextIndex);
+    }
+
+    public void setPlayerInTurn(Player nextPlayer) {
+        this.currentPlayerIndex = players.indexOf(nextPlayer);
+    }
+
 }

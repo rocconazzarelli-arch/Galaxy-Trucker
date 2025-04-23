@@ -8,6 +8,7 @@ public class Player {
     private PlayerBoard myBoard;
     private Rocket myRocket;
     private Tile tileInHand;
+    private Card pickedCard;
     private boolean hasCompletedAssembly;
 
 
@@ -18,6 +19,8 @@ public class Player {
         this.myBoard = myBoard;
         this.myRocket = myRocket;
         this.hasCompletedAssembly = false;
+        this.pickedCard = null;
+
     }
 
     public String getNickname() {
@@ -65,4 +68,13 @@ public class Player {
     public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
         this.hasCompletedAssembly = hasCompletedAssembly;
     }
+
+    public Card getPickedCard() {
+        return pickedCard;
+    }
+
+    public void setPickedCard(Card pickedCard) {
+        this.pickedCard = pickedCard;
+    }
+
 }

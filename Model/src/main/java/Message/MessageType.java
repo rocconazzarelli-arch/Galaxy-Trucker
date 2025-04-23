@@ -55,6 +55,8 @@ public enum MessageType {
     START_BUILD_PHASE,//
     START_FLIGHT_PHASE,//
     ACTION,
-    FINISHED_BUILDING //
-
+    START_GAME, FINISHED_BUILDING,
+    MOVE_ROCKET,
+    NEXT_PLAYER,
+    END_GAME
 }
