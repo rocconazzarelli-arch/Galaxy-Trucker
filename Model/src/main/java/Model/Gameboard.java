@@ -225,6 +225,8 @@ public class Gameboard {
 
 
     }
+
+    //usati nei test
     public boolean isTimerRunning() {
         return timerRunning;
     }
