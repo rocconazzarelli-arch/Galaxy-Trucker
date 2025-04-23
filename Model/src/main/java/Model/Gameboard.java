@@ -7,24 +7,20 @@ import java.util.ArrayList;
 public class Gameboard {
     private String[] pathArray; // 40 caselle sulla board
     private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
-    private int hourglassClock;
-    private int hourglassRound;
     private Deck deck;
     private int start_path;
     private int end_path;
     private boolean timerRunning = false;
     private int hourglassFlip = 0;
-    private final int MAX_FLIPS = 2; // dopo 2 flip il gioco inizia in automatico
+    private int MAX_FLIPS = 3; // dopo 3 flip il gioco inizia in automatico
 
 
 
 
     //Costruttore
-    public Gameboard (List<Rocket> rocketArray, int hourglassClock, int hourglassRound, Deck deck) {
+    public Gameboard (List<Rocket> rocketArray,  Deck deck) {
         this.pathArray = new String[40];
         this.rocketArray = rocketArray;
-        this.hourglassClock = hourglassClock;
-        this.hourglassRound = hourglassRound;
         this.deck = deck;
         this.start_path = 0;
         this.end_path = 39;
@@ -173,9 +169,9 @@ public class Gameboard {
         startHourglass();
     }
 
-    //method that allows the player to flip the hourglass optionally if allowed
+    //method that allows the player to flip the hourglass optionally if allowed called by the controller
     public void optionalFlipByPlayer (Rocket rocket) {
-        if(timerRunning) {
+        if(timerRunning == true) {
             System.out.println("Timer is already running");
             return;
         }
@@ -193,15 +189,17 @@ public class Gameboard {
 
         hourglassFlip++;
         timerRunning = true;
-        System.out.println("Hourglass flipped by " +player.getNickname() + "Flip number " + hourglassFlip);
+        System.out.println("Hourglass flipped by " +player.getNickname());
         startHourglass();
     }
 
     public void startHourglass() {
+        timerRunning = true;
         Runnable timerTask = new Runnable() {
             public void run() {
                 try {
-                    for (int i = 90; i > 0; i--) {
+                    for (int i = 3; i > 0; i--) {
+                        System.out.println("Second: " + i);
                         Thread.sleep(1000); // 1 sec
                     }
                 } catch (InterruptedException e) {
@@ -217,6 +215,8 @@ public class Gameboard {
                     System.out.println("Last flip done ! The game starts !");
                 }
             }
+
+
 
         };
 
@@ -234,4 +234,9 @@ public class Gameboard {
 }
 
 
+    public void setController(Controller controller) {
+    }
+
+    public void setPathArray(int position, String color) {
+    }
 }

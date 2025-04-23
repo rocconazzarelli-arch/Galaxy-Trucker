@@ -44,6 +44,90 @@ public class Controller implements CardVisitor{
 
     public Game getGame(){return game;}
 
+    //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
+    //(da collegare all'RMI)
+    public void startBuildPhase() {
+        // 1. Imposta lo stato su BUILDING
+        game.setGameState(GameState.BUILDING);
+
+        // 2. Collega il controller alla board (serve per il passaggio a fase FLIGHT)
+        game.getBoard().setController(this);
+
+        // 3. Avvia la prima clessidra
+        game.getBoard().startFirstHourglass();
+
+        // 4. Invia a ciascun giocatore il messaggio di inizio costruzione
+        int hourglassTime = 90; // secondi
+        int maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
+
+        for (Rocket rocket : game.getPlayers()) {
+            String nickname = rocket.getRocketPlayer().getNickname();
+            update(new StartBuildPhaseMessage(nickname, hourglassTime, maxFlips));
+        }
+
+        System.out.println("Building Phase Started !");
+    }
+    //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
+    //
+    public void startFlightPhase() {
+        // Imposta lo stato su FLIGHT
+        game.setGameState(GameState.FLIGHT);
+
+        //lista giocatori che non hanno finito la nave
+        List<Player> incompletes = new ArrayList<>();
+
+        // Prepara i giocatori che hanno finito la nave (dalla GUI)
+        for (Rocket rocket : game.getPlayers()) {
+            Player player = rocket.getRocketPlayer();
+            if (player.hasCompletedAssembly()) {
+                System.out.println(player.getNickname() + " ha completato la nave.");
+            } else {
+                incompletes.add(player);
+            }
+
+
+            update(new StartFlightPhaseMessage(player.getNickname()));
+        }
+
+        //mischio i giocatori incompleti
+        Collections.shuffle(incompletes);
+
+        //preparo i giocatori che al termine della clessidra non hanno finito la nave
+        for(Player p : incompletes){
+            preparePlayerForGame(p);
+            System.out.println(p.getNickname() + " didn't complete his ship. Player put in the Gameboard Randomly!.");
+        }
+
+        System.out.println("Flight Phase Started !");
+    }
+//Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
+    public void onPlayerFinished(String nickname) {
+        Player player = game.getPlayerByNickname(nickname);
+        player.setHasCompletedAssembly(true);
+        preparePlayerForGame(player);
+
+        int flips = game.getBoard().getHourglassFlip();
+
+        if (flips == 1) {
+            System.out.println(nickname + " è il primo a finire! Fa partire subito due clessidre.");
+            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
+
+            // Dopo il secondo, fai partire anche il 3° subito
+            new Timer().schedule(new TimerTask() {
+                @Override
+                public void run() {
+                    game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip → startFlightPhase()
+                }
+            }, 90_000); // 90 secondi dopo
+        } else if (flips == 2) {
+            System.out.println(nickname + " ha finito e fa partire l'ultimo flip.");
+            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+        }
+    }
+
+
+
+
     public void onMessageReceived(Message receivedMessage) {
         //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
         switch (receivedMessage.getType()) {
@@ -130,6 +214,7 @@ public class Controller implements CardVisitor{
                 break;
 
             case PICK_TILE: // if the message received is to pick a tile
+
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -147,6 +232,7 @@ public class Controller implements CardVisitor{
 
                 // If the player wants to pick from their personal stock
                 if (pickTileMessage.isFromStock()) {
+
                     int stockIndex = pickTileMessage.getStockIndex();
 
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
@@ -192,6 +278,20 @@ public class Controller implements CardVisitor{
                 // Send message to the client to choose whether to place, discard, or reserve it
                 this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
 
+                break;
+            case ROTATE_TILE:
+                Player rotatingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
+                Tile tileToRotate = rotatingPlayer.getTileInHand();
+
+                if (tileToRotate == null) {
+                    System.out.println("Error: no tile in hand to rotate.");
+                    break;
+                }
+
+                // Shift right
+                tileToRotate.rotate();
+
+                System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
                 break;
 
             case TILE_DECISION:
@@ -270,13 +370,16 @@ public class Controller implements CardVisitor{
                     break;
                 }
 
+                game.getBoard().orderPlayer(); //riordino il rocketArray
+                checkPlayersToEliminate();
+                askAllPlayersIfTheyWantToRetire();
+
                 Card drawnCard = game.getDeck().drawCard();
+
                 if (drawnCard == null) {
                     System.out.println("No more cards to draw.");
                     // Move to END phase
-                    game.setGameState(GameState.END);
-                    this.onMessageReceived(new Message("SYSTEM", MessageType.END_GAME)); // Trigghera manualmente il case END
-
+                    endGame();
                     break;
                 }
 
@@ -309,22 +412,47 @@ public class Controller implements CardVisitor{
                     // Optionally, update the turn
                     this.update(new AskActionMessage(currentPlayer.getNickname())); // Prompt the next action or turn
                 } else {
-                    // If the game is not in playing state, notify the error
-                    this.update(new GenericErrorMessage("SYSTEM", "Cannot move the rocket. The game is not in PLAYING state."));
+                    System.out.println("No pending yes/no response expected from " + sender);
                 }
                 break;
 
+            case BOOLEAN_RESPONSE:
+                BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
+                String sender = booleanResponse.getSender();
 
+                if (pendingYesNoResponses.containsKey(sender)) {
+                    Consumer<Boolean> callback = pendingYesNoResponses.remove(sender);
+                    callback.accept(booleanResponse.getAnswer());
+                } else {
+                    System.out.println("No pending yes/no response expected from " + sender);
+                }
+                break;
 
-            case NEXT_PLAYER:
-                // This message represents moving to the next player
-                if (game.getGameState() == GameState.IN_GAME) { // Ensure the game is in the playing phase
+            case TILE_PLACEMENT:
 
-                    // Get the current player
-                    Player activePlayer = game.getPlayerInTurn();
+                TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
+                String p = response.getSender();
 
-                    // Use the getNextPlayer method to determine the next player
-                    Player nextPlayer = game.getNextPlayer();
+                // BATTERY
+                String batteryKey = makeKey(p, "BATTERY");
+                if (pendingTileResponses.containsKey(batteryKey)) {
+                    pendingTileResponses.remove(batteryKey).accept(response);
+                    break;
+                }
+
+                // CARGO
+                String cargoKey = makeKey(p, "CARGO");
+                if (pendingTileResponses.containsKey(cargoKey)) {
+                    pendingTileResponses.remove(cargoKey).accept(response);
+                    break;
+                }
+
+                //PASSENGER
+                String passengerKey = makeKey(p, "PASSENGER");
+                if (pendingTileResponses.containsKey(passengerKey)) {
+                    pendingTileResponses.remove(passengerKey).accept(response);
+                    break;
+                }
 
                     // Set the next player as the current player
                     game.setPlayerInTurn(nextPlayer); // Assuming there is a method to update the player in turn
@@ -342,18 +470,49 @@ public class Controller implements CardVisitor{
                 }
                 break;
 
+            case PASSENGER_TYPE_RESPONSE:
+                PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
+                String sender2 = response1.getSender();
+                String choice = response1.getChoice();
+
+                if (pendingPassengerTypeResponses.containsKey(sender2)) {
+                    pendingPassengerTypeResponses.remove(sender2).accept(choice);
+                } else {
+                    System.out.println("No pending passenger type response for " + sender2);
+                }
+                break;
+
+
+            case FINISHED_BUILDING:
+                FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
+                onPlayerFinished(msg.getSender());
+            break;
+
+        case NEXT_PLAYER:
+            if (game.getGameState() == GameState.IN_GAME) {
+                Player activePlayer = game.getPlayerInTurn();
+                Player nextPlayer = game.getNextPlayer();
+                game.setPlayerInTurn(nextPlayer);
+
+                this.update(new NextPlayerMessage(nextPlayer.getNickname()));
+                System.out.println("Now it's " + nextPlayer.getNickname() + "'s turn.");
+                this.update(new AskActionMessage(nextPlayer.getNickname()));
+            } else {
+                this.update(new GenericErrorMessage("SYSTEM", "Cannot move to next player. The game is not in PLAYING state."));
+            }
+            break;
 
             case END_GAME:
-                System.out.println("=== END OF THE GAME ===");
+                    System.out.println("=== END OF THE GAME ===");
 
-                calcPoints();
+                    calcPoints();
 
                 // Showing final score
-                System.out.println("=== FINAL SCORES ===");
-                for (Rocket rocket : game.getPlayers()) {
-                    Player p = rocket.getRocketPlayer();
-                    System.out.println(p.getNickname() + ": " + p.getScore() + " points");
-                }
+                    System.out.println("=== FINAL SCORES ===");
+                    for (Rocket rocket : game.getPlayers()) {
+                        Player p = rocket.getRocketPlayer();
+                        System.out.println(p.getNickname() + ": " + p.getScore() + " points");
+                    }
 
                 //altro?
                 break;
@@ -418,55 +577,39 @@ public class Controller implements CardVisitor{
         }
     }
 
-    private void initGame(Game game){
-        // Step 1: Set the First Player
-        game.setFirstPlayer();
-        game.setPlayerInTurn(game.getFirstPlayer());
+    private void initGame(Game game) {
+    }
 
-        // Step 2: Initialize the Board (if needed)
-        // Assuming your game has a space-themed board with tiles and components
-        game.restoreBoard(game.getBoard());
-
-        // Step 3: Reset Players' State
-        // Reset each player's state (ship, resources, etc.)
-        for (Rocket player : game.getPlayers()) {
-            player.resetState();
+//metodo da usare per ogni giocatore che finisce la playerBoard
+    // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
+    public void preparePlayerForGame(Player player) {
+        int position;
+        switch (Game.getBoard().getRocketArray().size()) {
+            case 0 -> position = 0;
+            case 1 -> position = 3;
+            case 2 -> position = 5;
+            case 3 -> position = 6;
+            default -> {
+                System.out.println("Error: too many players");
+                return;
+            }
         }
 
-        // Step 4: Send Information About the Players' Ships or Resources
-        // If you have specific ship setup (like ships having resources, fuel, etc.), set them up here
-        //sendOtherPlayersShipStatus(game);
+        Rocket rocket = player.getMyRocket();
+        rocket.setBoardLocation(position);
+        rocket.setNumRounds(0);
 
-        // Step 5: Debug Print (Optional)
-        System.out.println("Player in turn is: " + game.getPlayerInTurn().getNickname());
+        // Inserisci colore nel path
+        Game.getBoard().setPathArray(position, player.getColor());
 
-        // Step 6: Set Game State to IN_GAME
-        game.setGameState(GameState.IN_GAME);
+        // Aggiungi rocket all’array (in ordine)
+        Game.getBoard().getRocketArray().add(rocket);
 
-        // Step 7: Notify All Players that the Game is Starting
-        // Notify players that the game has started and they can begin their actions
-        //List<String> players = game.getPlayers().stream()
-        //        .map(player -> player.getNickname()) // Assuming each player has a nickname
-        //        .collect(Collectors.toList());
-        // this.update(new StartGameMessage(players)); // Custom message to start the game
-    }
-
-    /**
-     * getter method for lobby
-     *
-     * @return List of nicknames (players who are waiting in the lobby)
-     */
-    public List<String> getLobby() {
-        return lobby;
-    }
-
-    /**
-     * getter method for MaxPlayers
-     *
-     * @return maxPlayers
-     */
-    public int getMaxPlayers() {
-        return maxPlayers;
+        // Setup della board del giocatore
+        PlayerBoard board = player.getMyBoard();
+        board.checkBoardConnections();
+        board.setNumberBatteries();
+        board.setPassengerPower(this); // va a chiedere anche alieni ecc
     }
 
     public void startNextAdventureCard() {
@@ -479,6 +622,122 @@ public class Controller implements CardVisitor{
         pendingYesNoResponses.put(playerNickname, onResponse);
         // Invia la domanda
         this.update(question);
+    }
+    public void askPlanetChoice(String nickname, AskWhichPlanetMessage message, Consumer<Integer> callback) {
+        planetChoices.put(nickname, callback);
+        update(message);
+    }
+    public void askTilePlacement(String player, String actionType, Message message, Consumer<TilePlacementResponseMessage> callback) {
+        pendingTileResponses.put(makeKey(player, actionType), callback);
+        this.update(message);
+    }
+    public void askKeepCargo(String nickname, AskKeepCargoMessage message, Consumer<Boolean> callback) {
+        pendingYesNoResponses.put(nickname, callback);
+        this.update(message);
+    }
+    public void askUseShield(String player, int direction, Consumer<Boolean> callback) {
+        pendingYesNoResponses.put(player, callback);
+        this.update(new AskUseBatteryShieldMessage(player, direction));
+    }
+    private String makeKey(String player, String actionType) {
+        return player + "_" + actionType;
+    }
+    public void askPassengerType(String player, AskPassengerTypeMessage message, Consumer<String> callback) {
+        pendingPassengerTypeResponses.put(player, callback);
+        this.update(message);
+    }
+
+    private void checkPlayersToEliminate() {
+        List<Rocket> rockets = game.getPlayers();
+        List<Player> toEliminate = new ArrayList<>();
+
+        if (rockets.isEmpty()){
+            endGame();
+            return;
+        }
+
+        Rocket leader = rockets.get(0);  // Il primo è quello più avanti
+        int leaderPos = rockets.get(0).getNumRounds();
+
+        for (int i = 0; i < rockets.size(); i++) {
+            Rocket rocket = rockets.get(i);
+            Player player = rocket.getRocketPlayer();
+            PlayerBoard board = player.getMyBoard();
+
+            //Controllo se la CHU ha ancora almeno un umano
+            boolean hasAstronauts = false;
+            Tile[][] matrix = board.getMatrixBoard();
+            Tile cHU = matrix[7][7];
+            if (cHU instanceof CentralHousingUnit && ((CentralHousingUnit)cHU).countPassengers() > 0) {
+                hasAstronauts = true;
+            }
+
+            // Verifica doppiaggio (non per il primo)
+            boolean isDoubled = false;
+            if (rockets.get(i).getNumRounds() < leaderPos) {
+                isDoubled = true;
+            }
+
+            if (!hasAstronauts || isDoubled) {
+                toEliminate.add(player);
+            }
+        }
+
+        for (Player p : toEliminate) {
+            eliminatedPlayer(p);
+        }
+    }
+
+    public void askAllPlayersIfTheyWantToRetire() {
+        for (Rocket rocket : game.getPlayers()) {
+            Player player = rocket.getRocketPlayer();
+            this.askPlayer(player.getNickname(), new AskRetireMessage(player.getNickname()), answer -> {
+                if (answer) {
+                    eliminatedPlayer(player);
+                }
+            });
+        }
+    }
+    public void eliminatedPlayer(Player player) {
+        System.out.println(player.getNickname() + " is eliminated from the game.");
+
+        //punti: he can only sell his cargo at half the price
+        Tile[][] matrixBoard = player.getMyBoard().getMatrixBoard();
+        for (int row = 0; row < matrixBoard.length; row++) {
+            for (int col = 0; col < matrixBoard[0].length; col++) {
+                Tile tile = matrixBoard[row][col];
+                if (tile instanceof Storage) {
+                    Storage storage = (Storage) tile;
+                    int value = (storage.checkTotalValue())/2; //così è intero non decimale!
+                    player.addScore(value);
+                }
+            }
+        }
+        // Salva il giocatore nella lista separata
+        eliminatedPlayers.add(player);
+        // Rimuove il suo Rocket dalla lista dei giocatori attivi
+        game.getBoard().deletePlayer(player);
+        System.out.println("The score is: " + player.getScore());
+    }
+
+    public void endGame() {
+        game.getBoard().orderPlayer();
+        game.setGameState(GameState.END);
+
+        System.out.println("=== END OF THE GAME ===");
+        this.calcPoints();
+
+        System.out.println("=== FINAL SCORES ===");
+        for (Rocket rocket : game.getPlayers()) {
+            Player pl = rocket.getRocketPlayer();
+            System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
+        }
+        if (!eliminatedPlayers.isEmpty()) {
+            System.out.println("=== ELIMINATED PLAYERS SCORES===");
+            for (Player retired : eliminatedPlayers) {
+                System.out.println(retired.getNickname() + " (eliminated) - " + retired.getScore() + " points");
+            }
+        }
     }
 
     public void calcPoints() {
@@ -597,15 +856,26 @@ public class Controller implements CardVisitor{
                 System.out.println("Player " + rocketMovedMsg.getPlayerNickname() +
                         " has moved their rocket by " + rocketMovedMsg.getStepsMoved() + " steps.");
                 break;
+            case START_FLIGHT_PHASE:
+                System.out.println("Flight Phase Started !");
+                break;
 
-            default:
-                System.out.println("Message received of type: " + message.getType());
+                //per settare i passengers
+            case ASK_PASSENGER_TYPE:
+                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
+                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE.");
+                break;
+            case PASSENGER_TYPE_RESPONSE:
+                PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;
+                System.out.println("Player " + reply.getSender() + " chose passenger type: " + reply.getChoice());
+                break;
         }
     }
 
     @Override
     public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {
         abandonedShip.playCard(gameboard,controller );
+
     }
 
     @Override
@@ -662,4 +932,7 @@ public class Controller implements CardVisitor{
     public void visit(Stardust stardust, Gameboard gameboard,  Controller controller) {
         stardust.playCard(gameboard, controller);
     }
+}
+
+public void main() {
 }

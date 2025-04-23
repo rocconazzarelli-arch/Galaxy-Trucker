@@ -3,14 +3,14 @@ package Model;
 public class Rocket {
 
     private Player rocketPlayer;
-    private int numRounds;
+    private int numRounds; //da modificare da qualche parte
     private int boardLocation;
 
     // Costruttore
     public Rocket(Player rocketPlayer, int boardLocation, int numRounds) {
         this.boardLocation = boardLocation;
         this.rocketPlayer = rocketPlayer;
-        this.numRounds = numRounds;
+        this.numRounds = 0;
     }
 
     // Getter e Setter per rocketPlayer

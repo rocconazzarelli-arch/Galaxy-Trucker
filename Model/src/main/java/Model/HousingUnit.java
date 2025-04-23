@@ -25,7 +25,10 @@ public class HousingUnit extends Tile {
     }
 
     public boolean hasAlien() {
-        return alienAddOn;
+        if(alien!=null){
+            return true;
+        }
+        return false;
     }
 
     // Restituisce il colore dell'alieno se presente
@@ -92,6 +95,17 @@ public class HousingUnit extends Tile {
             return false;
         }
     }
+    // Rimuove l'alieno
+    public boolean removeAliens() {
+        if (this.alien != null) { // Controlla se c'è un alieno prima di rimuoverlo
+            this.alien = null;
+            return true;
+        } else {
+            System.out.println("No alien to remove");
+            return false;
+        }
+    }
+
     public void epidemicAstronauts() {
         if (numAstronauts>0) {
             numAstronauts -= 1;
@@ -122,12 +136,5 @@ public class HousingUnit extends Tile {
         return null;
     }
 
-    // Rimuove l'alieno
-    public void removeAliens() {
-        if (this.alien != null) { // Controlla se c'è un alieno prima di rimuoverlo
-            this.alien = null;
-        } else {
-            System.out.println("No alien to remove");
-        }
-    }
+
 }

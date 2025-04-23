@@ -15,5 +15,17 @@ public class Shield extends Tile {
     public int[] getDefence() {
         return defence;
     }
+    @Override
+    public void rotate() {
+        super.rotate(); // ruota i connectors
+
+        //rotates the direction of the shield
+        int[] defence = getDefence();
+        int last = defence[defence.length - 1];
+        for (int i = defence.length - 1; i > 0; i--) {
+            defence[i] = defence[i - 1];
+        }
+        defence[0] = last;
+    }
 }
 

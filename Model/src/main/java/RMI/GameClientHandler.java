@@ -6,5 +6,4 @@ import Message.Message;
 public interface GameClientHandler {
     void handleMessage(Message message);
 
-
 }

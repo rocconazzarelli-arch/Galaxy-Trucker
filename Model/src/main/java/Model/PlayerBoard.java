@@ -371,14 +371,28 @@ public class PlayerBoard {
         }
         return power;
     }
-    //At the start of the game (to set the attribute)
-    public void setPassengerPower(){
+    public void resetPassengers() {
         this.passengersPower = checkPassengersPower();
+    }
+
+    //At the start of the game (to set the attribute)
+    public void setPassengerPower(Controller controller){
+        int number = 2; //la centralHU ha già i due astronauti
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                Tile tile = matrixBoard[i][j];
+                if (tile instanceof HousingUnit) {
+                    ((HousingUnit) tile).setPassengers(controller);
+                    number = number +2;
+                }
+            }
+        }
+        this.passengersPower = number;
     }
     //During the game to modify the attribute and the tiles
     public void modifyPassengerPower(int passengerLoss, Controller controller){
         deletePassenger(passengerLoss, controller);
-        setPassengerPower();
+        resetPassengers();
     }
     public void deletePassenger(int remaining,Controller controller){
         if (remaining <= 0) return;
@@ -837,8 +851,21 @@ public class PlayerBoard {
         return player;
     }
 
+    //BATTERIES
     public int getNumberBatteries() {
         return numberBatteries;
+    }
+    public void setNumberBatteries() {
+        int number=0;
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numColumns; j++) {
+                Tile tile = matrixBoard[i][j];
+                if (tile instanceof PowerCenter) {
+                    number = number + ((PowerCenter) tile).checkBattery();
+                }
+            }
+        }
+        this.numberBatteries = number;
     }
     public void removeBatteries(Controller controller) {
         String playerName= getPlayer().getNickname();

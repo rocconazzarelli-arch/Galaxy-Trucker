@@ -2,6 +2,8 @@ package Model;
 
 import Controller.*;
 
+import java.util.List;
+
 public class OpenSpace extends Card {
     // Costruttore che chiama il costruttore di Card
     public OpenSpace(Deck deck, int credit, int steps, int cardLevel) {
@@ -9,12 +11,20 @@ public class OpenSpace extends Card {
     }
 
     public void playCard(Gameboard gameBoard,  Controller controller) {
-        Rocket[] rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket : rocketsArray) {
-            int steps = rocket.getRocketPlayer().getMyBoard().checkHeaterPower(); // Calcola gli step da fare
-            gameBoard.movePlayer(rocket, steps); //controllare che il metodo richieda questo
+        List<Rocket> rocketsArray =gameBoard.getRocketArray();
+        processHeaterPowerForRockets(rocketsArray, gameBoard, controller, 0);
+    }
+    private void processHeaterPowerForRockets(List<Rocket> rockets, Gameboard board, Controller controller, int index) {
+        if (index >= rockets.size()) {
+            controller.startNextAdventureCard(); // Quando hai finito con tutti
+            return;
         }
-        controller.startNextAdventureCard();
+
+        Rocket rocket = rockets.get(index);
+        rocket.getRocketPlayer().getMyBoard().checkHeaterPower(controller, steps -> {
+            board.movePlayer(rocket, steps);
+            processHeaterPowerForRockets(rockets, board, controller, index + 1);
+        });
     }
 
     @Override

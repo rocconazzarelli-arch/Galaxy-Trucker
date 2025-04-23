@@ -1,59 +1,70 @@
 package Model;
+import Controller.*;
+import Message.*;
+
+import java.util.function.Consumer;
 
 public class Drill extends Tile {
     private int[] directions;//array di 4 elementi che ha la punta dove c'è 1
     private int drillType; // 1 o 2
-    private double value; //0,5 o 1 o 2
 
     // Costruttore
-    public Drill(int[] connectors, int row, int column, PlayerBoard playerBoard, int drillType, int value, int[] directions) {
+    public Drill(int[] connectors, int row, int column, PlayerBoard playerBoard, int drillType, int[] directions) {
         super(connectors, row, column, playerBoard);
         this.directions = directions;
         this.drillType = drillType;
-        this.value = value;
-    }
-
-    public void setValue(){
-        if (directions[1] == 1) { // if the drill points up
-            this.value = drillType;
-        } else {
-            this.value = drillType / 2.0;
-        }
     }
 
     //returns the power of the Drill
-    public double getPower(){
-        if (directions[1] == 1 && value == 2) {
-            if(ask()){ //se vuole usare la batteria
-                int batteries= getPlayerBoard().getNumberBatteries();
-                if(batteries == 0){
-                    System.out.println("you don't have enough batteries");
-                    return 0;
-                }
-                else{
-                    getPlayerBoard().removeBatteries(); //removes 1 battery
-                    return value;
-                }
-            }else {
-                return 0;
+    public void getPower(Controller controller, Consumer<Double> callback) {
+        if (directions[1] == 1 && drillType == 2) {
+            if (getPlayerBoard().getNumberBatteries() == 0) {
+                callback.accept(0.0);
+                return;
             }
+
+            controller.askPlayer(
+                    getPlayerBoard().getPlayer().getNickname(),
+                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname()),
+                    useBattery -> {
+                        if (useBattery) {
+                            getPlayerBoard().removeBatteries(controller);
+                            callback.accept(2.0);
+                        } else {
+                            callback.accept(0.0);
+                        }
+                    }
+            );
+            return;
         }
-        if ((directions[0] == 1 || directions[2] == 1 || directions[3]==1) && value == 2) {
-            if(ask()){ //se vuole usare la batteria
-                int batteries= getPlayerBoard().getNumberBatteries();
-                if(batteries == 0){
-                    System.out.println("you don't have enough batteries");
-                    return 0;
-                }
-                else{
-                    getPlayerBoard().removeBatteries(); //removes 1 battery
-                    return value;
-                }
-            }else {
-                return 0;
+
+        if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 2) {
+            if (getPlayerBoard().getNumberBatteries() == 0) {
+                callback.accept(0.0);
+                return;
             }
+
+            controller.askPlayer(
+                    getPlayerBoard().getPlayer().getNickname(),
+                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname()),
+                    useBattery -> {
+                        if (useBattery) {
+                            getPlayerBoard().removeBatteries(controller);
+                            callback.accept(1.0); // drillType = 2 / 2 = 1
+                        } else {
+                            callback.accept(0.0);
+                        }
+                    }
+            );
+            return;
+        } else if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 1) {
+            callback.accept(0.5);
+            return;
+        } else{
+            callback.accept(1.0);
         }
-        return value;
+
+        callback.accept((double) drillType);
     }
 
     public int[] getDirections(){
@@ -62,11 +73,4 @@ public class Drill extends Tile {
     public void setDirections(int[] directions) {
         this.directions = directions;
     }
-
-
-    public boolean ask(){
-        return true;
-        //chiede se vuole usare la batteria per questa tile
-    } //finto
-
 }

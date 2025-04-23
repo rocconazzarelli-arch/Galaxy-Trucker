@@ -29,7 +29,7 @@ public class Epidemic extends Card {
                     }
                 }
             }
-            rocket.getRocketPlayer().getMyBoard().setPassengerPower(); // resets the attribute in PlayerBoard
+            rocket.getRocketPlayer().getMyBoard().resetPassengers();// resets the attribute in PlayerBoard
         }
         controller.startNextAdventureCard();
     }

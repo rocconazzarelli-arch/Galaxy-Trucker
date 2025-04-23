@@ -67,4 +67,9 @@ public class Player {
         return this.pickedCard;
     }
 
+    public boolean hasCompletedAssembly() {
+    }
+
+    public void setHasCompletedAssembly(boolean b) {
+    }
 }
