@@ -8,15 +8,21 @@ import java.rmi.server.UnicastRemoteObject;
 public class GameClientImpl extends UnicastRemoteObject implements GameClientInterface {
 
     private String nickname;
+    private GameClientHandler handler;
 
-    public GameClientImpl (String nickname) throws RemoteException {
+    public GameClientImpl (GameClientHandler handler) throws RemoteException {
         super();
         this.nickname = nickname;
+        this.handler = handler;
     }
 
-    public void update(Message message) throws RemoteException
-    {
-        int a = 1;
-    };
+    /**
+     * Metodo che server chiama quando vuole inviare qualcosa al client
+     */
+    @Override
+    public void notify(Message message) throws RemoteException {
+        System.out.println("Messaggio ricevuto da server:  " + message.getType());
+        handler.handleMessage(message); //Entrano in gioco gli handler
+    }
 
 }

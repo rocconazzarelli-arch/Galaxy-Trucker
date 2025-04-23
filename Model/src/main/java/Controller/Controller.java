@@ -2,6 +2,9 @@ package Controller;
 
 import Message.*;
 import Model.*;
+import RMI.GameClientInterface;
+
+import java.rmi.RemoteException;
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -24,11 +27,12 @@ public class Controller implements CardVisitor{
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     //(da collegare all'RMI)
+
     public void startBuildPhase() {
         // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
 
-        // 2. Collega il controller alla board (serve per il passaggio a fase FLIGHT)
+        // 2. Collega il controller alla gameboard (serve per il passaggio a fase FLIGHT)
         game.getBoard().setController(this);
 
         // 3. Avvia la prima clessidra
@@ -47,6 +51,7 @@ public class Controller implements CardVisitor{
     }
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     //
+
     public void startFlightPhase() {
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
@@ -561,7 +566,30 @@ public class Controller implements CardVisitor{
     }
 
     //da modificare ogni volta che si usa con un nuovo caso
+
+    /**
+     * Chiamato dal controller ogni volta che vuole inviare un messaggio al client
+     * Usa la mappa connected clients e trova il destinatario e chiama il metodo notify sul client
+     * @param message
+     */
     public void update(Message message) {
+        String nickname = message.getSender(); //chi riceve il messaggio
+
+        //invio con RMI, ricevo un messaggio dal controller e lo invio al client corretto
+        GameClientInterface client = connectedClients.get(nickname);
+        if (client != null) {
+            try {
+                client.notify(message); // invio effettivo
+            } catch (RemoteException e) {
+                System.out.println("Error sending the message to " + nickname + ": " + e.getMessage());
+            }
+        } else {
+            System.out.println("NO such client registered with the name: " + nickname);
+        }
+        // per debug
+        System.out.println("Sent message type: " + message.getType() + " to " + nickname);
+
+
         switch (message.getType()) {
 
             case ASK_TILE_DECISION:
@@ -638,6 +666,23 @@ public class Controller implements CardVisitor{
                 break;
         }
     }
+
+
+    //PARTE RMI
+    private final Map<String, GameClientInterface> connectedClients = new HashMap<>();
+
+    /**
+     *
+     * @param nickname
+     * @param client
+     * Salva client anche nel controller che ha una mappa nickname e stub
+     * serve a rispondere al client dopo aver elaborato un messaggio.
+     */
+    public void registerClient(String nickname, GameClientInterface client) {
+        connectedClients.put(nickname, client);
+    }
+
+
 
     @Override
     public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {

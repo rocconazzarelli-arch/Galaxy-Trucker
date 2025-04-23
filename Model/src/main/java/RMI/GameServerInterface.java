@@ -3,19 +3,19 @@ package RMI;
 
 import Message.Message;
 
+import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.Map;
 
-public interface GameServerInterface {
+public interface GameServerInterface extends Remote {
 
-    //registrazione al game
+    //metodo che il client chiama per registrarsi al server RMI
     Map<String, GameClientInterface> registerClient(GameClientInterface client, String nickname) throws RemoteException;
 
-    //per inviare messaggio generico(es. picktileMessage)
+    //metodo per ricevere messaggi a specifico client
     void sendMessage(Message message) throws RemoteException;
 
-    //metodo per comunicare con i giocatori connessi
-    Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
-
+    //metodo per inviare messaggi a tutti i client
+    void broadcast(Message message) throws RemoteException;
 
 }

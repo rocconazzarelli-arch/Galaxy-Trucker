@@ -10,11 +10,6 @@ public class StartBuildPhaseMessage extends Message {
         this.maxFlips = maxFlips;
     }
 
-    public int getHourglassTime() {
-        return hourglassTime;
-    }
 
-    public int getMaxFlips() {
-        return maxFlips;
-    }
+
 }
