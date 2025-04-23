@@ -27,7 +27,6 @@ public class Controller implements CardVisitor{
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     //(da collegare all'RMI)
-
     public void startBuildPhase() {
         // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
@@ -49,9 +48,9 @@ public class Controller implements CardVisitor{
 
         System.out.println("Building Phase Started !");
     }
+
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     //
-
     public void startFlightPhase() {
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
@@ -368,27 +367,27 @@ public class Controller implements CardVisitor{
     //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
-        int position;
-        switch (game.getBoard().getRocketArray().size()) {
-            case 0 -> position = 0;
-            case 1 -> position = 3;
-            case 2 -> position = 5;
-            case 3 -> position = 6;
-            default -> {
-                System.out.println("Error: too many players");
-                return;
+        int[] possiblePositions = {0, 3, 5, 6};
+        Integer chosenPosition = null;
+
+        for (int pos : possiblePositions) {
+            if (game.getBoard().getPathArray()[pos] == null) {
+                chosenPosition = pos;
+                break;
             }
         }
 
+        if (chosenPosition == null) {
+            System.out.println("Error: all starting positions are occupied.");
+            return;
+        }
+
         Rocket rocket = player.getMyRocket();
-        rocket.setBoardLocation(position);
+        rocket.setBoardLocation(chosenPosition);
         rocket.setNumRounds(0);
 
         // Inserisci colore nel path
-        game.getBoard().setPathArray(position, player.getColor());
-
-        // Aggiungi rocket all’array (in ordine)
-        game.getBoard().getRocketArray().add(rocket);
+        game.getBoard().setPathArray(chosenPosition, player.getColor());
 
         // Setup della board del giocatore
         PlayerBoard board = player.getMyBoard();
@@ -651,6 +650,7 @@ public class Controller implements CardVisitor{
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
                 System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
                 break;
+
             case START_FLIGHT_PHASE:
                 System.out.println("Flight Phase Started !");
                 break;
