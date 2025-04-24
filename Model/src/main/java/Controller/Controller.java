@@ -18,6 +18,7 @@ public class Controller implements CardVisitor{
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
+    private Map<String, Consumer<String>> pendingColorResponses = new HashMap<>();
 
     //Constructor
     public Controller(Game game){
@@ -166,7 +167,7 @@ public class Controller implements CardVisitor{
 
                             if (game.getPlayers().size() == Game.MAX_PLAYERS) {
                                 // Once the lobby is full, start the game
-                                game.addFromLobbyToGame();
+                                game.addFromLobbyToGame(this);
                                 startBuildPhase();  // start the building phase
                                 this.update(new GenericModelChangeMessage());  // Notify of model change
                             }
@@ -244,6 +245,17 @@ public class Controller implements CardVisitor{
                     String errorMessage = String.format("Cannot join. Current game state: %s", game.getGameState());
                     this.update(new GenericErrorMessage(
                             joinMessage.getSender() + ":INVALID_STATE", errorMessage));
+                }
+                break;
+            case COLOR_RESPONSE:
+                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
+                String sender = colorResp.getSender();
+                String color = colorResp.getChosenColor();
+
+                if (pendingColorResponses.containsKey(sender)) {
+                    pendingColorResponses.remove(sender).accept(color);
+                } else {
+                    System.out.println("Unexpected color response from: " + sender);
                 }
                 break;
 
@@ -432,13 +444,13 @@ public class Controller implements CardVisitor{
                 break;
             case BOOLEAN_RESPONSE:
                 BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
-                String sender = booleanResponse.getSender();
+                String sender1 = booleanResponse.getSender();
 
-                if (pendingYesNoResponses.containsKey(sender)) {
-                    Consumer<Boolean> callback = pendingYesNoResponses.remove(sender);
+                if (pendingYesNoResponses.containsKey(sender1)) {
+                    Consumer<Boolean> callback = pendingYesNoResponses.remove(sender1);
                     callback.accept(booleanResponse.getAnswer());
                 } else {
-                    System.out.println("No pending yes/no response expected from " + sender);
+                    System.out.println("No pending yes/no response expected from " + sender1);
                 }
                 break;
             case TILE_PLACEMENT:
@@ -627,6 +639,11 @@ public class Controller implements CardVisitor{
     public void startNextAdventureCard() {
         Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
+    }
+
+    public void askColor(String nickname, AskColorMessage msg, Consumer<String> callback) {
+        pendingColorResponses.put(nickname, callback);
+        this.update(msg);
     }
 
     public void askPlayer(String playerNickname, Message question, Consumer<Boolean> onResponse) {

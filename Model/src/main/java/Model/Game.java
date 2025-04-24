@@ -1,5 +1,6 @@
 package Model;
-
+import Controller.*;
+import Message.*;
 import java.util.*;
 
 public class Game {
@@ -164,8 +165,6 @@ public class Game {
             gameBoard.getRocketArray().add(rocket);  // Add Rocket to the game board
         }
 
-        // Initialize the game board with player positions
-        gameBoard.locatePlayersStart();
         System.out.println("Game board initialized.");
     }
 
@@ -185,17 +184,16 @@ public class Game {
      * @param nickname
      * @return
      */
-    public Player newPlayer(String nickname) {
-        // Provide values for the other parameters, such as score, color, etc.
-        Double score = 0.0; // or a default value
-        String color = "DefaultColor"; // or some logic to choose a color
-        PlayerBoard myBoard = new PlayerBoard(null); // assuming PlayerBoard has a default constructor
-        Rocket myRocket = new Rocket(null,0,0); // assuming Rocket has a default constructor
+    public Player newPlayer(String nickname, String color) {
+        Player player = new Player(nickname, 0.0, color, null, null); // placeholder per board e rocket
 
-        // Create a new player with the required parameters
-        Player player = new Player(nickname, score, color, myBoard, myRocket);
+        PlayerBoard myBoard = new PlayerBoard(player);
+        Rocket myRocket = new Rocket(player, 0, 0);
 
-        // Add the newly created player to the players list
+        // Collega board e rocket al player
+        player.setMyBoard(myBoard);
+        player.setMyRocket(myRocket);
+
         players.add(player);
         return player;
     }
@@ -245,23 +243,38 @@ public class Game {
      * Adds all the players from the lobby to the game ones it's full
      * @throws Exception
      */
-    public void addFromLobbyToGame() throws Exception {
+    public void addFromLobbyToGame(Controller controller) throws Exception {
         if (!checkFullLobby()) {
             throw new Exception("Lobby is not full yet. Cannot start the game.");
         }
 
         for (String nickname : lobby) {
-            Player player = newPlayer(nickname);
-            players.add(player);
-        }
+            List<String> availableColors = getAvailableColors();
+            controller.askColor(nickname, new AskColorMessage(nickname, availableColors), chosenColor -> {
+                Player player = newPlayer(nickname, chosenColor);
+                players.add(player);
 
-        lobby.clear(); // Clear the lobby after moving players to the game
-        System.out.println("All players moved from lobby to game.");
+                // Se tutti hanno scelto, svuoto la lobby
+                if (players.size() == getMaxPlayers()) {
+                    lobby.clear();
+                    System.out.println("All players moved from lobby to game.");
+                }
+            });
+        }
     }
+
+    public List<String> getAvailableColors() {
+        List<String> allColors = new ArrayList<>(List.of("RED", "BLUE", "GREEN", "YELLOW"));
+        for (Player p : players) {
+            allColors.remove(p.getColor());
+        }
+        return allColors;
+    }
+
 
     /**
      * methods of the players
-     */
+
     public Player getPlayerInTurn() {
         return players.get(currentPlayerIndex);
     }
@@ -274,5 +287,6 @@ public class Game {
     public void setPlayerInTurn(Player nextPlayer) {
         this.currentPlayerIndex = players.indexOf(nextPlayer);
     }
+     */
 
 }

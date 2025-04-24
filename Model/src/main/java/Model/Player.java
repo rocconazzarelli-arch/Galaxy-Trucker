@@ -20,7 +20,6 @@ public class Player {
         this.myRocket = myRocket;
         this.hasCompletedAssembly = false;
         this.pickedCard = null;
-
     }
 
     public String getNickname() {
@@ -45,6 +44,9 @@ public class Player {
 
     public Rocket getMyRocket() {
         return myRocket;
+    }
+    public void setMyRocket(Rocket myRocket) {
+        this.myRocket = myRocket;
     }
 
     public void setMyBoard(PlayerBoard myBoard) {

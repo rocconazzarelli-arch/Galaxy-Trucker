@@ -7,5 +7,7 @@ public enum GameState {
     LOGIN,
     BUILDING, //costruendo la nave
     FLIGHT,
-    STARTING, PRE_GAME, END
+    STARTING,
+    PRE_GAME,
+    END
 }

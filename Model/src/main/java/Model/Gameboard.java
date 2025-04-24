@@ -25,17 +25,9 @@ public class Gameboard {
     }
 
 
-    //Locate the player initially
-    public void locatePlayersStart() {
-        for (int i = 0; i < this.rocketArray.size(); i++) {
-            this.rocketArray.get(i).setBoardLocation(i);
-            this.pathArray[i] = this.rocketArray.get(i).getRocketPlayer().getColor();
-        }
-    }
-
 
     //Metodo per muovere un giocatore
-    public static void movePlayer(Rocket rocket, double steps) {
+    public void movePlayer(Rocket rocket, double steps) {
         int step= (int) Math.floor(steps);
         int location = rocket.getBoardLocation();
         this.pathArray[location] = null;
