@@ -77,8 +77,8 @@ public class Tile {
     }
 
     // Imposta la riga della tile
-    public void setRow(int row) {
-        this.row = row;
+    public void setRow(int roww) {
+        this.row = roww;
     }
 
     // Restituisce la colonna della tile
