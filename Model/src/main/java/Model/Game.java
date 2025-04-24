@@ -200,6 +200,9 @@ public class Game {
         return player;
     }
 
+    public boolean isValidNickname(String nickname) {
+        return nickname != null && nickname.matches("^[a-zA-Z0-9_]{3,15}$");
+    }
 
     /**
      * Check if a nickname is taken already or not
@@ -241,6 +244,11 @@ public class Game {
         return lobby.size() == chosenPlayersNumber;
     }
 
+    public int getLobbySize() {
+        return this.lobby != null ? this.lobby.size() : 0;
+    }
+
+
     /**
      * Adds all the players from the lobby to the game ones it's full
      * @throws Exception
@@ -274,5 +282,10 @@ public class Game {
     public void setPlayerInTurn(Player nextPlayer) {
         this.currentPlayerIndex = players.indexOf(nextPlayer);
     }
+
+    public void initializeEmptyLobby(int maxPlayers) {
+        this.lobby = new ArrayList<>(maxPlayers);  // creates an empty list with initial capacity
+    }
+
 
 }

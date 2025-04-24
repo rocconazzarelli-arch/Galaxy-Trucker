@@ -1,5 +1,7 @@
 package Model;
 
+import Controller.Controller;
+
 public class Player {
 
     private String nickname;
@@ -10,6 +12,7 @@ public class Player {
     private Tile tileInHand;
     private Card pickedCard;
     private boolean hasCompletedAssembly;
+    private Controller controller;
 
 
     public Player(String nickname, Double score, String color, PlayerBoard myBoard, Rocket myRocket) {
@@ -20,6 +23,7 @@ public class Player {
         this.myRocket = myRocket;
         this.hasCompletedAssembly = false;
         this.pickedCard = null;
+        this.tileInHand = null;
 
     }
 
@@ -76,5 +80,15 @@ public class Player {
     public void setPickedCard(Card pickedCard) {
         this.pickedCard = pickedCard;
     }
+
+    public void applyCardEffect(Gameboard gameboard, Controller controller) {
+        if (pickedCard != null) {
+            pickedCard.accept(new CardEffectVisitor(), gameboard, controller);
+        } else {
+            System.out.println("No card picked, cannot apply effect.");
+        }
+    }
+
+
 
 }
