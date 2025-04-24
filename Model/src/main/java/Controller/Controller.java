@@ -61,7 +61,7 @@ public class Controller implements CardVisitor{
 
         for (Rocket rocket : game.getPlayers()) {
             String nickname = rocket.getRocketPlayer().getNickname();
-            update(new StartBuildPhaseMessage(nickname, hourglassTime, maxFlips));
+            broadcast(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
         }
 
         System.out.println("Building Phase Started !");
@@ -154,7 +154,7 @@ public class Controller implements CardVisitor{
                         game.initializeEmptyLobby(numPlayers);  // You can define this method in Game
 
                         // Send an empty lobby list back
-                        this.update(new ShowLobbyMessage(new ArrayList<>()));
+                        this.broadcast(new ShowLobbyMessage(new ArrayList<>()));
                     }
 
                 } else {
@@ -253,7 +253,7 @@ public class Controller implements CardVisitor{
                     if (players.size() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame(this);
                         startBuildPhase();  // Move to building phase
-                        this.update(new GenericModelChangeMessage()); // Notify all players
+                        this.broadcast(new GenericModelChangeMessage()); // Notify all players
                         System.out.println("Game is starting! Build phase begins.");
                     }
 
@@ -971,7 +971,24 @@ public class Controller implements CardVisitor{
                         ", would you like to re-enter the game? Please confirm.");
                 break;
         }
+
+
+
+
+
     }
+
+    public void broadcast(Message message) {
+        for (String nickname : connectedClients.keySet()) {
+            GameClientInterface client = connectedClients.get(nickname);
+            try {
+                client.notify(message);
+            } catch (RemoteException e) {
+                System.out.println("Error sending broadcast to " + nickname + ": " + e.getMessage());
+            }
+        }
+    }
+
 
 
     //PARTE RMI
