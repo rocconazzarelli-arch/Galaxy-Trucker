@@ -257,4 +257,17 @@ public class Game {
         this.currentPlayerIndex = players.indexOf(nextPlayer);
     }
 
+    public boolean isValidNickname(String nickname) {
+        return nickname != null && nickname.matches("^[a-zA-Z0-9_]{3,15}$");
+    }
+
+    public int getLobbySize() {
+        return this.lobby != null ? this.lobby.size() : 0;
+    }
+
+    public void initializeEmptyLobby(int maxPlayers) {
+        this.lobby = new ArrayList<>(maxPlayers); // Preallocates internal array, still empty
+    }
+
+
 }

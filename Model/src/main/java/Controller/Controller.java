@@ -184,7 +184,7 @@ public class Controller implements CardVisitor{
 
                             if (game.getPlayers().size() == Game.MAX_PLAYERS) {
                                 // Once the lobby is full, start the game
-                                game.addFromLobbyToGame(this);
+                                game.addFromLobbyToGame();
                                 startBuildPhase();  // start the building phase
                                 this.update(new GenericModelChangeMessage());  // Notify of model change
                             }
@@ -251,7 +251,7 @@ public class Controller implements CardVisitor{
 
                     // If lobby is full, start the game
                     if (players.size() == game.getMaxPlayers()) {
-                        game.addFromLobbyToGame(this);
+                        game.addFromLobbyToGame();
                         startBuildPhase();  // Move to building phase
                         this.broadcast(new GenericModelChangeMessage()); // Notify all players
                         System.out.println("Game is starting! Build phase begins.");
