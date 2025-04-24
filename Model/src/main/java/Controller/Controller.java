@@ -804,17 +804,37 @@ public class Controller implements CardVisitor{
         this.calcPoints();
 
         System.out.println("=== FINAL SCORES ===");
+
+        Player winner = null;
+        double highestScore = -1;
+
+        // Print scores for all players and find the highest score
         for (Rocket rocket : game.getPlayers()) {
             Player pl = rocket.getRocketPlayer();
             System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
+
+            // Check if this player has the highest score
+            if (pl.getScore() > highestScore) {
+                highestScore = pl.getScore();
+                winner = pl;
+            }
         }
+
+        // Check if there are eliminated players and print their scores
         if (!eliminatedPlayers.isEmpty()) {
-            System.out.println("=== ELIMINATED PLAYERS SCORES===");
+            System.out.println("=== ELIMINATED PLAYERS SCORES ===");
             for (Player retired : eliminatedPlayers) {
                 System.out.println(retired.getNickname() + " (eliminated) - " + retired.getScore() + " points");
             }
         }
+
+        // Display the winner of the game
+        if (winner != null) {
+            System.out.println("=== WINNER ===");
+            System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
+        }
     }
+
 
     public void calcPoints() {
         int[] arrivalPoints = {8, 6, 4, 2};
