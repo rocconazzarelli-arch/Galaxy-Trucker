@@ -1,10 +1,17 @@
 package Model;
 
+// Rappresenta un alieno presente a bordo della nave, associato a una HousingUnit e caratterizzato da un colore
 public class Alien {
-    private HousingUnit housingUnit; // HousingUnit a cui è associato
-    private AlienColor color; // PURPLE O BROWN
+    // HousingUnit a cui è assegnato l'alieno
+    private HousingUnit housingUnit;
+    // Colore dell'alieno: può essere PURPLE o BROWN
+    private AlienColor color;
 
-    // Costruttore
+    /**
+     * Costruisce un oggetto Alien associandolo a una HousingUnit e assegnandogli un colore specifico.
+     * @param housingUnit L'unità abitativa in cui l'alieno è collocato
+     * @param color Il colore dell'alieno (PURPLE o BROWN)
+     */
     public Alien(HousingUnit housingUnit, AlienColor color) {
         this.housingUnit = housingUnit;
         this.color = color;
@@ -15,9 +22,8 @@ public class Alien {
         return color;
     }
 
-    // Restituisce la HousingUnit a cui è assegnato
+    // Restituisce la HousingUnit a cui è assegnato l'alieno
     public HousingUnit getHousingUnit() {
         return housingUnit;
     }
 }
-

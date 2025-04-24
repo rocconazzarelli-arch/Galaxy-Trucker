@@ -4,21 +4,50 @@ import Controller.Controller;
 
 import java.util.List;
 
+// Carta evento "Smugglers" che rappresenta un incontro con contrabbandieri.
+// I giocatori con potenza di fuoco sufficiente ricevono un carico bonus, altrimenti perdono carico e batterie.
 public class Smugglers extends Enemies {
+    // Lista dei carichi da assegnare come ricompensa in caso di vittoria
     private List<Integer> rewardLoad;
+
+    // Quantità di carico che viene persa in caso di sconfitta
     private int loadLoss;
 
-    //costruttore
+    /**
+     * Costruttore della carta Smugglers.
+     * @param deck Mazzo di provenienza
+     * @param credit Crediti associati alla carta
+     * @param steps Passi da compiere in caso di vittoria
+     * @param cardLevel Livello della carta
+     * @param firePower Potenza di fuoco richiesta
+     * @param rewardLoad Carico ottenibile se si vince il confronto
+     * @param loadLoss Carico perso se si perde il confronto
+     */
     public Smugglers(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Integer> rewardLoad, int loadLoss) {
         super(deck, credit, steps, cardLevel, firePower);
         this.rewardLoad = rewardLoad;
         this.loadLoss = loadLoss;
     }
 
+    /**
+     * Applica l'effetto della carta Smugglers a tutti i razzi.
+     * Chi ha potenza di fuoco sufficiente riceve carico e avanza; gli altri perdono carico e batterie.
+     * @param gameBoard La plancia di gioco
+     * @param controller Il controller della partita
+     */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets =gameBoard.getRocketArray();
         processSmugglersEffect(rockets, 0, gameBoard, controller);
     }
+    /**
+     * Applica ricorsivamente l'effetto della carta a ciascun razzo.
+     * Se il razzo ha potenza di fuoco >= firePower, riceve carico e avanza.
+     * Altrimenti perde carico (e se necessario batterie).
+     * @param rockets Lista dei razzi da elaborare
+     * @param index Indice corrente nella lista
+     * @param gameBoard La plancia di gioco
+     * @param controller Il controller della partita
+     */
     private void processSmugglersEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size()) {
             controller.startNextAdventureCard();
@@ -44,6 +73,12 @@ public class Smugglers extends Enemies {
         });
     }
 
+    /**
+     * Metodo del pattern Visitor per la carta Smugglers.
+     * @param visitor Visitor da applicare
+     * @param gameboard La plancia di gioco
+     * @param controller Il controller del gioco
+     */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
         visitor.visit(this, gameboard, controller);

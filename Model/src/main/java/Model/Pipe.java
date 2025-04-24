@@ -1,7 +1,16 @@
 package Model;
 
+// Tile di tipo "Pipe", utilizzata per collegare componenti della nave spaziale.
+// Serve da connettore passivo tra moduli, non ha funzionalità attive.
 public class Pipe extends Tile {
 
+    /**
+     * Costruttore della tile Pipe.
+     * @param connectors Array dei connettori della tile
+     * @param row Riga sulla plancia del giocatore
+     * @param column Colonna sulla plancia del giocatore
+     * @param playerBoard La plancia del giocatore a cui appartiene la tile
+     */
     // Costruttore
     public Pipe(int[] connectors, int row, int column, PlayerBoard playerBoard) {
         super(connectors, row, column, playerBoard);

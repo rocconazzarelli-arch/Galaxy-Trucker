@@ -6,17 +6,28 @@ import java.util.List;
 import java.util.ArrayList;
 
 
+// Classe che rappresenta la plancia di gioco principale.
+// Gestisce la posizione dei razzi, il percorso sulla board e la logica della clessidra.
 public class Gameboard {
+    // Array di 40 caselle che rappresentano il percorso sulla board
     private String[] pathArray; // 40 caselle sulla board
+    // Lista dei razzi dei giocatori e la loro posizione attuale
     private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
+    // Mazzo di gioco associato alla partita
     private Deck deck;
+    // Indica se il timer della clessidra è attivo
     private boolean timerRunning = false;
+    // Numero di volte in cui la clessidra è stata girata
     private int hourglassFlip = 0;
+    // Numero massimo di flip della clessidra prima dell'inizio automatico del gioco
     private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
+    // Callback da eseguire quando la clessidra arriva al terzo flip
     private Runnable finalPhaseCallback;
+    // Controller del gioco collegato alla gameboard
     private Controller controller;
 
 
+    // Costruttore: inizializza la gameboard con il mazzo e i razzi
     //Costruttore
     public Gameboard (List<Rocket> rocketArray,  Deck deck) {
         this.pathArray = new String[40];
@@ -25,7 +36,17 @@ public class Gameboard {
     }
 
 
+    // Posiziona inizialmente i giocatori sul percorso assegnando loro una posizione e aggiornando pathArray
+    //Locate the player initially
+    public void locatePlayersStart() {
+        for (int i = 0; i < this.rocketArray.size(); i++) {
+            this.rocketArray.get(i).setBoardLocation(i);
+            this.pathArray[i] = this.rocketArray.get(i).getRocketPlayer().getColor();
+        }
+    }
 
+
+    // Muove un razzo di un numero (anche frazionario) di passi sulla board
     //Metodo per muovere un giocatore
     public void movePlayer(Rocket rocket, double steps) {
         int step= (int) Math.floor(steps);
@@ -76,6 +97,7 @@ public class Gameboard {
     }
 
 
+    // Ordina i razzi in base alla posizione sulla board (dal più avanti al più indietro)
     // Dopo aver effettuato un movimento di un rocket, si ordinano i giocatori
     //lo utilizzo ogni fine carta
     public void orderPlayer() {
@@ -89,6 +111,7 @@ public class Gameboard {
     }
 
 
+    // Verifica se una posizione sulla board è libera
     public boolean isFree(int i) {
         if (pathArray[i] != null) {
             return false;
@@ -97,22 +120,27 @@ public class Gameboard {
     }
 
 
+    // Restituisce il mazzo associato alla gameboard
     // Metodi getter per accedere ai dati
     public Deck getDeck() {
         return deck;
     }
 
+    // Restituisce l'array delle caselle sulla board
     public String[] getPathArray() {
         return pathArray;
     }
+    // Imposta il colore in una determinata posizione del percorso
     public void setPathArray(int position, String color){
         this.pathArray[position] = color;
     }
 
+    // Restituisce la lista dei razzi dei giocatori
     public List<Rocket> getRocketArray() {
         return rocketArray;
     }
 
+    // Rimuove un giocatore dalla gameboard, eliminando il suo razzo e il colore associato alla posizione
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
         this.rocketArray.removeIf(r -> r != null && r.equals(player.getMyRocket()));
@@ -124,6 +152,7 @@ public class Gameboard {
         }
     }
 
+    // Fa partire automaticamente la clessidra alla prima fase (BUILDING)
     //method that flips the hourglass automatically for the first time when the first fase of the game starts (rocket building)
     public void startFirstHourglass() {
         if(timerRunning) {
@@ -138,6 +167,7 @@ public class Gameboard {
         startHourglass();
     }
 
+    // Permette al giocatore di girare la clessidra se le condizioni lo permettono
     //method that allows the player to flip the hourglass optionally if allowed called by the controller
     public void optionalFlipByPlayer (Rocket rocket) {
         if(timerRunning == true) {
@@ -162,6 +192,7 @@ public class Gameboard {
         startHourglass();
     }
 
+    // Fa partire il timer della clessidra (3 secondi)
     public void startHourglass() {
         timerRunning = true;
         Runnable timerTask = new Runnable() {
@@ -197,13 +228,16 @@ public class Gameboard {
 
 
     }
+    // Ritorna true se il timer della clessidra è attualmente attivo
     public boolean isTimerRunning() {
         return timerRunning;
     }
 
+    // Ritorna il numero attuale di flip della clessidra effettuati
     public int getHourglassFlip() {
         return hourglassFlip;
     }
+    // Imposta il controller della gameboard
     public void setController(Controller controller) {
         this.controller = controller;
     }

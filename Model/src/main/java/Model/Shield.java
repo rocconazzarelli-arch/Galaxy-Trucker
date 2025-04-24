@@ -1,20 +1,37 @@
 package Model;
 
+// Tile speciale che rappresenta uno scudo difensivo.
+// Protegge la nave del giocatore da colpi in specifiche direzioni, indicate nell'array defence.
 public class Shield extends Tile {
 
 
+    // Array di 4 elementi che rappresenta i lati protetti (1 = protetto, 0 = non protetto), in ordine sinistra, alto, destra, basso
     private int[] defence; // 1 = scudo attivo su quel lato, 0 = nessuno scudo
 
+    /**
+     * Costruttore della tile Shield.
+     * @param connectors Array dei connettori della tile
+     * @param row Riga sulla plancia
+     * @param column Colonna sulla plancia
+     * @param playerBoard Plancia del giocatore
+     * @param defence Array che indica quali lati sono protetti (1 = protetto)
+     */
     // Costruttore
     public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard, int[] defence) {
         super(connectors, row, column, playerBoard);
         this.defence = defence;
     }
 
+    // Restituisce l'array che indica i lati protetti dallo scudo
     // Metodo per ottenere i lati protetti dallo scudo
     public int[] getDefence() {
         return defence;
     }
+    /**
+     * Ruota la tile Shield:
+     * - ruota i connettori come da comportamento base
+     * - ruota l'array di difesa in senso orario per mantenere la coerenza con l'orientamento
+     */
     @Override
     public void rotate() {
         super.rotate(); // ruota i connectors
@@ -28,4 +45,3 @@ public class Shield extends Tile {
         defence[0] = last;
     }
 }
-

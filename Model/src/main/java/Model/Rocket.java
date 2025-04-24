@@ -1,46 +1,61 @@
 package Model;
 
+// Classe che rappresenta il razzo di un giocatore.
+// Tiene traccia del giocatore associato, della posizione sulla board e del numero di round completati.
 public class Rocket {
 
+    // Giocatore associato a questo razzo
     private Player rocketPlayer;
-    private int numRounds; //da modificare da qualche parte
+
+    // Numero di round completati dal razzo
+    private int numRounds;
+
+    // Posizione attuale del razzo sulla board
     private int boardLocation;
 
-    // Costruttore
+    /**
+     * Costruttore del razzo.
+     * @param rocketPlayer Giocatore associato al razzo
+     * @param boardLocation Posizione iniziale del razzo sulla board
+     * @param numRounds Numero di round iniziali completati
+     */
     public Rocket(Player rocketPlayer, int boardLocation, int numRounds) {
         this.boardLocation = boardLocation;
         this.rocketPlayer = rocketPlayer;
         this.numRounds = numRounds;
     }
 
-    // Getter e Setter per rocketPlayer
+    // Restituisce il giocatore associato al razzo
     public Player getRocketPlayer() {
         return rocketPlayer;
     }
 
+    // Imposta il giocatore associato al razzo
     public void setRocketPlayer(Player rocketPlayer) {
         this.rocketPlayer = rocketPlayer;
     }
 
-    // Getter e Setter per numRounds
+    // Restituisce il numero di round completati
     public int getNumRounds() {
         return numRounds;
     }
 
+    // Imposta il numero di round completati
     public void setNumRounds(int numRounds) {
         this.numRounds = numRounds;
     }
 
-    // Getter e Setter per boardLocation
+    // Restituisce la posizione attuale del razzo sulla board
     public int getBoardLocation() {
         return boardLocation;
     }
 
+    // Imposta la posizione del razzo sulla board
     public void setBoardLocation(int boardLocation) {
         this.boardLocation = boardLocation;
     }
 
+    // Metodo placeholder per resettare lo stato del razzo (attualmente vuoto)
     public void resetState() {
     }
 }
-

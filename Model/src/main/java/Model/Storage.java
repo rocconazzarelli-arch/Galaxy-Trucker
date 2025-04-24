@@ -1,11 +1,29 @@
 package Model;
 
 import java.util.List;
+// Tile speciale che rappresenta un modulo di stoccaggio per carichi.
+// Ogni Storage ha una capacità massima, può contenere o meno carichi rossi, e conserva un elenco di carichi presenti.
 public class Storage extends Tile {
+    // Capacità massima dello storage (numero massimo di cargo che può contenere)
     private int capacity;
-    private boolean canRed;
-    private List<Integer> cargoValues; //4 rosso, 3 giallo, 2 verde, 1 blu
 
+    // Flag che indica se il modulo può contenere cargo di tipo rosso (valore 4)
+    private boolean canRed;
+
+    // Lista dei valori dei cargo attualmente contenuti nello storage
+    // 4 = rosso, 3 = giallo, 2 = verde, 1 = blu
+    private List<Integer> cargoValues;
+
+    /**
+     * Costruttore della tile Storage.
+     * @param connectors Array dei connettori della tile
+     * @param row Riga della plancia
+     * @param column Colonna della plancia
+     * @param playerBoard Plancia del giocatore
+     * @param capacity Capacità massima dello storage
+     * @param canRed True se può contenere cargo rosso
+     * @param cargoValues Lista iniziale dei cargo contenuti
+     */
     public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, boolean canRed, List<Integer> cargoValues) {
         super(connectors, row, column, playerBoard);
         this.capacity = capacity;
@@ -13,18 +31,18 @@ public class Storage extends Tile {
         this.cargoValues = cargoValues; //max 3 cargo
     }
 
-    //method that checks the capacity of the storage unit left
+    // Restituisce lo spazio disponibile nello storage (capacità - numero cargo presenti)
     public int checkCapacity() {
         int numCargo= cargoValues.size();
         return capacity - numCargo;
     }
 
-    //boolean method to check if the cargo can contain red cargo
+    // Restituisce true se lo storage può contenere cargo rossi
     public boolean checkRed() {
         return canRed;
     }
 
-    //returns an int that sums the value of the cargos inside the storage unit
+    // Calcola e restituisce la somma dei valori dei cargo presenti nello storage
     public int checkTotalValue() {
         int total = 0;
         for (int value : cargoValues) { // Itera direttamente sugli elementi della lista
@@ -33,7 +51,12 @@ public class Storage extends Tile {
         return total;
     }
 
-    //adding one cargo
+    /**
+     * Tenta di aggiungere un cargo allo storage.
+     * Verifica se è rosso (e se è permesso), e se c'è spazio disponibile.
+     * @param type Tipo di cargo (valore da 1 a 4)
+     * @return true se l'aggiunta ha avuto successo, false altrimenti
+     */
     public boolean addCargo(int type){
         // Controllo per il cargo rosso
         if (type == 4 && !canRed) {
@@ -51,7 +74,11 @@ public class Storage extends Tile {
             return false;
         }
     }
-    //removes the cargo of that color
+    /**
+     * Rimuove il primo cargo dello specifico tipo dallo storage, se presente.
+     * @param type Tipo di cargo da rimuovere
+     * @return true se il cargo è stato rimosso, false se non trovato
+     */
     public boolean removeCargo(int type){
         if (cargoValues.contains(type)) {
             cargoValues.remove((Integer) type); // Rimuove il primo valore uguale a type
@@ -62,6 +89,7 @@ public class Storage extends Tile {
         }
     }
 
+    // Restituisce la lista dei cargo attualmente contenuti nello storage
     public List<Integer> getCargoValues() {
         return cargoValues;
     }

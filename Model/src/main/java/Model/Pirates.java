@@ -4,19 +4,47 @@ import Controller.Controller;
 
 import java.util.List;
 
+// Carta evento "Pirates" che rappresenta un incontro con pirati spaziali.
+// I giocatori devono confrontare la loro potenza di fuoco con quella dei pirati:
+// se superiore, avanzano e guadagnano crediti; se inferiore, subiscono colpi.
 public class Pirates extends Enemies {
+    // Lista di colpi che i pirati sparano (dimensione e direzione), usata in caso di potenza inferiore
     private List<Pair> shootsMap; //size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
 
+    /**
+     * Costruttore della carta Pirates.
+     * @param deck Mazzo da cui proviene la carta
+     * @param credit Crediti ottenibili vincendo il confronto
+     * @param steps Numero di passi da compiere in caso di vittoria
+     * @param cardLevel Livello della carta
+     * @param firePower Potenza di fuoco dei pirati
+     * @param shootsMap Lista dei colpi sparati dai pirati (usata in caso di sconfitta)
+     */
     //costruttore
     public Pirates(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Pair>  shootsMap){
         super(deck, credit, steps, cardLevel, firePower);
         this.shootsMap = shootsMap;
     }
 
+    /**
+     * Avvia il confronto tra i razzi dei giocatori e i pirati.
+     * Ogni giocatore verifica la propria potenza di fuoco:
+     * - Se superiore ai pirati: guadagna crediti e avanza.
+     * - Se inferiore: subisce i colpi definiti in shootsMap.
+     */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets =gameBoard.getRocketArray();
         processRocketFirepower(rockets, 0, gameBoard, controller);
     }
+    /**
+     * Elabora ricorsivamente ogni razzo: confronta la potenza di fuoco con quella dei pirati.
+     * Se superiore: guadagna e avanza. Se inferiore: subisce danni.
+     * Al termine, passa alla prossima carta evento.
+     * @param rockets Lista dei razzi
+     * @param index Indice del razzo corrente
+     * @param gameBoard La plancia di gioco
+     * @param controller Il controller del gioco
+     */
     private void processRocketFirepower(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size()) {
             controller.startNextAdventureCard(); // tutti i giocatori processati
@@ -39,6 +67,12 @@ public class Pirates extends Enemies {
         });
     }
 
+    /**
+     * Metodo del pattern Visitor per la carta Pirates.
+     * @param visitor Visitor da applicare
+     * @param gameboard La plancia di gioco
+     * @param controller Il controller del gioco
+     */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
         visitor.visit(this, gameboard, controller);

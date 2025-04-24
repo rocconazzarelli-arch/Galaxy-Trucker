@@ -1,14 +1,25 @@
 package Model;
 
+// Tile speciale che rappresenta un modulo per alieni da collegare alla nave del giocatore.
+// Ogni modulo è associato a un colore di alieno (PURPLE o BROWN).
 public class AlienAddOn extends Tile {
+    // Colore dell'alieno associato al modulo: può essere PURPLE o BROWN
     private AlienColor color; //PURPLE O BROWN
-
-    // Costruttore
+    /**
+     * Costruisce una tile AlienAddOn, specificando i connettori, la posizione,
+     * il playerBoard di appartenenza e il colore dell'alieno associato.
+     * @param connectors Array dei connettori della tile
+     * @param row Riga sulla board
+     * @param column Colonna sulla board
+     * @param playerBoard La plancia del giocatore a cui la tile appartiene
+     * @param color Il colore dell'alieno (PURPLE o BROWN)
+     */
     public AlienAddOn(int[] connectors, int row, int column, PlayerBoard playerBoard, AlienColor color) {
         super(connectors, row, column, playerBoard);
         this.color = color;
     }
 
+    // Restituisce il colore dell'alieno associato alla tile
     public AlienColor getColor() {
         return this.color;
     }

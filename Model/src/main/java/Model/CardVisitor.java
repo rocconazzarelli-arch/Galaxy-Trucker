@@ -1,6 +1,9 @@
 package Model;
 import Controller.*;
 
+// Interfaccia del pattern Visitor per le carte evento.
+// Ogni metodo visit() definisce il comportamento da applicare quando una determinata carta viene "visitata".
+// Questo permette di separare la logica di gioco dal contenuto delle carte.
 public interface CardVisitor {
     void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller);
     void visit(AbandonedStation abandonedStation, Gameboard gameboard, Controller controller);

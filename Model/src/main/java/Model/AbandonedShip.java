@@ -5,13 +5,29 @@ import Message.*;
 import java.util.List;
 
 public class AbandonedShip extends Card {
+    // Numero di passeggeri (astronauti/alieni) che il giocatore perderà se decide di esplorare la nave abbandonata
     private int passengerLoss;
 
+    /**
+     * Costruisce una carta AbandonedShip con i parametri specificati.
+     * @param deck Mazzo da cui proviene la carta
+     * @param credit Crediti guadagnati dal giocatore che esplora
+     * @param steps Numero di passi che il razzo farà in avanti se il giocatore esplora
+     * @param cardLevel Livello della carta
+     * @param passengerLoss Numero di passeggeri che il giocatore deve sacrificare per esplorare
+     */
     public AbandonedShip(Deck deck, int credit, int steps, int cardLevel, int passengerLoss) {
         super(deck, credit, steps, cardLevel);
         this.passengerLoss = passengerLoss;
     }
 
+    /**
+     * Applica l'effetto della carta AbandonedShip:
+     * Ogni giocatore con abbastanza passeggeri può scegliere se esplorare.
+     * Se accetta, perde un numero di passeggeri pari a passengerLoss, guadagna crediti,
+     * si muove di alcuni passi e la prossima carta avventura viene attivata.
+     * Se nessun giocatore esplora, viene comunque attivata la prossima carta.
+     */
     public void playCard( Gameboard gameBoard, Controller controller) {
         List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
@@ -32,6 +48,12 @@ public class AbandonedShip extends Card {
         controller.startNextAdventureCard();
     }
 
+    /**
+     * Implementazione del pattern Visitor per le carte: permette al visitor di gestire questa carta.
+     * @param visitor Visitor che visita la carta
+     * @param gameboard La gameboard corrente
+     * @param controller Il controller di gioco
+     */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
         visitor.visit(this, gameboard, controller);

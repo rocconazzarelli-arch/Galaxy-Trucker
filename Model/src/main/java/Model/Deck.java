@@ -5,13 +5,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+// Classe che gestisce il mazzo di carte del gioco, incluse le fasi di inizializzazione, suddivisione in subdeck,
+// costruzione del gameDeck e meccanismi di pesca. Supporta logiche di livello delle carte e accessibilità.
 public class Deck {
+    // Mazzo principale contenente tutte le carte (generalmente 40), da cui vengono selezionate le carte per la partita
     public List <Card> mainDeck; //mazzo generale da 40 carte
+    // Mazzo della partita, composto da 12 carte selezionate da mainDeck e divise in subdeck
     private List <Card>  gameDeck; //mazzo di gioco da 12 carte
+    // Array di 4 subdeck, ciascuno contenente 3 carte (2 livello 2, 1 livello 1)
     private List<Card>[] subdecks;
+    // Generatore di numeri casuali utilizzato per mescolare i mazzi
     private Random random;
 
-    // Costruttore: inizializza i mazzi e l'oggetto Random
+    // Costruttore: inizializza il mazzo principale, i subdeck, il gameDeck e il generatore casuale
     public Deck (){
         this.mainDeck = new ArrayList<>();
         this.subdecks = (List<Card>[]) new ArrayList[4];
@@ -22,7 +28,7 @@ public class Deck {
         this.random = new Random();
     }
 
-    // Metodo placeholder: sarà il controller a chiamare addToMainDeck per popolare il mainDeck
+    // Metodo placeholder: il controller chiamerà addToMainDeck per popolare il mazzo principale
     public void initializeMainDeck(){
 
         // Il controller chiamerà deck.addToMainDeck per popolare il mazzo
@@ -33,13 +39,17 @@ public class Deck {
         this.mainDeck.add(card);
     }
 
-    // Mischia il mazzo principale
+    // Mescola il mazzo principale usando il generatore casuale
     public void shuffleMainDeck() {
         Collections.shuffle(this.mainDeck, random);
     }
 
 
-    // Estrae 12 carte dal mainDeck (4 di livello 1 e 8 di livello 2), le divide in 4 subdeck da 3 carte (1 di livello 1 e 2 di livello 2)
+    /**
+     * Seleziona 12 carte (4 di livello 1, 8 di livello 2) dal mainDeck, e le divide in 4 subdeck da 3 carte (1 livello 1 + 2 livello 2).
+     * L'ultimo subdeck viene impostato come non accessibile.
+     * Tutti i subdeck vengono uniti per formare il gameDeck, che viene inizialmente reso non accessibile.
+     */
     public void create4SubDecks() {
 
         ArrayList<Card> level1Cards = new ArrayList<>();
@@ -156,7 +166,10 @@ public class Deck {
     }
 
 
-    // Rende accessibili tutte le carte del gameDeck e lo mischia finché la prima carta non è di livello 2
+    /**
+     * Rende tutte le carte del gameDeck accessibili e lo mescola finché la prima carta non è di livello 2.
+     * Garantisce che il primo evento della partita sia sufficientemente impegnativo.
+     */
     public void initializeGameDeck()
     {
 
@@ -174,7 +187,11 @@ public class Deck {
 
 
 
-    // Pesca e rimuove la prima carta dal gameDeck se non è vuoto
+    /**
+     * Pesca e rimuove la prima carta dal gameDeck.
+     * Se il mazzo è vuoto, stampa un messaggio di errore e restituisce null.
+     * @return la prima carta del gameDeck oppure null se il mazzo è vuoto
+     */
     public Card drawCard() {
 
         if (this.gameDeck.isEmpty()) {
@@ -190,4 +207,3 @@ public class Deck {
 
 
 }
-
