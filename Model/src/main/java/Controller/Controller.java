@@ -251,7 +251,7 @@ public class Controller implements CardVisitor{
 
                     // If lobby is full, start the game
                     if (players.size() == game.getMaxPlayers()) {
-                        game.addFromLobbyToGame();
+                        game.addFromLobbyToGame(this);
                         startBuildPhase();  // Move to building phase
                         this.update(new GenericModelChangeMessage()); // Notify all players
                         System.out.println("Game is starting! Build phase begins.");
@@ -793,29 +793,6 @@ public class Controller implements CardVisitor{
         // Rimuove il suo Rocket dalla lista dei giocatori attivi
         game.getBoard().deletePlayer(player);
         System.out.println("The score is: " + player.getScore());
-    }
-
-    private void declareWinner() {
-        List<Rocket> players = game.getPlayers();
-
-        if (players.isEmpty()) {
-            System.out.println("No players in the game.");
-            return;
-        }
-
-        Rocket winner = players.get(0);
-        double maxScore = winner.getRocketPlayer().getScore(); // or getCredits(), getPoints(), etc.
-
-        for (Rocket p : players) {
-            double score = p.getRocketPlayer().getScore();
-            System.out.println(p.getRocketPlayer().getNickname() + " has score: " + score);
-            if (score > maxScore) {
-                winner = p;
-                maxScore = score;
-            }
-        }
-
-        System.out.println("The winner is " + winner.getRocketPlayer().getNickname() + " with " + maxScore + " points!");
     }
 
 
