@@ -34,6 +34,12 @@ public class Controller implements CardVisitor{
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     //(da collegare all'RMI)
     public void startBuildPhase() {
+
+        //setup iniziale così ho già  in memoria gameboard e deck per dopo
+        game.initializeGameBoard();
+        game.initializeDeck();
+
+
         // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
 
@@ -161,7 +167,7 @@ public class Controller implements CardVisitor{
                             if (game.getPlayers().size() == Game.MAX_PLAYERS) {
                                 // Once the lobby is full, start the game
                                 game.addFromLobbyToGame();
-                                initGame(game);  // Initialize the game
+                                startBuildPhase();  // start the building phase
                                 this.update(new GenericModelChangeMessage());  // Notify of model change
                             }
                         } catch (TooManyPlayersException exception) {
@@ -479,7 +485,7 @@ public class Controller implements CardVisitor{
                 onPlayerFinished(msg.getSender());
                 break;
 
-            case MOVE_ROCKET:
+           /** case MOVE_ROCKET:
                 if (game.getGameState() == GameState.IN_GAME) {
                     currentPlayer = game.getPlayerInTurn();
                     Rocket currentRocket = currentPlayer.getMyRocket();
@@ -492,6 +498,7 @@ public class Controller implements CardVisitor{
                     System.out.println("MOVE_ROCKET received but game not in correct state.");
                 }
                 break;
+
 
             case NEXT_PLAYER:
                 if (game.getGameState() == GameState.IN_GAME) {
@@ -507,6 +514,7 @@ public class Controller implements CardVisitor{
                             "Cannot move to next player. The game is not in PLAYING state."));
                 }
                 break;
+             **/
 
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
@@ -607,14 +615,14 @@ public class Controller implements CardVisitor{
         board.setPassengerPower(this); // va a chiedere anche alieni ecc
     }
 
-    public void initGame(Game game) {
+   /** public void initGame(Game game) {
         // Initialize the game state, deck, board, and players
         game.setGameState(GameState.START);
         game.initializeGameBoard();
         game.initializeDeck();
 
         System.out.println("Game initialized!");
-    }
+    } **/
 
     public void startNextAdventureCard() {
         Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
