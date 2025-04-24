@@ -6,12 +6,19 @@ import Message.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// Tile abitativa standard che può contenere fino a 2 astronauti o un alieno.
+// Supporta l'interazione con moduli AlienAddOn adiacenti per ospitare alieni.
 public class HousingUnit extends Tile {
+    // Numero di astronauti attualmente presenti nella tile (massimo 2)
     private int numAstronauts;
+
+    // Flag che indica se è presente un modulo AlienAddOn adiacente
     private boolean alienAddOn;
+
+    // Oggetto Alien ospitato, se presente
     private Alien alien; // L'alieno associato (se presente)
 
-    // Costruttore
+    // Costruttore della tile abitativa, inizializza senza astronauti né alieni
     public HousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, Alien alien, int numAstronauts, boolean alienAddOn, int numAlien) {
         super(connectors,row, column, playerBoard);
         this.numAstronauts = 0;
@@ -19,7 +26,7 @@ public class HousingUnit extends Tile {
         this.alien = null;
     }
 
-    // Conta i passeggeri (astronauti o alieni)
+    // Conta i passeggeri: restituisce 2 se c'è un alieno, altrimenti il numero di astronauti
     public int countPassengers() {
         if(alien!=null){
             return 2;
@@ -27,6 +34,7 @@ public class HousingUnit extends Tile {
         return numAstronauts;
     }
 
+    // Restituisce true se è presente un alieno
     public boolean hasAlien() {
         if(alien!=null){
             return true;
@@ -34,15 +42,16 @@ public class HousingUnit extends Tile {
         return false;
     }
 
-    // Restituisce il colore dell'alieno se presente
+    // Restituisce il colore dell'alieno, se presente
     public AlienColor getAlienColor() {
         return (alien != null) ? alien.getColor() : null;
     }
+    // Restituisce l'oggetto Alien associato
     public Alien getAlien() {
         return alien;
     }
 
-    //checks if this HousingUnit has an AlienAddOn near , if it does it return the color
+    // Verifica la presenza di moduli AlienAddOn adiacenti e restituisce i loro colori
     public List<AlienColor> checkAlienAddOn() {
         List<AlienColor> color= new ArrayList<>(); //creo una lista perchè magari c'è più di un AddOn attaccato
         Tile[][] matrix = getPlayerBoard().getMatrixBoard(); //this player PlayerBoard
@@ -83,12 +92,12 @@ public class HousingUnit extends Tile {
         return color;
     }
 
-    // Aggiunge astronauti (a inizio gioco)
+    // Aggiunge 2 astronauti alla tile (tipicamente a inizio gioco)
     public void addAstronauts() {
         this.numAstronauts = 2;
     }
 
-    // Removes 1 astronaut
+    // Rimuove un astronauta, se presente; restituisce true se l'operazione ha successo
     public boolean removeAstronauts(){
         if (numAstronauts>0) {
             numAstronauts -= 1;
@@ -98,7 +107,7 @@ public class HousingUnit extends Tile {
             return false;
         }
     }
-    // Rimuove l'alieno
+    // Rimuove l'alieno dalla tile; restituisce true se presente e rimosso
     public boolean removeAliens() {
         if (this.alien != null) { // Controlla se c'è un alieno prima di rimuoverlo
             this.alien = null;
@@ -109,6 +118,7 @@ public class HousingUnit extends Tile {
         }
     }
 
+    // Rimuove un astronauta se presente, altrimenti un alieno, in caso di epidemia
     public void epidemicAstronauts() {
         if (numAstronauts>0) {
             numAstronauts -= 1;
@@ -121,7 +131,7 @@ public class HousingUnit extends Tile {
         }
     }
 
-    // Aggiunge un alieno se c'è un Add-On
+    // Aggiunge un alieno se è presente un AlienAddOn adiacente; gestisce la scelta se ce ne sono più di uno
     public void addAlien() {
         List<AlienColor> color = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
         if (color.size() == 1) { //se esiste e se è solo uno
@@ -135,10 +145,12 @@ public class HousingUnit extends Tile {
             System.out.println("No alien add on");
         }
     }
+    // Metodo finto per la scelta del colore in presenza di più AlienAddOn (da sovrascrivere)
     public AlienColor askColor() { //finto
         return null;
     }
 
+    // Aggiunge un alieno di un colore specifico se è presente un modulo compatibile; restituisce true se l'operazione riesce
     public boolean addAlien(AlienColor color) {
         List<AlienColor> colors = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
 
@@ -151,6 +163,7 @@ public class HousingUnit extends Tile {
         System.out.println("No " + color + " alien add on");
         return false;
     }
+    // Chiede al giocatore che tipo di passeggero aggiungere (alieno o astronauti) in questa tile
     public void setPassengers(Controller controller) {
         Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
         Tile tile = matrixBoard[row][column];

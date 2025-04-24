@@ -4,12 +4,28 @@ import Controller.*;
 import java.util.List;
 import java.util.Random;
 
+// Carta evento "Sabotage" che colpisce il giocatore con la minore potenza passeggeri.
+// Tenta di danneggiare la sua nave colpendo fino a 3 volte una tile in posizioni casuali.
 public class Sabotage extends Card {
-    // Constructor
+    /**
+     * Costruttore della carta Sabotage.
+     * @param deck Mazzo da cui proviene la carta
+     * @param credit Crediti assegnati (non usati in questa carta)
+     * @param steps Passi da compiere (non usati in questa carta)
+     * @param cardLevel Livello della carta
+     */
     public Sabotage(Deck deck, int credit, int steps, int cardLevel) {
         super(deck, credit, steps, cardLevel);
     }
 
+    /**
+     * Applica l'effetto della carta Sabotage:
+     * seleziona il giocatore con la minore potenza passeggeri, poi prova 3 volte a colpire una tile a coordinate casuali.
+     * Se una tile viene colpita, viene rimossa e si controllano le connessioni; altrimenti si prosegue fino a 3 tentativi.
+     * Al termine, passa alla prossima carta avventura.
+     * @param gameBoard La plancia di gioco
+     * @param controller Il controller che gestisce la partita
+     */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rocketsArray = gameBoard.getRocketArray();
         if (rocketsArray.size() == 1) { //if there's only one player, this card is skippable
@@ -49,6 +65,12 @@ public class Sabotage extends Card {
         controller.startNextAdventureCard();
     }
 
+    /**
+     * Metodo del pattern Visitor per la carta Sabotage.
+     * @param visitor Visitor da applicare
+     * @param gameboard La plancia di gioco
+     * @param controller Il controller del gioco
+     */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {
         visitor.visit(this, gameboard, controller);

@@ -7,8 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+// Carta evento "CombatZone" che applica penalità ai giocatori in base a condizioni specifiche (es. minor potenza di fuoco, riscaldamento o passeggeri).
+// La penalità può essere uno spostamento, perdita di passeggeri/cargo o colpi diretti alla nave.
 // Classe Combat Zone
 public class CombatZone extends Card {
+    // Lista di azioni da eseguire nella zona di combattimento, ciascuna associata a una condizione e a una penalità
     private List<Action> actions;
 
     public CombatZone(Deck deck, int credit, int steps, List<Action>  actions, int cardLevel) { //aggiungere le map

@@ -6,15 +6,32 @@ import java.util.List;
 import java.util.*;
 import java.util.function.Consumer;
 
+// Classe che rappresenta la plancia personale di un giocatore.
+// Gestisce la matrice di tile della nave, passeggeri, batterie, scorte iniziali, costruzione, punteggi, e logiche di difesa e attacco.
+
 public class PlayerBoard {
-    // Attributi privati
+    // Numero di righe della plancia
     private int numRows;
+
+    // Numero di colonne della plancia
     private int numColumns;
+
+    // Matrice che rappresenta la disposizione delle tile del giocatore
     private Tile[][] matrixBoard;
+
+    // Giocatore proprietario della plancia
     private Player player;
+
+    // Potenza totale fornita dai passeggeri (astronauti e alieni)
     private int passengersPower;
+
+    // Numero totale di tile attualmente posizionate sulla plancia
     private int numberTile;
+
+    // Numero di batterie attualmente disponibili
     private int numberBatteries;
+
+    // Array di tile riservate inizialmente dal giocatore (massimo 2)
     private Tile[] stockInitialArray;
 
 
