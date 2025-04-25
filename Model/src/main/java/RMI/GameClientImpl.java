@@ -10,7 +10,7 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     private String nickname;
     private GameClientHandler handler;
 
-    public GameClientImpl (GameClientHandler handler) throws RemoteException {
+    public GameClientImpl (GameClientHandler handler, String nickname) throws RemoteException {
         super();
         this.nickname = nickname;
         this.handler = handler;

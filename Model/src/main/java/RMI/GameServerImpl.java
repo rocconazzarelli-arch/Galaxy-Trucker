@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 //implemento i metodi delle interfacce
-public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface  {
+public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface {
 
     private Controller controller;
     private Map<String, GameClientInterface> connectedClients;
@@ -45,14 +45,20 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * il controller riceve il messaggio e decide cosa fare
      */
     public void sendMessage(Message message) throws RemoteException {
-        controller.onMessageReceived(message); //giro il messaggio al controller
+        try {
+            controller.onMessageReceived(message); //giro il messaggio al controller
 
-    }
+        } catch (Exception e) {
+            System.out.println("Errore nella gestione del messaggio: " + e.getMessage());
+            e.printStackTrace(); // utile in debug
 
-    @Override
-    public void broadcast(Message message) throws RemoteException {
-        for(GameClientInterface client : connectedClients.values()){
-            client.notify(message);
+
         }
     }
-}
+        @Override
+        public void broadcast (Message message) throws RemoteException {
+            for (GameClientInterface client : connectedClients.values()) {
+                client.notify(message);
+            }
+        }
+    }

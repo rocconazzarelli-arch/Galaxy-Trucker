@@ -897,7 +897,10 @@ public class Controller implements CardVisitor{
      * @param message
      */
     public void update(Message message) {
-        String nickname = message.getSender(); //chi riceve il messaggio
+        String nickname = message.getSender();//chi riceve il messaggio
+
+        // 2. Pulisci il nome rimuovendo eventuali suffissi tipo ":GENERIC", è commento perchè forse serve
+       // String cleanNickname = message.getSender().split(":")[0];
 
         //invio con RMI, ricevo un messaggio dal controller e lo invio al client corretto
         GameClientInterface client = connectedClients.get(nickname);

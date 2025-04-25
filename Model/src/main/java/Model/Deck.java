@@ -28,11 +28,6 @@ public class Deck {
         this.random = new Random();
     }
 
-    // Metodo placeholder: il controller chiamerà addToMainDeck per popolare il mazzo principale
-    public void initializeMainDeck(){
-
-        // Il controller chiamerà deck.addToMainDeck per popolare il mazzo
-    }
 
     // Aggiunge una singola carta al mazzo principale
     public void addToMainDeck(Card card){
