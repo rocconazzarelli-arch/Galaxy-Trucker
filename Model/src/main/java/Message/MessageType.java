@@ -13,7 +13,7 @@ public enum MessageType {
     TILE_DECISION, //
     ASK_TILE_PLACEMENT, //
     ROTATE_TILE, //
-    FLIP_HOURGLASS,//
+    OPTIONAL_FLIP_HOURGLASS,//
     DRAW_CARD, //
     ASK_DRAW_CARD, //
     ASK_EXPLORE, //
@@ -63,5 +63,6 @@ public enum MessageType {
     END_GAME,
     ASK_MAX_PLAYERS, MOVE_PHASE,
     FIRST_PLAYER_MESSAGE,
-    ASK_RE_ENTER_GAME
+    ASK_RE_ENTER_GAME,
+    WINNER
 }

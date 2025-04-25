@@ -66,7 +66,7 @@ public class Controller implements CardVisitor{
 
         System.out.println("Building Phase Started !");
     }
-
+//
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     //
     public void startFlightPhase() {
@@ -75,6 +75,9 @@ public class Controller implements CardVisitor{
 
         //lista giocatori che non hanno finito la nave
         List<Player> incompletes = new ArrayList<>();
+
+        //debug
+        System.out.println("[DEBUG] Transitioning to FLIGHT phase. Preparing players...");
 
         // Prepara i giocatori che hanno finito la nave (dalla GUI)
         for (Rocket rocket : game.getPlayers()) {
@@ -424,13 +427,20 @@ public class Controller implements CardVisitor{
 
                 System.out.println("Tile placed at position: " + pos);
                 break;
-            case FLIP_HOURGLASS:
+            case OPTIONAL_FLIP_HOURGLASS:
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
 
                 Rocket rocket = playerFlipping.getMyRocket();
+                //debug
+                System.out.println("[DEBUG] " + playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip());
                 game.getBoard().optionalFlipByPlayer(rocket);
+                if (game.getBoard().getHourglassFlip() == 3) {
+                    System.out.println("Third flip done! Starting Flight Phase automatically...");
+                    startFlightPhase();
 
-                break;
+                }// parte la fase di volo automaticamente
+                    break;
+
 
             case DRAW_CARD:
 
@@ -832,6 +842,9 @@ public class Controller implements CardVisitor{
         if (winner != null) {
             System.out.println("=== WINNER ===");
             System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
+
+            //invio messaggio a tutti i client
+            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore));
         }
     }
 
@@ -997,7 +1010,7 @@ public class Controller implements CardVisitor{
 
 
     }
-
+    //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
         for (String nickname : connectedClients.keySet()) {
             GameClientInterface client = connectedClients.get(nickname);

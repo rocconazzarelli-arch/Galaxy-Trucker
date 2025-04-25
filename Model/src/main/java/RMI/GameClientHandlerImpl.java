@@ -16,6 +16,15 @@ import Message.AskUseBatteryHeaterMessage;
 import Message.AskPassengerTypeMessage;
 import Message.PassengerTypeStringMessage;
 import Message.TilePlacementResponseMessage;
+import Message.StartBuildPhaseMessage;
+import Message.GenericModelChangeMessage;
+import Message.AskMaxPlayersMessage;
+import Message.AskColorMessage;
+import Message.WinnerMessage;
+import Message.ShowLobbyMessage;
+import Message.AskReEnterGameMessage;
+import Message.FirstPlayerMessage;
+
 
 
 import static Message.MessageType.*;
@@ -107,6 +116,49 @@ public class GameClientHandlerImpl implements GameClientHandler {
                 PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;
                 System.out.println("Player " + reply.getSender() + " chose passenger type: " + reply.getChoice());
             }
+
+            case START_BUILD_PHASE -> {
+                StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
+                System.out.println(" Build phase started! Hourglass time: " + msg.getHourglassTime() + "s, max flips: " + msg.getMaxFlips());
+            }
+
+            case GENERIC_MODEL_CHANGE -> {
+                System.out.println(" Model updated. Refresh your view.");
+            }
+
+            case ASK_MAX_PLAYERS -> {
+                AskMaxPlayersMessage msg = (AskMaxPlayersMessage) message;
+                System.out.println("" + msg.getSender() + ": How many players should join the game?");
+            }
+
+            case ASK_COLOR -> {
+                AskColorMessage msg = (AskColorMessage) message;
+                System.out.println("" + msg.getSender() + ": Choose a color among: " + msg.getAvailableColors());
+            }
+
+            case WINNER -> {
+                WinnerMessage msg = (WinnerMessage) message;
+                System.out.println(" Game Over! The winner is " + msg.getWinnerName() + " with " + msg.getScore() + " points!");
+            }
+
+            case SHOW_LOBBY -> {
+                ShowLobbyMessage msg = (ShowLobbyMessage) message;
+                System.out.println(" Current Lobby: " + msg.getLobbyPlayers());
+            }
+
+            case ASK_RE_ENTER_GAME -> {
+                AskReEnterGameMessage msg = (AskReEnterGameMessage) message;
+                System.out.println("" + msg.getPlayerNickname() + ", do you want to re-enter the game?");
+            }
+
+            case FIRST_PLAYER_MESSAGE -> {
+                FirstPlayerMessage msg = (FirstPlayerMessage) message;
+                System.out.println("" + msg.getMessage());
+            }
+
+
+
+
 
             default -> {
                 System.out.println(" Message type not handled: " + message.getType());
