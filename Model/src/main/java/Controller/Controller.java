@@ -3,6 +3,7 @@ package Controller;
 import Message.*;
 import Model.*;
 import RMI.GameClientInterface;
+import Socket.SocketClientHandler;
 
 import java.rmi.RemoteException;
 import java.util.*;
@@ -1102,5 +1103,8 @@ public class Controller implements CardVisitor{
     @Override
     public void visit(Stardust stardust, Gameboard gameboard,  Controller controller) {
         stardust.playCard(gameboard, controller);
+    }
+
+    public void addSocketClientHandler(SocketClientHandler handler) {
     }
 }
