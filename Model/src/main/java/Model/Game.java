@@ -9,6 +9,12 @@ public class Game {
     // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
     private GameState gameState;
 
+
+    public GameState getGameState()
+    {
+        return this.gameState;
+    }
+
     // Numero massimo di giocatori per partita
     public static int MAX_PLAYERS = 4;
 
@@ -139,14 +145,8 @@ public class Game {
         }
     }
 
-    // Restituisce lo stato corrente della partita
-    public GameState getGameState(){
-        return this.gameState;
-    }
-
-
     // Restituisce il numero massimo di giocatori
-    public int numOfPlayers(){
+    public int numMaxOfPlayers(){
         return chosenPlayersNumber;
     }
 
@@ -192,6 +192,7 @@ public class Game {
 
         // Add the newly created player to the players list
         players.add(player);
+        this.numPlayers++;
         return player;
     }
 
@@ -269,5 +270,16 @@ public class Game {
         this.lobby = new ArrayList<>(maxPlayers); // Preallocates internal array, still empty
     }
 
+
+    public int getNumPlayers()
+    {
+        return this.numPlayers;
+    }
+
+
+    public void setGameBoard(Gameboard gameBoard)
+    {
+        this.gameBoard=gameBoard;
+    }
 
 }
