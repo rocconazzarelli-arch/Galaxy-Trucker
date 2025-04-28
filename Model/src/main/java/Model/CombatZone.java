@@ -14,7 +14,7 @@ public class CombatZone extends Card {
     // Lista di azioni da eseguire nella zona di combattimento, ciascuna associata a una condizione e a una penalità
     private List<Action> actions;
 
-    public CombatZone(Deck deck, int credit, int steps, List<Action>  actions, int cardLevel) { //aggiungere le map
+    public CombatZone(Deck deck, int credit, int steps, int cardLevel, List<Action>  actions ) { //aggiungere le map
         super(deck, credit, steps, cardLevel);
         actions = new ArrayList<>();
     }

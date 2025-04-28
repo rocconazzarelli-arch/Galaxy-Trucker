@@ -1,9 +1,6 @@
 package Model;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 // Classe che gestisce il mazzo di carte del gioco, incluse le fasi di inizializzazione, suddivisione in subdeck,
 // costruzione del gameDeck e meccanismi di pesca. Supporta logiche di livello delle carte e accessibilità.
@@ -20,6 +17,7 @@ public class Deck {
     // Costruttore: inizializza il mazzo principale, i subdeck, il gameDeck e il generatore casuale
     public Deck (){
         this.mainDeck = new ArrayList<>();
+        initializeDeck();
         this.subdecks = (List<Card>[]) new ArrayList[4];
         for (int i = 0; i < 4; i++) {
             this.subdecks[i] = new ArrayList<>();
@@ -29,6 +27,58 @@ public class Deck {
     }
 
 
+    private void initializeDeck() {
+        mainDeck.add(new Slavers(this, 5, 1,1, 6, 3)); //GT-cards_I_IT_01.jpg
+        mainDeck.add(new Slavers(this, 8, 2,2, 7, 4)); //GT-cards_II_IT_01.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,1, 1, List.of(3,2,1) , 2));// GT-cards_I_IT_012.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,2, 8, List.of(4,4,3) , 3));// GT-cards_II_IT_012.jpg
+        mainDeck.add(new Pirates(this, 4, 1,1, 5, List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) ));// GT-cards_I_IT_013.jpg
+        mainDeck.add(new Pirates(this, 7, 2,2, 6, List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)) ));// GT-cards_II_IT_013.jpg
+
+        mainDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg
+        mainDeck.add(new Stardust(this, 0, 0,2));// GT-cards_II_IT_014.jpg
+        mainDeck.add(new Epidemic(this, 0, 0,2));// GT-cards_II_IT_014.jpg
+
+        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_015.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_016.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_017.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_018.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_016.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_017.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_018.jpg
+
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3))));//GT-cards_I_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(1, 2), new Pair(1, 3), new Pair(1, 4))));//GT-cards_I_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2))));//GT-cards_I_IT_0111.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 1), new Pair(1, 1), new Pair(1, 1))));//GT-cards_II_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(2, 2), new Pair(2, 2), new Pair(1, 4), new Pair(1, 4))));//GT-cards_II_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 3), new Pair(1, 3), new Pair(1, 3))));//GT-cards_II_IT_0111.jpg
+
+        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2)))));//GT-cards_I_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,4), 2, List.of(4,1,1), 3, List.of(3)))));//GT-cards_I_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 3,1, new HashMap<>(Map.of(1, List.of(3,2,1,1), 2, List.of(3,3)))));//GT-cards_I_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 1,1, new HashMap<>(Map.of(1, List.of(2,2), 2, List.of(3), 3, List.of(1,1,1)))));//GT-cards_I_IT_0115.jpg
+        mainDeck.add(new Planets(this, 0, 4,2, new HashMap<>(Map.of(1, List.of(4,4,4,3), 2, List.of(4,4,2,2), 3, List.of(4,1,1,1,1)))));//GT-cards_II_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, List.of(4,4), 2, List.of(2,2,2,2)))));//GT-cards_II_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 2,2, new HashMap<>(Map.of(1, List.of(4,3), 2, List.of(3,2,1),3, List.of(2,2), 4, List.of(3)))));//GT-cards_II_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, List.of(2,2,2,2), 2, List.of(3,3),3, List.of(1,1,1,1)))));//GT-cards_II_IT_0115.jpg
+
+        mainDeck.add(new CombatZone(this, 0, 0,1, List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));//GT-cards_I_IT_0116.jpg
+        mainDeck.add(new CombatZone(this, 0, 0,2, List.of(new Action("drill","days", 4,null), new Action("heater","cargo", 3, null), new Action("passenger", null,0,List.of(new Pair(1,2),new Pair(1,1),new Pair(1,3), new Pair(2, 4))))));//GT-cards_II_IT_0116.jpg
+
+        mainDeck.add(new AbandonedShip(this, 3, 1,1, 2));//GT-cards_I_IT_0117.jpg
+        mainDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg
+        mainDeck.add(new AbandonedShip(this, 6, 1,2, 4));//GT-cards_II_IT_0117.jpg
+        mainDeck.add(new AbandonedShip(this, 8, 2,2, 5));//GT-cards_II_IT_0118.jpg
+
+        mainDeck.add(new AbandonedStation(this, 0, 1,1, 5, List.of(3,2)));//GT-cards_I_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,1, 6, List.of(4,4)));//GT-cards_I_IT_0120.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,2, 7, List.of(4,3)));//GT-cards_II_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 2,2, 8, List.of(3,3,2)));//GT-cards_II_IT_0120.jpg
+
+
+        shuffleMainDeck();
+    }
     // Aggiunge una singola carta al mazzo principale
     public void addToMainDeck(Card card){
         this.mainDeck.add(card);

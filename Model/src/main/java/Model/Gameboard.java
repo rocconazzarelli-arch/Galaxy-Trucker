@@ -140,6 +140,10 @@ public class Gameboard {
         return rocketArray;
     }
 
+    public void addRocket(Rocket rocket) {
+        this.rocketArray.add(rocket);
+    }
+
     // Rimuove un giocatore dalla gameboard, eliminando il suo razzo e il colore associato alla posizione
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
