@@ -16,8 +16,8 @@ public interface GameServerInterface extends Remote {
     void sendMessage(Message message) throws RemoteException;
 
     //metodo per inviare messaggi a tutti i client
-    void broadcast(Message message) throws RemoteException;ù
+    void broadcast(Message message) throws RemoteException;
 
-    Controller getController();
+    Controller getController() throws RemoteException;
 
 }

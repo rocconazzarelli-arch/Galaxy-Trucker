@@ -19,6 +19,8 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
         this.controller = controller;
     }
 
+    @Override
+
     public Controller getController()
     {
         return this.controller;
