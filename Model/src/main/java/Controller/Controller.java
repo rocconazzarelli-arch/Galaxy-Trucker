@@ -5,11 +5,15 @@ import Model.*;
 import RMI.GameClientInterface;
 import Socket.SocketClientHandler;
 
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.*;
 import java.util.function.Consumer;
 
-public class Controller implements CardVisitor{
+public class Controller implements CardVisitor, Serializable {
+
+
+
     private Game game;
     boolean allGood;
     private List<String> lobby = new ArrayList<>();

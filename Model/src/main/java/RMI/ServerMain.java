@@ -12,22 +12,42 @@ import java.util.ArrayList;
 public class ServerMain {
     public static void main(String[] args) {
         try {
-            //i client cercano li i server registrati
-            LocateRegistry.createRegistry(1099); // crea registry sulla porta 1099
+            // Imposta l'hostname della macchina server (necessario se ci si collega da altre macchine nella rete)
+            System.setProperty("java.rmi.server.hostname", "172.20.10.12");
 
+            // Crea il registry RMI sulla porta predefinita 1099
+            LocateRegistry.createRegistry(1099);
+
+            // Inizializza oggetti del tuo Model
             Deck deck = new Deck();
             Gameboard board = new Gameboard(new ArrayList<>(), deck);
             Game game = new Game(4, deck, board);
-           //classe che contiene i metodi che il client puo chiamare da remoto
+
+            // Inizializza il Controller che gestirà la logica del gioco
             Controller controller = new Controller(game);
+
+            // Implementa GameServerInterface, esponendo metodi remoti che i client chiameranno
             GameServerImpl server = new GameServerImpl(game, controller);
 
-
+            // Ottiene il riferimento al registry appena creato
             Registry registry = LocateRegistry.getRegistry();
-            //registra il server nella registry con quel nome
+
+            // Registra nel registry il server RMI con il nome "GameServer"
             registry.rebind("GameServer", server);
-            //debug
+
+            // Messaggio di debug
             System.out.println("[SERVER] RMI server ready.");
+
+            try {
+                Thread.sleep(5000);  // 5000 millisecondi = 5 secondi
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+
+            System.out.println(server.getController().getConnectedClients());
+
+
         } catch (Exception e) {
             e.printStackTrace();
         }
