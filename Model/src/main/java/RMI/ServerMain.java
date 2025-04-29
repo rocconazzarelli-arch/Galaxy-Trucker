@@ -38,14 +38,25 @@ public class ServerMain {
             // Messaggio di debug
             System.out.println("[SERVER] RMI server ready.");
 
+            /**
             try {
                 Thread.sleep(5000);  // 5000 millisecondi = 5 secondi
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+             **/
 
 
-            System.out.println(server.getController().getConnectedClients());
+            while(true)
+            {
+                try {
+                    Thread.sleep(5000);  // 5000 millisecondi = 5 secondi
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                System.out.println(server.getController().getConnectedClients());
+            }
 
 
         } catch (Exception e) {
