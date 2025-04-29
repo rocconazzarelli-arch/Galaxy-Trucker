@@ -6,7 +6,8 @@ import Model.Game;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 //implemento i metodi delle interfacce
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface {
@@ -20,11 +21,18 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     }
 
     @Override
+    public List<String> getConnectedClientsNicknames() throws RemoteException {
+
+        return new ArrayList<>(this.controller.getConnectedClients().keySet());
+    }
+
+    @Override
 
     public Controller getController()
     {
         return this.controller;
     }
+
 
     @Override
     /**

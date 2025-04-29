@@ -53,13 +53,8 @@ public class ClientMain {
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("localhost", 1099);
+            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
-
-/**
-            GameServerImpl server = new GameServerImpl(game, controller);
-**/
-
 
 
             GameClientHandler handler1 = new GameClientHandlerImpl();
@@ -67,6 +62,9 @@ public class ClientMain {
             server.registerClient("Rocky", client1);
             UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
             server.sendMessage(msg1);
+
+
+            /**
 
             GameClientHandler handler2 = new GameClientHandlerImpl();
             GameClientImpl client2 = new GameClientImpl(handler2, "Nick");
@@ -80,9 +78,15 @@ public class ClientMain {
             UserInfoForLoginMessage msg3 = new UserInfoForLoginMessage("Anita", "Anita");
             server.sendMessage(msg3);
 
+             **/
+
+
             // STAMPA: i client connessi
             // Devi creare un metodo nell'interfaccia GameServerInterface tipo:
             // Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
+
+            List<String> connected = server.getConnectedClientsNicknames();
+            System.out.println("Connected clients: " + connected);
 
             System.out.println("[CLIENT] Registered successfully.");
         } catch (Exception e) {
@@ -91,19 +95,7 @@ public class ClientMain {
 
 
 
-        // STAMPA: i client connessi
-        // Devi creare un metodo nell'interfaccia GameServerInterface tipo:
-        // Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
-        for (String stringa: controller.getConnectedClients().keySet())
-        {
-            System.out.println(stringa);
-        }
-
-
-
-
-
-
+        /**
 
         JoinGameMessage joinGameMessage1 = new JoinGameMessage("Rocky", "Rocky");
 
@@ -128,6 +120,8 @@ public class ClientMain {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
+         **/
 
 
 
