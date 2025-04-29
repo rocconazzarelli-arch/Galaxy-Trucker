@@ -1,10 +1,11 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.*;
 
 // Classe principale che rappresenta lo stato completo della partita.
 // Gestisce giocatori, mazzo, board, tile pescate, lobby, e il flusso di gioco.
-public class Game {
+public class Game implements Serializable {
 
     // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
     private GameState gameState;
