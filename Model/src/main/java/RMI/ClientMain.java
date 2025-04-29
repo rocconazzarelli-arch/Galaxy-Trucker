@@ -53,7 +53,7 @@ public class ClientMain {
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
+            Registry registry = LocateRegistry.getRegistry("172.20.10.8", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
 
 
@@ -85,10 +85,9 @@ public class ClientMain {
             // Devi creare un metodo nell'interfaccia GameServerInterface tipo:
             // Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
 
+            System.out.println("[CLIENT] Registered successfully.");
             List<String> connected = server.getConnectedClientsNicknames();
             System.out.println("Connected clients: " + connected);
-
-            System.out.println("[CLIENT] Registered successfully.");
         } catch (Exception e) {
             e.printStackTrace();
         }
