@@ -3,12 +3,13 @@ package Model;
 import Controller.Controller;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 // Tile abitativa standard che può contenere fino a 2 astronauti o un alieno.
 // Supporta l'interazione con moduli AlienAddOn adiacenti per ospitare alieni.
-public class HousingUnit extends Tile {
+public class HousingUnit extends Tile implements Serializable {
     // Numero di astronauti attualmente presenti nella tile (massimo 2)
     private int numAstronauts;
 

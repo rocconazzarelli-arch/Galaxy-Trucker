@@ -1,11 +1,12 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.Random;
 
 // Classe che gestisce il mazzo di carte del gioco, incluse le fasi di inizializzazione, suddivisione in subdeck,
 // costruzione del gameDeck e meccanismi di pesca. Supporta logiche di livello delle carte e accessibilità.
-public class Deck {
+public class Deck  implements Serializable {
     // Mazzo principale contenente tutte le carte (generalmente 40), da cui vengono selezionate le carte per la partita
     public List <Card> mainDeck; //mazzo generale da 40 carte
     // Mazzo della partita, composto da 12 carte selezionate da mainDeck e divise in subdeck

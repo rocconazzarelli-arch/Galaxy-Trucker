@@ -2,11 +2,12 @@ package Model;
 import Controller.*;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.function.Consumer;
 
 // Tile speciale che rappresenta un propulsore (Heater) utilizzato per il movimento nel gioco.
 // Può essere di tipo singolo (1) o doppio (2, richiede batteria per massima potenza).
-public class Heater extends Tile {
+public class Heater extends Tile implements Serializable {
     // Array di 4 elementi che indica la direzione attiva del propulsore (dove c'è 1)
     private int[] directions;
     // Tipo del propulsore: 1 = singolo, 2 = doppio (può usare batteria per più potenza)

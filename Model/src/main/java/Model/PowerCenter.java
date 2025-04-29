@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Tile speciale che rappresenta un modulo di alimentazione (PowerCenter).
 // Contiene un numero massimo di batterie e consente l'utilizzo delle stesse per potenziare altre tile.
-public class PowerCenter extends Tile {
+public class PowerCenter extends Tile implements Serializable {
     // Numero massimo di batterie che la tile può contenere
     private int capacityBattery; // how many batteries can be allocated into the tile
     // Numero di batterie attualmente disponibili per l'uso

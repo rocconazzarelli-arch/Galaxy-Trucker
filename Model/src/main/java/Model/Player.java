@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Classe che rappresenta un giocatore nella partita.
 // Contiene nickname, colore, punteggio, plancia personale, razzo, tile in mano e altre informazioni sullo stato di gioco.
-public class Player {
+public class Player implements Serializable {
 
     // Nome identificativo del giocatore
     private String nickname;

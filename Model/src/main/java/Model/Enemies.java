@@ -3,7 +3,9 @@ package Model;
 // Classe astratta che rappresenta una carta nemica, da cui derivano carte specifiche come Pirates o Slavers.
 // Ogni carta nemica ha un valore di potenza di fuoco utilizzato durante il combattimento.
 
-public class Enemies extends Card {
+import java.io.Serializable;
+
+public class Enemies extends Card implements Serializable {
     // Potenza di fuoco del nemico, utilizzata per confronti con la potenza di fuoco del giocatore
     public int firePower;
 

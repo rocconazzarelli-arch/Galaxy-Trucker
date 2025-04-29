@@ -2,11 +2,12 @@ package Model;
 
 import Controller.Controller;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Carta evento "Smugglers" che rappresenta un incontro con contrabbandieri.
 // I giocatori con potenza di fuoco sufficiente ricevono un carico bonus, altrimenti perdono carico e batterie.
-public class Smugglers extends Enemies {
+public class Smugglers extends Enemies implements Serializable {
     // Lista dei carichi da assegnare come ricompensa in caso di vittoria
     private List<Integer> rewardLoad;
 

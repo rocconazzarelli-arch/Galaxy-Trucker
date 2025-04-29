@@ -2,11 +2,12 @@ package Model;
 
 import Controller.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Carta evento "Stardust" che premia i giocatori in base al numero di connettori aperti sulla loro nave.
 // Ogni razzo avanza di tanti passi quanti sono i connettori aperti sulla plancia del giocatore.
-public class Stardust extends Card {
+public class Stardust extends Card implements Serializable {
     /**
      * Costruttore della carta Stardust.
      * @param deck Mazzo di provenienza

@@ -1,9 +1,11 @@
 package Model;
 import Controller.*;
 import Message.*;
+
+import java.io.Serializable;
 import java.util.List;
 
-public class Epidemic extends Card {
+public class Epidemic extends Card implements Serializable {
     // Costruttore che chiama il costruttore di Card
     public Epidemic(Deck deck, int credit, int steps, int cardLevel) {
         super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
