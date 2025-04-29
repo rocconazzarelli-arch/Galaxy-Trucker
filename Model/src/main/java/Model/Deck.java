@@ -1,6 +1,7 @@
 package Model;
 
 import java.util.*;
+import java.util.Random;
 
 // Classe che gestisce il mazzo di carte del gioco, incluse le fasi di inizializzazione, suddivisione in subdeck,
 // costruzione del gameDeck e meccanismi di pesca. Supporta logiche di livello delle carte e accessibilità.
@@ -17,13 +18,13 @@ public class Deck {
     // Costruttore: inizializza il mazzo principale, i subdeck, il gameDeck e il generatore casuale
     public Deck (){
         this.mainDeck = new ArrayList<>();
-        initializeDeck();
         this.subdecks = (List<Card>[]) new ArrayList[4];
         for (int i = 0; i < 4; i++) {
             this.subdecks[i] = new ArrayList<>();
         }
         this.gameDeck = new ArrayList<>();
         this.random = new Random();
+        initializeDeck();
     }
 
 
