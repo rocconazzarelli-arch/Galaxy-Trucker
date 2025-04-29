@@ -10,6 +10,8 @@ public class TilePlacementResponseMessage extends Message {
         this.col = col;
     }
 
+
+
     public int getRow() {
         return row;
     }

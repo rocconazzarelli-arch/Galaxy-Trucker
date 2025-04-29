@@ -11,9 +11,11 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     private GameClientHandler handler;
 
     public GameClientImpl (GameClientHandler handler, String nickname) throws RemoteException {
+
         super();
         this.nickname = nickname;
         this.handler = handler;
+
     }
 
     /**
@@ -23,6 +25,11 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     public void notify(Message message) throws RemoteException {
         System.out.println("Messaggio ricevuto da server:  " + message.getType());
         handler.handleMessage(message); //Entrano in gioco gli handler
+    }
+
+    @Override
+    public void registerClient(GameClientInterface client, String nickname) throws RemoteException {
+
     }
 
 }

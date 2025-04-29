@@ -8,7 +8,10 @@ import java.rmi.RemoteException;
 
 public interface GameClientInterface extends Remote {
 
-   //chiamato dal server(contorller) quando vuole inviare un messaggio al client
+   //chiamato dal server(controller) quando vuole inviare un messaggio al client
     void notify(Message message) throws RemoteException;
+
+    void registerClient(GameClientInterface client, String nickname) throws RemoteException;
+
 
 }

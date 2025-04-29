@@ -36,7 +36,10 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
     @Override
     public void handleMessage(Message message) {
+
+
         switch (message.getType()) {
+
             case ASK_TILE_DECISION -> {
                 AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;
                 System.out.println("Player " + tileDecisionMsg.getSender() +
@@ -128,12 +131,12 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case ASK_MAX_PLAYERS -> {
                 AskMaxPlayersMessage msg = (AskMaxPlayersMessage) message;
-                System.out.println("" + msg.getSender() + ": How many players should join the game?");
+                System.out.println(" " + msg.getSender() + ": How many players should join the game?");
             }
 
             case ASK_COLOR -> {
                 AskColorMessage msg = (AskColorMessage) message;
-                System.out.println("" + msg.getSender() + ": Choose a color among: " + msg.getAvailableColors());
+                System.out.println(" " + msg.getSender() + ": Choose a color among: " + msg.getAvailableColors());
             }
 
             case WINNER -> {
@@ -148,23 +151,18 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case ASK_RE_ENTER_GAME -> {
                 AskReEnterGameMessage msg = (AskReEnterGameMessage) message;
-                System.out.println("" + msg.getPlayerNickname() + ", do you want to re-enter the game?");
+                System.out.println(" " + msg.getPlayerNickname() + ", do you want to re-enter the game?");
             }
 
             case FIRST_PLAYER_MESSAGE -> {
                 FirstPlayerMessage msg = (FirstPlayerMessage) message;
-                System.out.println("" + msg.getMessage());
+                System.out.println(" " + msg.getMessage());
             }
-
-
-
 
 
             default -> {
-                System.out.println(" Message type not handled: " + message.getType());
             }
         }
-
 
 
 

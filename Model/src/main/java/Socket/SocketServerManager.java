@@ -10,6 +10,10 @@ import java.io.IOException;
  * ogni client, accetta la sua connessione e avvia l'handler dei suoi messaggi in un thread separato
  * il controller viene avvisato solo quando un nuovo client è collegato
 **/
+
+
+
+/**
 public class SocketServerManager extends Thread {
     private ServerSocket serverSocket;
     private Controller controller;
@@ -42,4 +46,8 @@ public class SocketServerManager extends Thread {
             e.printStackTrace();
         }
     }
+
+
 }
+
+ **/

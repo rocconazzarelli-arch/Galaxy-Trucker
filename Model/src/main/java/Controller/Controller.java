@@ -23,6 +23,8 @@ public class Controller implements CardVisitor{
     private final Map<String, Consumer<Integer>> pendingMaxPlayersRequests = new HashMap<>();
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
+    private final Map<String, GameClientInterface> connectedClients = new HashMap<>();
+
 
 
 
@@ -42,7 +44,7 @@ public class Controller implements CardVisitor{
     //(da collegare all'RMI)
     public void startBuildPhase() {
 
-        //setup iniziale così ho già  in memoria gameboard e deck per dopo
+        //setup iniziale così ho già in memoria gameboard e deck per dopo
         game.initializeGameBoard();
         game.initializeDeck();
 
@@ -180,7 +182,7 @@ public class Controller implements CardVisitor{
                     if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
                         this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"),
                                 "Username is already taken."));
-                        this.update(new AskNicknameMessage("Controller"));
+                        this.update(new AskNicknameMessage(receivedMessage.getSender()));
                     } else {
                         try {
                             // Add the player to the lobby and move them to the game once the lobby is full
@@ -192,10 +194,6 @@ public class Controller implements CardVisitor{
                                 startBuildPhase();  // start the building phase
                                 this.update(new GenericModelChangeMessage());  // Notify of model change
                             }
-                        } catch (TooManyPlayersException exception) {
-                            // If there are too many players, notify the user
-                            this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
-                                    exception.getMessage()));
                         } catch (Exception e) {
                             throw new RuntimeException(e);
                         }
@@ -224,13 +222,13 @@ public class Controller implements CardVisitor{
                     String reason = game.isNicknameTaken(nickname) ? "already taken" : "invalid";
                     String errorMessage = String.format("The nickname '%s' is %s.", nickname, reason);
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR", errorMessage));
-                    this.update(new AskNicknameMessage("Controller"));
+                    this.update(new AskNicknameMessage("Sender"));
                     break;
                 }
 
-                // Check if the game or lobby is full
-                if (game.getPlayers().size() >= game.getMaxPlayers() || game.getLobbySize() >= game.getMaxPlayers()) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "The game is already full."));
+                // Check if the lobby is already full BEFORE adding
+                if (game.getLobbySize() >= game.getMaxPlayers()) {
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join."));
                     break;
                 }
 
@@ -244,30 +242,33 @@ public class Controller implements CardVisitor{
                         players.add(r.getRocketPlayer().getNickname());
                     }
 
+                    // Send lobby updated
                     this.update(new ShowLobbyMessage(players));
 
+                    // Confirm player has been added successfully
+                    this.update(new GenericErrorMessage(nickname + ":ADDED_TO_LOBBY", "Added successfully. Current lobby size: " + players.size()));
+
+                    // If this is the first player
                     if (players.size() == 1 && !firstPlayerMessagesSent.contains(nickname)) {
-                        // Send a message to the first player, if they haven't already received it
                         this.update(new FirstPlayerMessage(nickname, "Welcome, you are the first player to join!"));
                         firstPlayerMessagesSent.add(nickname);
                         this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?"));
                     }
 
-                    // If lobby is full, start the game
+                    // If lobby is full after adding, start game
                     if (players.size() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
-                        startBuildPhase();  // Move to building phase
-                        this.broadcast(new GenericModelChangeMessage()); // Notify all players
+                        startBuildPhase();
+                        this.broadcast(new GenericModelChangeMessage());
                         System.out.println("Game is starting! Build phase begins.");
                     }
 
-                } catch (TooManyPlayersException e) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":GENERIC", e.getMessage()));
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
-
                 break;
+
+
             case COLOR_RESPONSE:
                 ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
                 String sender = colorResp.getSender();
@@ -511,6 +512,7 @@ public class Controller implements CardVisitor{
                 System.out.println("No pending tile placement action found for: " + p);
                 break;
             case PASSENGER_TYPE_RESPONSE:
+
                 PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
                 String sender2 = response1.getSender();
                 String choice = response1.getChoice();
@@ -521,6 +523,7 @@ public class Controller implements CardVisitor{
                     System.out.println("No pending passenger type response for " + sender2);
                 }
                 break;
+
             case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 onPlayerFinished(msg.getSender());
@@ -602,7 +605,7 @@ public class Controller implements CardVisitor{
 
                     // If the player is not in the game, ask if they want to re-enter
                     if (!playerInGame) {
-                        this.update(new AskReEnterGameMessage("Controller", nick));
+                        this.update(new AskReEnterGameMessage(receivedMessage.getSender(), nick));
                     } else {
                         this.update(new GenericErrorMessage(nick.concat(":ALREADY_IN_GAME"),
                                 "Player " + nick + " is already in the game."));
@@ -898,25 +901,23 @@ public class Controller implements CardVisitor{
      * @param message
      */
     public void update(Message message) {
-        String nickname = message.getSender();//chi riceve il messaggio
 
-        // 2. Pulisci il nome rimuovendo eventuali suffissi tipo ":GENERIC", è commento perchè forse serve
-       // String cleanNickname = message.getSender().split(":")[0];
+        String nickname = message.getSender();
+        String cleanNickname = nickname.split(":")[0];  // Prendi solo la parte prima dei ":"
 
-        //invio con RMI, ricevo un messaggio dal controller e lo invio al client corretto
-        GameClientInterface client = connectedClients.get(nickname);
+        GameClientInterface client = connectedClients.get(cleanNickname);
+        System.out.println(client);
         if (client != null) {
             try {
-                client.notify(message); // invio effettivo
+                client.notify(message);
             } catch (RemoteException e) {
-                System.out.println("Error sending the message to " + nickname + ": " + e.getMessage());
+                System.out.println("Error sending the message to " + cleanNickname + ": " + e.getMessage());
             }
         } else {
-            System.out.println("NO such client registered with the name: " + nickname);
+            System.out.println("NO such client registered with the name: " + cleanNickname);
         }
-        // per debug
-        System.out.println("Sent message type: " + message.getType() + " to " + nickname);
 
+        System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
 
         switch (message.getType()) {
 
@@ -1026,11 +1027,14 @@ public class Controller implements CardVisitor{
         }
     }
 
+    public Map<String, GameClientInterface> getConnectedClients()
+    {
+        return this.connectedClients;
+    }
+
 
 
     //PARTE RMI
-    private final Map<String, GameClientInterface> connectedClients = new HashMap<>();
-
     /**
      *
      * @param nickname
@@ -1039,7 +1043,7 @@ public class Controller implements CardVisitor{
      * serve a rispondere al client dopo aver elaborato un messaggio.
      */
     public void registerClient(String nickname, GameClientInterface client) {
-        connectedClients.put(nickname, client);
+        this.connectedClients.put(nickname, client);
     }
 
 

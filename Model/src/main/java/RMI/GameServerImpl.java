@@ -6,19 +6,22 @@ import Model.Game;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.HashMap;
 import java.util.Map;
 
 //implemento i metodi delle interfacce
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface {
 
     private Controller controller;
-    private Map<String, GameClientInterface> connectedClients;
 
-    public GameServerImpl(Game game) throws RemoteException {
+
+    public GameServerImpl(Game game, Controller controller) throws RemoteException {
         super();
-        this.controller = new Controller(game);
-        this.connectedClients = new HashMap<>();
+        this.controller = controller;
+    }
+
+    public Controller getController()
+    {
+        return this.controller;
     }
 
     @Override
@@ -26,17 +29,13 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Salva il client nella mappa cosi puo essere usato per inviare messaggi in futuro
      * Informa il controller che ora sa a chi inviare i messaggi
      */
-    public Map<String, GameClientInterface> registerClient(GameClientInterface client, String nickname) throws RemoteException {
-
-        if (connectedClients.containsKey(nickname)) {
+    public void registerClient(String nickname, GameClientInterface client) throws RemoteException {
+        if (this.controller.getConnectedClients().containsKey(nickname)) {
             System.out.println("Client is already connected: " + nickname);
         } else {
-            connectedClients.put(nickname, client);
-            controller.registerClient(nickname, client); //passo client al controller
-            System.out.println("Client registered: " + nickname);
+            this.controller.getConnectedClients().put(nickname, client);
+            System.out.println("Client registered: " + nickname + '1');
         }
-        return connectedClients;
-
     }
 
     @Override
@@ -46,18 +45,16 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      */
     public void sendMessage(Message message) throws RemoteException {
         try {
-            controller.onMessageReceived(message); //giro il messaggio al controller
+            this.controller.onMessageReceived(message); //giro il messaggio al controller
 
         } catch (Exception e) {
             System.out.println("Errore nella gestione del messaggio: " + e.getMessage());
             e.printStackTrace(); // utile in debug
-
-
         }
     }
         @Override
         public void broadcast (Message message) throws RemoteException {
-            for (GameClientInterface client : connectedClients.values()) {
+            for (GameClientInterface client : this.controller.getConnectedClients().values()) {
                 client.notify(message);
             }
         }

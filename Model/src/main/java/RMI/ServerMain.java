@@ -1,5 +1,6 @@
 package RMI;
 
+import Controller.Controller;
 import Model.Deck;
 import Model.Game;
 import Model.Gameboard;
@@ -18,7 +19,8 @@ public class ServerMain {
             Gameboard board = new Gameboard(new ArrayList<>(), deck);
             Game game = new Game(4, deck, board);
            //classe che contiene i metodi che il client puo chiamare da remoto
-            GameServerImpl server = new GameServerImpl(game);
+            Controller controller = new Controller(game);
+            GameServerImpl server = new GameServerImpl(game, controller);
 
 
             Registry registry = LocateRegistry.getRegistry();
