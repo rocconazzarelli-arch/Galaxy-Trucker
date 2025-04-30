@@ -2,13 +2,14 @@ package Model;
 
 import Controller.Controller;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Carta evento "Slavers" che rappresenta un attacco da parte di schiavisti spaziali.
 // I giocatori con potenza di fuoco inferiore a quella degli schiavisti perdono potenza passeggeri.
 // I giocatori con potenza superiore guadagnano crediti e avanzano nel percorso.
 // Classe Slavers
-public class Slavers extends Enemies {
+public class Slavers extends Enemies implements Serializable {
     // Quantità di potenza passeggeri persa in caso di sconfitta contro gli schiavisti
     private int passengerLoss;
 

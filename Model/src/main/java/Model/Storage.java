@@ -1,9 +1,10 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.List;
 // Tile speciale che rappresenta un modulo di stoccaggio per carichi.
 // Ogni Storage ha una capacità massima, può contenere o meno carichi rossi, e conserva un elenco di carichi presenti.
-public class Storage extends Tile {
+public class Storage extends Tile implements Serializable {
     // Capacità massima dello storage (numero massimo di cargo che può contenere)
     private int capacity;
 

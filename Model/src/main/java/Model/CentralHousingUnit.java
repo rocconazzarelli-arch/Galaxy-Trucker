@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Tile centrale abitativa che ospita astronauti.
 // Ogni unità centrale inizia con 2 astronauti e può aggiungerne o rimuoverne in base agli eventi di gioco.
-public class CentralHousingUnit extends Tile {
+public class CentralHousingUnit extends Tile implements Serializable {
     // Numero di astronauti attualmente presenti nella tile
     private int numAstronauts;
 

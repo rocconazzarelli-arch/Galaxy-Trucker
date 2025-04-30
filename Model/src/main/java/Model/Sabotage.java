@@ -1,12 +1,13 @@
 package Model;
 import Controller.*;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Random;
 
 // Carta evento "Sabotage" che colpisce il giocatore con la minore potenza passeggeri.
 // Tenta di danneggiare la sua nave colpendo fino a 3 volte una tile in posizioni casuali.
-public class Sabotage extends Card {
+public class Sabotage extends Card implements Serializable {
     /**
      * Costruttore della carta Sabotage.
      * @param deck Mazzo da cui proviene la carta

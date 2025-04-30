@@ -1,11 +1,12 @@
 package Model;
 import Controller.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Classe astratta che rappresenta una carta evento del gioco.
 // Ogni carta ha un mazzo di provenienza, un valore in crediti, un numero di passi, un livello e uno stato di accessibilità.
-public class Card {
+public class Card implements Serializable {
     // Mazzo da cui la carta proviene
     private Deck deck;
     // Crediti assegnati al giocatore che supera o esplora questa carta

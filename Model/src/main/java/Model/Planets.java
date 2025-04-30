@@ -3,13 +3,14 @@ package Model;
 import Controller.Controller;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 // Carta evento "Planets" che consente ai giocatori di esplorare pianeti per raccogliere cargo.
 // Ogni giocatore può scegliere se esplorare e, in caso affermativo, selezionare un pianeta da cui ottenere risorse.
-public class Planets extends Card {
+public class Planets extends Card implements Serializable {
     // Mappa che associa ciascun pianeta (identificato da un intero) a una lista di cargo (interi)
     private Map<Integer, List<Integer>> planetCargo; // Mappa: numero del pianeta → lista dei cargo
 

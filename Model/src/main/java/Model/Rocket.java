@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Classe che rappresenta il razzo di un giocatore.
 // Tiene traccia del giocatore associato, della posizione sulla board e del numero di round completati.
-public class Rocket {
+public class Rocket implements Serializable {
 
     // Giocatore associato a questo razzo
     private Player rocketPlayer;

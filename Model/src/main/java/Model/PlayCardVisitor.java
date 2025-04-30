@@ -2,9 +2,11 @@ package Model;
 
 import Controller.Controller;
 
+import java.io.Serializable;
+
 // Implementazione del pattern Visitor per eseguire il metodo playCard() su ogni tipo di carta evento.
 // Ogni metodo visit chiama playCard sulla specifica sottoclasse di Card, permettendo di applicare l'effetto della carta.
-public class PlayCardVisitor implements CardVisitor {
+public class PlayCardVisitor implements CardVisitor, Serializable{
     @Override
 
     // Visita la carta AbandonedShip ed esegue il suo effetto chiamando playCard

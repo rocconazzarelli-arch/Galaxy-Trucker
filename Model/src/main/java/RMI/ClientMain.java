@@ -56,8 +56,9 @@ public class ClientMain {
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("172.20.10.8", 1099);
+            Registry registry = LocateRegistry.getRegistry("172.20.10.12", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
+
 
             GameClientHandler handler1 = new GameClientHandlerImpl();
             GameClientImpl client1 = new GameClientImpl(handler1, "Rocky");
@@ -65,45 +66,20 @@ public class ClientMain {
             UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
             server.sendMessage(msg1);
 
-            /**
-
-            GameClientHandler handler2 = new GameClientHandlerImpl();
-            GameClientImpl client2 = new GameClientImpl(handler2, "Nick");
-            server.registerClient("Nick", client2);
-            UserInfoForLoginMessage msg2 = new UserInfoForLoginMessage("Nick", "Nick");
-            server.sendMessage(msg2);
-
-            GameClientHandler handler3 = new GameClientHandlerImpl();
-            GameClientImpl client3 = new GameClientImpl(handler3, "Anita");
-            server.registerClient("Anita", client3);
-            UserInfoForLoginMessage msg3 = new UserInfoForLoginMessage("Anita", "Anita");
-            server.sendMessage(msg3);
-             **/
-
-            // STAMPA: i client connessi
-            // Devi creare un metodo nell'interfaccia GameServerInterface tipo:
-            // Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
-
-            System.out.println(server.getController().getConnectedClients());
-
             System.out.println("[CLIENT] Registered successfully.");
+
+
+            System.out.println("Connected clients: " + server.getController().getConnectedClients());
+
+
         } catch (Exception e) {
             e.printStackTrace();
         }
 
 
 
-        // STAMPA: i client connessi
-        // Devi creare un metodo nell'interfaccia GameServerInterface tipo:
-        // Map<String, GameClientInterface> getConnectedClients() throws RemoteException;
+        /**
 
-
-
-
-
-
-
-       /**
         JoinGameMessage joinGameMessage1 = new JoinGameMessage("Rocky", "Rocky");
 
         try {
@@ -128,7 +104,9 @@ public class ClientMain {
             throw new RuntimeException(e);
         }
 
-   **/
+         **/
+
+
 
 
 

@@ -2,10 +2,11 @@ package RMI;
 
 import Message.Message;
 
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
-public class GameClientImpl extends UnicastRemoteObject implements GameClientInterface {
+public class GameClientImpl extends UnicastRemoteObject implements GameClientInterface, Serializable {
 
     private String nickname;
     private GameClientHandler handler;

@@ -2,11 +2,12 @@ package Model;
 import Controller.*;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.function.Consumer;
 
 // Rappresenta una tile di tipo trapano (Drill), utilizzata per scavare durante le fasi di esplorazione.
 // Ogni trapano ha una direzione e un tipo (1 o 2) che ne determina la potenza.
-public class Drill extends Tile {
+public class Drill extends Tile implements Serializable {
     // Array di 4 elementi che rappresenta le direzioni della punta del trapano.
     // L'indice in cui c'è 1 indica la direzione attiva (0: sinistra, 1: su, 2: destra, 3: giù).
     private int[] directions;//array di 4 elementi che ha la punta dove c'è 1

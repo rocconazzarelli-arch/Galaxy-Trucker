@@ -2,6 +2,7 @@ package Model;
 import Controller.*;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.*;
 import java.util.function.Consumer;
@@ -9,7 +10,7 @@ import java.util.function.Consumer;
 // Classe che rappresenta la plancia personale di un giocatore.
 // Gestisce la matrice di tile della nave, passeggeri, batterie, scorte iniziali, costruzione, punteggi, e logiche di difesa e attacco.
 
-public class PlayerBoard {
+public class PlayerBoard implements Serializable {
     // Numero di righe della plancia
     private int numRows;
 

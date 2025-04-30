@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Tile di tipo "Pipe", utilizzata per collegare componenti della nave spaziale.
 // Serve da connettore passivo tra moduli, non ha funzionalità attive.
-public class Pipe extends Tile {
+public class Pipe extends Tile implements Serializable {
 
     /**
      * Costruttore della tile Pipe.

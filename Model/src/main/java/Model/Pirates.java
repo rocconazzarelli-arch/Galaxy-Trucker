@@ -2,12 +2,13 @@ package Model;
 
 import Controller.Controller;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Carta evento "Pirates" che rappresenta un incontro con pirati spaziali.
 // I giocatori devono confrontare la loro potenza di fuoco con quella dei pirati:
 // se superiore, avanzano e guadagnano crediti; se inferiore, subiscono colpi.
-public class Pirates extends Enemies {
+public class Pirates extends Enemies implements Serializable {
     // Lista di colpi che i pirati sparano (dimensione e direzione), usata in caso di potenza inferiore
     private List<Pair> shootsMap; //size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
 

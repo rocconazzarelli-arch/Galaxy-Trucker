@@ -1,6 +1,8 @@
 package Model;
 import Controller.*;
 
+import java.io.Serializable;
+
 // Interfaccia del pattern Visitor per le carte evento.
 // Ogni metodo visit() definisce il comportamento da applicare quando una determinata carta viene "visitata".
 // Questo permette di separare la logica di gioco dal contenuto delle carte.

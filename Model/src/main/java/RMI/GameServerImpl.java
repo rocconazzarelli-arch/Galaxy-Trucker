@@ -4,12 +4,14 @@ import Controller.Controller;
 import Message.Message;
 import Model.Game;
 
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 //implemento i metodi delle interfacce
-public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface {
+public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
 
     private Controller controller;
 
@@ -19,12 +21,21 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
         this.controller = controller;
     }
 
+    /**
+    @Override
+    public List<String> getConnectedClientsNicknames() throws RemoteException {
+
+        return new ArrayList<>(this.controller.getConnectedClients().keySet());
+    }
+     **/
+
     @Override
 
     public Controller getController()
     {
         return this.controller;
     }
+
 
     @Override
     /**
