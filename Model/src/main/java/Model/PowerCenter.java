@@ -17,11 +17,9 @@ public class PowerCenter extends Tile implements Serializable {
      * @param row Riga della plancia
      * @param column Colonna della plancia
      * @param playerBoard Plancia del giocatore
-     * @param capacityBattery Capacità massima di batterie della tile
-     * @param availableBattery Ignorato: la disponibilità iniziale sarà impostata pari alla capacità
-     */
+     * @param capacityBattery Capacità massima di batterie della tile*/
     //Costruttore
-    public PowerCenter(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacityBattery, int availableBattery) {
+    public PowerCenter(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacityBattery) {
         super(connectors, row, column, playerBoard);
         this.capacityBattery = capacityBattery;
         this.availableBattery = capacityBattery; //at the beginning the availability is equal to the capacity

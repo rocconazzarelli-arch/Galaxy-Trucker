@@ -8,12 +8,13 @@ import Message.*;
 import RMI.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ControllerTest extends TestCase {
     /**
-     * Test that...
+     * Test that set the game and simulate a LOGIN
      */
     public void testStartBuildPhase() {
         // Preparo un Game vuoto per ogni test
@@ -21,16 +22,10 @@ public class ControllerTest extends TestCase {
         Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN); //quando i player entrano mandano un joinGameMessage
 
-        // Preparo dei Player fittizi
-        Player p1 = new Player("Alice", 0.0, "Red", null, null);
-        Player p2 = new Player("Bob", 0.0, "Blue", null, null);
-        Player p3 = new Player("Charlie", 0.0, "Yellow", null, null);
-        Player p4 = new Player("Dana", 0.0, "Green", null, null);
-
-        game.newPlayer(p1.getNickname());
-        game.newPlayer(p2.getNickname());
-        game.newPlayer(p3.getNickname());
-        game.newPlayer(p4.getNickname());
+        game.newPlayer("Alice"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob");
+        game.newPlayer("Charlie");
+        game.newPlayer("Dana");
 
 
         // Chiamo il metodo
@@ -38,13 +33,198 @@ public class ControllerTest extends TestCase {
 
         // Verifico lo stato del gioco a mano
         if (game.getGameState() == GameState.BUILDING) {
-            System.out.println("✅ Test Passed: Game is in BUILDING state.");
+            System.out.println("Test Passed: Game is in BUILDING state.");
         } else {
-            System.out.println("❌ Test Failed: Game is NOT in BUILDING state.");
+            System.out.println("Test Failed: Game is NOT in BUILDING state.");
         }
     }
     public void testStartFlightPhase() {
 
     }
 
+    /**
+     * Testing the pick tile case
+     */
+    public void testPickTileFromFaceDown() throws Exception {
+        //setting the Build Phase
+        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+
+        //Metto una tile nel mucchio a faccia in giù
+        game.addAllTilesToFaceDown(List.of(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null)));
+
+        // Simula il messaggio per pescare una tile (da quelle a faccia in giù)
+        PickTileMessage msg = new PickTileMessage("Bob", false, -1, false, -1);
+        controller.onMessageReceived(msg);
+
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        assertNotNull(player.getTileInHand());
+        System.out.println("✅ Tile was picked and assigned.");
+    }
+    public void testPickTileFromFaceUp() throws Exception {
+        //setting the Build Phase
+        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+
+        //Metto una tile nel mucchio a faccia in su
+        game.addToFaceUp(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null));
+        System.out.println("FaceUpTiles: " + game.getFaceUpTiles());
+
+        // Simula il messaggio per pescare la tile
+        PickTileMessage msg = new PickTileMessage("Bob", true, 0, false, -1);
+        controller.onMessageReceived(msg);
+
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        assertNotNull(player.getTileInHand());
+        System.out.println("✅ Tile was picked and assigned.");
+    }
+    public void testPickTileFromStock() throws Exception {
+        //setting the Build Phase
+        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        //Metto una tile dallo Stock
+        player.getMyBoard().addToStock(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null));
+        System.out.println("FaceUpTiles: " + game.getFaceUpTiles());
+
+        // Simula il messaggio per pescare la tile
+        PickTileMessage msg = new PickTileMessage("Bob", false, -1, true, 0);
+        controller.onMessageReceived(msg);
+
+        assertNotNull(player.getTileInHand());
+        System.out.println("✅ Tile was picked and assigned.");
+    }
+
+    /**
+     * Testing the decision
+     */
+    public void testTileDecision_Discard() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Diamo una tile al giocatore
+        Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null);
+        player.setTileInHand(tile);
+
+        // Manda la decisione di scartare
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile);
+        controller.onMessageReceived(msg);
+
+        // Controlla che la tile sia stata messa tra le faceUp
+        assertTrue(game.getFaceUpTiles().contains(tile));
+        assertNull(player.getTileInHand());
+        System.out.println("✅ Tile discarded successfully.");
+    }
+    public void testTileDecision_RESERVE() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Diamo una tile al giocatore
+        Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null);
+        player.setTileInHand(tile);
+
+        // Manda la decisione di scartare
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile);
+        controller.onMessageReceived(msg);
+
+        // Controlla che la tile sia nello stock e non più in mano
+        Tile[] stock = player.getMyBoard().getStockInitialArray();
+        assertTrue(stock[0] == tile || stock[1] == tile);
+        assertNull(player.getTileInHand());
+        System.out.println("✅ Tile reserved successfully.");
+    }
+    public void testTileDecision_PLACE() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Diamo una tile al giocatore
+        Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null);
+        player.setTileInHand(tile);
+
+        // Manda la decisione di scartare
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile);
+        controller.onMessageReceived(msg);
+
+        // La tile dovrebbe essere ancora in mano (si aspetta solo che venga piazzata)
+        assertEquals(tile, player.getTileInHand());
+        System.out.println("✅ Tile placement initiated.");
+    }
+
+    public void testPlaceTileSuccessfully() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Assegna una tile al giocatore
+        Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null);
+        player.setTileInHand(tile);
+
+        // Posizione non valida
+        //int row = 0;
+        //int col = 0;
+
+        //Posizione valida
+        int row = 8;
+        int col = 8;
+
+        // Invia messaggio di piazzamento
+        TilePlacementResponseMessage placementMessage = new TilePlacementResponseMessage("Bob", row, col);
+        controller.onMessageReceived(placementMessage);
+
+        // Verifica che la tile sia stata piazzata nella matrice
+        assertEquals(tile, player.getMyBoard().getMatrixBoard()[row][col]);
+        assertNull(player.getTileInHand());
+        System.out.println("✅ Tile placed successfully at (" + row + ", " + col + ")");
+    }
+
+
+    public void testRotateTileInHand() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Crea una tile con connettori noti
+        int[] originalConnectors = {0, 1, 2, 3};
+        Tile tile = new Pipe(originalConnectors.clone(), -1, -1, null);  // copia per confronto
+        player.setTileInHand(tile);
+
+        // Invia messaggio ROTATE_TILE
+        Message rotateMessage = new Message("Bob", MessageType.ROTATE_TILE);
+        controller.onMessageReceived(rotateMessage);
+
+        // Connettori attesi dopo rotazione a destra: {3, 0, 1, 2}
+        int[] expected = {3, 0, 1, 2};
+        assertArrayEquals(expected, tile.getConnectors());
+    }
 }

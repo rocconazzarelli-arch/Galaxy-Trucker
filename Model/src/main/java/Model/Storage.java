@@ -1,6 +1,7 @@
 package Model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 // Tile speciale che rappresenta un modulo di stoccaggio per carichi.
 // Ogni Storage ha una capacità massima, può contenere o meno carichi rossi, e conserva un elenco di carichi presenti.
@@ -23,13 +24,12 @@ public class Storage extends Tile implements Serializable {
      * @param playerBoard Plancia del giocatore
      * @param capacity Capacità massima dello storage
      * @param canRed True se può contenere cargo rosso
-     * @param cargoValues Lista iniziale dei cargo contenuti
      */
-    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, boolean canRed, List<Integer> cargoValues) {
+    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, boolean canRed) {
         super(connectors, row, column, playerBoard);
         this.capacity = capacity;
         this.canRed = canRed;
-        this.cargoValues = cargoValues; //max 3 cargo
+        this.cargoValues = new ArrayList<>();
     }
 
     // Restituisce lo spazio disponibile nello storage (capacità - numero cargo presenti)
