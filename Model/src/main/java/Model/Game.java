@@ -45,8 +45,7 @@ public class Game implements Serializable {
     // Lobby con i nickname dei giocatori che si stanno unendo
     private List<String> lobby = new ArrayList<>();
 
-    // Indice del giocatore attualmente in turno
-    private int currentPlayerIndex;
+    private Random random;
 
 
 
@@ -59,8 +58,8 @@ public class Game implements Serializable {
         this.faceDownTiles = new ArrayList<>();
         this.faceUpTiles = new ArrayList<>();
         this.lobby = new ArrayList<>();
-        this.currentPlayerIndex = 0; // if you prefer working with indices
-
+        this.random = new Random();
+        initializeFaceDownTiles();
     }
 
     // Imposta un nuovo mazzo e lo mescola
@@ -75,11 +74,24 @@ public class Game implements Serializable {
         return deckGame;
     }
 
+    //Inizializzo il mazzo di tile
+    private void initializeFaceDownTiles() {
+        List<Tile> tiles= new ArrayList<>();
 
+        //aggiungere tutte le tile
+
+        addAllTilesToFaceDown(tiles);
+        shuffleTiles();
+    }
     // Aggiunge un insieme di tile al mazzo coperto
     public void addAllTilesToFaceDown(List<Tile> tiles) {
         faceDownTiles.addAll(tiles);
     }
+    // Mescola il mazzo principale usando il generatore casuale
+    public void shuffleTiles() {
+        Collections.shuffle(this.faceDownTiles, random);
+    }
+
     // Pesca la prima tile coperta e la rimuove dal mazzo
     public Tile drawTileFromFaceDown() {
         if (!faceDownTiles.isEmpty()) {

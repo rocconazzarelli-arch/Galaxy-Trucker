@@ -8,7 +8,7 @@ public class AskTilePlacementMessage extends Message {
     private final Tile tile;
 
     public AskTilePlacementMessage(String receiver, Tile tile) {
-        super("Controller", MessageType.ASK_TILE_PLACEMENT);
+        super(receiver, MessageType.ASK_TILE_PLACEMENT);
         this.receiver = receiver;
         this.tile = tile;
     }

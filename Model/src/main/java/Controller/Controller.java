@@ -270,19 +270,19 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
 
-            case COLOR_RESPONSE:
-                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
-                String sender = colorResp.getSender();
-                String color = colorResp.getChosenColor();
+//            case COLOR_RESPONSE:
+//                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
+//                String sender = colorResp.getSender();
+//                String color = colorResp.getChosenColor();
+//
+//                if (pendingColorResponses.containsKey(sender)) {
+//                    pendingColorResponses.remove(sender).accept(color);
+//                } else {
+//                    System.out.println("Unexpected color response from: " + sender);
+//                }
+//                break;
 
-                if (pendingColorResponses.containsKey(sender)) {
-                    pendingColorResponses.remove(sender).accept(color);
-                } else {
-                    System.out.println("Unexpected color response from: " + sender);
-                }
-                break;
-
-            case PICK_TILE: // if the message received is to pick a tile
+            case PICK_TILE:
 
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
@@ -413,7 +413,7 @@ public class Controller implements CardVisitor, Serializable {
                         "5,4", "5,5", "5,7", "5,9", "5,10", "6,4", "6,10", "9,7"
                 ));
 
-                if (row < 0 || row >= 10 || col < 0 || col >= 9 || forbiddenPositions.contains(pos)) {
+                if (row < 5 || row > 9 || col < 4 || col > 10 || forbiddenPositions.contains(pos)) {
                     System.out.println("Invalid position: " + pos);
                     break;
                 }
@@ -426,6 +426,11 @@ public class Controller implements CardVisitor, Serializable {
 
                 // Place the tile
                 placingPlayer.getMyBoard().getMatrixBoard()[row][col] = tileToPlace;
+                //setting the parametres
+                tileToPlace.setRow(row);
+                tileToPlace.setCol(col);
+                tileToPlace.setPlayerBoard(placingPlayer.getMyBoard());
+
                 placingPlayer.setTileInHand(null); // remove tile from hand now that it's placed
 
                 System.out.println("Tile placed at position: " + pos);

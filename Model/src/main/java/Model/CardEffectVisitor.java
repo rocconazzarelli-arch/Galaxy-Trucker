@@ -3,7 +3,7 @@ package Model;
 import Controller.Controller;
 import Message.*;
 
-public class CardEffectVisitor implements CardVisitor,  Serializable {
+public class CardEffectVisitor implements CardVisitor {
 
     @Override
     public void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller) {

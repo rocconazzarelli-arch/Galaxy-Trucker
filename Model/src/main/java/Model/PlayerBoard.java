@@ -26,9 +26,6 @@ public class PlayerBoard implements Serializable {
     // Potenza totale fornita dai passeggeri (astronauti e alieni)
     private int passengersPower;
 
-    // Numero totale di tile attualmente posizionate sulla plancia
-    private int numberTile;
-
     // Numero di batterie attualmente disponibili
     private int numberBatteries;
 
@@ -43,7 +40,6 @@ public class PlayerBoard implements Serializable {
         this.matrixBoard = new Tile[numRows][numColumns];
         this.player = player;
         this.passengersPower = 0;
-        this.numberTile = 0;
         this.numberBatteries = 0;
         this.stockInitialArray = new Tile[2];
     }
@@ -101,7 +97,6 @@ public class PlayerBoard implements Serializable {
             if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
                 if (!posVietate.contains(pos))
                 {matrixBoard[row][col] = tile;
-                    numberTile++;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                 }
                 else {
