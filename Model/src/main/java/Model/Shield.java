@@ -15,13 +15,11 @@ public class Shield extends Tile implements Serializable {
      * @param connectors Array dei connettori della tile
      * @param row Riga sulla plancia
      * @param column Colonna sulla plancia
-     * @param playerBoard Plancia del giocatore
-     * @param defence Array che indica quali lati sono protetti (1 = protetto)
-     */
+     * @param playerBoard Plancia del giocatore*/
     // Costruttore
-    public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard, int[] defence) {
+    public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard) {
         super(connectors, row, column, playerBoard);
-        this.defence = defence;
+        this.defence = new int[]{0, 1, 1, 0};
     }
 
     // Restituisce l'array che indica i lati protetti dallo scudo

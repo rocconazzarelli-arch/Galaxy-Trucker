@@ -18,13 +18,12 @@ public class Heater extends Tile implements Serializable {
      * @param connectors array dei connettori della tile
      * @param row riga sulla board
      * @param column colonna sulla board
-     * @param directions array delle direzioni attive (dove è presente il motore)
      * @param playerBoard plancia del giocatore
      * @param heaterType tipo del propulsore: 1 (singolo), 2 (doppio, richiede batteria)
      */
-    public Heater(int[] connectors, int row, int column, int[] directions, PlayerBoard playerBoard, int heaterType) {
+    public Heater(int[] connectors, int row, int column, PlayerBoard playerBoard, int heaterType) {
         super(connectors, row, column, playerBoard);
-        this.directions = directions;
+        this.directions = new int[]{0, 0, 0, 1};
         this.heaterType = heaterType;
     }
 

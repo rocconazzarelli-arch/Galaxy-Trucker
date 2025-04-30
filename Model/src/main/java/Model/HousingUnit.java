@@ -20,7 +20,7 @@ public class HousingUnit extends Tile implements Serializable {
     private Alien alien; // L'alieno associato (se presente)
 
     // Costruttore della tile abitativa, inizializza senza astronauti né alieni
-    public HousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, Alien alien, int numAstronauts, boolean alienAddOn, int numAlien) {
+    public HousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard) {
         super(connectors,row, column, playerBoard);
         this.numAstronauts = 0;
         this.alienAddOn = false;

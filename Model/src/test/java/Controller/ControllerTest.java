@@ -204,4 +204,27 @@ public class ControllerTest extends TestCase {
         assertNull(player.getTileInHand());
         System.out.println("✅ Tile placed successfully at (" + row + ", " + col + ")");
     }
+
+
+    public void testRotateTileInHand() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+        Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
+
+        // Crea una tile con connettori noti
+        int[] originalConnectors = {0, 1, 2, 3};
+        Tile tile = new Pipe(originalConnectors.clone(), -1, -1, null);  // copia per confronto
+        player.setTileInHand(tile);
+
+        // Invia messaggio ROTATE_TILE
+        Message rotateMessage = new Message("Bob", MessageType.ROTATE_TILE);
+        controller.onMessageReceived(rotateMessage);
+
+        // Connettori attesi dopo rotazione a destra: {3, 0, 1, 2}
+        int[] expected = {3, 0, 1, 2};
+        assertArrayEquals(expected, tile.getConnectors());
+    }
 }

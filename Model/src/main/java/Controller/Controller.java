@@ -282,7 +282,7 @@ public class Controller implements CardVisitor, Serializable {
 //                }
 //                break;
 
-            case PICK_TILE:
+            case PICK_TILE: //deve avere un tasto
 
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
@@ -348,7 +348,7 @@ public class Controller implements CardVisitor, Serializable {
                 this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
 
                 break;
-            case ROTATE_TILE:
+            case ROTATE_TILE: //deve avere un tasto
                 Player rotatingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToRotate = rotatingPlayer.getTileInHand();
 

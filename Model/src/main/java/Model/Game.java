@@ -59,7 +59,7 @@ public class Game implements Serializable {
         this.faceUpTiles = new ArrayList<>();
         this.lobby = new ArrayList<>();
         this.random = new Random();
-        initializeFaceDownTiles();
+        initializeFaceDownTiles(); //come gestiamo le CentralHousingUnit?
     }
 
     // Imposta un nuovo mazzo e lo mescola
@@ -77,6 +77,168 @@ public class Game implements Serializable {
     //Inizializzo il mazzo di tile
     private void initializeFaceDownTiles() {
         List<Tile> tiles= new ArrayList<>();
+
+        tiles.add(new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null)); //GT-new_tiles_16_for web53.jpg
+        tiles.add(new Pipe(new int[]{3, 1, 3, 0}, -1, -1, null)); //GT-new_tiles_16_for web54.jpg
+        tiles.add(new Pipe(new int[]{3, 1, 3, 1}, -1, -1, null)); //GT-new_tiles_16_for web55.jpg
+        tiles.add(new Pipe(new int[]{3, 1, 3, 2}, -1, -1, null)); //GT-new_tiles_16_for web56.jpg
+        tiles.add(new Pipe(new int[]{3, 2, 3, 0}, -1, -1, null)); //GT-new_tiles_16_for web57.jpg
+        tiles.add(new Pipe(new int[]{3, 3, 1, 2}, -1, -1, null)); //GT-new_tiles_16_for web58.jpg
+        tiles.add(new Pipe(new int[]{3, 3, 2, 0}, -1, -1, null)); //GT-new_tiles_16_for web59.jpg
+        tiles.add(new Pipe(new int[]{3, 3, 2, 2}, -1, -1, null)); //GT-new_tiles_16_for web60.jpg
+
+        tiles.add(new PowerCenter(new int[]{0, 3, 1, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web.jpg
+        tiles.add(new PowerCenter(new int[]{0, 3, 2, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web2.jpg
+        tiles.add(new PowerCenter(new int[]{0, 3, 2, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web3.jpg
+        tiles.add(new PowerCenter(new int[]{1, 2, 1, 2}, -1, -1, null, 2)); //GT-new_tiles_16_for web4.jpg
+        tiles.add(new PowerCenter(new int[]{1, 3, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web5.jpg
+        tiles.add(new PowerCenter(new int[]{1, 3, 1, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web6.jpg
+        tiles.add(new PowerCenter(new int[]{2, 3, 2, 2}, -1, -1, null, 2)); //GT-new_tiles_16_for web7.jpg
+        tiles.add(new PowerCenter(new int[]{3, 0, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web8.jpg
+        tiles.add(new PowerCenter(new int[]{3, 0, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web9.jpg
+        tiles.add(new PowerCenter(new int[]{3, 0, 3, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web10.jpg
+        tiles.add(new PowerCenter(new int[]{3, 3, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web11.jpg
+        tiles.add(new PowerCenter(new int[]{0, 1, 0, 2}, -1, -1, null, 3)); //GT-new_tiles_16_for web12.jpg
+        tiles.add(new PowerCenter(new int[]{0, 1, 1, 2}, -1, -1, null, 3)); //GT-new_tiles_16_for web13.jpg
+        tiles.add(new PowerCenter(new int[]{0, 2, 0, 0}, -1, -1, null, 3)); //GT-new_tiles_16_for web14.jpg
+        tiles.add(new PowerCenter(new int[]{0, 2, 1, 0}, -1, -1, null, 3)); //GT-new_tiles_16_for web15.jpg
+        tiles.add(new PowerCenter(new int[]{0, 2, 2, 1}, -1, -1, null, 3)); //GT-new_tiles_16_for web16.jpg
+        tiles.add(new PowerCenter(new int[]{1, 0, 0, 0}, -1, -1, null, 3)); //GT-new_tiles_16_for web17.jpg
+
+        tiles.add(new HousingUnit(new int[]{1, 0, 0, 3}, -1, -1, null)); //GT-new_tiles_16_for web35.jpg
+        tiles.add(new HousingUnit(new int[]{1, 1, 2, 1}, -1, -1, null)); //GT-new_tiles_16_for web36.jpg
+        tiles.add(new HousingUnit(new int[]{1, 1, 2, 2}, -1, -1, null)); //GT-new_tiles_16_for web37.jpg
+        tiles.add(new HousingUnit(new int[]{1, 2, 0, 0}, -1, -1, null)); //GT-new_tiles_16_for web38.jpg
+        tiles.add(new HousingUnit(new int[]{1, 2, 1, 0}, -1, -1, null)); //GT-new_tiles_16_for web39.jpg
+        tiles.add(new HousingUnit(new int[]{1, 2, 1, 2}, -1, -1, null)); //GT-new_tiles_16_for web40.jpg
+        tiles.add(new HousingUnit(new int[]{2, 0, 1, 3}, -1, -1, null)); //GT-new_tiles_16_for web41.jpg
+        tiles.add(new HousingUnit(new int[]{2, 1, 2, 0}, -1, -1, null)); //GT-new_tiles_16_for web42.jpg
+        tiles.add(new HousingUnit(new int[]{2, 2, 1, 2}, -1, -1, null)); //GT-new_tiles_16_for web43.jpg
+        tiles.add(new HousingUnit(new int[]{2, 3, 0, 0}, -1, -1, null)); //GT-new_tiles_16_for web44.jpg
+        tiles.add(new HousingUnit(new int[]{3, 0, 1, 0}, -1, -1, null)); //GT-new_tiles_16_for web45.jpg
+        tiles.add(new HousingUnit(new int[]{3, 0, 1, 1}, -1, -1, null)); //GT-new_tiles_16_for web46.jpg
+        tiles.add(new HousingUnit(new int[]{3, 0, 2, 0}, -1, -1, null)); //GT-new_tiles_16_for web47.jpg
+        tiles.add(new HousingUnit(new int[]{3, 1, 0, 1}, -1, -1, null)); //GT-new_tiles_16_for web48.jpg
+        tiles.add(new HousingUnit(new int[]{3, 1, 0, 2}, -1, -1, null)); //GT-new_tiles_16_for web49.jpg
+        tiles.add(new HousingUnit(new int[]{3, 2, 0, 2}, -1, -1, null)); //GT-new_tiles_16_for web50.jpg
+        tiles.add(new HousingUnit(new int[]{3, 2, 2, 0}, -1, -1, null)); //GT-new_tiles_16_for web51.jpg
+
+        tiles.add(new AlienAddOn(new int[]{2, 1, 2, 0}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web143.jpg
+        tiles.add(new AlienAddOn(new int[]{2, 2, 2, 0}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web144.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 0, 0}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web145.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 0, 2}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web146.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 1, 0}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web147.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 2, 0, 0}, -1, -1, null, AlienColor.PURPLE)); //GT-new_tiles_16_for web148.jpg
+        tiles.add(new AlienAddOn(new int[]{1, 1, 1, 0}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web137.jpg
+        tiles.add(new AlienAddOn(new int[]{1, 2, 1, 0}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web138.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 0, 0}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web139.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 0, 1}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web140.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 0, 2, 0}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web141.jpg
+        tiles.add(new AlienAddOn(new int[]{3, 1, 0, 0}, -1, -1, null, AlienColor.BROWN)); //GT-new_tiles_16_for web142.jpg
+
+        tiles.add(new Shield(new int[]{1, 0, 1, 3}, -1, -1, null)); //GT-new_tiles_16_for web149.jpg
+        tiles.add(new Shield(new int[]{1, 1, 0, 1}, -1, -1, null)); //GT-new_tiles_16_for web150.jpg
+        tiles.add(new Shield(new int[]{1, 2, 1, 2}, -1, -1, null)); //GT-new_tiles_16_for web151.jpg
+        tiles.add(new Shield(new int[]{2, 0, 0, 3}, -1, -1, null)); //GT-new_tiles_16_for web152.jpg
+        tiles.add(new Shield(new int[]{2, 0, 2, 2}, -1, -1, null)); //GT-new_tiles_16_for web153.jpg
+        tiles.add(new Shield(new int[]{2, 1, 2, 1}, -1, -1, null)); //GT-new_tiles_16_for web154.jpg
+        tiles.add(new Shield(new int[]{3, 0, 0, 1}, -1, -1, null)); //GT-new_tiles_16_for web155.jpg
+        tiles.add(new Shield(new int[]{3, 0, 2, 2}, -1, -1, null)); //GT-new_tiles_16_for web156.jpg
+
+        tiles.add(new Storage(new int[]{0, 2, 1, 3}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web18.jpg
+        tiles.add(new Storage(new int[]{1, 2, 1, 3}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web19.jpg
+        tiles.add(new Storage(new int[]{1, 2, 3, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web20.jpg
+        tiles.add(new Storage(new int[]{3, 0, 0, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web21.jpg
+        tiles.add(new Storage(new int[]{3, 0, 0, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web22.jpg
+        tiles.add(new Storage(new int[]{3, 0, 1, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web23.jpg
+        tiles.add(new Storage(new int[]{3, 0, 2, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web24.jpg
+        tiles.add(new Storage(new int[]{3, 2, 1, 2}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web25.jpg
+        tiles.add(new Storage(new int[]{3, 3, 0, 0}, -1, -1, null, 2, false)); //GT-new_tiles_16_for web26.jpg
+        tiles.add(new Storage(new int[]{1, 0, 0, 0}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web27.jpg
+        tiles.add(new Storage(new int[]{0, 1, 0, 1}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web28.jpg
+        tiles.add(new Storage(new int[]{2, 0, 0, 0}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web29.jpg
+        tiles.add(new Storage(new int[]{0, 2, 0, 2}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web30.jpg
+        tiles.add(new Storage(new int[]{1, 1, 0, 2}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web31.jpg
+        tiles.add(new Storage(new int[]{2, 2, 0, 1}, -1, -1, null, 3, false)); //GT-new_tiles_16_for web32.jpg
+
+        tiles.add(new Storage(new int[]{3, 0, 2, 1}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web62.jpg
+        tiles.add(new Storage(new int[]{3, 0, 3, 0}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web63.jpg
+        tiles.add(new Storage(new int[]{3, 1, 1, 1}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web64.jpg
+        tiles.add(new Storage(new int[]{3, 2, 1, 0}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web65.jpg
+        tiles.add(new Storage(new int[]{3, 2, 2, 2}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web66.jpg
+        tiles.add(new Storage(new int[]{3, 3, 0, 0}, -1, -1, null, 1, true)); //GT-new_tiles_16_for web67.jpg
+        tiles.add(new Storage(new int[]{1, 0, 0, 0}, -1, -1, null, 2, true)); //GT-new_tiles_16_for web68.jpg
+        tiles.add(new Storage(new int[]{1, 0, 2, 0}, -1, -1, null, 2, true)); //GT-new_tiles_16_for web69.jpg
+        tiles.add(new Storage(new int[]{2, 0, 0, 0}, -1, -1, null, 2, true)); //GT-new_tiles_16_for web70.jpg
+
+        tiles.add(new Heater(new int[]{0, 0, 3, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web71.jpg
+        tiles.add(new Heater(new int[]{0, 0, 3, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web72.jpg
+        tiles.add(new Heater(new int[]{0, 1, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web73.jpg
+        tiles.add(new Heater(new int[]{0, 1, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web74.jpg
+        tiles.add(new Heater(new int[]{0, 1, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web75.jpg
+        tiles.add(new Heater(new int[]{0, 2, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web76.jpg
+        tiles.add(new Heater(new int[]{0, 2, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web77.jpg
+        tiles.add(new Heater(new int[]{0, 2, 3, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web78.jpg
+        tiles.add(new Heater(new int[]{0, 3, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web79.jpg
+        tiles.add(new Heater(new int[]{1, 0, 3, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web80.jpg
+        tiles.add(new Heater(new int[]{1, 2, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web81.jpg
+        tiles.add(new Heater(new int[]{1, 3, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web82.jpg
+        tiles.add(new Heater(new int[]{1, 3, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web83.jpg
+        tiles.add(new Heater(new int[]{2, 0, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web84.jpg
+        tiles.add(new Heater(new int[]{2, 1, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web85.jpg
+        tiles.add(new Heater(new int[]{2, 2, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web86.jpg
+        tiles.add(new Heater(new int[]{2, 3, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web87.jpg
+        tiles.add(new Heater(new int[]{3, 0, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web88.jpg
+        tiles.add(new Heater(new int[]{3, 0, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web89.jpg
+        tiles.add(new Heater(new int[]{3, 0, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web90.jpg
+        tiles.add(new Heater(new int[]{3, 1, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web91.jpg
+        tiles.add(new Heater(new int[]{0, 1, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web92.jpg
+        tiles.add(new Heater(new int[]{0, 1, 3, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web93.jpg
+        tiles.add(new Heater(new int[]{0, 2, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web94.jpg
+        tiles.add(new Heater(new int[]{0, 3, 1, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web95.jpg
+        tiles.add(new Heater(new int[]{1, 1, 1, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web96.jpg
+        tiles.add(new Heater(new int[]{2, 2, 2, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web97.jpg
+        tiles.add(new Heater(new int[]{2, 3, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web98.jpg
+        tiles.add(new Heater(new int[]{3, 0, 3, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web99.jpg
+        tiles.add(new Heater(new int[]{3, 2, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web100.jpg
+
+        tiles.add(new Drill(new int[]{0, 0, 0, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web101.jpg
+        tiles.add(new Drill(new int[]{0, 0, 0, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web102.jpg
+        tiles.add(new Drill(new int[]{0, 0, 0, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web103.jpg
+        tiles.add(new Drill(new int[]{0, 0, 0, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web104.jpg
+        tiles.add(new Drill(new int[]{0, 0, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web105.jpg
+        tiles.add(new Drill(new int[]{0, 0, 1, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web106.jpg
+        tiles.add(new Drill(new int[]{0, 0, 1, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web107.jpg
+        tiles.add(new Drill(new int[]{0, 0, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web108.jpg
+        tiles.add(new Drill(new int[]{0, 0, 2, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web109.jpg
+        tiles.add(new Drill(new int[]{0, 0, 2, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web110.jpg
+        tiles.add(new Drill(new int[]{0, 0, 3, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web111.jpg
+        tiles.add(new Drill(new int[]{1, 0, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web112.jpg
+        tiles.add(new Drill(new int[]{1, 0, 0, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web113.jpg
+        tiles.add(new Drill(new int[]{1, 0, 0, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web114.jpg
+        tiles.add(new Drill(new int[]{1, 0, 1, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web115.jpg
+        tiles.add(new Drill(new int[]{1, 0, 2, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web116.jpg
+        tiles.add(new Drill(new int[]{1, 0, 3, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web117.jpg
+        tiles.add(new Drill(new int[]{2, 0, 0, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web118.jpg
+        tiles.add(new Drill(new int[]{2, 0, 0, 1}, -1, -1, null, 1)); //GT-new_tiles_16_for web119.jpg
+        tiles.add(new Drill(new int[]{2, 0, 0, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web120.jpg
+        tiles.add(new Drill(new int[]{2, 0, 1, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web121.jpg
+        tiles.add(new Drill(new int[]{2, 0, 1, 3}, -1, -1, null, 1)); //GT-new_tiles_16_for web122.jpg
+        tiles.add(new Drill(new int[]{2, 0, 2, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web123.jpg
+        tiles.add(new Drill(new int[]{3, 0, 0, 2}, -1, -1, null, 1)); //GT-new_tiles_16_for web124.jpg
+        tiles.add(new Drill(new int[]{3, 0, 2, 0}, -1, -1, null, 1)); //GT-new_tiles_16_for web125.jpg
+
+        tiles.add(new Drill(new int[]{0, 0, 0, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web126.jpg
+        tiles.add(new Drill(new int[]{0, 0, 0, 2}, -1, -1, null, 2)); //GT-new_tiles_16_for web127.jpg
+        tiles.add(new Drill(new int[]{0, 0, 1, 3}, -1, -1, null, 2)); //GT-new_tiles_16_for web128.jpg
+        tiles.add(new Drill(new int[]{0, 0, 3, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web129.jpg
+        tiles.add(new Drill(new int[]{0, 0, 3, 2}, -1, -1, null, 2)); //GT-new_tiles_16_for web130.jpg
+        tiles.add(new Drill(new int[]{1, 0, 1, 2}, -1, -1, null, 2)); //GT-new_tiles_16_for web131.jpg
+        tiles.add(new Drill(new int[]{1, 0, 2, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web132.jpg
+        tiles.add(new Drill(new int[]{2, 0, 0, 3}, -1, -1, null, 2)); //GT-new_tiles_16_for web133.jpg
+        tiles.add(new Drill(new int[]{2, 0, 2, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web134.jpg
+        tiles.add(new Drill(new int[]{3, 0, 0, 0}, -1, -1, null, 2)); //GT-new_tiles_16_for web135.jpg
+        tiles.add(new Drill(new int[]{3, 0, 0, 1}, -1, -1, null, 2)); //GT-new_tiles_16_for web136.jpg
 
         //aggiungere tutte le tile
 
