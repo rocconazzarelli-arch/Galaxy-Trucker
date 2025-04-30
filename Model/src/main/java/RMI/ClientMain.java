@@ -3,6 +3,7 @@ import java.util.ArrayList;
 
 import Controller.Controller;
 import Message.JoinGameMessage;
+import Message.MaxPlayersMessage;
 import Message.ReEnterGameMessage;
 import Message.UserInfoForLoginMessage;
 import Model.*;
@@ -16,20 +17,20 @@ import java.util.Map;
 public class ClientMain {
     public static void main(String[] args) {
 
-        List<Rocket> rockets = new ArrayList<>();
-        Deck deck = new Deck();
+        //List<Rocket> rockets = new ArrayList<>();
+        //Deck deck = new Deck();
 
-        Game game = new Game(0, deck, null);
-        Gameboard gameboard = new Gameboard(rockets, null);
-        game.setDeck(deck);
-        game.setGameBoard(gameboard);
+        Game game = new Game(0, null, null);
+        //Gameboard gameboard = new Gameboard(rockets, null);
+        //game.setDeck(deck);
+        //game.setGameBoard(gameboard);
 
 
         Controller controller = new Controller(game);
         controller.getGame().setGameState(GameState.LOGIN);
 
 
-        Rocket rocket1 = new Rocket(null);
+        /**Rocket rocket1 = new Rocket(null);
         rocket1.setBoardLocation(5);
         Player player1 = new Player("Nick", 0.0, "blu", null, rocket1);
         PlayerBoard playerBoard1 = new PlayerBoard(player1);
@@ -52,24 +53,36 @@ public class ClientMain {
         rocket3.setRocketPlayer(player3);
         player3.setMyBoard(playerBoard3);
         rockets.add(rocket3);
+         **/
 
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("172.20.10.12", 1099);
+            Registry registry = LocateRegistry.getRegistry("", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
 
 
-            GameClientHandler handler1 = new GameClientHandlerImpl();
-            GameClientImpl client1 = new GameClientImpl(handler1, "Rocky");
-            server.registerClient("Rocky", client1);
-            UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
-            server.sendMessage(msg1);
+            GameClientHandler handler = new GameClientHandlerImpl();
+            GameClientImpl clientstub = new GameClientImpl(handler, "Rocky");
+            server.registerClient("Rocky", clientstub);
+            System.out.println("[CLIENT] Registrato come Rocky");
 
-            System.out.println("[CLIENT] Registered successfully.");
+            // Manda il messaggio per entrare in gioco
+            server.sendMessage(new JoinGameMessage("Alice", "Alice"));
+            System.out.println("[CLIENT] JoinGameMessage inviato");
+
+            // Attendi il messaggio di richiesta maxPlayers → Simuliamo risposta dopo 3 sec
+            Thread.sleep(3000);
+            server.sendMessage(new MaxPlayersMessage("Alice", 3)); // vuole una partita da 3 giocatori
+            System.out.println("[CLIENT] MaxPlayersMessage inviato: 3");
+
+            //UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
+            //server.sendMessage(msg1);
+
+            //System.out.println("[CLIENT] Registered successfully.");
 
 
-            System.out.println("Connected clients: " + server.getController().getConnectedClients());
+            //System.out.println("Connected clients: " + server.getController().getConnectedClients());
 
 
         } catch (Exception e) {
