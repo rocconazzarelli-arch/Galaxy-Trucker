@@ -43,5 +43,8 @@ public class ControllerTest extends TestCase {
             System.out.println("❌ Test Failed: Game is NOT in BUILDING state.");
         }
     }
+    public void testStartFlightPhase() {
+
+    }
 
 }
