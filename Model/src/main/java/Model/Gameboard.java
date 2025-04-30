@@ -35,7 +35,11 @@ public class Gameboard {
         this.deck = deck;
     }
 
+    public void setDeck(Deck deck) {
+        this.deck = deck;
+    }
 
+    //OK per il test ma non va bene per il gioco
     // Posiziona inizialmente i giocatori sul percorso assegnando loro una posizione e aggiornando pathArray
     //Locate the player initially
     public void locatePlayersStart() {

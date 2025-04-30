@@ -17,10 +17,9 @@ public class ControllerTest extends TestCase {
      */
     public void testStartBuildPhase() {
         // Preparo un Game vuoto per ogni test
-        Gameboard gameboard = new Gameboard(new ArrayList<Rocket>(), null);
-        Deck deck = new Deck();
-        Game game = new Game(4, deck, gameboard); // Esempio: 4 giocatori
+        Game game = new Game(4, null, null); // Esempio: 4 giocatori
         Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN); //quando i player entrano mandano un joinGameMessage
 
         // Preparo dei Player fittizi
         Player p1 = new Player("Alice", 0.0, "Red", null, null);
@@ -28,14 +27,11 @@ public class ControllerTest extends TestCase {
         Player p3 = new Player("Charlie", 0.0, "Yellow", null, null);
         Player p4 = new Player("Dana", 0.0, "Green", null, null);
 
-        game.getBoard().addRocket(new Rocket(p1,0,0) );
-        game.getBoard().addRocket(new Rocket(p2,0,0));
-        game.getBoard().addRocket(new Rocket(p3,0,0));
-        game.getBoard().addRocket(new Rocket(p4,0,0));
+        game.newPlayer(p1.getNickname());
+        game.newPlayer(p2.getNickname());
+        game.newPlayer(p3.getNickname());
+        game.newPlayer(p4.getNickname());
 
-
-
-        controller.startBuildPhase();
 
         // Chiamo il metodo
         controller.startBuildPhase();

@@ -16,13 +16,11 @@ public class Rocket {
     /**
      * Costruttore del razzo.
      * @param rocketPlayer Giocatore associato al razzo
-     * @param boardLocation Posizione iniziale del razzo sulla board
-     * @param numRounds Numero di round iniziali completati
      */
-    public Rocket(Player rocketPlayer, int boardLocation, int numRounds) {
-        this.boardLocation = boardLocation;
+    public Rocket(Player rocketPlayer) {
         this.rocketPlayer = rocketPlayer;
-        this.numRounds = numRounds;
+        this.boardLocation = -1;
+        this.numRounds = 0;
     }
 
     // Restituisce il giocatore associato al razzo

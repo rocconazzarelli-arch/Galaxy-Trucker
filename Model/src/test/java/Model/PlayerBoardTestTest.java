@@ -16,7 +16,8 @@ public class PlayerBoardTestTest extends TestCase {
      */
     public void testAddTileAndConnectorMethods() {
 
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
@@ -53,7 +54,8 @@ public class PlayerBoardTestTest extends TestCase {
      * Test that ...
      */
     public void testCountOpenConnectors() {
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -72,7 +74,8 @@ public class PlayerBoardTestTest extends TestCase {
      * Test that ...
      */
     public void testCheckBoardConnections() {
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -93,7 +96,8 @@ public class PlayerBoardTestTest extends TestCase {
      * Test that verifies the correct count of cabin directly connected
      */
     public void testCheckCabinConnection() {
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -126,7 +130,8 @@ public class PlayerBoardTestTest extends TestCase {
      * 1: The storages are empty and there is a red one
      */
     public void testCheckStorage1(){
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -154,7 +159,8 @@ public class PlayerBoardTestTest extends TestCase {
      * it deletes it form the list of cargo to add
      */
     public void testCheckStorage2(){
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -172,7 +178,8 @@ public class PlayerBoardTestTest extends TestCase {
      * cargo do get deleted in favor of the new more valuable ones
      */
     public void testCheckStorage3(){
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -192,7 +199,8 @@ public class PlayerBoardTestTest extends TestCase {
      * This test verifies that the tile hit is actually removed, unless it is protected by a shield
      */
     public void testShoot(){
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -237,7 +245,8 @@ public class PlayerBoardTestTest extends TestCase {
         int dice2= 7;
         int dice3= 8;
 
-        Rocket rocket = new Rocket(null, 5, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
