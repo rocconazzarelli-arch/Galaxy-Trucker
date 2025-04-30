@@ -11,9 +11,6 @@ import java.util.*;
 import java.util.function.Consumer;
 
 public class Controller implements CardVisitor, Serializable {
-
-
-
     private Game game;
     boolean allGood;
     private List<String> lobby = new ArrayList<>();
@@ -66,8 +63,10 @@ public class Controller implements CardVisitor, Serializable {
         int hourglassTime = 90; // secondi
         int maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
 
+        System.out.println("Players connected: " + game.getPlayers().size());
         for (Rocket rocket : game.getPlayers()) {
             String nickname = rocket.getRocketPlayer().getNickname();
+            System.out.println(nickname);
             broadcast(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
         }
 
@@ -178,37 +177,37 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("allGood is " + allGood);
                 break;
 
-            case USER_INFO:
-                UserInfoForLoginMessage userInfoForLoginMessage = (UserInfoForLoginMessage) receivedMessage;
-
-                if (game.getGameState() == GameState.LOGIN) {
-                    // Check if the nickname is already taken
-                    if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
-                        this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"),
-                                "Username is already taken."));
-                        this.update(new AskNicknameMessage(receivedMessage.getSender()));
-                    } else {
-                        try {
-                            // Add the player to the lobby and move them to the game once the lobby is full
-                            game.addToLobby(userInfoForLoginMessage.getUsername());
-
-                            if (game.getPlayers().size() == Game.MAX_PLAYERS) {
-                                // Once the lobby is full, start the game
-                                game.addFromLobbyToGame();
-                                startBuildPhase();  // start the building phase
-                                this.update(new GenericModelChangeMessage());  // Notify of model change
-                            }
-                        } catch (Exception e) {
-                            throw new RuntimeException(e);
-                        }
-                    }
-                } else {
-                    // Handle invalid message type for the current game state
-                    this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
-                            "This message type: " + receivedMessage.getType() +
-                                    " is not available for this game state: " + game.getGameState()));
-                }
-                break;
+//            case USER_INFO:
+//                UserInfoForLoginMessage userInfoForLoginMessage = (UserInfoForLoginMessage) receivedMessage;
+//
+//                if (game.getGameState() == GameState.LOGIN) {
+//                    // Check if the nickname is already taken
+//                    if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
+//                        this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"),
+//                                "Username is already taken."));
+//                        this.update(new AskNicknameMessage(receivedMessage.getSender()));
+//                    } else {
+//                        try {
+//                            // Add the player to the lobby and move them to the game once the lobby is full
+//                            game.addToLobby(userInfoForLoginMessage.getUsername());
+//
+//                            if (game.getPlayers().size() == Game.MAX_PLAYERS) {
+//                                // Once the lobby is full, start the game
+//                                game.addFromLobbyToGame();
+//                                startBuildPhase();  // start the building phase
+//                                this.update(new GenericModelChangeMessage());  // Notify of model change
+//                            }
+//                        } catch (Exception e) {
+//                            throw new RuntimeException(e);
+//                        }
+//                    }
+//                } else {
+//                    // Handle invalid message type for the current game state
+//                    this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
+//                            "This message type: " + receivedMessage.getType() +
+//                                    " is not available for this game state: " + game.getGameState()));
+//                }
+//                break;
 
             case JOIN_GAME:
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
@@ -226,25 +225,23 @@ public class Controller implements CardVisitor, Serializable {
                     String reason = game.isNicknameTaken(nickname) ? "already taken" : "invalid";
                     String errorMessage = String.format("The nickname '%s' is %s.", nickname, reason);
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR", errorMessage));
-                    this.update(new AskNicknameMessage("Sender"));
+                    this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
                 }
 
                 // Check if the lobby is already full BEFORE adding
+                //if it's the first player, "maxPlayers" =1
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join."));
                     break;
                 }
 
                 try {
-                    game.addToLobby(nickname);
-                    System.out.println("Player " + nickname + " added to the lobby.");
+                    game.addToLobby(nickname); //il metodo rifa il controllo del nickname, se non lo passa il player ne viene inserito nella lobby ne gli si richiede di inserire un nome
+                    System.out.println("Player " + nickname + " added to the lobby."); //scrive anche se non è stato aggiunto
 
                     // Build player list
-                    ArrayList<String> players = new ArrayList<>();
-                    for (Rocket r : game.getPlayers()) {
-                        players.add(r.getRocketPlayer().getNickname());
-                    }
+                    ArrayList<String> players = new ArrayList<>(lobby);
 
                     // Send lobby updated
                     this.update(new ShowLobbyMessage(players));
@@ -256,7 +253,7 @@ public class Controller implements CardVisitor, Serializable {
                     if (players.size() == 1 && !firstPlayerMessagesSent.contains(nickname)) {
                         this.update(new FirstPlayerMessage(nickname, "Welcome, you are the first player to join!"));
                         firstPlayerMessagesSent.add(nickname);
-                        this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?"));
+                        this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?")); //Mettere a posto i messaggi
                     }
 
                     // If lobby is full after adding, start game

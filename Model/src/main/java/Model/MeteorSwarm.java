@@ -1,12 +1,13 @@
 package Model;
 import Controller.*;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Random;
 
 // Carta evento "MeteorSwarm" che rappresenta una pioggia di meteoriti.
 // Ogni meteorite colpisce le navi dei giocatori in base a dimensione, direzione e un lancio di dadi casuale.
-public class MeteorSwarm extends Card {
+public class MeteorSwarm extends Card implements Serializable {
     // Lista di meteoriti da generare, ciascuno rappresentato da una coppia (dimensione, direzione).
     // dimensione: 1 = piccolo, 2 = grande | direzione: 1 = sinistra, 2 = su, 3 = destra, 4 = giù
     private List<Pair> meteoriteMap; // size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)

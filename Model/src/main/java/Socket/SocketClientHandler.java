@@ -40,12 +40,16 @@ public class SocketClientHandler extends Thread {
                 Message message = (Message) in.readObject(); // Leggiamo il messaggio dal client
                 System.out.println("Ricevuto messaggio: " + message.getType());
 
-                controller.onMessageReceived(message, this); // Passiamo il messaggio al controller
+                controller.onMessageReceived(message); // Passiamo il messaggio al controller
             }
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Errore nella comunicazione con il client");
             e.printStackTrace();
             close();
+
+            //non so se è giusto me dava errore
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 

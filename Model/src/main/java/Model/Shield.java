@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Tile speciale che rappresenta uno scudo difensivo.
 // Protegge la nave del giocatore da colpi in specifiche direzioni, indicate nell'array defence.
-public class Shield extends Tile {
+public class Shield extends Tile implements Serializable {
 
 
     // Array di 4 elementi che rappresenta i lati protetti (1 = protetto, 0 = non protetto), in ordine sinistra, alto, destra, basso

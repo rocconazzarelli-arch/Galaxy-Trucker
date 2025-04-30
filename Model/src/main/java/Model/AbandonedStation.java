@@ -2,9 +2,10 @@ package Model;
 import Controller.*;
 import Message.*;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class AbandonedStation extends Card {
+public class AbandonedStation extends Card implements Serializable {
 
     // Lista dei premi (carichi) che il giocatore riceve se decide di esplorare la stazione abbandonata
     private List<Integer> rewardLoad;

@@ -1,10 +1,12 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.*;
+import java.util.Random;
 
 // Classe principale che rappresenta lo stato completo della partita.
 // Gestisce giocatori, mazzo, board, tile pescate, lobby, e il flusso di gioco.
-public class Game {
+public class Game implements Serializable {
 
     // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
     private GameState gameState;
@@ -155,18 +157,15 @@ public class Game {
         return this.gameBoard;
     }
 
-    // Inizializza la gameboard e posiziona i razzi
+    //Creates the Gameboard and creates a Rocket for each Player (not positioned yet, just added to the RocketArray)
     public void initializeGameBoard() {
-        this.gameBoard = new Gameboard(new ArrayList<Rocket>(), deckGame);
+        this.gameBoard = new Gameboard(new ArrayList<Rocket>(), null);
 
-        // Create a Rocket for each Player and add it to the rocketArray
+        // Adding the rocket to the rocketArray to the rocketArray
         for (Player player : players) {
-            Rocket rocket = new Rocket(player, 0, 0);  // Assuming 0 for initial position and rounds
-            gameBoard.getRocketArray().add(rocket);  // Add Rocket to the game board
+            gameBoard.getRocketArray().add(player.getMyRocket());  // Add Rocket to the game board
         }
 
-        // Initialize the game board with player positions
-        gameBoard.locatePlayersStart();
         System.out.println("Game board initialized.");
     }
 
@@ -176,24 +175,40 @@ public class Game {
         // Additional setup for the deck, such as shuffling, setting up sub-decks, etc.
         deckGame.shuffleMainDeck();
         deckGame.create4SubDecks();
+        getBoard().setDeck(deckGame);
+
         System.out.println("Deck initialized.");
     }
 
     // Crea un nuovo oggetto Player con nickname specificato
     public Player newPlayer(String nickname) {
-        // Provide values for the other parameters, such as score, color, etc.
+        //randomly assigning a color
+        List<String> availableColors = getAvailableColors();
+        Random random = new Random();
+        String color = availableColors.get(random.nextInt(availableColors.size()));
+
+        //Setting the parameters
         Double score = 0.0; // or a default value
-        String color = "DefaultColor"; // or some logic to choose a color
         PlayerBoard myBoard = new PlayerBoard(null); // assuming PlayerBoard has a default constructor
-        Rocket myRocket = new Rocket(null,0,0); // assuming Rocket has a default constructor
+        Rocket myRocket = new Rocket(null);
 
         // Create a new player with the required parameters
         Player player = new Player(nickname, score, color, myBoard, myRocket);
+        myRocket.setRocketPlayer(player);
+        myBoard.setPlayer(player);
 
         // Add the newly created player to the players list
         players.add(player);
         this.numPlayers++;
         return player;
+    }
+
+    public List<String> getAvailableColors() {
+        List<String> allColors = new ArrayList<>(List.of("RED", "BLUE", "GREEN", "YELLOW"));
+        for (Player p : players) {
+            allColors.remove(p.getColor());
+        }
+        return allColors;
     }
 
 
@@ -234,28 +249,11 @@ public class Game {
         }
 
         for (String nickname : lobby) {
-            Player player = newPlayer(nickname);
-            players.add(player);
+            newPlayer(nickname);
         }
 
         lobby.clear(); // Clear the lobby after moving players to the game
         System.out.println("All players moved from lobby to game.");
-    }
-
-    // Restituisce il giocatore attualmente in turno
-    public Player getPlayerInTurn() {
-        return players.get(currentPlayerIndex);
-    }
-
-    // Restituisce il prossimo giocatore nel turno
-    public Player getNextPlayer() {
-        int nextIndex = (currentPlayerIndex + 1) % players.size();
-        return players.get(nextIndex);
-    }
-
-    // Imposta chi è il giocatore attivo in turno
-    public void setPlayerInTurn(Player nextPlayer) {
-        this.currentPlayerIndex = players.indexOf(nextPlayer);
     }
 
     public boolean isValidNickname(String nickname) {
@@ -280,6 +278,10 @@ public class Game {
     public void setGameBoard(Gameboard gameBoard)
     {
         this.gameBoard=gameBoard;
+    }
+
+    public ArrayList<Player> getPlayersList() {
+        return this.players;
     }
 
 }

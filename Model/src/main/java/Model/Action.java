@@ -1,8 +1,9 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Action {
+public class Action implements Serializable {
     // Condizione da verificare per applicare la penalità (es. "passenger", "heater", "drill")
     private String targetCondition; //condition to lose: "passenger", "heater", "drill"
     // Tipo di penalità da infliggere (es. "days", "passenger", "cargo"); può essere null se viene usata shootsMap

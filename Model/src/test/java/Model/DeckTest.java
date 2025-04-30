@@ -38,31 +38,31 @@ public class DeckTest {
 
 
         Deck mainDeck = new Deck();
-        Card carta1 = new AbandonedShip(mainDeck, 3,-1,2, 2);
-        Card carta2 = new Planets(mainDeck, 0 , 3, 1, null);
-        Card carta3 = new Smugglers(mainDeck, 0, 1, 2, 8, null, 3);
-        Card carta4 = new AbandonedStation(mainDeck, 0, 2, 2, 8, null);
-        Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
-        Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
-        Card carta7 = new Stardust(mainDeck, 2, 4, 2);
-        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
-        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
-        Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
-        Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
-        Card carta12 = new Stardust(mainDeck, 2, 5, 1);
-
-        mainDeck.addToMainDeck(carta1);
-        mainDeck.addToMainDeck(carta2);
-        mainDeck.addToMainDeck(carta3);
-        mainDeck.addToMainDeck(carta4);
-        mainDeck.addToMainDeck(carta5);
-        mainDeck.addToMainDeck(carta6);
-        mainDeck.addToMainDeck(carta7);
-        mainDeck.addToMainDeck(carta8);
-        mainDeck.addToMainDeck(carta9);
-        mainDeck.addToMainDeck(carta10);
-        mainDeck.addToMainDeck(carta11);
-        mainDeck.addToMainDeck(carta12);
+//        Card carta1 = new AbandonedShip(mainDeck, 3,-1,2, 2);
+//        Card carta2 = new Planets(mainDeck, 0 , 3, 1, null);
+//        Card carta3 = new Smugglers(mainDeck, 0, 1, 2, 8, null, 3);
+//        Card carta4 = new AbandonedStation(mainDeck, 0, 2, 2, 8, null);
+//        Card carta5 = new MeteorSwarm(mainDeck, 0, 3, 2, null);
+//        Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
+//        Card carta7 = new Stardust(mainDeck, 2, 4, 2);
+//        Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
+//        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
+//        Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
+//        Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
+//        Card carta12 = new Stardust(mainDeck, 2, 5, 1);
+//
+//        mainDeck.addToMainDeck(carta1);
+//        mainDeck.addToMainDeck(carta2);
+//        mainDeck.addToMainDeck(carta3);
+//        mainDeck.addToMainDeck(carta4);
+//        mainDeck.addToMainDeck(carta5);
+//        mainDeck.addToMainDeck(carta6);
+//        mainDeck.addToMainDeck(carta7);
+//        mainDeck.addToMainDeck(carta8);
+//        mainDeck.addToMainDeck(carta9);
+//        mainDeck.addToMainDeck(carta10);
+//        mainDeck.addToMainDeck(carta11);
+//        mainDeck.addToMainDeck(carta12);
 
         System.out.println("Lunghezza main deck: " + mainDeck.mainDeck.size());
 

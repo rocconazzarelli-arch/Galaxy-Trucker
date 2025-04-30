@@ -89,7 +89,8 @@ public class GameboardTest extends TestCase {
 
         //First player
         PlayerBoard playerBoard1 = new PlayerBoard(null);
-        Rocket rocket1 = new Rocket(null, 0, 0);
+        Rocket rocket1 = new Rocket(null);
+        rocket1.setBoardLocation(1);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
         playerBoard1.setPlayer(player1);
         rocket1.setRocketPlayer(player1);
@@ -97,7 +98,8 @@ public class GameboardTest extends TestCase {
 
         //Second player
         PlayerBoard playerBoard2 = new PlayerBoard(null);
-        Rocket rocket2 = new Rocket(null, 1, 0);
+        Rocket rocket2 = new Rocket(null);
+        rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
         playerBoard2.setPlayer(player2);
         rocket2.setRocketPlayer(player2);
@@ -105,7 +107,8 @@ public class GameboardTest extends TestCase {
 
         //Third player
         PlayerBoard playerBoard3 = new PlayerBoard(null);
-        Rocket rocket3 = new Rocket(null, 2, 0);
+        Rocket rocket3 = new Rocket(null);
+        rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
         playerBoard3.setPlayer(player3);
         rocket3.setRocketPlayer(player3);
@@ -113,7 +116,8 @@ public class GameboardTest extends TestCase {
 
         //Fourth player
         PlayerBoard playerBoard4 = new PlayerBoard(null);
-        Rocket rocket4 = new Rocket(null, 3, 0);
+        Rocket rocket4 = new Rocket(null);
+        rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
         playerBoard4.setPlayer(player4);
         rocket4.setRocketPlayer(player4);
@@ -216,7 +220,8 @@ public class GameboardTest extends TestCase {
 
         //First player
         PlayerBoard playerBoard1 = new PlayerBoard(null);
-        Rocket rocket1 = new Rocket(null, 0, 0);
+        Rocket rocket1 = new Rocket(null);
+        rocket1.setBoardLocation(0);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
         playerBoard1.setPlayer(player1);
         rocket1.setRocketPlayer(player1);
@@ -224,7 +229,8 @@ public class GameboardTest extends TestCase {
 
         //Second player
         PlayerBoard playerBoard2 = new PlayerBoard(null);
-        Rocket rocket2 = new Rocket(null, 1, 0);
+        Rocket rocket2 = new Rocket(null);
+        rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
         playerBoard2.setPlayer(player2);
         rocket2.setRocketPlayer(player2);
@@ -232,7 +238,8 @@ public class GameboardTest extends TestCase {
 
         //Third player
         PlayerBoard playerBoard3 = new PlayerBoard(null);
-        Rocket rocket3 = new Rocket(null, 2, 0);
+        Rocket rocket3 = new Rocket(null);
+        rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
         playerBoard3.setPlayer(player3);
         rocket3.setRocketPlayer(player3);
@@ -240,7 +247,8 @@ public class GameboardTest extends TestCase {
 
         //Fourth player
         PlayerBoard playerBoard4 = new PlayerBoard(null);
-        Rocket rocket4 = new Rocket(null, 3, 0);
+        Rocket rocket4 = new Rocket(null);
+        rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
         playerBoard4.setPlayer(player4);
         rocket4.setRocketPlayer(player4);
@@ -377,7 +385,8 @@ public class GameboardTest extends TestCase {
 
         //First player
         PlayerBoard playerBoard1 = new PlayerBoard(null);
-        Rocket rocket1 = new Rocket(null, 0, 0);
+        Rocket rocket1 = new Rocket(null);
+        rocket1.setBoardLocation(0);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
         playerBoard1.setPlayer(player1);
         rocket1.setRocketPlayer(player1);
@@ -385,7 +394,8 @@ public class GameboardTest extends TestCase {
 
         //Second player
         PlayerBoard playerBoard2 = new PlayerBoard(null);
-        Rocket rocket2 = new Rocket(null, 1, 0);
+        Rocket rocket2 = new Rocket(null);
+        rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
         playerBoard2.setPlayer(player2);
         rocket2.setRocketPlayer(player2);
@@ -393,7 +403,8 @@ public class GameboardTest extends TestCase {
 
         //Third player
         PlayerBoard playerBoard3 = new PlayerBoard(null);
-        Rocket rocket3 = new Rocket(null, 2, 0);
+        Rocket rocket3 = new Rocket(null);
+        rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
         playerBoard3.setPlayer(player3);
         rocket3.setRocketPlayer(player3);
@@ -401,7 +412,8 @@ public class GameboardTest extends TestCase {
 
         //Fourth player
         PlayerBoard playerBoard4 = new PlayerBoard(null);
-        Rocket rocket4 = new Rocket(null, 3, 0);
+        Rocket rocket4 = new Rocket(null);
+        rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
         playerBoard4.setPlayer(player4);
         rocket4.setRocketPlayer(player4);
@@ -468,7 +480,8 @@ public class GameboardTest extends TestCase {
     public void testFirstHourglassStart() throws InterruptedException {
 
         Deck deck = new Deck();
-        Rocket rocket = new Rocket(null, 0, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(0);
         Player player = new Player("Nick", 0.0, "red", null, rocket);
         rocket.setRocketPlayer(player);
         //array che contiene un rocket per semplicità
@@ -503,7 +516,8 @@ public class GameboardTest extends TestCase {
 
     public void testOptionalFlipValid() throws InterruptedException {
         Deck deck = new Deck();
-        Rocket rocket = new Rocket(null, 0, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(0);
         Player player = new Player("Nick", 0.0, "red", null, rocket);
         rocket.setRocketPlayer(player);
         player.setHasCompletedAssembly(true); // Consente il flip finale
@@ -531,7 +545,8 @@ public class GameboardTest extends TestCase {
      */
     public void testFinalFlipByCompletedPlayer() throws InterruptedException {
         Deck deck = new Deck();
-        Rocket rocket = new Rocket(null, 0, 0);
+        Rocket rocket = new Rocket(null);
+        rocket.setBoardLocation(0);
         Player player = new Player("Nick", 0.0, "red", null, rocket);
         rocket.setRocketPlayer(player);
         player.setHasCompletedAssembly(true); // finito la nave

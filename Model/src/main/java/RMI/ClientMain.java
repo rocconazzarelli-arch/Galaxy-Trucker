@@ -29,21 +29,24 @@ public class ClientMain {
         controller.getGame().setGameState(GameState.LOGIN);
 
 
-        Rocket rocket1 = new Rocket(null, 5, 0);
+        Rocket rocket1 = new Rocket(null);
+        rocket1.setBoardLocation(5);
         Player player1 = new Player("Nick", 0.0, "blu", null, rocket1);
         PlayerBoard playerBoard1 = new PlayerBoard(player1);
         rocket1.setRocketPlayer(player1);
         player1.setMyBoard(playerBoard1);
         rockets.add(rocket1);
 
-        Rocket rocket2 = new Rocket(null, 6, 0);
+        Rocket rocket2 = new Rocket(null);
+        rocket2.setBoardLocation(6);
         Player player2 = new Player("Rocky", 0.0, "green", null, rocket2);
         PlayerBoard playerBoard2 = new PlayerBoard(player2);
         rocket2.setRocketPlayer(player2);
         player2.setMyBoard(playerBoard2);
         rockets.add(rocket2);
 
-        Rocket rocket3 = new Rocket(null, 7, 0);
+        Rocket rocket3 = new Rocket(null);
+        rocket3.setBoardLocation(7);
         Player player3 = new Player("Anita", 0.0, "green", null, rocket3);
         PlayerBoard playerBoard3 = new PlayerBoard(player3);
         rocket3.setRocketPlayer(player3);

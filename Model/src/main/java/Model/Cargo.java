@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Rappresenta un carico posizionato all'interno di uno Storage sulla nave.
 // Ogni Cargo ha un valore che può essere utilizzato per confronti o punteggi.
-public class Cargo {
+public class Cargo implements Serializable {
         // Storage in cui è collocato il cargo
         private Storage storage; // Magazzino in cui si trova il cargo
         // Valore numerico del cargo, utilizzato ad esempio per determinare quale cargo conservare o scartare

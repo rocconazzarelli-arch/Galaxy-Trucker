@@ -2,12 +2,13 @@ package Model;
 
 import Controller.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 // Carta evento "OpenSpace" che verifica la potenza dei motori dei giocatori.
 // I giocatori con potenza 0 vengono eliminati; gli altri avanzano sulla board in base alla potenza dei propulsori.
-public class OpenSpace extends Card {
+public class OpenSpace extends Card implements Serializable {
     // Lista dei giocatori da eliminare (quelli che non hanno potenza di motore)
     List<Player> toEliminate = new ArrayList<>();
 

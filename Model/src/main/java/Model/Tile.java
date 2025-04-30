@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serializable;
+
 // Classe base per rappresentare una tile generica nella nave del giocatore.
 // Ogni tile ha una posizione (riga, colonna), un riferimento alla plancia del giocatore e connettori per i collegamenti.
-public class Tile {
+public class Tile implements Serializable {
     // Riga della plancia in cui si trova la tile
     public int row;
 

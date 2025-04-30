@@ -1,7 +1,9 @@
 package Model;
 
+import java.io.Serializable;
+
 // Rappresenta un alieno presente a bordo della nave, associato a una HousingUnit e caratterizzato da un colore
-public class Alien {
+public class Alien implements Serializable {
     // HousingUnit a cui è assegnato l'alieno
     private HousingUnit housingUnit;
     // Colore dell'alieno: può essere PURPLE o BROWN

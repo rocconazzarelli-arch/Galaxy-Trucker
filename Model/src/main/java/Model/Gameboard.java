@@ -2,13 +2,14 @@ package Model;
 
 import Controller.Controller;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 
 
 // Classe che rappresenta la plancia di gioco principale.
 // Gestisce la posizione dei razzi, il percorso sulla board e la logica della clessidra.
-public class Gameboard {
+public class Gameboard implements Serializable {
     // Array di 40 caselle che rappresentano il percorso sulla board
     private String[] pathArray; // 40 caselle sulla board
     // Lista dei razzi dei giocatori e la loro posizione attuale
@@ -35,7 +36,11 @@ public class Gameboard {
         this.deck = deck;
     }
 
+    public void setDeck(Deck deck) {
+        this.deck = deck;
+    }
 
+    //OK per il test ma non va bene per il gioco
     // Posiziona inizialmente i giocatori sul percorso assegnando loro una posizione e aggiornando pathArray
     //Locate the player initially
     public void locatePlayersStart() {
