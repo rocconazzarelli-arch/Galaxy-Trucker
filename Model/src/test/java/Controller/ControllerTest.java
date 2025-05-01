@@ -286,4 +286,7 @@ public class ControllerTest extends TestCase {
 
         controller.onMessageReceived(new DrawCardMessage("Bob"));
     }
+    public void testPlayCards(){
+
+    }
 }

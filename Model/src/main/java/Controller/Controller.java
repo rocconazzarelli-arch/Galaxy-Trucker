@@ -489,6 +489,17 @@ public class Controller implements CardVisitor, Serializable {
                     System.out.println("No pending yes/no response expected from " + sender1);
                 }
                 break;
+            case WHICH_PLANET_RESPONSE:
+                WhichPlanetResponseMessage planetChoiceMsg = (WhichPlanetResponseMessage) receivedMessage;
+                String sender = planetChoiceMsg.getSender();
+                int planetId = planetChoiceMsg.getChosenPlanet();
+
+                if (planetChoices.containsKey(sender)) {
+                    planetChoices.remove(sender).accept(planetId);
+                } else {
+                    System.out.println("No pending planet choice for: " + sender);
+                }
+                break;
             case TILE_PLACEMENT:
 
                 TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
