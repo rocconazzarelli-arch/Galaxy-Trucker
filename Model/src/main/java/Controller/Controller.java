@@ -94,7 +94,6 @@ public class Controller implements CardVisitor, Serializable {
                 incompletes.add(player);
             }
 
-
             update(new StartFlightPhaseMessage(player.getNickname()));
         }
 
@@ -121,15 +120,16 @@ public class Controller implements CardVisitor, Serializable {
             System.out.println(nickname + " è il primo a finire! Fa partire subito due clessidre.");
             game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
 
-            // Dopo il secondo, fai partire anche il 3° subito
-            new Timer().schedule(new TimerTask() {
-                @Override
-                public void run() {
-                    game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip → startFlightPhase()
-                }
-            }, 90_000); // 90 secondi dopo
+            //Waiting
+            try{
+                Thread.sleep(10_000); //da mettere a 90 secondi
+            } catch (InterruptedException e) {
+                System.out.println("The hourglass has been interrupted");
+            }
+            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+
         } else if (flips == 2) {
-            System.out.println(nickname + " ha finito e fa partire l'ultimo flip.");
+            System.out.println(nickname + " ha finito e fa partire l'ultima clessidra.");
             game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
         }
     }
@@ -442,13 +442,11 @@ public class Controller implements CardVisitor, Serializable {
                 //debug
                 System.out.println("[DEBUG] " + playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip());
                 game.getBoard().optionalFlipByPlayer(rocket);
-                if (game.getBoard().getHourglassFlip() == 3) {
-                    System.out.println("Third flip done! Starting Flight Phase automatically...");
-                    startFlightPhase();
-
-                }// parte la fase di volo automaticamente
                     break;
-
+            case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
+                FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
+                onPlayerFinished(msg.getSender());
+                break;
 
             case DRAW_CARD:
 
@@ -530,56 +528,20 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
-            case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
-                FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
-                onPlayerFinished(msg.getSender());
-                break;
-
-            case MOVE_PHASE:
-
-                if (game.getGameState() != GameState.BUILDING) {
-                    System.out.println("Cannot move to FLIGHT phase. Current state: " + game.getGameState());
-                    break;
-                }
-
-                System.out.println("Moving to FLIGHT phase...");
-
-                // Update the game state
-                game.setGameState(GameState.FLIGHT);
-
-                System.out.println("Game is now in FLIGHT phase.");
-                break;
-
-           /** case MOVE_ROCKET:
-                if (game.getGameState() == GameState.IN_GAME) {
-                    currentPlayer = game.getPlayerInTurn();
-                    Rocket currentRocket = currentPlayer.getMyRocket();
-                    int steps = currentPlayer.getPickedCard().getSteps();
-
-                    Gameboard.movePlayer(currentRocket, steps);
-                    this.update(new RocketMovedMessage(currentPlayer.getNickname(), steps));
-                    this.update(new AskActionMessage(currentPlayer.getNickname()));
-                } else {
-                    System.out.println("MOVE_ROCKET received but game not in correct state.");
-                }
-                break;
-
-
-            case NEXT_PLAYER:
-                if (game.getGameState() == GameState.IN_GAME) {
-                    Player activePlayer = game.getPlayerInTurn();
-                    Player nextPlayer = game.getNextPlayer();
-                    game.setPlayerInTurn(nextPlayer);
-
-                    this.update(new NextPlayerMessage(nextPlayer.getNickname()));
-                    System.out.println("Now it's " + nextPlayer.getNickname() + "'s turn.");
-                    this.update(new AskActionMessage(nextPlayer.getNickname()));
-                } else {
-                    this.update(new GenericErrorMessage("SYSTEM",
-                            "Cannot move to next player. The game is not in PLAYING state."));
-                }
-                break;
-             **/
+//            case MOVE_PHASE:
+//
+//                if (game.getGameState() != GameState.BUILDING) {
+//                    System.out.println("Cannot move to FLIGHT phase. Current state: " + game.getGameState());
+//                    break;
+//                }
+//
+//                System.out.println("Moving to FLIGHT phase...");
+//
+//                // Update the game state
+//                game.setGameState(GameState.FLIGHT);
+//
+//                System.out.println("Game is now in FLIGHT phase.");
+//                break;
 
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
@@ -668,15 +630,6 @@ public class Controller implements CardVisitor, Serializable {
         board.setNumberBatteries();
         board.setPassengerPower(this); // va a chiedere anche alieni ecc
     }
-
-   /** public void initGame(Game game) {
-        // Initialize the game state, deck, board, and players
-        game.setGameState(GameState.START);
-        game.initializeGameBoard();
-        game.initializeDeck();
-
-        System.out.println("Game initialized!");
-    } **/
 
 
     public void startNextAdventureCard() {
@@ -988,7 +941,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case START_FLIGHT_PHASE:
-                System.out.println("Flight Phase Started !");
+                System.out.println("Flight Phase Started!");
                 break;
 
             //per settare i passengers

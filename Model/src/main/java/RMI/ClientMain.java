@@ -58,14 +58,14 @@ public class ClientMain {
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("", 1099);
+            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
 
 
             GameClientHandler handler = new GameClientHandlerImpl();
-            GameClientImpl clientstub = new GameClientImpl(handler, "Rocky");
-            server.registerClient("Rocky", clientstub);
-            System.out.println("[CLIENT] Registrato come Rocky");
+            GameClientImpl clientstub = new GameClientImpl(handler, "Alice");
+            server.registerClient("Alice", clientstub);
+            System.out.println("[CLIENT] Registrato come Alice");
 
             // Manda il messaggio per entrare in gioco
             server.sendMessage(new JoinGameMessage("Alice", "Alice"));

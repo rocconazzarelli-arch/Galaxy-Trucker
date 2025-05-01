@@ -38,9 +38,7 @@ public class ControllerTest extends TestCase {
             System.out.println("Test Failed: Game is NOT in BUILDING state.");
         }
     }
-    public void testStartFlightPhase() {
 
-    }
 
     /**
      * Testing the pick tile case
@@ -226,5 +224,49 @@ public class ControllerTest extends TestCase {
         // Connettori attesi dopo rotazione a destra: {3, 0, 1, 2}
         int[] expected = {3, 0, 1, 2};
         assertArrayEquals(expected, tile.getConnectors());
+    }
+
+    public void testOptionalFlipHourglass() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+
+//        //Waiting
+//        Thread.sleep(10_000);
+//
+//        // ✅ TEST PRIMO OPTIONAL FLIP
+//        // Flip opzionale (sarà il secondo flip)
+//        controller.onMessageReceived(new FlipHourglassMessage("Bob"));
+//        assertEquals(2, game.getBoard().getHourglassFlip());
+//        assertEquals(GameState.BUILDING, game.getGameState());
+//        System.out.println("✅ Flip 2 done, game still in BUILDING phase");
+
+        //Waiting
+        Thread.sleep(10_000);
+
+        // ✅ TEST PLAYER FINISCE → raggiunge il 3° flip → fase di volo
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        //assertEquals(3, game.getBoard().getHourglassFlip());
+        //Waiting
+        Thread.sleep(10_000);
+        assertEquals(GameState.FLIGHT, game.getGameState());
+        System.out.println("✅ Flip 3 done, game transitioned to FLIGHT phase");
+    }
+
+    public void testStartFlightPhase_preparePlayerForGame() throws Exception {
+        Game game = new Game(4, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Alice");
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+
+        Thread.sleep(10_000);
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        Thread.sleep(10_000);
+
+        game.getBoard().printPathArray();
     }
 }
