@@ -10,8 +10,8 @@ import java.util.ArrayList;
 // Classe che rappresenta la plancia di gioco principale.
 // Gestisce la posizione dei razzi, il percorso sulla board e la logica della clessidra.
 public class Gameboard implements Serializable {
-    // Array di 40 caselle che rappresentano il percorso sulla board
-    private String[] pathArray; // 40 caselle sulla board
+    // Array di 24 caselle che rappresentano il percorso sulla board
+    private String[] pathArray;
     // Lista dei razzi dei giocatori e la loro posizione attuale
     private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
     // Mazzo di gioco associato alla partita
@@ -31,7 +31,7 @@ public class Gameboard implements Serializable {
     // Costruttore: inizializza la gameboard con il mazzo e i razzi
     //Costruttore
     public Gameboard (List<Rocket> rocketArray,  Deck deck) {
-        this.pathArray = new String[40];
+        this.pathArray = new String[24];
         this.rocketArray = rocketArray;
         this.deck = deck;
     }
@@ -119,7 +119,7 @@ public class Gameboard implements Serializable {
             if (rounds1 != rounds2) {
                 return Integer.compare(rounds2, rounds1); // chi ha più giri prima
             }
-            return Integer.compare(loc1, loc2); // altrimenti chi è più avanti nel giro
+            return Integer.compare(loc2, loc1); // altrimenti chi è più avanti nel giro
         });
     }
 

@@ -282,11 +282,13 @@ public class ControllerTest extends TestCase {
 
         Thread.sleep(4_000);
         controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
-        Thread.sleep(3_000);
+        Thread.sleep(4_000);
 
         controller.onMessageReceived(new DrawCardMessage("Bob"));
-    }
-    public void testPlayCards(){
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", true));
+        controller.onMessageReceived(new WhichPlanetResponseMessage("Bob", 1));
 
     }
+
+
 }

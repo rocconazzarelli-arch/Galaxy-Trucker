@@ -8,6 +8,7 @@ import Socket.SocketClientHandler;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 public class Controller implements CardVisitor, Serializable {
@@ -16,7 +17,7 @@ public class Controller implements CardVisitor, Serializable {
     private List<String> lobby = new ArrayList<>();
     boolean refreshed;
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
-    private Map<String, Consumer<Integer>> planetChoices;
+    private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
@@ -103,7 +104,7 @@ public class Controller implements CardVisitor, Serializable {
         //preparo i giocatori che al termine della clessidra non hanno finito la nave
         for(Player p : incompletes){
             preparePlayerForGame(p);
-            System.out.println(p.getNickname() + " didn't complete his ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
+            System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
         }
 
         System.out.println("You can play the first card.");
@@ -461,7 +462,9 @@ public class Controller implements CardVisitor, Serializable {
                     askAllPlayersIfTheyWantToRetire();
                 }
 
-                Card drawnCard = game.getDeck().drawCard();
+                //Card drawnCard = game.getDeck().drawCard();
+                Card drawnCard = new Planets(null, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2))));//GT-cards_I_IT_0112.jpg
+
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
                     System.out.println("No more cards to draw.");
@@ -615,7 +618,7 @@ public class Controller implements CardVisitor, Serializable {
     //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
-        int[] possiblePositions = {0, 3, 5, 6};
+        int[] possiblePositions = {23, 20, 18, 17};
         Integer chosenPosition = null;
 
         for (int pos : possiblePositions) {
@@ -672,10 +675,31 @@ public class Controller implements CardVisitor, Serializable {
         // Invia la domanda
         this.update(question);
     }
-    public void askPlanetChoice(String nickname, AskWhichPlanetMessage message, Consumer<Integer> callback) {
-        planetChoices.put(nickname, callback);
-        update(message);
+//    public void askPlanetChoice(String nickname, AskWhichPlanetMessage message, Consumer<Integer> callback) {
+//        planetChoices.put(nickname, callback);
+//        update(message);
+//    }
+public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
+    CompletableFuture<Boolean> future = new CompletableFuture<>();
+
+    pendingYesNoResponses.put(nickname, answer -> {
+        future.complete(answer);
+    });
+
+    this.update(message);
+    return future;
+}
+    public CompletableFuture<Integer> askPlanetChoiceAsync(String nickname, Message message) {
+        CompletableFuture<Integer> future = new CompletableFuture<>();
+
+        planetChoices.put(nickname, choice -> {
+            future.complete(choice);
+        });
+
+        this.update(message);
+        return future;
     }
+
     public void askTilePlacement(String player, String actionType, Message message, Consumer<TilePlacementResponseMessage> callback) {
         pendingTileResponses.put(makeKey(player, actionType), callback);
         this.update(message);

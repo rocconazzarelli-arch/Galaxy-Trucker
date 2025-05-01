@@ -27,38 +27,35 @@ public class Planets extends Card implements Serializable {
         this.planetCargo = planetCargo;
     }
 
-    /**
-     * Applica l'effetto della carta Planets:
-     * Ogni giocatore può scegliere se esplorare. Se sì, seleziona un pianeta e riceve i cargo associati.
-     * Il pianeta selezionato viene rimosso dalla mappa, il razzo avanza, e se tutti i pianeti sono stati esplorati, si passa alla prossima carta.
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller che gestisce la partita
-     */
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket: rocketsArray) {
-            controller.askPlayer(rocket.getRocketPlayer().getNickname(),
-                    new AskExploreMessage(rocket.getRocketPlayer().getNickname()),
-                    response -> {
-                        if(response){
-                            List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
-                            controller.askPlanetChoice(rocket.getRocketPlayer().getNickname(),
-                                    new AskWhichPlanetMessage(rocket.getRocketPlayer().getNickname(), availablePlanets),
-                                    whichPlanet -> {
-                                        rocket.getRocketPlayer().getMyBoard().addStorage(planetCargo.get(whichPlanet), controller); //la posizione è giusta?
-                                        planetCargo.remove(whichPlanet);
-                                        gameBoard.movePlayer(rocket, steps);
-                                        if (planetCargo.isEmpty()) {
-                                            controller.startNextAdventureCard(); // Esce dal ciclo
-                                        }
-                                    }
+        List<Rocket> rockets = gameBoard.getRocketArray();
+        processPlayer(rockets, 0, gameBoard, controller);
+    }
 
-                            );
-                        }
-                    }
-            );
+    private void processPlayer(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        if (index >= rockets.size()) {
+            controller.startNextAdventureCard();
+            return;
         }
-        controller.startNextAdventureCard();
+
+        Rocket rocket = rockets.get(index);
+        Player player = rocket.getRocketPlayer();
+
+        controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
+                .thenAccept(response -> {
+                    if (response) {
+                        List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
+                        controller.askPlanetChoiceAsync(player.getNickname(), new AskWhichPlanetMessage(player.getNickname(), availablePlanets))
+                                .thenAccept(whichPlanet -> {
+                                    player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
+                                    planetCargo.remove(whichPlanet);
+                                    gameBoard.movePlayer(rocket, steps);
+                                    processPlayer(rockets, index + 1, gameBoard, controller);
+                                });
+                    } else {
+                        processPlayer(rockets, index + 1, gameBoard, controller);
+                    }
+                });
     }
 
     /**
