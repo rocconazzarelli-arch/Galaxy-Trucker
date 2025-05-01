@@ -107,11 +107,19 @@ public class Gameboard implements Serializable {
     //lo utilizzo ogni fine carta
     public void orderPlayer() {
         rocketArray.sort((r1, r2) -> {
+            int rounds1 = r1.getNumRounds();
+            int rounds2 = r2.getNumRounds();
             int loc1 = r1.getBoardLocation();
             int loc2 = r2.getBoardLocation();
 
-            // Ordinamento decrescente: chi è più avanti viene prima
-            return Integer.compare(loc2, loc1);
+            System.out.println(r1.getRocketPlayer().getNickname() + " => rounds: " + rounds1 + " loc: " + loc1);
+            System.out.println(r2.getRocketPlayer().getNickname() + " => rounds: " + rounds2 + " loc: " + loc2);
+
+            // Prima ordina per numRounds decrescente, poi per boardLocation decrescente
+            if (rounds1 != rounds2) {
+                return Integer.compare(rounds2, rounds1); // chi ha più giri prima
+            }
+            return Integer.compare(loc1, loc2); // altrimenti chi è più avanti nel giro
         });
     }
 

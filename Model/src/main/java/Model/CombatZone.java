@@ -17,7 +17,7 @@ public class CombatZone extends Card implements Serializable {
 
     public CombatZone(Deck deck, int credit, int steps, int cardLevel, List<Action>  actions ) { //aggiungere le map
         super(deck, credit, steps, cardLevel);
-        actions = new ArrayList<>();
+        this.actions = actions;
     }
 
     public void playCard(Gameboard gameBoard, Controller controller) {

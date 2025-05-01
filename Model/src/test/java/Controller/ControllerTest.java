@@ -263,10 +263,27 @@ public class ControllerTest extends TestCase {
         game.newPlayer("Bob");
         controller.startBuildPhase();
 
-        Thread.sleep(10_000);
+        Thread.sleep(5_000);
         controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
-        Thread.sleep(10_000);
+        Thread.sleep(5_000);
 
         game.getBoard().printPathArray();
+        for(Rocket r: game.getBoard().getRocketArray()){
+            System.out.println(r.getRocketPlayer().getNickname()+" is "+ r.getRocketPlayer().getColor());
+        }
+    }
+    public void testDRAWCARD() throws Exception {
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Alice");
+        game.newPlayer("Bob");
+        controller.startBuildPhase();
+
+        Thread.sleep(4_000);
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        Thread.sleep(3_000);
+
+        controller.onMessageReceived(new DrawCardMessage("Bob"));
     }
 }

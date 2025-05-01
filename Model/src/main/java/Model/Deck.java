@@ -211,6 +211,9 @@ public class Deck  implements Serializable {
         }
 
     }
+    public List <Card> getGameDeck() {
+        return this.gameDeck;
+    }
 
 
     /**

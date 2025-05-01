@@ -23,7 +23,7 @@ public class MeteorSwarm extends Card implements Serializable {
     // Costruttore vuoto (aggiungilo solo se necessario)
     public MeteorSwarm(Deck deck, int credit, int steps, int cardLevel, List<Pair> meteoriteMap ) {
         super(deck, credit, steps, cardLevel);
-        meteoriteMap = meteoriteMap;
+        this.meteoriteMap = meteoriteMap;
     }
 
     /**

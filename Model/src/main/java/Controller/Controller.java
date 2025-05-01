@@ -103,10 +103,11 @@ public class Controller implements CardVisitor, Serializable {
         //preparo i giocatori che al termine della clessidra non hanno finito la nave
         for(Player p : incompletes){
             preparePlayerForGame(p);
-            System.out.println(p.getNickname() + " didn't complete his ship. Player put in the Gameboard Randomly!.");
+            System.out.println(p.getNickname() + " didn't complete his ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
         }
 
-        System.out.println("Flight Phase Started !");
+        System.out.println("You can play the first card.");
+        startNextAdventureCard();
     }
     //Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
     public void onPlayerFinished(String nickname) {
@@ -449,19 +450,20 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case DRAW_CARD:
-
                 if (game.getGameState() != GameState.FLIGHT) {
                     System.out.println("Cannot start adventure phase, game is not in FLIGHT state.");
                     break;
                 }
 
-                game.getBoard().orderPlayer(); //riordino il rocketArray
-                checkPlayersToEliminate();
-                askAllPlayersIfTheyWantToRetire();
+                //After the first card, we check these every time
+                if(game.getDeck().getGameDeck().size() < 12 ){
+                    checkPlayersToEliminate();
+                    askAllPlayersIfTheyWantToRetire();
+                }
 
                 Card drawnCard = game.getDeck().drawCard();
 
-                if (drawnCard == null) {
+                if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
                     System.out.println("No more cards to draw.");
                     // Move to END phase
                     endGame();
@@ -619,6 +621,8 @@ public class Controller implements CardVisitor, Serializable {
 
         Rocket rocket = player.getMyRocket();
         rocket.setBoardLocation(chosenPosition);
+        System.out.println("Location of "+rocket.getRocketPlayer().getNickname()+": " + chosenPosition);
+
         rocket.setNumRounds(0);
 
         // Inserisci colore nel path
@@ -633,6 +637,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void startNextAdventureCard() {
+        game.getBoard().orderPlayer(); //riordino il rocketArray
         Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
