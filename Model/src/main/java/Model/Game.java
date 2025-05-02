@@ -458,4 +458,11 @@ public class Game implements Serializable {
         return this.players;
     }
 
+    public List<String> getLobby() {
+        return this.lobby;
+    }
+
+
+
+
 }

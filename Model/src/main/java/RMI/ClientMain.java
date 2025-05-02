@@ -37,27 +37,26 @@ public class ClientMain {
             server.registerClient(nickname, clientStub);
             System.out.println("[CLIENT " + nickname + "] Registered to server");
 
+            System.out.println("Type 'max' if you are the first player to set max players, or 'wait' to skip:");
+            String input = scanner.nextLine();
 
-            // Aspetta messaggio di AskMaxPlayers
-            while (true) {
-                System.out.println("Type 'max' if you are the first player to set max players, or 'wait' to skip:");
-                String input = scanner.nextLine();
-                if (input.equalsIgnoreCase("max")) {
-                    System.out.print("Enter max number of players: ");
-                    int maxPlayers = Integer.parseInt(scanner.nextLine());
-                    server.sendMessage(new MaxPlayersMessage(nickname, maxPlayers));
-                    System.out.println("[CLIENT " + nickname + "] Sent MaxPlayersMessage: " + maxPlayers);
-                    break;
-                } else if (input.equalsIgnoreCase("wait")) {
-                    System.out.println("Waiting for other players...");
-                    break;
-                } else {
-                    System.out.println("Invalid input, try again.");
-                }
-
+            if (input.equalsIgnoreCase("max")) {
+                System.out.print("Enter max number of players: ");
+                int maxPlayers = Integer.parseInt(scanner.nextLine());
+                server.sendMessage(new MaxPlayersMessage(nickname, maxPlayers));
+                System.out.println("[CLIENT " + nickname + "] Sent MaxPlayersMessage: " + maxPlayers);
                 server.sendMessage(new JoinGameMessage(nickname, nickname));
-                System.out.println("[CLIENT " + nickname + "] Sent JoinGameMessage");
+            } else if (input.equalsIgnoreCase("wait")) {
+                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                System.out.println("Waiting for other players...");
+            } else {
+                System.out.println("Invalid input, please restart the client and enter 'max' or 'wait'.");
             }
+
+
+
+
+
 
         } catch (Exception e) {
             e.printStackTrace();

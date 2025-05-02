@@ -246,7 +246,7 @@ public class Controller implements CardVisitor, Serializable {
                     System.out.println("Player " + nickname + " added to the lobby."); //scrive anche se non è stato aggiunto
 
                     // Build player list
-                    ArrayList<String> players = new ArrayList<>(lobby);
+                    ArrayList<String> players = new ArrayList<>(game.getLobby());
 
                     // Send lobby updated
                     this.broadcast(new ShowLobbyMessage(players));
@@ -263,7 +263,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
                     // If lobby is full after adding, start game
-                    if (game.getPlayers().size() == game.getMaxPlayers()) {
+                    if (game.getLobbySize() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
                         startBuildPhase();
                         this.broadcast(new GenericModelChangeMessage());
