@@ -43,11 +43,13 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Informa il controller che ora sa a chi inviare i messaggi
      */
     public void registerClient(String nickname, GameClientInterface client) throws RemoteException {
-        if (this.controller.getConnectedClients().containsKey(nickname)) {
-            System.out.println("Client is already connected: " + nickname);
-        } else {
-            this.controller.getConnectedClients().put(nickname, client);
-            System.out.println("Client registered: " + nickname + '1');
+       controller.registerClient(nickname, client); //metodo del controller
+       System.out.println("[server] Client registered on the server: " + nickname);
+
+        // Stampa la mappa subito dopo la registrazione
+        System.out.println("[Server] Lista dei client nel controller:");
+        for (String key : controller.getConnectedClients().keySet()) {
+            System.out.println(" - " + key);
         }
     }
 
