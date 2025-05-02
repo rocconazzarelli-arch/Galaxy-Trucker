@@ -14,23 +14,77 @@ import java.rmi.registry.Registry;
 import java.util.List;
 import java.util.Map;
 
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+import java.util.Scanner;
+import RMI.*;
+import Message.*;
+
 public class ClientMain {
     public static void main(String[] args) {
+        try {
+            Scanner scanner = new Scanner(System.in);
 
-        //List<Rocket> rockets = new ArrayList<>();
-        //Deck deck = new Deck();
+            System.out.print("Enter your nickname: ");
+            String nickname = scanner.nextLine();
+
+            Registry registry = LocateRegistry.getRegistry("127.0.0.1", 1099);
+            GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
+
+            GameClientHandler handler = new GameClientHandlerImpl();
+            GameClientImpl clientStub = new GameClientImpl(handler, nickname);
+
+            server.registerClient(nickname, clientStub);
+            System.out.println("[CLIENT " + nickname + "] Registered to server");
+
+
+            // Aspetta messaggio di AskMaxPlayers
+            while (true) {
+                System.out.println("Type 'max' if you are the first player to set max players, or 'wait' to skip:");
+                String input = scanner.nextLine();
+                if (input.equalsIgnoreCase("max")) {
+                    System.out.print("Enter max number of players: ");
+                    int maxPlayers = Integer.parseInt(scanner.nextLine());
+                    server.sendMessage(new MaxPlayersMessage(nickname, maxPlayers));
+                    System.out.println("[CLIENT " + nickname + "] Sent MaxPlayersMessage: " + maxPlayers);
+                    break;
+                } else if (input.equalsIgnoreCase("wait")) {
+                    System.out.println("Waiting for other players...");
+                    break;
+                } else {
+                    System.out.println("Invalid input, try again.");
+                }
+
+                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                System.out.println("[CLIENT " + nickname + "] Sent JoinGameMessage");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+
+
+
+
+
+/**
+        List<Rocket> rockets = new ArrayList<>();
+        Deck deck = new Deck();
 
         Game game = new Game(0, null, null);
-        //Gameboard gameboard = new Gameboard(rockets, null);
-        //game.setDeck(deck);
-        //game.setGameBoard(gameboard);
+        Gameboard gameboard = new Gameboard(rockets, null);
+        game.setDeck(deck);
+        game.setGameBoard(gameboard);
 
 
         Controller controller = new Controller(game);
         controller.getGame().setGameState(GameState.LOGIN);
 
 
-        /**Rocket rocket1 = new Rocket(null);
+        Rocket rocket1 = new Rocket(null);
         rocket1.setBoardLocation(5);
         Player player1 = new Player("Nick", 0.0, "blu", null, rocket1);
         PlayerBoard playerBoard1 = new PlayerBoard(player1);
@@ -53,12 +107,12 @@ public class ClientMain {
         rocket3.setRocketPlayer(player3);
         player3.setMyBoard(playerBoard3);
         rockets.add(rocket3);
-         **/
+
 
 
         try {
 
-            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
+            Registry registry = LocateRegistry.getRegistry("127.0.0.1", 1099);
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
 
 
@@ -76,24 +130,24 @@ public class ClientMain {
             server.sendMessage(new MaxPlayersMessage("Alice", 3)); // vuole una partita da 3 giocatori
             System.out.println("[CLIENT] MaxPlayersMessage inviato: 3");
 
-            //UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
-            //server.sendMessage(msg1);
+            UserInfoForLoginMessage msg1 = new UserInfoForLoginMessage("Rocky", "Rocky");
+            server.sendMessage(msg1);
 
-            //System.out.println("[CLIENT] Registered successfully.");
+            System.out.println("[CLIENT] Registered successfully.");
 
 
-            //System.out.println("Connected clients: " + server.getController().getConnectedClients());
+            System.out.println("Connected clients: " + server.getController().getConnectedClients());
 
 
 
         } catch (Exception e) {
             e.printStackTrace();
-        }
+        }}}
 
 
 
-        /**
 
+/**
         JoinGameMessage joinGameMessage1 = new JoinGameMessage("Rocky", "Rocky");
 
         try {
@@ -117,12 +171,4 @@ public class ClientMain {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
-         **/
-
-
-
-
-
-    }
-}
+ **/

@@ -142,10 +142,13 @@ public class Controller implements CardVisitor, Serializable {
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
+                System.out.println("[DEBUG] game.getMaxPlayers() attuale: " + game.getMaxPlayers());
+                System.out.println("[DEBUG] game.getGameState(): " + game.getGameState());
+
 
                 if (game.getGameState() == GameState.LOGIN) {
 
-                    if (game.getMaxPlayers() > 1) {
+                    if (game.getMaxPlayers() > 0) {
                         this.update(new GenericErrorMessage(
                                 maxPlayersMessage.getSender().concat(":GENERIC"),
                                 "The players for this game are already set."
@@ -246,7 +249,7 @@ public class Controller implements CardVisitor, Serializable {
                     ArrayList<String> players = new ArrayList<>(lobby);
 
                     // Send lobby updated
-                    this.update(new ShowLobbyMessage(players));
+                    this.broadcast(new ShowLobbyMessage(players));
 
                     // Confirm player has been added successfully
                     this.update(new GenericErrorMessage(nickname + ":ADDED_TO_LOBBY", "Added successfully. Current lobby size: " + players.size()));
@@ -258,8 +261,9 @@ public class Controller implements CardVisitor, Serializable {
                         this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?")); //Mettere a posto i messaggi
                     }
 
+
                     // If lobby is full after adding, start game
-                    if (players.size() == game.getMaxPlayers()) {
+                    if (game.getPlayers().size() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
                         startBuildPhase();
                         this.broadcast(new GenericModelChangeMessage());
@@ -1042,6 +1046,7 @@ public class Controller implements CardVisitor, Serializable {
      */
     public void registerClient(String nickname, GameClientInterface client) {
         this.connectedClients.put(nickname, client);
+        System.out.println("[Controller] Client " + nickname + " registered in controller.");
     }
 
 

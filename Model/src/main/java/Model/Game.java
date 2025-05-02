@@ -21,7 +21,7 @@ public class Game implements Serializable {
     public static int MAX_PLAYERS = 4;
 
     // Numero di giocatori scelto all'inizio della partita
-    private int chosenPlayersNumber = 1;
+    private int chosenPlayersNumber = -1;
 
     // Lista dei giocatori effettivi in partita
     private final ArrayList<Player> players;
