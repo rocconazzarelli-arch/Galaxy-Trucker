@@ -459,7 +459,7 @@ public class Controller implements CardVisitor, Serializable {
                 //After the first card, we check these every time
                 if(game.getDeck().getGameDeck().size() < 12 ){
                     checkPlayersToEliminate();
-                    askAllPlayersIfTheyWantToRetire();
+                    askAllPlayersIfTheyWantToRetire(0);
                 }
 
                 //Card drawnCard = game.getDeck().drawCard();
@@ -664,31 +664,16 @@ public class Controller implements CardVisitor, Serializable {
         this.update(message);
     }
 
-    public void askColor(String nickname, AskColorMessage msg, Consumer<String> callback) {
-        pendingColorResponses.put(nickname, callback);
-        this.update(msg);
+    public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+
+        pendingYesNoResponses.put(nickname, answer -> {
+            future.complete(answer);
+        });
+
+        this.update(message);
+        return future;
     }
-
-    public void askPlayer(String playerNickname, Message question, Consumer<Boolean> onResponse) {
-        // Salva la callback
-        pendingYesNoResponses.put(playerNickname, onResponse);
-        // Invia la domanda
-        this.update(question);
-    }
-//    public void askPlanetChoice(String nickname, AskWhichPlanetMessage message, Consumer<Integer> callback) {
-//        planetChoices.put(nickname, callback);
-//        update(message);
-//    }
-public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
-    CompletableFuture<Boolean> future = new CompletableFuture<>();
-
-    pendingYesNoResponses.put(nickname, answer -> {
-        future.complete(answer);
-    });
-
-    this.update(message);
-    return future;
-}
     public CompletableFuture<Integer> askPlanetChoiceAsync(String nickname, Message message) {
         CompletableFuture<Integer> future = new CompletableFuture<>();
 
@@ -699,26 +684,37 @@ public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message messag
         this.update(message);
         return future;
     }
+    public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
+        CompletableFuture<String> future = new CompletableFuture<>();
+        pendingPassengerTypeResponses.put(playerNickname, future::complete);
+        this.update(message);
+        return future;
+    }
 
-    public void askTilePlacement(String player, String actionType, Message message, Consumer<TilePlacementResponseMessage> callback) {
-        pendingTileResponses.put(makeKey(player, actionType), callback);
+    public CompletableFuture<Boolean> askKeepCargoAsync(String player, AskKeepCargoMessage message) {
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        pendingYesNoResponses.put(player, future::complete);
         this.update(message);
+        return future;
     }
-    public void askKeepCargo(String nickname, AskKeepCargoMessage message, Consumer<Boolean> callback) {
-        pendingYesNoResponses.put(nickname, callback);
+
+    public CompletableFuture<TilePlacementResponseMessage> askTilePlacementAsync(String player, String actionType, Message message) {
+        CompletableFuture<TilePlacementResponseMessage> future = new CompletableFuture<>();
+        pendingTileResponses.put(makeKey(player, actionType), future::complete);
         this.update(message);
-    }
-    public void askUseShield(String player, int direction, Consumer<Boolean> callback) {
-        pendingYesNoResponses.put(player, callback);
-        this.update(new AskUseBatteryShieldMessage(player, direction));
+        return future;
     }
     private String makeKey(String player, String actionType) {
         return player + "_" + actionType;
     }
-    public void askPassengerType(String player, AskPassengerTypeMessage message, Consumer<String> callback) {
-        pendingPassengerTypeResponses.put(player, callback);
-        this.update(message);
+
+    public CompletableFuture<Boolean> askUseShieldAsync(String player, int direction) {
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        pendingYesNoResponses.put(player, future::complete);
+        this.update(new AskUseBatteryShieldMessage(player, direction));
+        return future;
     }
+
     public void askReEnterGame(String playerNickname, Consumer<Boolean> onResponse) {
         pendingReEnterResponses.put(playerNickname, onResponse);
         this.update(new AskReEnterGameMessage("Controller", playerNickname));
@@ -776,15 +772,18 @@ public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message messag
         }
     }
 
-    public void askAllPlayersIfTheyWantToRetire() {
-        for (Rocket rocket : game.getPlayers()) {
-            Player player = rocket.getRocketPlayer();
-            this.askPlayer(player.getNickname(), new AskRetireMessage(player.getNickname()), answer -> {
-                if (answer) {
-                    eliminatedPlayer(player);
-                }
-            });
-        }
+    public void askAllPlayersIfTheyWantToRetire(int index) {
+        List<Rocket> rockets = game.getPlayers();
+        if (index >= rockets.size()) return;
+
+        Player player = rockets.get(index).getRocketPlayer();
+        this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
+                .thenAccept(answer -> {
+                    if (answer) {
+                        eliminatedPlayer(player);
+                    }
+                    askAllPlayersIfTheyWantToRetire(index + 1);  // CHIAMA IL PROSSIMO
+                });
     }
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");

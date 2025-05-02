@@ -35,22 +35,34 @@ public class AbandonedStation extends Card implements Serializable {
      * Se nessun giocatore ha abbastanza passeggeri o nessuno accetta, si passa comunque alla prossima carta.
      */
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket : gameBoard.getRocketArray()) {
-            if (rocket.getRocketPlayer().getMyBoard().checkPassengersPower() > requiredPassengers) {
-                controller.askPlayer(rocket.getRocketPlayer().getNickname(),
-                        new AskExploreMessage(rocket.getRocketPlayer().getNickname()),  // puoi riusare AskExploreMessage se il messaggio è lo stesso
-                        response -> {
-                            if (response) {
-                                gameBoard.movePlayer(rocket, steps);
-                                rocket.getRocketPlayer().getMyBoard().addStorage(rewardLoad, controller);
-                                controller.startNextAdventureCard();
-                            }
-                        });
-                return;
-            }
+        List<Rocket> rockets = gameBoard.getRocketArray();
+        processExploreSequentially(rockets, 0, gameBoard, controller);
+    }
+
+    private void processExploreSequentially(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        if (index >= rockets.size()) {
+            // Nessun giocatore ha accettato → passa alla prossima carta
+            controller.startNextAdventureCard();
+            return;
         }
-        controller.startNextAdventureCard();
+        Rocket rocket = rockets.get(index);
+        Player player = rocket.getRocketPlayer();
+        if (player.getMyBoard().checkPassengersPower() >= requiredPassengers) {
+            controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
+                    .thenAccept(response -> {
+                        if (response) {
+                            // Il giocatore ha accettato → applica effetti e STOP
+                            gameBoard.movePlayer(rocket, steps);
+                            player.getMyBoard().addStorage(rewardLoad, controller);
+                            controller.startNextAdventureCard();
+                        } else { // Non ha accettato → passa al prossimo giocatore
+                            processExploreSequentially(rockets, index + 1, gameBoard, controller);
+                        }
+                    });
+        } else {
+            // Non valido → passa subito al prossimo
+            processExploreSequentially(rockets, index + 1, gameBoard, controller);
+        }
     }
 
     /**

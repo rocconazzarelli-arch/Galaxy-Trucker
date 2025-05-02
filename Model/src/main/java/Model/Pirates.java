@@ -55,17 +55,16 @@ public class Pirates extends Enemies implements Serializable {
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
 
-        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
-            if (firePowerResult > firePower) {
-                player.addScore(credit);
-                gameBoard.movePlayer(rocket, steps);
-            } else if (firePowerResult < firePower) {
-                player.getMyBoard().shoot(shootsMap, controller);
-            }
-
-            // Passa al prossimo rocket
-            processRocketFirepower(rockets, index + 1, gameBoard, controller);
-        });
+        player.getMyBoard().checkFirePowerAsync(controller)
+                .thenAccept(firePowerResult -> {
+                    if (firePowerResult >= firePower) {
+                        player.addScore(credit);
+                        gameBoard.movePlayer(rocket, steps);
+                    } else if (firePowerResult < firePower) {
+                        player.getMyBoard().shoot(shootsMap, controller);
+                    }
+                    processRocketFirepower(rockets, index + 1, gameBoard, controller);
+                });
     }
 
     /**

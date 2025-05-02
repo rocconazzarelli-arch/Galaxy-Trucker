@@ -3,6 +3,7 @@ import Controller.*;
 import Message.*;
 
 import java.io.Serializable;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 // Rappresenta una tile di tipo trapano (Drill), utilizzata per scavare durante le fasi di esplorazione.
@@ -27,56 +28,58 @@ public class Drill extends Tile implements Serializable {
      * Richiede l'interazione del giocatore tramite il controller per decidere se usare una batteria.
      * Il risultato viene restituito tramite callback: 2.0 (piena potenza), 1.0, 0.5 (potenza base), oppure 0.0 (senza potenza).
      */
-    public void getPower(Controller controller, Consumer<Double> callback) {
+    public CompletableFuture<Double> getPowerAsync(Controller controller) {
+        CompletableFuture<Double> future = new CompletableFuture<>();
+
         if (directions[1] == 1 && drillType == 2) {
             if (getPlayerBoard().getNumberBatteries() == 0) {
-                callback.accept(0.0);
-                return;
+                future.complete(0.0);
+                return future;
             }
 
-            controller.askPlayer(
+            controller.askPlayerAsync(
                     getPlayerBoard().getPlayer().getNickname(),
-                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname()),
-                    useBattery -> {
-                        if (useBattery) {
-                            getPlayerBoard().removeBatteries(controller);
-                            callback.accept(2.0);
-                        } else {
-                            callback.accept(0.0);
-                        }
-                    }
-            );
-            return;
+                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname())
+            ).thenAccept(useBattery -> {
+                if (useBattery) {
+                    getPlayerBoard().removeBatteries(controller);
+                    future.complete(2.0);
+                } else {
+                    future.complete(0.0);
+                }
+            });
+            return future;
         }
 
         if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 2) {
             if (getPlayerBoard().getNumberBatteries() == 0) {
-                callback.accept(0.0);
-                return;
+                future.complete(0.0);
+                return future;
             }
 
-            controller.askPlayer(
+            controller.askPlayerAsync(
                     getPlayerBoard().getPlayer().getNickname(),
-                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname()),
-                    useBattery -> {
-                        if (useBattery) {
-                            getPlayerBoard().removeBatteries(controller);
-                            callback.accept(1.0); // drillType = 2 / 2 = 1
-                        } else {
-                            callback.accept(0.0);
-                        }
-                    }
-            );
-            return;
-        } else if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 1) {
-            callback.accept(0.5);
-            return;
-        } else{
-            callback.accept(1.0);
+                    new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname())
+            ).thenAccept(useBattery -> {
+                if (useBattery) {
+                    getPlayerBoard().removeBatteries(controller);
+                    future.complete(1.0); // drillType = 2 / 2 = 1
+                } else {
+                    future.complete(0.0);
+                }
+            });
+            return future;
         }
 
-        callback.accept((double) drillType);
+        if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 1) {
+            future.complete(0.5);
+            return future;
+        }
+
+        future.complete(1.0);
+        return future;
     }
+
 
     // Restituisce l'array delle direzioni attive del trapano
     public int[] getDirections(){

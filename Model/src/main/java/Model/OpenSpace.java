@@ -56,15 +56,16 @@ public class OpenSpace extends Card implements Serializable {
         }
 
         Rocket rocket = rockets.get(index);
-        rocket.getRocketPlayer().getMyBoard().checkHeaterPower(controller, steps -> {
-            if (steps == 0) {
-                System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
-                toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
-            } else {
-                board.movePlayer(rocket, steps);
-            }
-            processHeaterPowerForRockets(rockets, board, controller, index + 1);
-        });
+        rocket.getRocketPlayer().getMyBoard().checkHeaterPowerAsync(controller)
+                .thenAccept(steps -> {
+                    if (steps == 0) {
+                        System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
+                        toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
+                    } else {
+                        board.movePlayer(rocket, steps);
+                    }
+                    processHeaterPowerForRockets(rockets, board, controller, index + 1);
+                });
     }
 
     @Override

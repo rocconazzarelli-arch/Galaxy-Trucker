@@ -59,16 +59,16 @@ public class Slavers extends Enemies implements Serializable {
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
 
-        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
-            if (firePowerResult > firePower) {
-                player.addScore(credit);
-                gameBoard.movePlayer(rocket, steps);
-            } else if (firePowerResult < firePower) {
-                player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
-            }
-            // Prosegui col prossimo rocket
-            processSlaversEffect(rockets, index + 1, gameBoard, controller);
-        });
+        player.getMyBoard().checkFirePowerAsync(controller)
+                .thenAccept(firePowerResult -> {
+                    if (firePowerResult >= firePower) {
+                        player.addScore(credit);
+                        gameBoard.movePlayer(rocket, steps);
+                    } else if (firePowerResult < firePower) {
+                        player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                    }
+                    processSlaversEffect(rockets, index + 1, gameBoard, controller);
+                });
     }
 
     /**

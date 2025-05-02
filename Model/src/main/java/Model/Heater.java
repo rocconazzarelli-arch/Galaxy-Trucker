@@ -4,6 +4,7 @@ import Message.*;
 
 import java.io.Serializable;
 import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 
 // Tile speciale che rappresenta un propulsore (Heater) utilizzato per il movimento nel gioco.
 // Può essere di tipo singolo (1) o doppio (2, richiede batteria per massima potenza).
@@ -37,32 +38,37 @@ public class Heater extends Tile implements Serializable {
      * - Se tipo 1: restituisce 1.0
      * - Se tipo 2: chiede al giocatore se usare una batteria. Se accetta, restituisce 2.0, altrimenti 0.0
      * @param controller il controller di gioco
-     * @param callback callback per restituire la potenza risultante
      */
-    public void getValue(Controller controller, Consumer<Double> callback) {
+
+    public CompletableFuture<Double> getValueAsync(Controller controller) {
+        CompletableFuture<Double> future = new CompletableFuture<>();
+
         if (heaterType == 1) {
-            callback.accept(1.0);
-            return;
+            future.complete(1.0);
+            return future;
         }
+
         if (heaterType == 2) {
             if (getPlayerBoard().getNumberBatteries() == 0) {
-                callback.accept(0.0);
-                return;
+                future.complete(0.0);
+                return future;
             }
 
-            controller.askPlayer(
+            // Chiede al giocatore se vuole usare la batteria
+            controller.askPlayerAsync(
                     getPlayerBoard().getPlayer().getNickname(),
-                    new AskUseBatteryHeaterMessage(getPlayerBoard().getPlayer().getNickname()),
-                    useBattery -> {
-                        if (useBattery) {
-                            getPlayerBoard().removeBatteries(controller);
-                            callback.accept(2.0);
-                        } else {
-                            callback.accept(0.0);
-                        }
-                    }
-            );
+                    new AskUseBatteryHeaterMessage(getPlayerBoard().getPlayer().getNickname())
+            ).thenAccept(useBattery -> {
+                if (useBattery) {
+                    getPlayerBoard().removeBatteries(controller);
+                    future.complete(2.0);
+                } else {
+                    future.complete(0.0);
+                }
+            });
         }
+
+        return future;
     }
 
     // Restituisce l'array delle direzioni attive del propulsore

@@ -58,20 +58,21 @@ public class Smugglers extends Enemies implements Serializable {
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
 
-        player.getMyBoard().checkFirePower(controller, firePowerResult -> {
-            if (firePowerResult >= firePower) {
-                player.getMyBoard().addStorage(rewardLoad, controller);
-                gameBoard.movePlayer(rocket, steps);
-                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
-            } else if (firePowerResult < firePower) {
-                int leftToRemove = player.getMyBoard().removeStorage(loadLoss); // cargo non rimossi
-                while(leftToRemove>0){
-                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
-                    leftToRemove--;
-                }
-                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
-            }
-        });
+        player.getMyBoard().checkFirePowerAsync(controller)
+                .thenAccept(firePowerResult -> {
+                    if (firePowerResult >= firePower) {
+                        player.getMyBoard().addStorage(rewardLoad, controller);
+                        gameBoard.movePlayer(rocket, steps);
+                        processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+                    } else if (firePowerResult < firePower) {
+                        int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
+                        while(leftToRemove > 0){
+                            rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                            leftToRemove--;
+                        }
+                        processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+                    }
+                });
     }
 
     /**

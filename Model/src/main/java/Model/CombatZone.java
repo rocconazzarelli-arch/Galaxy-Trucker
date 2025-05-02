@@ -87,13 +87,14 @@ public class CombatZone extends Card implements Serializable {
         }
 
         Rocket current = rockets.get(index);
-        current.getRocketPlayer().getMyBoard().checkFirePower(controller, power -> {
-            if (power < minPower[0]) {
-                minPower[0] = power;
-                loser[0] = current;
-            }
-            processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
-        });
+        current.getRocketPlayer().getMyBoard().checkFirePowerAsync(controller)
+                .thenAccept(power -> {
+                    if (power < minPower[0]) {
+                        minPower[0] = power;
+                        loser[0] = current;
+                    }
+                    processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
+                });
     }
 
     private void findRocketWithMinHeaterPower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
@@ -109,13 +110,14 @@ public class CombatZone extends Card implements Serializable {
         }
 
         Rocket current = rockets.get(index);
-        current.getRocketPlayer().getMyBoard().checkHeaterPower(controller, power -> {
-            if (power < min[0]) {
-                min[0] = power;
-                loser[0] = current;
-            }
-            processHeater(rockets, controller, index + 1, min, loser, onComplete);
-        });
+        current.getRocketPlayer().getMyBoard().checkHeaterPowerAsync(controller)
+                .thenAccept(power -> {
+                    if (power < min[0]) {
+                        min[0] = power;
+                        loser[0] = current;
+                    }
+                    processHeater(rockets, controller, index + 1, min, loser, onComplete);
+                });
     }
 
     private Rocket findRocketWithMinPassengerPower(List<Rocket> rockets) {

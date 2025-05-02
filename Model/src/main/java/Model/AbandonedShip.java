@@ -29,24 +29,33 @@ public class AbandonedShip extends Card implements Serializable {
      * si muove di alcuni passi e la prossima carta avventura viene attivata.
      * Se nessun giocatore esplora, viene comunque attivata la prossima carta.
      */
-    public void playCard( Gameboard gameBoard, Controller controller) {
-        List<Rocket> rocketsArray =gameBoard.getRocketArray();
-        for (Rocket rocket : rocketsArray) {
-            if(rocket.getRocketPlayer().getMyBoard().checkPassengersPower()>=passengerLoss){ //you can lose all your astronauts and still play
-                controller.askPlayer(rocket.getRocketPlayer().getNickname(),
-                        new AskExploreMessage(rocket.getRocketPlayer().getNickname()),
-                        response -> {
-                            if(response){
-                                rocket.getRocketPlayer().getMyBoard().modifyPassengerPower(passengerLoss, controller);
-                                rocket.getRocketPlayer().addScore(credit);
-                                gameBoard.movePlayer(rocket, steps);
-                                controller.startNextAdventureCard();
-                            }
-                        }
-                );
-            }
+    public void playCard(Gameboard gameBoard, Controller controller) {
+        List<Rocket> rockets = gameBoard.getRocketArray();
+        processRocketSequentially(rockets, 0, gameBoard, controller);
+    }
+    private void processRocketSequentially(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        if (index >= rockets.size()) {
+            controller.startNextAdventureCard(); // quando hai finito tutti i rocket
+            return;
         }
-        controller.startNextAdventureCard();
+        Rocket rocket = rockets.get(index);
+        Player player = rocket.getRocketPlayer();
+        if (player.getMyBoard().checkPassengersPower() >= passengerLoss) { //you can lose all your astronauts and still play
+            controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
+                    .thenAccept(response -> {
+                        if (response) {
+                            player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                            player.addScore(credit);
+                            gameBoard.movePlayer(rocket, steps);
+                            controller.startNextAdventureCard();
+                        } else { // PASSA AL PROSSIMO ROCKET
+                            processRocketSequentially(rockets, index + 1, gameBoard, controller);
+                        }
+                    });
+        } else {
+            // Se non ha abbastanza passengers → passa direttamente al prossimo
+            processRocketSequentially(rockets, index + 1, gameBoard, controller);
+        }
     }
 
     /**

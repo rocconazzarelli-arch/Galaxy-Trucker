@@ -168,26 +168,25 @@ public class HousingUnit extends Tile implements Serializable {
     public void setPassengers(Controller controller) {
         Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
         Tile tile = matrixBoard[row][column];
-        controller.askPlayer(
+        controller.askPassengerTypeAsync(
                 getPlayerBoard().getPlayer().getNickname(),
-                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column),
-                choice -> {
-                    boolean added = false;
+                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column)
+        ).thenAccept(choice -> {
+            boolean added = false;
 
-                    if (choice.equals("BROWN")) {
-                        added = ((HousingUnit) tile).addAlien(AlienColor.BROWN);
-                    } else if (choice.equals("PURPLE")) {
-                        added = ((HousingUnit) tile).addAlien(AlienColor.PURPLE);
-                    } else {
-                        ((HousingUnit) tile).addAstronauts();
-                        added = true;
-                    }
+            if (choice.equalsIgnoreCase("BROWN")) {
+                added = ((HousingUnit) tile).addAlien(AlienColor.BROWN);
+            } else if (choice.equalsIgnoreCase("PURPLE")) {
+                added = ((HousingUnit) tile).addAlien(AlienColor.PURPLE);
+            } else {
+                ((HousingUnit) tile).addAstronauts();
+                added = true;
+            }
 
-                    if (!added) {
-                        setPassengers(controller); //asking again
-                    }
-                }
-        );
+            if (!added) { // Se non è riuscito → richiedi di nuovo
+                setPassengers(controller);
+            }
+        });
     }
 
 }
