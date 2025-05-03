@@ -466,8 +466,8 @@ public class Controller implements CardVisitor, Serializable {
                     askAllPlayersIfTheyWantToRetire(0);
                 }
 
-                //Card drawnCard = game.getDeck().drawCard();
-                Card drawnCard = new Planets(null, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2))));//GT-cards_I_IT_0112.jpg
+                Card drawnCard = game.getDeck().drawCard();
+//                Card drawnCard = new Planets(null, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2))));//GT-cards_I_IT_0112.jpg
 
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
