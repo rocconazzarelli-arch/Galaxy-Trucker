@@ -21,7 +21,6 @@ public class Controller implements CardVisitor, Serializable {
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
-    private Map<String, Consumer<String>> pendingColorResponses = new HashMap<>();
     private final Map<String, Consumer<Integer>> pendingMaxPlayersRequests = new HashMap<>();
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
@@ -536,7 +535,6 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("No pending tile placement action found for: " + p);
                 break;
             case PASSENGER_TYPE_RESPONSE:
-
                 PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
                 String sender2 = response1.getSender();
                 String choice = response1.getChoice();
@@ -990,7 +988,8 @@ public class Controller implements CardVisitor, Serializable {
             //per settare i passengers
             case ASK_PASSENGER_TYPE:
                 AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE.");
+                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE for tile at row "
+                    + askMsg.getRow() + ", column " + askMsg.getColumn() + ".");
                 break;
             case PASSENGER_TYPE_RESPONSE:
                 PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;

@@ -15,10 +15,9 @@ public class CentralHousingUnit extends Tile implements Serializable {
      * @param row Riga sulla board
      * @param column Colonna sulla board
      * @param playerBoard La plancia del giocatore proprietario
-     * @param numAstronauts Ignorato, la tile parte sempre con 2 astronauti
      */
     //costruttore
-    public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, int numAstronauts) {
+    public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard) {
         super(connectors, row, column, playerBoard);
         this.numAstronauts = 2;
     }

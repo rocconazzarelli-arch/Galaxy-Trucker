@@ -30,7 +30,8 @@ public class Stardust extends Card implements Serializable {
         List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             int steps= rocket.getRocketPlayer().getMyBoard().countOpenConnectors();
-            gameBoard.movePlayer(rocket, steps);
+            System.out.println("Open connectors of "+ rocket.getRocketPlayer().getNickname() + " are: " + steps);
+            gameBoard.movePlayer(rocket, -steps);
         }
         controller.startNextAdventureCard();
     }

@@ -233,7 +233,7 @@ public class PlayerBoard implements Serializable {
                 }
             }
         }
-
+        System.out.println("Ship checked");
         return true;
     }
 
@@ -694,7 +694,7 @@ public class PlayerBoard implements Serializable {
             }
         }
 
-        System.out.println("No tiles shot for this shot.");
+        System.out.println("No tiles shot.");
         processShotsRecursive(shootsMap, index + 1, controller);
     }
 
@@ -729,7 +729,21 @@ public class PlayerBoard implements Serializable {
         int row;
         int col;
 
-        Runnable finish = this::checkBoardConnections;
+        // Controllo per direzione sinistra/destra (usa dice come row)
+        if (direction == 1 || direction == 3) {
+            if (dice == 1 || dice == 2 || dice == 3 || dice == 4 || dice == 10 || dice == 11 || dice == 12) {
+                System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ").");
+                return;  // esce subito
+            }
+        }
+
+        // Controllo per direzione su/giù (usa dice come col)
+        if (direction == 2 || direction == 4) {
+            if (dice == 1 || dice == 2 || dice == 3 || dice == 11 || dice == 12) {
+                System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (col " + dice + ").");
+                return;  // esce subito
+            }
+        }
 
         if (direction == 1) { // sinistra
             row = dice;
@@ -737,7 +751,10 @@ public class PlayerBoard implements Serializable {
                 Tile tile = matrixBoard[row][col];
                 if (tile != null) {
                     if (size == 1) {
-                        if (tile.getConnectors()[0] == 0) return; // rimbalza
+                        if (tile.getConnectors()[0] == 0) {
+                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            return; // rimbalza
+                        }
                         if (hasShield(0) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
@@ -755,7 +772,10 @@ public class PlayerBoard implements Serializable {
                             return; // esce per aspettare async
                         }
                     } else if (size == 2 && tile instanceof Drill) {
-                        if (((Drill) tile).getDirections()[0] == 1) return;
+                        if (((Drill) tile).getDirections()[0] == 1) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
@@ -767,9 +787,11 @@ public class PlayerBoard implements Serializable {
             for (row = 0; row < numRows; row++) {
                 Tile tile = matrixBoard[row][col];
                 if (tile != null) {
-                    System.out.println("Connector in up: " + tile.getConnectors()[1]);
                     if (size == 1) {
-                        if (tile.getConnectors()[1] == 0) return;
+                        if (tile.getConnectors()[1] == 0) {
+                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            return;
+                        }
                         if (hasShield(1) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
@@ -787,7 +809,10 @@ public class PlayerBoard implements Serializable {
                             return;
                         }
                     } else if (size == 2 && tile instanceof Drill) {
-                        if (((Drill) tile).getDirections()[1] == 1) return;
+                        if (((Drill) tile).getDirections()[1] == 1) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
@@ -800,7 +825,10 @@ public class PlayerBoard implements Serializable {
                 Tile tile = matrixBoard[row][col];
                 if (tile != null) {
                     if (size == 1) {
-                        if (tile.getConnectors()[2] == 0) return;
+                        if (tile.getConnectors()[2] == 0) {
+                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            return;
+                        }
                         if (hasShield(2) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
@@ -818,7 +846,10 @@ public class PlayerBoard implements Serializable {
                             return;
                         }
                     } else if (size == 2 && tile instanceof Drill) {
-                        if (((Drill) tile).getDirections()[2] == 1) return;
+                        if (((Drill) tile).getDirections()[2] == 1) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
@@ -831,7 +862,10 @@ public class PlayerBoard implements Serializable {
                 Tile tile = matrixBoard[row][col];
                 if (tile != null) {
                     if (size == 1) {
-                        if (tile.getConnectors()[3] == 0) return;
+                        if (tile.getConnectors()[3] == 0) {
+                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            return;
+                        }
                         if (hasShield(3) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
@@ -849,7 +883,10 @@ public class PlayerBoard implements Serializable {
                             return;
                         }
                     } else if (size == 2 && tile instanceof Drill) {
-                        if (((Drill) tile).getDirections()[3] == 1) return;
+                        if (((Drill) tile).getDirections()[3] == 1) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
@@ -897,6 +934,7 @@ public class PlayerBoard implements Serializable {
                 }
             }
         }
+        System.out.println("Batteries setted: "+number+" batteries");
         this.numberBatteries = number;
     }
     public void removeBatteries(Controller controller) {

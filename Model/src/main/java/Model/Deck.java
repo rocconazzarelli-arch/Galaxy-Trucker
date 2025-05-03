@@ -190,25 +190,22 @@ public class Deck  implements Serializable {
 
         // Imposta le carte del quarto subdeck come non accessibili
         for (Card card : this.subdecks[3]) {
-
             card.setAccessible(false);
-            System.out.println("Tutti settati a false! nei subdecks");
-
+            System.out.println("Carta del subdeck 4 impostata a false!");
         }
 
         // Unisce tutti i subdeck nel gameDeck
-        for (List<Card> deck : subdecks)
-        {
+        for (List<Card> deck : subdecks) {
             this.gameDeck.addAll(deck);
         }
 
-        // Imposta tutte le carte del gameDeck come non accessibili
-        for (Card card : this.gameDeck) {
-
-            card.setAccessible(false);
-            System.out.println("Tutti settati a false nel gamedeck!");
-
-        }
+//        // Imposta tutte le carte del gameDeck come non accessibili
+//        for (Card card : this.gameDeck) {
+//
+//            card.setAccessible(false);
+//            System.out.println("Tutti settati a false nel gamedeck!");
+//
+//        }
 
     }
     public List <Card> getGameDeck() {
@@ -220,18 +217,14 @@ public class Deck  implements Serializable {
      * Rende tutte le carte del gameDeck accessibili e lo mescola finché la prima carta non è di livello 2.
      * Garantisce che il primo evento della partita sia sufficientemente impegnativo.
      */
-    public void initializeGameDeck()
-    {
-
-        for (Card card : this.gameDeck)
-        {
+    public void initializeGameDeck() {
+        for (Card card : this.gameDeck) {
             card.setAccessible(true);
         }
 
         do {
             Collections.shuffle(gameDeck, random);
         } while (!gameDeck.isEmpty() && gameDeck.get(0).getLevel() != 2);
-
     }
 
 

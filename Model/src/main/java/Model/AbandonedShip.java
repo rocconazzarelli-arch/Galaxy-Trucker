@@ -46,7 +46,7 @@ public class AbandonedShip extends Card implements Serializable {
                         if (response) {
                             player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
                             player.addScore(credit);
-                            gameBoard.movePlayer(rocket, steps);
+                            gameBoard.movePlayer(rocket, -steps);
                             controller.startNextAdventureCard();
                         } else { // PASSA AL PROSSIMO ROCKET
                             processRocketSequentially(rockets, index + 1, gameBoard, controller);
@@ -54,6 +54,7 @@ public class AbandonedShip extends Card implements Serializable {
                     });
         } else {
             // Se non ha abbastanza passengers → passa direttamente al prossimo
+            System.out.println(player.getNickname()+"Non hai abbastanza passeggeri per esplorare la nave abbandonata");
             processRocketSequentially(rockets, index + 1, gameBoard, controller);
         }
     }

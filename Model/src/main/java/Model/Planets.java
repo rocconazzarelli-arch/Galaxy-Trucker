@@ -49,7 +49,7 @@ public class Planets extends Card implements Serializable {
                                 .thenAccept(whichPlanet -> {
                                     player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
                                     planetCargo.remove(whichPlanet);
-                                    gameBoard.movePlayer(rocket, steps);
+                                    gameBoard.movePlayer(rocket, -steps);
                                     processPlayer(rockets, index + 1, gameBoard, controller);
                                 });
                     } else {

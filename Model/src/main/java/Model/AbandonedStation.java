@@ -52,7 +52,7 @@ public class AbandonedStation extends Card implements Serializable {
                     .thenAccept(response -> {
                         if (response) {
                             // Il giocatore ha accettato → applica effetti e STOP
-                            gameBoard.movePlayer(rocket, steps);
+                            gameBoard.movePlayer(rocket, -steps);
                             player.getMyBoard().addStorage(rewardLoad, controller);
                             controller.startNextAdventureCard();
                         } else { // Non ha accettato → passa al prossimo giocatore

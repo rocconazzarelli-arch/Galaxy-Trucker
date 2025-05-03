@@ -45,7 +45,7 @@ public class CombatZone extends Card implements Serializable {
 
             if (penaltyType != null && shoots == null) {
                 if (penaltyType.equals("days")) {
-                    board.movePlayer(loser, penaltyValue);
+                    board.movePlayer(loser, -penaltyValue);
                 } else if (penaltyType.equals("passenger")) {
                     loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
                 } else if (penaltyType.equals("cargo")) {

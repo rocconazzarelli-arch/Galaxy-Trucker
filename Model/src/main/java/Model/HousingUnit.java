@@ -52,6 +52,9 @@ public class HousingUnit extends Tile implements Serializable {
         return alien;
     }
 
+    public void setAlienAddOnTrue(){
+        this.alienAddOn=true;
+    }
     // Verifica la presenza di moduli AlienAddOn adiacenti e restituisce i loro colori
     public List<AlienColor> checkAlienAddOn() {
         List<AlienColor> color= new ArrayList<>(); //creo una lista perchè magari c'è più di un AddOn attaccato
@@ -165,13 +168,38 @@ public class HousingUnit extends Tile implements Serializable {
         return false;
     }
     // Chiede al giocatore che tipo di passeggero aggiungere (alieno o astronauti) in questa tile
+//    public void setPassengers(Controller controller) {
+//        Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
+//        Tile tile = matrixBoard[row][column];
+//        controller.askPassengerTypeAsync(
+//                getPlayerBoard().getPlayer().getNickname(),
+//                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column)
+//        ).thenAccept(choice -> {
+//            boolean added = false;
+//
+//            if (choice.equalsIgnoreCase("BROWN")) {
+//                added = ((HousingUnit) tile).addAlien(AlienColor.BROWN);
+//            } else if (choice.equalsIgnoreCase("PURPLE")) {
+//                added = ((HousingUnit) tile).addAlien(AlienColor.PURPLE);
+//            } else {
+//                ((HousingUnit) tile).addAstronauts();
+//                added = true;
+//            }
+//
+//            if (!added) { // Se non è riuscito → richiedi di nuovo
+//                setPassengers(controller);
+//            }
+//        });
+//    }
     public void setPassengers(Controller controller) {
         Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
         Tile tile = matrixBoard[row][column];
-        controller.askPassengerTypeAsync(
-                getPlayerBoard().getPlayer().getNickname(),
-                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column)
-        ).thenAccept(choice -> {
+        try {
+            String choice = controller.askPassengerTypeAsync(
+                    getPlayerBoard().getPlayer().getNickname(),
+                    new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column)
+            ).get();  // BLOCCA finché la risposta arriva
+
             boolean added = false;
 
             if (choice.equalsIgnoreCase("BROWN")) {
@@ -186,7 +214,10 @@ public class HousingUnit extends Tile implements Serializable {
             if (!added) { // Se non è riuscito → richiedi di nuovo
                 setPassengers(controller);
             }
-        });
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 }

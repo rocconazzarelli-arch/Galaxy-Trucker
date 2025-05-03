@@ -363,7 +363,9 @@ public class Game implements Serializable {
 
         //Setting the parameters
         Double score = 0.0; // or a default value
-        PlayerBoard myBoard = new PlayerBoard(null); // assuming PlayerBoard has a default constructor
+        PlayerBoard myBoard = new PlayerBoard(null);
+        myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard), 7, 7);
+
         Rocket myRocket = new Rocket(null);
 
         // Create a new player with the required parameters

@@ -62,8 +62,8 @@ public class Smugglers extends Enemies implements Serializable {
                 .thenAccept(firePowerResult -> {
                     if (firePowerResult >= firePower) {
                         player.getMyBoard().addStorage(rewardLoad, controller);
-                        gameBoard.movePlayer(rocket, steps);
-                        processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+                        gameBoard.movePlayer(rocket, -steps);
+                        controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
                     } else if (firePowerResult < firePower) {
                         int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
                         while(leftToRemove > 0){

@@ -22,7 +22,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
-        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 2, 1}, 7, 7, playerBoard, 4);
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 2, 1}, 7, 7, playerBoard);
         Tile shield1 = new Shield(new int[]{3, 2, 3, 1}, 7, 8, playerBoard);
         Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard);
         Tile shield3 = new Shield(new int[]{1, 3, 3, 3}, 7, 6, playerBoard);
@@ -60,7 +60,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new HousingUnit(new int[]{1, 2, 3, 0}, -1, -1, playerBoard);
         ((HousingUnit)tile1).addAstronauts();
@@ -82,7 +82,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new HousingUnit(new int[]{1, 2, 3, 1}, -1, -1, playerBoard);
         ((HousingUnit)tile1).addAstronauts();
@@ -106,7 +106,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
         ((HousingUnit)tile1).addAstronauts();
@@ -143,7 +143,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2, false);
         playerBoard.addTile(tile1, 7, 8);
@@ -225,7 +225,7 @@ public class PlayerBoardTestTest extends TestCase {
         ));
 
         //creo una PlayerBoard per testare
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
         playerBoard.addTile(tile, 7, 7);
         Tile tile1= new Drill (new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1);
         playerBoard.addTile(tile1, 7, 8);
@@ -258,7 +258,7 @@ public class PlayerBoardTestTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
-        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard, 4);
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard);
         Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard);
         Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard);
 

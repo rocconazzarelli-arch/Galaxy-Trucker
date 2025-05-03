@@ -22,7 +22,7 @@ public class OpenSpace extends Card implements Serializable {
      */
     public OpenSpace(Deck deck, int credit, int steps, int cardLevel, List<Player> toEliminate) {
         super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
-        this.toEliminate = null; //inizializzata a null
+        this.toEliminate = new ArrayList<>(); //inizialmente vuota
     }
 
     /**
