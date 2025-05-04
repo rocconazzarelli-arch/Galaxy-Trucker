@@ -14,7 +14,7 @@ public class ServerMain {
     public static void main(String[] args) {
         try {
             // Imposta l'hostname della macchina server (necessario se ci si collega da altre macchine nella rete)
-            System.setProperty("java.rmi.server.hostname", "127.0.0.1");
+            System.setProperty("java.rmi.server.hostname", "172.20.10.3");
 
             // Crea il registry RMI sulla porta predefinita 1099
             LocateRegistry.createRegistry(1099);

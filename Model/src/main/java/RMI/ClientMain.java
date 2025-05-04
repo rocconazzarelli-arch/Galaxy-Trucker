@@ -23,13 +23,15 @@ import Message.*;
 public class ClientMain {
     public static void main(String[] args) {
         try {
+
+            System.setProperty("java.rmi.server.hostname", "172.20.10.9");
             Scanner scanner = new Scanner(System.in);
 
             System.out.print("Enter your nickname: ");
             String nickname = scanner.nextLine();
 
             System.out.println("[DEBUG] Tentativo di connessione al registry RMI...");
-            Registry registry = LocateRegistry.getRegistry("127.0.0.1", 1099);
+            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
 
             System.out.println("[DEBUG] Lookup del GameServerInterface...");
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
