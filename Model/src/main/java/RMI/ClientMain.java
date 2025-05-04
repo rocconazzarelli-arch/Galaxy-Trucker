@@ -28,12 +28,16 @@ public class ClientMain {
             System.out.print("Enter your nickname: ");
             String nickname = scanner.nextLine();
 
+            System.out.println("[DEBUG] Tentativo di connessione al registry RMI...");
             Registry registry = LocateRegistry.getRegistry("127.0.0.1", 1099);
+
+            System.out.println("[DEBUG] Lookup del GameServerInterface...");
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
 
             GameClientHandler handler = new GameClientHandlerImpl();
             GameClientImpl clientStub = new GameClientImpl(handler, nickname);
 
+            System.out.println("[DEBUG] Registrazione client al server...");
             server.registerClient(nickname, clientStub);
             System.out.println("[CLIENT " + nickname + "] Registered to server");
 

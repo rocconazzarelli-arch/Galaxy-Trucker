@@ -137,7 +137,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void onMessageReceived(Message receivedMessage) throws Exception {
-        //System.out.println("Ricevuto messaggio da: " + receivedMessage.getSender() + " Di tipo: " + receivedMessage.getType().toString());
+        System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
@@ -251,7 +251,7 @@ public class Controller implements CardVisitor, Serializable {
                     this.broadcast(new ShowLobbyMessage(players));
 
                     // Confirm player has been added successfully
-                    this.update(new GenericErrorMessage(nickname + ":ADDED_TO_LOBBY", "Added successfully. Current lobby size: " + players.size()));
+                    this.update(new GenericConfirmationMessage(nickname + ":ADDED_TO_LOBBY", "Added successfully. Current lobby: " + players));
 
                     // If this is the first player
                     if (players.size() == 1 && !firstPlayerMessagesSent.contains(nickname)) {
@@ -903,7 +903,9 @@ public class Controller implements CardVisitor, Serializable {
     public void update(Message message) {
 
         String nickname = message.getSender();
-        String cleanNickname = nickname.split(":")[0];  // Prendi solo la parte prima dei ":"
+        String cleanNickname = nickname.split(":")[0];// Prendi solo la parte prima dei ":"
+
+        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
 
         GameClientInterface client = connectedClients.get(cleanNickname);
         System.out.println(client);
@@ -1018,6 +1020,7 @@ public class Controller implements CardVisitor, Serializable {
     }
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
+        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : connectedClients.keySet()) {
             GameClientInterface client = connectedClients.get(nickname);
             try {

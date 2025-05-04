@@ -24,6 +24,8 @@ import Message.WinnerMessage;
 import Message.ShowLobbyMessage;
 import Message.AskReEnterGameMessage;
 import Message.FirstPlayerMessage;
+import Message.GenericConfirmationMessage;
+import Message.GenericErrorMessage;
 
 
 
@@ -36,9 +38,11 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
     @Override
     public void handleMessage(Message message) {
+        System.out.println("[DEBUG][ClientHandler] Ricevuto messaggio: " + message.getType());
 
 
         switch (message.getType()) {
+
 
             case ASK_TILE_DECISION -> {
                 AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;
@@ -157,6 +161,14 @@ public class GameClientHandlerImpl implements GameClientHandler {
             case FIRST_PLAYER_MESSAGE -> {
                 FirstPlayerMessage msg = (FirstPlayerMessage) message;
                 System.out.println(" " + msg.getMessage());
+            }
+
+            case GENERIC_CONFIRMATION -> {
+                System.out.println("[CONFIRMATION] " + ((GenericConfirmationMessage) message).getConfirmationMessage());
+
+            }
+            case GENERIC_ERROR -> {
+                System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
             }
 
 
