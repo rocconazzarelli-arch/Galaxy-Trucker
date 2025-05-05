@@ -11,6 +11,9 @@ public class Game implements Serializable {
     // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
     private GameState gameState;
 
+    public static String getFirstPlayer() {
+    }
+
 
     public GameState getGameState()
     {
@@ -389,7 +392,7 @@ public class Game implements Serializable {
 
 
     // Verifica se un nickname è già preso nella lobby
-    public boolean isNicknameTaken(String username) {
+    public static boolean isNicknameTaken(String username) {
         return lobby.stream().anyMatch(nick -> nick.equalsIgnoreCase(username));
     }
 
@@ -432,7 +435,7 @@ public class Game implements Serializable {
         System.out.println("All players moved from lobby to game.");
     }
 
-    public boolean isValidNickname(String nickname) {
+    public static boolean isValidNickname(String nickname) {
         return nickname != null && nickname.matches("^[a-zA-Z0-9_]{3,15}$");
     }
 
