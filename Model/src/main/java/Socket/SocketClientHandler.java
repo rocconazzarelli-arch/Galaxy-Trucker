@@ -18,7 +18,7 @@ public class SocketClientHandler extends Thread {
     private ObjectOutputStream out;
     private Controller controller;
 
-    /**
+
 
     public SocketClientHandler(Socket socket, Controller controller) {
         this.socket = socket;
@@ -73,6 +73,6 @@ public class SocketClientHandler extends Thread {
         }
     }
 
-    **/
+
 }
 

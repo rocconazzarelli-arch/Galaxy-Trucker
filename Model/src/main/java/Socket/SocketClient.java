@@ -10,7 +10,7 @@ public class SocketClient {
             socket = new Socket(serverAddress, serverPort);
             System.out.println("Connesso al server: " + serverAddress + ":" + serverPort);
 
-            // Per ora non facciamo niente, solo testiamo la connessione
+            // solo testiamo la connessione
 
             socket.close(); // Chiudiamo subito per testare
         } catch (IOException e) {
