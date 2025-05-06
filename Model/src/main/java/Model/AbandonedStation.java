@@ -65,13 +65,6 @@ public class AbandonedStation extends Card implements Serializable {
         }
     }
 
-    /**
-     * Metodo placeholder per evitare errori; potrebbe essere rimosso se non necessario.
-     * @return true di default
-     */
-    public boolean ask(){ //giusto per non fare errore
-        return true;
-    }
 
     /**
      * Implementazione del pattern Visitor per le carte: permette al visitor di gestire questa carta.

@@ -32,10 +32,10 @@ public class Deck  implements Serializable {
     private void initializeDeck() {
         mainDeck.add(new Slavers(this, 5, 1,1, 6, 3)); //GT-cards_I_IT_01.jpg
         mainDeck.add(new Slavers(this, 8, 2,2, 7, 4)); //GT-cards_II_IT_01.jpg
-        mainDeck.add(new Smugglers(this, 0, 1,1, 1, List.of(3,2,1) , 2));// GT-cards_I_IT_012.jpg
-        mainDeck.add(new Smugglers(this, 0, 1,2, 8, List.of(4,4,3) , 3));// GT-cards_II_IT_012.jpg
-        mainDeck.add(new Pirates(this, 4, 1,1, 5, List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) ));// GT-cards_I_IT_013.jpg
-        mainDeck.add(new Pirates(this, 7, 2,2, 6, List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)) ));// GT-cards_II_IT_013.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,1, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,2, 8, new ArrayList<>(List.of(4,4,3)) , 3));// GT-cards_II_IT_012.jpg
+        mainDeck.add(new Pirates(this, 4, 1,1, 5, new ArrayList<>(List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) )));// GT-cards_I_IT_013.jpg
+        mainDeck.add(new Pirates(this, 7, 2,2, 6, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)) )));// GT-cards_II_IT_013.jpg
 
         mainDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg
         mainDeck.add(new Stardust(this, 0, 0,2));// GT-cards_II_IT_014.jpg
@@ -49,34 +49,34 @@ public class Deck  implements Serializable {
         mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_017.jpg
         mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_018.jpg
 
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3))));//GT-cards_I_IT_019.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(1, 2), new Pair(1, 3), new Pair(1, 4))));//GT-cards_I_IT_0110.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2))));//GT-cards_I_IT_0111.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 1), new Pair(1, 1), new Pair(1, 1))));//GT-cards_II_IT_019.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(2, 2), new Pair(2, 2), new Pair(1, 4), new Pair(1, 4))));//GT-cards_II_IT_0110.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 3), new Pair(1, 3), new Pair(1, 3))));//GT-cards_II_IT_0111.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(1, 2), new Pair(1, 3), new Pair(1, 4)))));//GT-cards_I_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)))));//GT-cards_I_IT_0111.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 1), new Pair(1, 1), new Pair(1, 1)))));//GT-cards_II_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(2, 2), new Pair(2, 2), new Pair(1, 4), new Pair(1, 4)))));//GT-cards_II_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 3), new Pair(1, 3), new Pair(1, 3)))));//GT-cards_II_IT_0111.jpg
 
-        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2)))));//GT-cards_I_IT_0112.jpg
-        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,4), 2, List.of(4,1,1), 3, List.of(3)))));//GT-cards_I_IT_0113.jpg
-        mainDeck.add(new Planets(this, 0, 3,1, new HashMap<>(Map.of(1, List.of(3,2,1,1), 2, List.of(3,3)))));//GT-cards_I_IT_0114.jpg
-        mainDeck.add(new Planets(this, 0, 1,1, new HashMap<>(Map.of(1, List.of(2,2), 2, List.of(3), 3, List.of(1,1,1)))));//GT-cards_I_IT_0115.jpg
-        mainDeck.add(new Planets(this, 0, 4,2, new HashMap<>(Map.of(1, List.of(4,4,4,3), 2, List.of(4,4,2,2), 3, List.of(4,1,1,1,1)))));//GT-cards_II_IT_0112.jpg
-        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, List.of(4,4), 2, List.of(2,2,2,2)))));//GT-cards_II_IT_0113.jpg
-        mainDeck.add(new Planets(this, 0, 2,2, new HashMap<>(Map.of(1, List.of(4,3), 2, List.of(3,2,1),3, List.of(2,2), 4, List.of(3)))));//GT-cards_II_IT_0114.jpg
-        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, List.of(2,2,2,2), 2, List.of(3,3),3, List.of(1,1,1,1)))));//GT-cards_II_IT_0115.jpg
+        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,2,1,1,1)), 2, new ArrayList<>(List.of(4,3,1)), 3, new ArrayList<>(List.of(4, 1,1,1)),4, new ArrayList<>(List.of(4, 2))))));//GT-cards_I_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 3,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(3,2,1,1)), 2, new ArrayList<>(List.of(3,3))))));//GT-cards_I_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 1,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2)), 2, new ArrayList<>(List.of(3)), 3, new ArrayList<>(List.of(1,1,1))))));//GT-cards_I_IT_0115.jpg
+        mainDeck.add(new Planets(this, 0, 4,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4,4,3)), 2, new ArrayList<>(List.of(4,4,2,2)), 3, new ArrayList<>(List.of(4,1,1,1,1))))));//GT-cards_II_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(2,2,2,2))))));//GT-cards_II_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 2,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,3)), 2, new ArrayList<>(List.of(3,2,1)),3, new ArrayList<>(List.of(2,2)), 4, new ArrayList<>(List.of(3))))));//GT-cards_II_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2,2,2)), 2, new ArrayList<>(List.of(3,3)),3, new ArrayList<>(List.of(1,1,1,1))))));//GT-cards_II_IT_0115.jpg
 
-        mainDeck.add(new CombatZone(this, 0, 0,1, List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));//GT-cards_I_IT_0116.jpg
-        mainDeck.add(new CombatZone(this, 0, 0,2, List.of(new Action("drill","days", 4,null), new Action("heater","cargo", 3, null), new Action("passenger", null,0,List.of(new Pair(1,2),new Pair(1,1),new Pair(1,3), new Pair(2, 4))))));//GT-cards_II_IT_0116.jpg
+        mainDeck.add(new CombatZone(this, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg
+        mainDeck.add(new CombatZone(this, 0, 0,2, new ArrayList<>(List.of(new Action("drill","days", 4,null), new Action("heater","cargo", 3, null), new Action("passenger", null,0,List.of(new Pair(1,2),new Pair(1,1),new Pair(1,3), new Pair(2, 4)))))));//GT-cards_II_IT_0116.jpg
 
         mainDeck.add(new AbandonedShip(this, 3, 1,1, 2));//GT-cards_I_IT_0117.jpg
         mainDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg
         mainDeck.add(new AbandonedShip(this, 6, 1,2, 4));//GT-cards_II_IT_0117.jpg
         mainDeck.add(new AbandonedShip(this, 8, 2,2, 5));//GT-cards_II_IT_0118.jpg
 
-        mainDeck.add(new AbandonedStation(this, 0, 1,1, 5, List.of(3,2)));//GT-cards_I_IT_0119.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 1,1, 6, List.of(4,4)));//GT-cards_I_IT_0120.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 1,2, 7, List.of(4,3)));//GT-cards_II_IT_0119.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 2,2, 8, List.of(3,3,2)));//GT-cards_II_IT_0120.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,1, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,1, 6, new ArrayList<>(List.of(4,4))));//GT-cards_I_IT_0120.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,2, 7, new ArrayList<>(List.of(4,3))));//GT-cards_II_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 2,2, 8, new ArrayList<>(List.of(3,3,2))));//GT-cards_II_IT_0120.jpg
 
 
         shuffleMainDeck();
@@ -104,19 +104,19 @@ public class Deck  implements Serializable {
 
         int i = 0;
 
-        System.out.println(this.mainDeck.size());
-
-        System.out.println(level1Cards.size());
-        System.out.println(level2Cards.size());
+//        System.out.println(this.mainDeck.size());
+//
+//        System.out.println(level1Cards.size());
+//        System.out.println(level2Cards.size());
 
         // Conta quante carte di ciascun livello sono nel mainDeck, fino a un massimo di 4 livello 1 e 8 livello 2
         while (i < this.mainDeck.size()) {
 
             Card c = mainDeck.get(i);
 
-            System.out.println(c);
-
-            System.out.println(c.getLevel());
+//            System.out.println(c);
+//
+//            System.out.println(c.getLevel());
 
             if (c.getLevel() == 1 && (level1Cards.size() < 4 || level2Cards.size() < 8)) {
 
@@ -167,14 +167,14 @@ public class Deck  implements Serializable {
                         subDeck.add(card);
                         level1++;
                         used.set(j, 0);
-                        System.out.println("Carta di livello 1 aggiunta!");
+//                        System.out.println("Carta di livello 1 aggiunta!");
 
                     } else if (card.getLevel() == 2 && level2 < 2) {
 
                         subDeck.add(card);
                         level2++;
                         used.set(j, 0);
-                        System.out.println("Carta di livello 2 aggiunta!");
+//                        System.out.println("Carta di livello 2 aggiunta!");
 
                     }
                 }
@@ -185,13 +185,13 @@ public class Deck  implements Serializable {
 
         // For per il testing
         for(int u = 0; u < 4; u++) {
-            System.out.println("La lunghezza del deck " + (u + 1) + " è :" + this.subdecks[u].size());
+            //System.out.println("La lunghezza del deck " + (u + 1) + " è :" + this.subdecks[u].size());
         }
 
         // Imposta le carte del quarto subdeck come non accessibili
         for (Card card : this.subdecks[3]) {
             card.setAccessible(false);
-            System.out.println("Carta del subdeck 4 impostata a false!");
+            //System.out.println("Carta del subdeck 4 impostata a false!");
         }
 
         // Unisce tutti i subdeck nel gameDeck

@@ -56,6 +56,7 @@ public class Player implements Serializable {
     // Aggiunge un punteggio al totale del giocatore
     public void addScore(int score) {
         this.score += score;
+        System.out.println("Punteggio aggiornato per "+ getNickname() +": " + this.score);
     }
 
     // Restituisce il colore del giocatore

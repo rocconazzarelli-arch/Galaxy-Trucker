@@ -439,6 +439,7 @@ public class PlayerBoard implements Serializable {
     public void modifyPassengerPower(int passengerLoss, Controller controller){
         deletePassenger(passengerLoss, controller);
         resetPassengers();
+        System.out.println("Passengers power of "+ getPlayer().getNickname() +": " + passengersPower);
     }
     public void deletePassenger(int remaining,Controller controller){
         if (remaining <= 0) return;
@@ -450,6 +451,7 @@ public class PlayerBoard implements Serializable {
 
                     int removed = tryRemovePassengerAt(row, col);
                     if (removed > 0) {
+                        System.out.println("Passenger removed from " + row + "," + col);
                         deletePassenger(remaining - removed, controller);  // continua ricorsivamente
                     } else {
                         System.out.println("Invalid or empty tile. Asking again...");
@@ -457,7 +459,7 @@ public class PlayerBoard implements Serializable {
                     }
                 });
     }
-    private int tryRemovePassengerAt(int row, int col) {
+    public int tryRemovePassengerAt(int row, int col) {
         Tile tile = matrixBoard[row][col];
         if (tile == null) return 0;
 
@@ -533,7 +535,7 @@ public class PlayerBoard implements Serializable {
                         addStorage(load, controller);  // passa al prossimo
                         return;
                     }
-            // Se il player vuole tenere il cargo: chiedi dove piazzarlo
+                    // Se il player vuole tenere il cargo: chiedi dove piazzarlo
                     controller.askTilePlacementAsync(playerName, "CARGO", new AskCargoPlacementMessage(playerName, cargo))
                             .thenAccept(tileResponse -> {
                                 int row = tileResponse.getRow();
@@ -573,7 +575,7 @@ public class PlayerBoard implements Serializable {
                                 System.out.println("Couldn't place cargo. Asking again...");
                                 addStorage(load, controller);
                             });
-        });
+                });
     }
 
     //rimuove n cargo più importanti, se il giocatore non ha n cargo,

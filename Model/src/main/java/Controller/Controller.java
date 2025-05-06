@@ -19,6 +19,7 @@ public class Controller implements CardVisitor, Serializable {
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
+    private Map<String, Consumer<TileToDeleteFromResponse>> pendingTileDeleteResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
     private final Map<String, Consumer<Integer>> pendingMaxPlayersRequests = new HashMap<>();
@@ -42,7 +43,6 @@ public class Controller implements CardVisitor, Serializable {
     public Game getGame(){return game;}
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
-    //(da collegare all'RMI)
     public void startBuildPhase() {
 
         //setup iniziale così ho già in memoria gameboard e deck per dopo
@@ -72,9 +72,8 @@ public class Controller implements CardVisitor, Serializable {
 
         System.out.println("Building Phase Started !");
     }
-//
+
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
-    //
     public void startFlightPhase() {
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
@@ -508,27 +507,28 @@ public class Controller implements CardVisitor, Serializable {
                 break;
             case TILE_PLACEMENT:
 
-                TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
+                TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
                 String p = response.getSender();
 
                 // BATTERY
                 String batteryKey = makeKey(p, "BATTERY");
-                if (pendingTileResponses.containsKey(batteryKey)) {
-                    pendingTileResponses.remove(batteryKey).accept(response);
+                if (pendingTileDeleteResponses.containsKey(batteryKey)) {
+                    pendingTileDeleteResponses.remove(batteryKey).accept(response);
                     break;
                 }
 
                 // CARGO
                 String cargoKey = makeKey(p, "CARGO");
-                if (pendingTileResponses.containsKey(cargoKey)) {
-                    pendingTileResponses.remove(cargoKey).accept(response);
+                if (pendingTileDeleteResponses.containsKey(cargoKey)) {
+                    pendingTileDeleteResponses.remove(cargoKey).accept(response);
                     break;
                 }
 
                 //PASSENGER
                 String passengerKey = makeKey(p, "PASSENGER");
-                if (pendingTileResponses.containsKey(passengerKey)) {
-                    pendingTileResponses.remove(passengerKey).accept(response);
+                System.out.println("Recived key: " + passengerKey);
+                if (pendingTileDeleteResponses.containsKey(passengerKey)) {
+                    pendingTileDeleteResponses.remove(passengerKey).accept(response);
                     break;
                 }
 
@@ -700,9 +700,11 @@ public class Controller implements CardVisitor, Serializable {
         return future;
     }
 
-    public CompletableFuture<TilePlacementResponseMessage> askTilePlacementAsync(String player, String actionType, Message message) {
-        CompletableFuture<TilePlacementResponseMessage> future = new CompletableFuture<>();
-        pendingTileResponses.put(makeKey(player, actionType), future::complete);
+    public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String player, String actionType, Message message) {
+        CompletableFuture<TileToDeleteFromResponse> future = new CompletableFuture<>();
+        String key = makeKey(player, actionType);
+        System.out.println("Expected key: " + key);
+        pendingTileDeleteResponses.put(makeKey(player, actionType), future::complete);
         this.update(message);
         return future;
     }
@@ -955,6 +957,10 @@ public class Controller implements CardVisitor, Serializable {
                         ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
                 break;
 
+            case ASK_KEEP_CARGO:
+                AskKeepCargoMessage keepCargoMsg = (AskKeepCargoMessage) message;
+                System.out.println("Player " + keepCargoMsg.getSender() + ", do you want to place the cargo of value " + keepCargoMsg.getCargoType());
+                break;
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
                 System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
