@@ -23,6 +23,7 @@ public class CombatZone extends Card implements Serializable {
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets = gameBoard.getRocketArray();
         if (rockets.size() == 1) { //if there's only one player, this card is skippable
+            System.out.println("There's only one player, skipping CombatZone card.");
             controller.startNextAdventureCard();
             return;
         }
@@ -36,23 +37,29 @@ public class CombatZone extends Card implements Serializable {
 
         Action action = actions.get(index);
         String condition = action.getTargetCondition();
+        System.out.println((index+1) +") Looking for the player with fewer " + condition + " power.");
 
         // Callback da eseguire una volta identificato il perdente
         Consumer<Rocket> handleLoser = loser -> {
+            System.out.println("Loser is: "+ loser.getRocketPlayer().getNickname());
             String penaltyType = action.getPenaltyType();
             int penaltyValue = action.getPenaltyValue();
             List<Pair> shoots = action.getShootsMap();
 
             if (penaltyType != null && shoots == null) {
                 if (penaltyType.equals("days")) {
+                    System.out.println("The player is going to lose " + penaltyValue + " days.");
                     board.movePlayer(loser, -penaltyValue);
                 } else if (penaltyType.equals("passenger")) {
+                    System.out.println("The player is going to lose " + penaltyValue + " passengers.");
                     loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
                 } else if (penaltyType.equals("cargo")) {
+                    System.out.println("The player is going to lose " + penaltyValue + " of their most valuable cargo.");
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
                 }
                 processAction(actions, index + 1, rockets, board, controller);
             } else if (penaltyType == null && shoots != null) {
+                System.out.println("The player is going to be shot at");
                 loser.getRocketPlayer().getMyBoard().shoot(shoots, controller);
                 processAction(actions, index + 1, rockets, board, controller);
             } else {

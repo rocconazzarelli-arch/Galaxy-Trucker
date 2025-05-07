@@ -28,11 +28,6 @@ public class Heater extends Tile implements Serializable {
         this.heaterType = heaterType;
     }
 
-    // Imposta le direzioni attive del propulsore
-    public void setDirections(int[] directions) {
-        this.directions = directions;
-    }
-
     /**
      * Calcola la potenza del propulsore:
      * - Se tipo 1: restituisce 1.0

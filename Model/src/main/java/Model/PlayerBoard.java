@@ -101,7 +101,7 @@ public class PlayerBoard implements Serializable {
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                 }
                 else {
-                    System.out.println("You are not allowed to insert a cell in that position");
+                    System.out.println("You are not allowed to insert a cell in that position!");
                 }
             } else {
                 System.out.println("You are not allowed to insert a cell in that position");
@@ -607,7 +607,7 @@ public class PlayerBoard implements Serializable {
                 Tile tile = matrixBoard[i][j];
                 if (tile instanceof Shield) {
                     int[] defence = ((Shield) tile).getDefence();
-                    if (defence[direction]==1) {
+                    if (defence[direction-1]==1) {
                         return true; //shield found
                     }
                 }
@@ -650,17 +650,24 @@ public class PlayerBoard implements Serializable {
         int direction = pair.second;
         int dice = new Random().nextInt(12) + 1;
 
-        System.out.println("Dice: " + dice + ", Pair: " + size + "," + direction);
+        System.out.println("Dice: " + dice + ", Pair: size " + size + ", direction " + direction);
 
         int row, col;
+        CompletableFuture<Void> shotProcessFuture = new CompletableFuture<>();
 
         if (direction == 1) { // sinistra
+            System.out.println("Hitting ship from left");
             if (dice > 4 && dice < 10) {
                 row = dice;
+                System.out.println("at row " + row);
                 for (col = 0; col < numColumns; col++) {
                     if (matrixBoard[row][col] != null) {
-                        handleTileHitAsync(row, col, size, direction, controller, () -> processShotsRecursive(shootsMap, index + 1, controller));
-                        return; // interrompe il for finché non finisce l'async
+                        System.out.println(", col " + col);
+                        handleTileHitAsync(row, col, size, direction, controller, () -> {
+                            shotProcessFuture.complete(null); // Completes after handling the shot
+                        });
+                        shotProcessFuture.thenRun(() -> processShotsRecursive(shootsMap, index + 1, controller));
+                        return; // Exit as we wait for the async operation
                     }
                 }
             }
@@ -669,7 +676,10 @@ public class PlayerBoard implements Serializable {
                 col = dice;
                 for (row = 0; row < numRows; row++) {
                     if (matrixBoard[row][col] != null) {
-                        handleTileHitAsync(row, col, size, direction, controller, () -> processShotsRecursive(shootsMap, index + 1, controller));
+                        handleTileHitAsync(row, col, size, direction, controller, () -> {
+                            shotProcessFuture.complete(null);
+                        });
+                        shotProcessFuture.thenRun(() -> processShotsRecursive(shootsMap, index + 1, controller));
                         return;
                     }
                 }
@@ -679,17 +689,53 @@ public class PlayerBoard implements Serializable {
                 row = dice;
                 for (col = numColumns - 1; col >= 0; col--) {
                     if (matrixBoard[row][col] != null) {
-                        handleTileHitAsync(row, col, size, direction, controller, () -> processShotsRecursive(shootsMap, index + 1, controller));
+                        handleTileHitAsync(row, col, size, direction, controller, () -> {
+                            shotProcessFuture.complete(null);
+                        });
+                        shotProcessFuture.thenRun(() -> processShotsRecursive(shootsMap, index + 1, controller));
                         return;
                     }
                 }
             }
         } else if (direction == 4) { // giù
+            System.out.println("Hitting ship from down");
             if (dice > 3 && dice < 11) {
                 col = dice;
+                System.out.println("at col " + col);
                 for (row = numRows - 1; row >= 0; row--) {
                     if (matrixBoard[row][col] != null) {
-                        handleTileHitAsync(row, col, size, direction, controller, () -> processShotsRecursive(shootsMap, index + 1, controller));
+                        System.out.println(", row " + row);
+                        final int finalRow = row;
+                        final int finalCol = col;
+                        if (size == 1 && hasShield(direction)) {
+                            System.out.println("You have a shield in that direction");
+                            if (numberBatteries > 0) {
+                                controller.askUseShieldAsync(player.getNickname(), direction)
+                                        .thenAccept(response -> {
+                                            if (response) {
+                                                removeBatteries(controller);
+                                                System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
+                                                // Passa al prossimo tiro
+                                                processShotsRecursive(shootsMap, index + 1, controller);
+                                            } else {
+                                                System.out.println("Player refused to use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                                deleteTile(finalRow, finalCol);
+                                                checkBoardConnections();
+                                                processShotsRecursive(shootsMap, index + 1, controller);
+                                            }
+                                        });
+                            } else {
+                                System.out.println("No batteries available, tile will be hit at " + row + "," + col);
+                                deleteTile(row, col);
+                                processShotsRecursive(shootsMap, index + 1, controller);
+                            }
+                        } else {
+                            if (size == 1) {
+                                System.out.println("You don't have a shield in that direction");
+                            }
+                            deleteTile(row, col);
+                            processShotsRecursive(shootsMap, index + 1, controller);
+                        }
                         return;
                     }
                 }
@@ -701,7 +747,9 @@ public class PlayerBoard implements Serializable {
     }
 
     private void handleTileHitAsync(int row, int col, int size, int direction, Controller controller, Runnable onComplete) {
+        System.out.println("Handling tile hit at " + row + "," + col);
         if (size == 1 && hasShield(direction)) {
+            System.out.println("You have a shield in that direction");
             if (numberBatteries > 0) {
                 controller.askUseShieldAsync(player.getNickname(), direction)
                         .thenAccept(response -> {
@@ -722,6 +770,7 @@ public class PlayerBoard implements Serializable {
                 onComplete.run();
             }
         } else {
+            System.out.println("You don't have a shield in that direction");
             deleteTile(row, col);
             onComplete.run();
         }

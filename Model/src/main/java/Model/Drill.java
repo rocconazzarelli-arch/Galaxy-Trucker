@@ -31,7 +31,15 @@ public class Drill extends Tile implements Serializable {
     public CompletableFuture<Double> getPowerAsync(Controller controller) {
         CompletableFuture<Double> future = new CompletableFuture<>();
 
-        if (directions[1] == 1 && drillType == 2) {
+        if (drillType == 1) {
+            // If the direction is UP, it's full power (1.0), otherwise it's half power (0.5)
+            if (directions[1] == 1) {
+                future.complete(1.0); // Full power
+            } else {
+                future.complete(0.5); // Half power
+            }
+            return future;
+        }else if (directions[1] == 1 && drillType == 2) {
             if (getPlayerBoard().getNumberBatteries() == 0) {
                 future.complete(0.0);
                 return future;
@@ -49,9 +57,7 @@ public class Drill extends Tile implements Serializable {
                 }
             });
             return future;
-        }
-
-        if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 2) {
+        } else if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 2) {
             if (getPlayerBoard().getNumberBatteries() == 0) {
                 future.complete(0.0);
                 return future;
@@ -70,13 +76,6 @@ public class Drill extends Tile implements Serializable {
             });
             return future;
         }
-
-        if ((directions[0] == 1 || directions[2] == 1 || directions[3] == 1) && drillType == 1) {
-            future.complete(0.5);
-            return future;
-        }
-
-        future.complete(1.0);
         return future;
     }
 

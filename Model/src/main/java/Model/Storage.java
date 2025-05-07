@@ -61,17 +61,17 @@ public class Storage extends Tile implements Serializable {
     public boolean addCargo(int type){
         // Controllo per il cargo rosso
         if (type == 4 && !canRed) {
-            System.out.println("Error: This storage can't contain a red cargo.");
+            System.out.println("Error: This storage (row "+ row + ", column " + column + ") can't contain a red cargo.");
             return false;
         }
 
         // Controllo se c'è spazio disponibile
         if (checkCapacity() > 0) {
             cargoValues.add(type); //aggiungo alla lista
-            System.out.println("Cargo " + type);
+            System.out.println("Cargo " + type + " added to storage in row " + row + " column " + column + ".");
             return true;
         } else {
-            System.out.println("Error: Not enough space to add cargo.");
+            System.out.println("Error: Not enough space to add cargo in row " + row + " column " + column + ".");
             return false;
         }
     }

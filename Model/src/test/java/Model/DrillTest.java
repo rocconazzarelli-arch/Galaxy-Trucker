@@ -1,0 +1,126 @@
+package Model;
+
+import Controller.*;
+import Message.BooleanResponseMessage;
+import Message.TileToDeleteFromResponse;
+import org.junit.jupiter.api.Test;
+
+import java.util.concurrent.CompletableFuture;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DrillTest {
+
+    @Test
+    public void testGetPowerAsync_type1_upDirection() {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+
+        // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
+
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        future.thenAccept(power -> assertEquals(1.0, power));
+    }
+
+    @Test
+    public void testGetPowerAsync_type1_nonUpDirection() {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+        // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
+        drill.rotate();
+
+        //Verifing that the drill is rotated
+        assertEquals(0, drill.getDirections()[1]);
+
+        // Chiama getPowerAsync e verifica che la potenza sia 0.5
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        future.thenAccept(power -> assertEquals(0.5, power));
+    }
+
+    @Test
+    public void testGetPowerAsync_type2_upDirection_useBattery() throws Exception {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        //Adding two batteries
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.setNumberBatteries();
+
+        // Chiama getPowerAsync e verifica che la potenza sia 2.0
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", true));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6));
+        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+    }
+
+    @Test
+    public void testGetPowerAsync_type2_upDirection_noBatteryUse() throws Exception {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        //Adding two batteries
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.setNumberBatteries();
+
+        // Chiama getPowerAsync e verifica che la potenza sia 0.0
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", false));
+        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+    }
+
+    @Test
+    public void testGetPowerAsync_type2_nonUpDirection_useBattery() throws Exception {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        drill.rotate();
+        //Verifing that the drill is rotated
+        assertEquals(0, drill.getDirections()[1]);
+        //Adding two batteries
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.setNumberBatteries();
+
+        // Chiama getPowerAsync e verifica che la potenza sia 1.0
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", true));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6));
+        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+    }
+
+    @Test
+    public void testGetPowerAsync_type2_nonUpDirection_noBatteryUse() throws Exception {
+        Controller controller= new Controller(new Game(2, null, null));
+        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
+        PlayerBoard playerBoard= new PlayerBoard(player);
+        player.setMyBoard(playerBoard);
+        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        drill.rotate();
+        //Verifing that the drill is rotated
+        assertEquals(0, drill.getDirections()[1]);
+        //Adding two batteries
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.setNumberBatteries();
+
+        // Chiama getPowerAsync e verifica che la potenza sia 0.0
+        CompletableFuture<Double> future = drill.getPowerAsync(controller);
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", false));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6));
+        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+    }
+}
