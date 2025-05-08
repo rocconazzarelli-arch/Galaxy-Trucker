@@ -34,6 +34,7 @@ public class Stardust extends Card implements Serializable {
             gameBoard.movePlayer(rocket, -steps);
         }
         controller.startNextAdventureCard();
+        return;
     }
 
     /**

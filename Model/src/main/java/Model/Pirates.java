@@ -3,7 +3,9 @@ package Model;
 import Controller.Controller;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 // Carta evento "Pirates" che rappresenta un incontro con pirati spaziali.
 // I giocatori devono confrontare la loro potenza di fuoco con quella dei pirati:
@@ -40,14 +42,24 @@ public class Pirates extends Enemies implements Serializable {
     /**
      * Elabora ricorsivamente ogni razzo: confronta la potenza di fuoco con quella dei pirati.
      * Se superiore: guadagna e avanza. Se inferiore: subisce danni.
-     * Al termine, passa alla prossima carta evento.
+     * Al primo che sconfigge i pirati, o dopo aver colpito tutti i giocatori, passa alla prossima carta evento.
      * @param rockets Lista dei razzi
      * @param index Indice del razzo corrente
      * @param gameBoard La plancia di gioco
      * @param controller Il controller del gioco
      */
     private void processRocketFirepower(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
+        List<Player> defeatedPlayers = new ArrayList<>();
         if (index >= rockets.size()) {
+            if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                System.out.println("Defeated players will now be shot");
+                for (Pair pair : shootsMap) {
+                    int dice = new Random().nextInt(12) + 1;
+                    for(Player p : defeatedPlayers){
+                        p.getMyBoard().shoot1(pair, dice, controller);
+                    }
+                }
+            }
             controller.startNextAdventureCard(); // tutti i giocatori processati
             return;
         }
@@ -60,9 +72,20 @@ public class Pirates extends Enemies implements Serializable {
                     if (firePowerResult >= firePower) {
                         player.addScore(credit);
                         gameBoard.movePlayer(rocket, -steps);
+                        if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                            System.out.println("Defeated players will now be shot");
+                            for (Pair pair : shootsMap) {
+                                int dice = new Random().nextInt(12) + 1;
+                                for(Player p : defeatedPlayers){
+                                    p.getMyBoard().shoot1(pair, dice, controller);
+                                }
+                            }
+                        }
                         controller.startNextAdventureCard(); // appena vengono sconfitti
+                        return;
                     } else if (firePowerResult < firePower) {
-                        player.getMyBoard().shoot(shootsMap, controller);
+                        System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                        defeatedPlayers.add(player);
                     }
                     processRocketFirepower(rockets, index + 1, gameBoard, controller);
                 });

@@ -64,6 +64,7 @@ public class Sabotage extends Card implements Serializable {
             }
         }
         controller.startNextAdventureCard();
+        return;
     }
 
     /**

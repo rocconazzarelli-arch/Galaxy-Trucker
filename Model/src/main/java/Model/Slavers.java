@@ -65,6 +65,7 @@ public class Slavers extends Enemies implements Serializable {
                         player.addScore(credit);
                         gameBoard.movePlayer(rocket, -steps);
                         controller.startNextAdventureCard(); // appena vengono sconfitti
+                        return;
                     } else if (firePowerResult < firePower) {
                         player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
                     }

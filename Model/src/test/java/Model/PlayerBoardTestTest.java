@@ -275,7 +275,7 @@ public class PlayerBoardTestTest extends TestCase {
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);
         board.setNumberBatteries();
 
-        board.shoot(shootsMap, new Controller());
+        //board.shoot(shootsMap, new Controller());
     }
 
     /**

@@ -50,6 +50,7 @@ public class MeteorSwarm extends Card implements Serializable {
             }
         }
         controller.startNextAdventureCard();
+        return;
     }
 
     /**

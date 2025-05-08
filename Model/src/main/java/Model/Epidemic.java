@@ -16,16 +16,18 @@ public class Epidemic extends Card implements Serializable {
         List<Rocket> rocketsArray =gameBoard.getRocketArray();
         for (Rocket rocket : rocketsArray) {
             List<Tile> connectedCabins = rocket.getRocketPlayer().getMyBoard().checkCabinConnection();
-            for (int i = 0; i < 10; i++) {
-                for (int j = 0; j < 10; j++) {
+            for (int i = 3; i < 10; i++) {
+                for (int j = 3; j < 11; j++) {
                     Tile[][] matrixBoard = rocket.getRocketPlayer().getMyBoard().getMatrixBoard();
-                    for (Tile cabin : connectedCabins) {
-                        if (matrixBoard[i][j].equals(cabin)){
-                            if(cabin instanceof HousingUnit) {
-                                ((HousingUnit)matrixBoard[i][j]).epidemicAstronauts();
-                            }
-                            else if (cabin instanceof CentralHousingUnit) {
-                                ((CentralHousingUnit)matrixBoard[i][j]).epidemicAstronauts();
+                    if (matrixBoard[i][j] != null) {
+                        for (Tile cabin : connectedCabins) {
+                            if (matrixBoard[i][j].equals(cabin)){
+                                if(cabin instanceof HousingUnit) {
+                                    ((HousingUnit)matrixBoard[i][j]).epidemicAstronauts();
+                                }
+                                else if (cabin instanceof CentralHousingUnit) {
+                                    ((CentralHousingUnit)matrixBoard[i][j]).epidemicAstronauts();
+                                }
                             }
                         }
                     }
@@ -34,6 +36,7 @@ public class Epidemic extends Card implements Serializable {
             rocket.getRocketPlayer().getMyBoard().resetPassengers();// resets the attribute in PlayerBoard
         }
         controller.startNextAdventureCard();
+        return;
     }
 
     @Override

@@ -48,6 +48,7 @@ public class AbandonedShip extends Card implements Serializable {
                             player.addScore(credit);
                             gameBoard.movePlayer(rocket, -steps);
                             controller.startNextAdventureCard();
+                            return;
                         } else { // PASSA AL PROSSIMO ROCKET
                             processRocketSequentially(rockets, index + 1, gameBoard, controller);
                         }

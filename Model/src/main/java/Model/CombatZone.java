@@ -6,6 +6,7 @@ import Message.*;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.function.Consumer;
 
 // Carta evento "CombatZone" che applica penalità ai giocatori in base a condizioni specifiche (es. minor potenza di fuoco, riscaldamento o passeggeri).
@@ -60,7 +61,10 @@ public class CombatZone extends Card implements Serializable {
                 processAction(actions, index + 1, rockets, board, controller);
             } else if (penaltyType == null && shoots != null) {
                 System.out.println("The player is going to be shot at");
-                loser.getRocketPlayer().getMyBoard().shoot(shoots, controller);
+                for (Pair pair : shoots) {
+                    int dice = new Random().nextInt(12) + 1;
+                    loser.getRocketPlayer().getMyBoard().shoot1(pair, dice, controller);
+                }
                 processAction(actions, index + 1, rockets, board, controller);
             } else {
                 // caso imprevisto
