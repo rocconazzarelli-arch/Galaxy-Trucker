@@ -409,7 +409,7 @@ public class TUI implements View {
 
     @Override
     public void askCargoPlacement(String sender, int cargo) {
-        out.println(sender + ", you received cargo with value: " + cargo.getValue());
+        out.println(sender + ", you received cargo with value: " + cargo);
 
         // Step 1: Ask for the storage tile placement (where to place the cargo).
         out.println("Please choose a storage tile to place your cargo:");
@@ -429,13 +429,13 @@ public class TUI implements View {
 
             // Step 3: Check if the StorageTile has capacity to hold more cargo.
             if (storageTile.checkCapacity() <= 0) {
-                out.println("Error: The selected storage tile is full.");
+                out.println("❌ Error: The selected storage tile is full.");
                 return;  // Tile is full, return without placing the cargo
             }
 
             // Step 4: Check if the storage can accept the cargo type (especially red cargo).
             if (cargo == 4 && !storageTile.checkRed()) {
-                out.println("Error: This storage cannot accept red cargo.");
+                out.println("❌ Error: This storage cannot accept red cargo.");
                 return;  // Red cargo cannot be placed here
             }
 
@@ -444,10 +444,10 @@ public class TUI implements View {
             if (success) {
                 out.println("Cargo placed successfully on the storage tile.");
             } else {
-                out.println("Error: Unable to place cargo.");
+                out.println("❌ Error: Unable to place cargo.");
             }
         } else {
-            out.println("Error: The selected tile is not a valid StorageTile.");
+            out.println(" ❌Error: The selected tile is not a valid StorageTile.");
         }
     }
 
@@ -461,7 +461,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send message to controller later
@@ -478,7 +478,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send message to controller later
@@ -504,7 +504,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send message to controller later
@@ -521,7 +521,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send message to controller later
@@ -538,7 +538,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send message to controller later
@@ -564,7 +564,7 @@ public class TUI implements View {
             } else {
                 in.nextLine();
             }
-            out.println("Invalid input. Please enter 1, 2, or 3.");
+            out.println("❌ Invalid input. Please enter 1, 2, or 3.");
         } while (true);
 
         // TODO: send message to controller later
@@ -609,7 +609,7 @@ public class TUI implements View {
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
-            out.println("Invalid input. Please enter 'y' or 'n'.");
+            out.println("❌ Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
         // TODO: send response to controller later
@@ -779,7 +779,6 @@ public class TUI implements View {
     public void showGenericMessage (String message) {
         System.out.println(message);
     }
-
 
     }
 
