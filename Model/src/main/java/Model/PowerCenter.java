@@ -6,7 +6,7 @@ import java.io.Serializable;
 // Contiene un numero massimo di batterie e consente l'utilizzo delle stesse per potenziare altre tile.
 public class PowerCenter extends Tile implements Serializable {
     // Numero massimo di batterie che la tile può contenere
-    private int capacityBattery; // how many batteries can be allocated into the tile
+    public int capacityBattery; // how many batteries can be allocated into the tile
     // Numero di batterie attualmente disponibili per l'uso
     private int availableBattery; //how many batteries are available to use
 
@@ -44,6 +44,10 @@ public class PowerCenter extends Tile implements Serializable {
             System.out.println("Not enough batteries in this tile");
             return false;
         }
+    }
+
+    public void addBattery(){
+        availableBattery ++;
     }
 
     @Override
