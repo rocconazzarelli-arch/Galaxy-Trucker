@@ -393,7 +393,7 @@ public class Game implements Serializable {
 
 
     // Verifica se un nickname è già preso nella lobby
-    public boolean isNicknameTaken(String username) {
+    public static boolean isNicknameTaken(String username) {
         return lobby.stream().anyMatch(nick -> nick.equalsIgnoreCase(username));
     }
 

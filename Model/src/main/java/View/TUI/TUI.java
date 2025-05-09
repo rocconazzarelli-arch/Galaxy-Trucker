@@ -5,7 +5,10 @@ import Model.*;
 import View.*;
 import Utility.*;
 
+import java.io.IOException;
+import java.rmi.RemoteException;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 import Controller.*;
 
@@ -405,7 +408,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void askCargoPlacement(String sender, Cargo cargo) {
+    public void askCargoPlacement(String sender, int cargo) {
         out.println(sender + ", you received cargo with value: " + cargo.getValue());
 
         // Step 1: Ask for the storage tile placement (where to place the cargo).
@@ -431,13 +434,13 @@ public class TUI implements View {
             }
 
             // Step 4: Check if the storage can accept the cargo type (especially red cargo).
-            if (cargo.getValue() == 4 && !storageTile.checkRed()) {
+            if (cargo == 4 && !storageTile.checkRed()) {
                 out.println("Error: This storage cannot accept red cargo.");
                 return;  // Red cargo cannot be placed here
             }
 
             // Step 5: Add the cargo to the storage.
-            boolean success = Storage.addCargo(cargo.getValue());
+            boolean success = Storage.addCargo(cargo);
             if (success) {
                 out.println("Cargo placed successfully on the storage tile.");
             } else {
@@ -447,6 +450,228 @@ public class TUI implements View {
             out.println("Error: The selected tile is not a valid StorageTile.");
         }
     }
+
+    @Override
+    public void askDrawCard(String sender) {
+        out.println(sender + ", do you want to draw a card? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send message to controller later
+    }
+
+
+    @Override
+    public void askExplore(String sender) {
+        out.println(sender + ", do you want to explore? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send message to controller later
+        // Example: controller.handleMessage(new ExploreResponseMessage(sender, input.equals("y")));
+    }
+
+
+    @Override
+    public void askUseBatteryShield(String sender, int direction) {
+        String dirText = switch (direction) {
+            case 0 -> "up";
+            case 1 -> "right";
+            case 2 -> "down";
+            case 3 -> "left";
+            default -> "unknown";
+        };
+        out.println(sender + ", a meteor is coming from " + dirText + ". Do you want to use a battery to activate the shield? (y/n)");
+
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send message to controller later
+    }
+
+
+    @Override
+    public void askUseBatteryDrill(String sender) {
+        out.println(sender + ", do you want to use a battery to activate the drill? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send message to controller later
+    }
+
+
+    @Override
+    public void askUseBatteryHeater(String sender) {
+        out.println(sender + ", do you want to use a battery to activate the heater? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send message to controller later
+    }
+
+
+    @Override
+    public void askPassengerType(String sender) {
+        out.println(sender + ", choose the type of passenger to add:");
+        out.println("1. Astronaut");
+        out.println("2. Brown Alien");
+        out.println("3. Purple Alien");
+
+        int choice = -1;
+        do {
+            out.print(">>> ");
+            if (in.hasNextInt()) {
+                choice = in.nextInt();
+                in.nextLine();
+                if (choice >= 1 && choice <= 3) {
+                    break;
+                }
+            } else {
+                in.nextLine();
+            }
+            out.println("Invalid input. Please enter 1, 2, or 3.");
+        } while (true);
+
+        // TODO: send message to controller later
+    }
+
+
+    @Override
+    public void askColor(String sender, List<String> availableColors) {
+        out.println(sender + ", choose your color:");
+        for (int i = 0; i < availableColors.size(); i++) {
+            out.println((i + 1) + ". " + availableColors.get(i));
+        }
+
+        int choice = -1;
+        do {
+            out.print(">>> ");
+            if (in.hasNextInt()) {
+                choice = in.nextInt();
+                in.nextLine();
+                if (choice >= 1 && choice <= availableColors.size()) {
+                    break;
+                }
+            } else {
+                in.nextLine();
+            }
+            out.println("❌ Invalid input. Please enter a number between 1 and " + availableColors.size() + ".");
+        } while (true);
+
+        out.println("✅ You chose: " + availableColors.get(choice - 1));
+
+        // TODO: send selected color to controller later
+    }
+
+
+    @Override
+    public void askReEnterGame(String nickname) {
+        out.println(nickname + ", do you want to re-enter the game? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+
+        // TODO: send response to controller later
+    }
+
+
+    @Override
+    public void showFirstPlayerMessage(String message) {
+        out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════════╗" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FIRST PLAYER ANNOUNCEMENT!    ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════════╝" + ColorUI.RESET);
+        out.println("🎉 " + message + " 🎉");
+        out.println();
+    }
+
+    @Override
+    public void showWinner(String winnerName, int score) {
+        out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🏆 GAME OVER — WE HAVE A WINNER! ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
+        out.println("🎉 Congratulations " + winnerName + "! 🎉");
+        out.println("⭐ Final Score: " + score + " points ⭐");
+        out.println();
+    }
+
+    @Override
+    public void showScoreBoard(Map<String, Integer> scoreBoardMap) {
+        out.println(ColorUI.YELLOW_TEXT + "╔═════════════════════════╗" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 📊 FINAL SCOREBOARD     ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "╚═════════════════════════╝" + ColorUI.RESET);
+        scoreBoardMap.forEach((player, score) ->
+                out.println("👨‍🚀 " + player + " → " + score + " points")
+        );
+        out.println();
+    }
+
+    @Override
+    public void startBuildPhase(int hourglassTime, int maxFlips) {
+        out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!       ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
+        out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
+        out.println("💡 Start building your ship!");
+        out.println();
+    }
+
+    @Override
+    public void startFlightPhase() {
+        out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!    ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
+        out.println("🛰️ Buckle up! Your ship is about to face the galaxy’s challenges!");
+        out.println();
+    }
+
+
+    /**
+    @Override
+    public void askColumnAndPositions() {
+    }
+    **/
+
 
 
     // ============================================
@@ -497,14 +722,25 @@ public class TUI implements View {
         this.clientToken = token;
     }
 
+    /**
     private boolean sendRequest(Message message) {
         try {
+            // Send the message to the controller for processing
             controller.handleMessage(message);
-            return true;
+            return true;  // Message handled successfully
+        } catch (IOException e) {
+            // Handle I/O specific errors
+            System.err.println("I/O error while sending the request: " + e.getMessage());
+        } catch (RemoteException e) {
+            // Handle RMI specific errors
+            System.err.println("Remote connection error: " + e.getMessage());
         } catch (Exception e) {
-            return false;
+            // Handle other types of exceptions
+            System.err.println("An error occurred while sending the request: " + e.getMessage());
         }
+        return false;  // Return false if any error occurred
     }
+    **/
 
     public int askRow() {
         out.print("Enter the row number (0 to " + (currentShipGrid.length - 1) + "): ");
@@ -537,7 +773,6 @@ public class TUI implements View {
         }
         return col;
     }
-
 
 
     @Override

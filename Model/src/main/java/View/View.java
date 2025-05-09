@@ -16,7 +16,7 @@ public interface View {
     void askPlayersNumber();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
 
-    void askCargoPlacement(String sender, Cargo cargo);
+    void askCargoPlacement(String sender, int cargo);
 
     void showGenericMessage(String genericMessage);
     void showPlayersList(List<String> players);
@@ -53,3 +53,5 @@ public interface View {
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, int score);
 }
+
+
