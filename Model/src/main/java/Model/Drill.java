@@ -105,4 +105,9 @@ public class Drill extends Tile implements Serializable {
         }
         directions[0] = last;
     }
+
+    @Override
+    public String getSymbol() {
+        return "D";  // Symbol for Drill tile
+    }
 }

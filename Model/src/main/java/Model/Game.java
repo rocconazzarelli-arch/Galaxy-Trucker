@@ -22,6 +22,7 @@ public class Game implements Serializable {
 
     // Numero massimo di giocatori per partita
     public static int MAX_PLAYERS = 4;
+    public static final int MIN_PLAYERS = 2;
 
     // Numero di giocatori scelto all'inizio della partita
     private int chosenPlayersNumber = -1;

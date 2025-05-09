@@ -15,6 +15,9 @@ public interface View {
     String askNickname() throws IOException;
     void askPlayersNumber();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
+
+    void askCargoPlacement(String sender, Cargo cargo);
+
     void showGenericMessage(String genericMessage);
     void showPlayersList(List<String> players);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);

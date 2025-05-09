@@ -11,4 +11,9 @@ public class WhichPlanetResponseMessage extends Message {
     public int getChosenPlanet() {
         return chosenPlanet;
     }
+
+    public enum MessageStatus {
+        SUCCESS,
+        ERROR;
+    }
 }

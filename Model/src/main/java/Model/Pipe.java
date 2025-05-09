@@ -18,4 +18,9 @@ public class Pipe extends Tile implements Serializable {
         super(connectors, row, column, playerBoard);
     }
 
+    @Override
+    public String getSymbol() {
+        return "P";  // Symbol for Pipe tile
+    }
+
 }

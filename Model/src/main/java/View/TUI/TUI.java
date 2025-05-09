@@ -1,364 +1,554 @@
-//package View.TUI;
-//
-//import Model.*;
-//import View.*;
-//
-//import java.io.InputStreamReader;
-//import java.util.List;
-//import java.util.Scanner;
-//
-//public class TUI implements View {
-//
-//    //Output stream
-//    private final GalaxyTruckersPrintStream out;
-//
-//    private Scanner in = new Scanner(new InputStreamReader(System.in));
-//
-//
-//    public TUI() {
-//        this.in = new Scanner(System.in);
-//        this.out = new GalaxyTruckersPrintStream();
-//
-//    }
-//
-//    /**
-//     * Initializes a new game.
-//     * This method performs the necessary setup and preparations for starting a new game.
-//     */
-//    public void initGame(){}
-//
-//
-//
-//    /**
-//     * Ends the game and displays the outcome.
-//     * This method prints the provided outcome message to the standard output.
-//     *
-//     * @param esito The outcome message to be displayed.
-//     */
-//
-//    public void endGame(String esito) {
-//        System.out.println(ColorUI.YELLOW_TEXT+esito+ColorUI.RESET);
-//    }
-//
-//
-//    // Start the TUI and handle connection info
-//    public void startView() {
-//        String galaxyTruckerLogo =
-//                "         ________    ________      ________        __           __  ________  ________\n" +
-//                        "        /  _____/   /  _____/    /  _____/\\      /\\  |\\    | /\\ |  ______/ |  ______/\\\n" +
-//                        "       | |        /  |___   __ /  |______/  \\    /  \\   |  | /  |___      ___ | |__   /  \\ \\\n" +
-//                        "       | |_____  /   ____/ /   / ___ |         |/   ___  \\   /  ___    |__      __/ /   ___\\\n" +
-//                        "        \\_____/ /__/       /__/     \\__\\       /__/     \\__/ /__/       |_/     \\___/ /__/\n" +
-//                        "\n" +
-//                        "          Welcome to Galaxy Trucker – The Space Trucking Board Game Adventure!\n" +
-//                        "           Strap in, assemble your ship, dodge space hazards, and deliver cargo!\n";
-//
-//        out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
-//        doConnection();
-//
-//    }
-//
-//    /**
-//     * Asks the username
-//     *
-//     *
-//     */
-//    @Override
-//    public String askNickname() {
-//        boolean firstError = true;
-//        String username = null;
-//
-//        out.println("Enter your username:");
-//
-//        do {
-//            out.print(">>> ");
-//
-//            if (in.hasNextLine()) {
-//                final String currentUsername = in.nextLine();
-//
-//                if (!Game.isValidNickname(currentUsername) || Game.isNicknameTaken(currentUsername) ) {
-//                    firstError = promptInputError(firstError, "Invalid username!");
-//                } else {
-//                    username = currentUsername;
-//                }
-//            } else {
-//                in.nextLine();
-//                firstError = promptInputError(firstError, "Invalid username!");
-//            }
-//        } while (username == null);
-//
-//        TuiPrinter.clearConsole((GalaxyTruckersPrintStream) out);
-//        return username;
-//    }
-//
-//
-//    /**
-//     * Asks the connection type
-//     */
-//    private void doConnection() {
-//        boolean validConnection = false;
-//        boolean firstError = true;
-//        int connection = -1;
-//
-//        String username = askNickname();
-//
-//        out.printf("Hi %s!%n", username);
-//        out.println("\nEnter the connection type (0 = Sockets or 1 = RMI):");
-//
-//        do {
-//            out.print(">>> ");
-//
-//            if (in.hasNextInt()) {
-//                connection = in.nextInt();
-//                in.nextLine();
-//
-//                if (connection >= 0 && connection <= 1) {
-//                    validConnection = true;
-//                } else {
-//                    firstError = promptInputError(firstError, "Invalid selection!");
-//                }
-//            } else {
-//                in.nextLine();
-//                firstError = promptInputError(firstError, "Invalid integer!");
-//            }
-//        } while (!validConnection);
-//
-//        TuiPrinter.clearConsole(out);
-//
-//        if (connection == 0) {
-//            out.println("You chose Socket connection\n");
-//        } else {
-//            out.println("You chose RMI connection\n");
-//        }
-//
-//        String address = askAddress();
-//        out.println("\nServer Address: " + address);
-//
-//        int port = askPort(connection);
-//        out.println("\nServer Port: " + port);
-//
-//        try {
-//            createConnection(connection, username, address, port, this);
-//        } catch (Exception e) {
-//            promptError(e.getMessage(), true);
-//        }
-//    }
-//
-//    /**
-//     * Asks and verify the address
-//     *
-//     * @return a verified address
-//     */
-//    private String askAddress() {
-//        String address;
-//        boolean firstError = true;
-//
-//        out.println("Enter the server address (default is \"localhost\"):");
-//
-//        do {
-//            out.print(">>> ");
-//
-//            if (in.hasNextLine()) {
-//                address = in.nextLine();
-//
-//                if (address.equals("")) {
-//                    return "localhost";
-//                } else if (ServerAddressValidator.isAddressValid(address)) {
-//                    return address;
-//                } else {
-//                    firstError = promptInputError(firstError, "Invalid address!");
-//                }
-//            } else {
-//                in.nextLine();
-//                firstError = promptInputError(firstError, "Invalid address!");
-//            }
-//        } while (true);
-//    }
-//
-//    /**
-//     * Asks and verify the port
-//     *
-//     * @param connection type to set the default port
-//     * @return a verified port
-//     */
-//    private int askPort(int connection) {
-//        boolean firstError = true;
-//
-//        int defaultPort = (connection == 0 ? 2727 : 7272);
-//        out.println("\nEnter the server port (default " + defaultPort + "):");
-//        in.reset();
-//
-//        do {
-//            out.print(">>> ");
-//
-//            if (in.hasNextLine()) {
-//                String line = in.nextLine();
-//
-//                if (line.equals("")) {
-//                    return defaultPort;
-//                } else {
-//                    if (ServerAddressValidator.isPortValid(line)) {
-//                        return Integer.parseInt(line);
-//                    } else {
-//                        firstError = promptInputError(firstError, "Invalid Port!");
-//                    }
-//                }
-//            } else {
-//                in.nextLine();
-//                firstError = promptInputError(firstError, "Invalid Port!");
-//            }
-//        } while (true);
-//    }
-//
-//    /**
-//     ********************************************************
-//     */
-//
-//    public void firstPlayerCommunication(String username) {
-//        if (username.equals(askNickname())) {
-//            out.println("You are the first player\n");
-//        } else {
-//            out.println("The first player is: " + Game.getFirstPlayer() + "\n");
-//        }
-//    }
-//
-//
-//    @Override
-//    public void askPlayersNumber () {
-//        int numOfPlayers;           // Default players number
-//        do {
-//            System.out.print("How many players do you want to play with (between 2 and 4)? ");
-//            numOfPlayers = readIntegerNumber();
-//        } while (numOfPlayers > Game.MAX_PLAYERS);
-//        //clientManager.onUpdatePlayersNumber(numOfPlayers);
-//    }
-//
-//    @Override
-//    public void switchToWaitingRoom() {
-//        System.out.println("Waiting for other players...");
-//    }
-//
-//    @Override
-//    public void switchToGameRoom() {
-//        System.out.println("Game started!");
-//    }
-//
-//    @Override
-//    public void showLoginResponse (boolean validNickname, boolean connectionEstablished) {
-//        if (!connectionEstablished) {
-//            System.out.println("For some stuff, it's impossible to establish a connection with the server.");
-//            System.exit(-1);
-//        } else if (!validNickname) {
-//            askNickname();
-//        } else {
-//            System.out.println("Connection successful.");
-//        }
-//    }
-//
-//    @Override
-//    public void showGenericMessage (String message) {
-//        System.out.println(message);
-//    }
-//
-//    @Override
-//    public void showPlayersList(List<String> players) {
-//        System.out.println("Player's list: ");
-//        for (String nickname : players) {
-//            System.out.println(nickname);
-//        }
-//    }
-//
-//
-//
-//
-//    /**
-//     * Prompts an input error
-//     *
-//     * @param firstError   {@code true} if it's the first error made
-//     * @param errorMessage the error message
-//     * @return {@code false} meaning that this isn't the first error
-//     */
-//    private boolean promptInputError(boolean firstError, String errorMessage){
-//        out.print(ColorUI.CLEAR_LINE);
-//        if (!firstError) {
-//            out.print(ColorUI.CLEAR_LINE);
-//        }
-//
-//        out.println(errorMessage);
-//        return false;
-//    }
-//
-//    private int readIntegerNumber () {
-//        int number;
-//        try {
-//            number = Integer.parseInt(in.nextLine());
-//        } catch (NumberFormatException ignored) {
-//            number = 0;
-//        }
-//        return number;
-//    }
-//
-//
-//
-//    /**
-//     * Send a lobby join request to the server
-//
-//    private void sendLobbyJoinRequest(PlayerColor playerColor) {
-//        if (!sendRequest(MessageBuilder.buildGetInLobbyMessage(getClientToken(), getUsername(), playerColor, false))) {
-//            promptError(SEND_ERROR, true);
-//        }
-//    }
-//
-//    public void connectionResponse(ConnectionResponse response) {
-//        TuiPrinter.clearConsole(out);
-//
-//        if (response.getStatus().equals(MessageStatus.ERROR)) {
-//            promptError(response.getMessage(), false);
-//            out.println();
-//            doConnection();
-//        } else {
-//            out.println("Connected to server with username " + getUsername());
-//        }
-//    }
-//
-//    public void loadResponse() {
-//        TuiPrinter.clearConsole(out);
-//
-//        out.println("You joined a loaded game.\nWaiting for other players!");
-//    }
-//
-//    /**
-//     * Send a lobby join request to the server
-//
-//    public void lobbyJoinResponse(Response response) {
-//        TuiPrinter.clearConsole(out);
-//
-//        if (response.getStatus() == MessageStatus.ERROR) {
-//            out.println(response.getMessage());
-//            out.println();
-//            sendUnusedColorsRequest();
-//        } else {
-//            out.println("You joined the lobby!\n\nWait for the game to start...\n");
-//            askVoteMap();
-//        }
-//    }
-//
-//
-//
-//    public void playersLobbyUpdate(List<String> users) {
-//        StringBuilder players = new StringBuilder();
-//
-//        for (String user : users) {
-//            players.append(user);
-//            players.append(", ");
-//        }
-//
-//        out.println("Players in lobby: " + players.substring(0, players.length() - 2));
-//    }
-//
-//
-//    }
-//
-//
-//
-//
+package View.TUI;
+
+import Message.*;
+import Model.*;
+import View.*;
+import Utility.*;
+
+import java.util.List;
+import java.util.Scanner;
+import Controller.*;
+
+import static View.TUI.TuiPrinter.printShipWithSymbols;
+
+
+public class TUI implements View {
+
+    //Output stream
+    private final GalaxyTruckersPrintStream out;
+
+    private Scanner in = new Scanner(System.in);
+    private final Controller controller;
+    private Tile[][] currentShipGrid;
+    private boolean[][] validPositions;
+    private String username;
+    private String clientToken;
+
+
+    public TUI(Controller controller) {
+        this.in = new Scanner(System.in);
+        this.out = new GalaxyTruckersPrintStream();
+        this.controller = controller;
+    }
+
+    // ============================================
+    // === CONNECTION & LOBBY FLOW ================
+    // ============================================
+
+
+    /**
+     * Initializes a new game.
+     * This method performs the necessary setup and preparations for starting a new game.
+     */
+    public void initGame(){}
+
+
+
+    // Start the TUI and handle connection info
+    public void startView() {
+        String galaxyTruckerLogo =
+                "  ____       _                   _______             _             \n" +
+                        " / ___| __ _| | _____ _ __ ___  |__   __|           | |            \n" +
+                        "| |  _ / _` | |/ / _ \\ '__/ __|    | | __ _ _ __ __| | ___  _ __  \n" +
+                        "| |_| | (_| |   <  __/ |  \\__ \\    | |/ _` | '__/ _` |/ _ \\| '_ \\ \n" +
+                        " \\____|\\__,_|_|\\_\\___|_|  |___/    | | (_| | | | (_| | (_) | | | |\n" +
+                        "                               |_|\\__,_|_|  \\__,_|\\___/|_| |_|\n";
+
+        out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
+        out.println("Welcome to Galaxy Trucker – The Space Trucking Adventure!");
+        doConnection();
+
+    }
+
+    /**
+     * Asks the username
+     */
+    @Override
+    public String askNickname() {
+        boolean firstError = true;
+        String input = null;
+        out.println("Enter your username:");
+        do {
+            out.print(">>> ");
+            input = in.nextLine();
+            if (!Game.isValidNickname(input) || Game.isNicknameTaken(input)) {
+                firstError = promptInputError(firstError, "Invalid username!");
+                input = null;
+            }
+        } while (input == null);
+        TuiPrinter.clearConsole(out);
+        this.username = input; // store username!
+        return username;
+    }
+
+    public void firstPlayerCommunication(String firstPlayer) {
+        if (getUsername().equals(firstPlayer)) {
+            out.println("You are the first player\n");
+        } else {
+            out.println("The first player is: " + firstPlayer + "\n");
+        }
+    }
+
+
+    /**
+     * Asks the connection type
+     */
+    private void doConnection() {
+        boolean validConnection = false;
+        boolean firstError = true;
+        int connection = -1;
+
+        String username = askNickname();
+
+        out.printf("Hi %s!%n", username);
+        out.println("\nEnter the connection type (0 = Sockets or 1 = RMI):");
+
+        do {
+            out.print(">>> ");
+
+            if (in.hasNextInt()) {
+                connection = in.nextInt();
+                in.nextLine();
+
+                if (connection >= 0 && connection <= 1) {
+                    validConnection = true;
+                } else {
+                    firstError = promptInputError(firstError, "Invalid selection!");
+                }
+            } else {
+                in.nextLine();
+                firstError = promptInputError(firstError, "Invalid integer!");
+            }
+        } while (!validConnection);
+
+        TuiPrinter.clearConsole(out);
+
+        if (connection == 0) {
+            out.println("You chose Socket connection\n");
+        } else {
+            out.println("You chose RMI connection\n");
+        }
+
+        String address = askAddress();
+        out.println("\nServer Address: " + address);
+
+        int port = askPort(connection);
+        out.println("\nServer Port: " + port);
+
+        /**
+        try {
+            createConnection(connection, username, address, port, this);
+        } catch (Exception e) {
+            promptError(e.getMessage(), true);
+        }
+         **/
+    }
+
+    /**
+     * Asks and verify the address
+     *
+     * @return a verified address
+     */
+    private String askAddress() {
+        String address;
+        boolean firstError = true;
+
+        out.println("Enter the server address (default is \"localhost\"):");
+
+        do {
+            out.print(">>> ");
+
+            if (in.hasNextLine()) {
+                address = in.nextLine();
+
+                if (address.isEmpty()) {
+                    return "localhost";
+                } else if (ServerAddressValidator.isAddressValid(address)) {
+                    return address;
+                } else {
+                    firstError = promptInputError(firstError, "Invalid address!");
+                }
+            } else {
+                in.nextLine();
+                firstError = promptInputError(firstError, "Invalid address!");
+            }
+        } while (true);
+    }
+
+    /**
+     * Asks and verify the port
+     *
+     * @param connection type to set the default port
+     * @return a verified port
+     */
+    private int askPort(int connection) {
+        boolean firstError = true;
+
+        int defaultPort = (connection == 0 ? 2727 : 7272);
+        out.println("\nEnter the server port (default " + defaultPort + "):");
+        in.reset();
+
+        do {
+            out.print(">>> ");
+
+            if (in.hasNextLine()) {
+                String line = in.nextLine();
+
+                if (line.isEmpty()) {
+                    return defaultPort;
+                } else {
+                    if (ServerAddressValidator.isPortValid(line)) {
+                        return Integer.parseInt(line);
+                    } else {
+                        firstError = promptInputError(firstError, "Invalid Port!");
+                    }
+                }
+            } else {
+                in.nextLine();
+                firstError = promptInputError(firstError, "Invalid Port!");
+            }
+        } while (true);
+    }
+
+    public void connectionResponse(ConnectionResponse response) {
+        TuiPrinter.clearConsole(out);
+        if (response.getStatus() == MessageStatus.ERROR) {
+            promptError(response.getMessage(), false);
+            out.println();
+            doConnection();
+        } else {
+            out.println("Connected to server with username " + getUsername());
+        }
+    }
+
+    public void loadResponse() {
+        TuiPrinter.clearConsole(out);
+        out.println("You joined a loaded game.\nWaiting for other players!");
+    }
+
+    public void lobbyJoinResponse(Response response) {
+        TuiPrinter.clearConsole(out);
+
+        // Corrected status check: Use response.getStatus() directly
+        if (response.getStatus() == MessageStatus.ERROR) {
+            out.println(response.getMessage()); // Print the error message
+            out.println();
+        } else {
+            out.println("You joined the lobby!\n\nWait for the game to start...\n");
+        }
+    }
+
+    public void playersLobbyUpdate(List<String> users) {
+        out.println("Players in lobby: " + String.join(", ", users));
+    }
+
+    // ============================================
+    // === GAME SETUP / BUILDING PHASE ============
+    // ============================================
+
+
+    @Override
+    public void askPlayersNumber () {
+        int numOfPlayers;           // Default players number
+        do {
+            System.out.print("How many players do you want to play with (between 2 and 4)? ");
+            numOfPlayers = readIntegerNumber();
+        }while (numOfPlayers < Game.MIN_PLAYERS || numOfPlayers > Game.MAX_PLAYERS);
+
+    //clientManager.onUpdatePlayersNumber(numOfPlayers);
+    }
+
+    @Override
+    public void switchToWaitingRoom() {
+        TuiPrinter.printWaitingRoom(out);
+    }
+
+
+    @Override
+    public void switchToGameRoom() {
+        System.out.println("Game started!");
+    }
+
+    @Override
+    public void showLoginResponse (boolean validNickname, boolean connectionEstablished) {
+        if (!connectionEstablished) {
+            System.out.println("For some stuff, it's impossible to establish a connection with the server.");
+            System.exit(-1);
+        } else if (!validNickname) {
+            askNickname();
+        } else {
+            System.out.println("Connection successful.");
+        }
+    }
+
+    @Override
+    public void showPlayersList(List<String> players) {
+        System.out.println("Player's list: ");
+        for (String nickname : players) {
+            System.out.println(nickname);
+        }
+    }
+
+    @Override
+    public void askTileDecision(String sender, Tile tile) {
+        // Print out the tile information
+        out.println(sender + ", you drew the tile: " + tile.getSymbol());  // Assuming Tile has a getSymbol() method or customize as needed.
+
+        out.println("What do you want to do?");
+        out.println("1. PLACE");
+        out.println("2. DISCARD");
+        out.println("3. RESERVE");
+
+        // Ensure the input is an integer and within the expected range (1-3)
+        int choice = -1;
+        do {
+            out.print(">>> ");
+            if (in.hasNextInt()) {
+                choice = in.nextInt();
+                in.nextLine(); // Consume the newline character
+            } else {
+                in.nextLine(); // Consume the invalid input
+                out.println("Invalid input. Please enter 1, 2, or 3.");
+            }
+        } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
+
+        // Handle the decision based on user input
+        TileDecision decision = switch (choice) {
+            case 1 -> TileDecision.PLACE;
+            case 2 -> TileDecision.DISCARD;
+            case 3 -> TileDecision.RESERVE;
+            default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
+        };
+
+        // Send the decision to the controller
+        //controller.handleMessage(new TileDecisionResponseMessage(sender, decision));
+    }
+
+
+    @Override
+    public void askTilePlacement(String sender, Tile tile) {
+        out.println(sender + ", you are placing tile: " + tile.getSymbol());
+
+        int row = -1, col = -1;
+        boolean valid = false;
+
+        while (!valid) {
+            out.print("Enter row: ");
+            if (in.hasNextInt()) {
+                row = in.nextInt();
+                in.nextLine();
+            } else {
+                in.nextLine();
+                out.println("Please enter a valid integer.");
+                continue;
+            }
+
+            out.print("Enter column: ");
+            if (in.hasNextInt()) {
+                col = in.nextInt();
+                in.nextLine();
+            } else {
+                in.nextLine();
+                out.println("Please enter a valid integer.");
+                continue;
+            }
+
+            if (row >= 0 && row < currentShipGrid.length &&
+                    col >= 0 && col < currentShipGrid[0].length &&
+                    validPositions[row][col]) {
+                valid = true;
+            } else {
+                out.println("Invalid position! Try again.");
+            }
+        }
+
+        // send response to controller
+        //controller.handleMessage(new TilePlacementResponseMessage(sender, row, col));
+    }
+
+    @Override
+    public void updateShip(UpdateShipMessage msg) {
+        this.currentShipGrid = msg.getShipGrid();
+        showModelUpdate();
+    }
+
+    @Override
+    public void showModelUpdate() {
+        printShipWithSymbols(out, currentShipGrid, validPositions);
+    }
+
+    // ============================================
+    // === FLIGHT PHASE INTERACTIONS ==============
+    // ============================================
+
+
+    @Override
+    public void askWhichPlanet(String sender, List<String> availablePlanets) {
+        out.println(sender + ", choose a planet:");
+        for (int i = 0; i < availablePlanets.size(); i++) {
+            out.println((i + 1) + ". " + availablePlanets.get(i));
+        }
+
+        int choice = -1;
+        while (choice < 1 || choice > availablePlanets.size()) {
+            out.print("Enter choice (1-" + availablePlanets.size() + "): ");
+            if (in.hasNextInt()) {
+                choice = in.nextInt();
+                in.nextLine();
+            } else {
+                in.nextLine();
+                out.println("Please enter a valid number.");
+            }
+        }
+
+        //controller.handleMessage(new PlanetChoiceResponseMessage(sender, availablePlanets.get(choice - 1)));
+    }
+
+    @Override
+    public void askCargoPlacement(String sender, Cargo cargo) {
+        out.println(sender + ", you received cargo with value: " + cargo.getValue());
+
+        // Step 1: Ask for the storage tile placement (where to place the cargo).
+        out.println("Please choose a storage tile to place your cargo:");
+
+        // Show the current ship grid (storage tiles) to the player
+        printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
+
+        // Ask the user to select a tile (row and column)
+        int row = askRow();
+        int col = askColumn();
+        // Get the selected tile from the ship grid
+        Tile selectedTile = currentShipGrid[row][col];
+
+        // Step 2: Check if the selected tile is a valid StorageTile.
+        if (selectedTile.getSymbol().equals("T")) {  // "T" is the symbol for StorageTile
+            Storage storageTile = (Storage) selectedTile;
+
+            // Step 3: Check if the StorageTile has capacity to hold more cargo.
+            if (storageTile.checkCapacity() <= 0) {
+                out.println("Error: The selected storage tile is full.");
+                return;  // Tile is full, return without placing the cargo
+            }
+
+            // Step 4: Check if the storage can accept the cargo type (especially red cargo).
+            if (cargo.getValue() == 4 && !storageTile.checkRed()) {
+                out.println("Error: This storage cannot accept red cargo.");
+                return;  // Red cargo cannot be placed here
+            }
+
+            // Step 5: Add the cargo to the storage.
+            boolean success = Storage.addCargo(cargo.getValue());
+            if (success) {
+                out.println("Cargo placed successfully on the storage tile.");
+            } else {
+                out.println("Error: Unable to place cargo.");
+            }
+        } else {
+            out.println("Error: The selected tile is not a valid StorageTile.");
+        }
+    }
+
+
+    // ============================================
+    // === END GAME ===============================
+    // ============================================
+
+    public void endGame(String outcome) {
+        out.println(ColorUI.YELLOW_TEXT + outcome + ColorUI.RESET);
+    }
+
+    // ============================================
+    // === HELPERS ================================
+    // ============================================
+
+    private boolean promptInputError(boolean firstError, String errorMessage) {
+        out.print(ColorUI.CLEAR_LINE);
+        if (!firstError) { out.print(ColorUI.CLEAR_LINE); }
+        out.println(errorMessage);
+        return false;
+    }
+
+    private void promptError(String message, boolean waitForInput) {
+        out.println(ColorUI.RED_TEXT + message + ColorUI.RESET);
+        if (waitForInput) {
+            out.println("Press Enter to continue...");
+            in.nextLine();
+        }
+    }
+
+
+    private int readIntegerNumber() {
+        int number;
+        try { number = Integer.parseInt(in.nextLine()); }
+        catch (NumberFormatException ignored) { number = 0; }
+        return number;
+    }
+
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getClientToken() {
+        return clientToken;
+    }
+
+    public void setClientToken(String token) {
+        this.clientToken = token;
+    }
+
+    private boolean sendRequest(Message message) {
+        try {
+            controller.handleMessage(message);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public int askRow() {
+        out.print("Enter the row number (0 to " + (currentShipGrid.length - 1) + "): ");
+        int row = -1;
+        while (row < 0 || row >= currentShipGrid.length) {
+            try {
+                row = Integer.parseInt(in.nextLine());
+                if (row < 0 || row >= currentShipGrid.length) {
+                    out.println("Invalid row. Please enter a value between 0 and " + (currentShipGrid.length - 1) + ".");
+                }
+            } catch (NumberFormatException e) {
+                out.println("Invalid input. Please enter a valid integer for the row.");
+            }
+        }
+        return row;
+    }
+
+    public int askColumn() {
+        out.print("Enter the column number (0 to " + (currentShipGrid[0].length - 1) + "): ");
+        int col = -1;
+        while (col < 0 || col >= currentShipGrid[0].length) {
+            try {
+                col = Integer.parseInt(in.nextLine());
+                if (col < 0 || col >= currentShipGrid[0].length) {
+                    out.println("Invalid column. Please enter a value between 0 and " + (currentShipGrid[0].length - 1) + ".");
+                }
+            } catch (NumberFormatException e) {
+                out.println("Invalid input. Please enter a valid integer for the column.");
+            }
+        }
+        return col;
+    }
+
+
+
+    @Override
+    public void showGenericMessage (String message) {
+        System.out.println(message);
+    }
+
+
+    }
+
+
+
+
+

@@ -220,4 +220,9 @@ public class HousingUnit extends Tile implements Serializable {
         }
     }
 
+    @Override
+    public String getSymbol() {
+        return "U";  // Symbol for Housing Unit tile
+    }
+
 }

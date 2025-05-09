@@ -44,4 +44,10 @@ public class Shield extends Tile implements Serializable {
         }
         defence[0] = last;
     }
+
+    @Override
+    public String getSymbol() {
+        return "S";  // Symbol for Shield tile
+    }
+
 }
