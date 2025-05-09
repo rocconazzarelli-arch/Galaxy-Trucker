@@ -1,7 +1,17 @@
 package View.TUI;
 
+import java.rmi.RemoteException;
+import java.rmi.NotBoundException;
+import java.net.MalformedURLException;
+
 import Message.*;
 import Model.*;
+import Network.ClientConnection;
+
+import Network.rmi.*;
+import Network.socket.SocketClient;
+
+
 import View.*;
 import Utility.*;
 
@@ -19,19 +29,22 @@ public class TUI implements View {
 
     //Output stream
     private final GalaxyTruckersPrintStream out;
-
+    private final GameServerImpl serverTUI;
     private Scanner in = new Scanner(System.in);
     private final Controller controller;
     private Tile[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
     private String clientToken;
+    private ClientConnection connection;
 
 
-    public TUI(Controller controller) {
+    public TUI(Controller controller, ClientConnection connection, GameServerImpl serverTUI) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.controller = controller;
+        this.connection = connection;
+        this.serverTUI = serverTUI;
     }
 
     // ============================================
@@ -43,8 +56,18 @@ public class TUI implements View {
      * Initializes a new game.
      * This method performs the necessary setup and preparations for starting a new game.
      */
+
+
     public void initGame(){}
 
+
+    private void sendMessageTUI(Message message) {
+        try {
+            connection.sendMessage(message);
+        } catch (Exception e) {
+            System.out.println("Errore nell'invio del messaggio: " + e.getMessage());
+        }
+    }
 
 
     // Start the TUI and handle connection info
@@ -92,11 +115,20 @@ public class TUI implements View {
         }
     }
 
+    /*
+    Create connection!!
+     */
+
+    public void createConnection(int connectionType, String username, String address, int port, TUI view) {
+        RmiClientConnection connectionRmi = (RmiClientConnection) connection;
+        connectionRmi.createConnectionClient(serverTUI, connectionRmi, connectionType, username, address, port, this);
+    }
+
 
     /**
      * Asks the connection type
      */
-    private void doConnection() {
+    public void doConnection() {
         boolean validConnection = false;
         boolean firstError = true;
         int connection = -1;
@@ -138,13 +170,13 @@ public class TUI implements View {
         int port = askPort(connection);
         out.println("\nServer Port: " + port);
 
-        /**
+
         try {
             createConnection(connection, username, address, port, this);
         } catch (Exception e) {
             promptError(e.getMessage(), true);
         }
-         **/
+
     }
 
     /**
@@ -152,7 +184,7 @@ public class TUI implements View {
      *
      * @return a verified address
      */
-    private String askAddress() {
+    public String askAddress() {
         String address;
         boolean firstError = true;
 
@@ -184,7 +216,7 @@ public class TUI implements View {
      * @param connection type to set the default port
      * @return a verified port
      */
-    private int askPort(int connection) {
+    public int askPort(int connection) {
         boolean firstError = true;
 
         int defaultPort = (connection == 0 ? 2727 : 7272);
@@ -214,6 +246,7 @@ public class TUI implements View {
     }
 
     public void connectionResponse(ConnectionResponse response) {
+
         TuiPrinter.clearConsole(out);
         if (response.getStatus() == MessageStatus.ERROR) {
             promptError(response.getMessage(), false);
@@ -225,11 +258,14 @@ public class TUI implements View {
     }
 
     public void loadResponse() {
+
         TuiPrinter.clearConsole(out);
         out.println("You joined a loaded game.\nWaiting for other players!");
+
     }
 
     public void lobbyJoinResponse(Response response) {
+
         TuiPrinter.clearConsole(out);
 
         // Corrected status check: Use response.getStatus() directly
@@ -239,10 +275,13 @@ public class TUI implements View {
         } else {
             out.println("You joined the lobby!\n\nWait for the game to start...\n");
         }
+
     }
 
     public void playersLobbyUpdate(List<String> users) {
+
         out.println("Players in lobby: " + String.join(", ", users));
+
     }
 
     // ============================================
@@ -252,6 +291,7 @@ public class TUI implements View {
 
     @Override
     public void askPlayersNumber () {
+
         int numOfPlayers;           // Default players number
         do {
             System.out.print("How many players do you want to play with (between 2 and 4)? ");
@@ -295,6 +335,7 @@ public class TUI implements View {
 
     @Override
     public void askTileDecision(String sender, Tile tile) {
+
         // Print out the tile information
         out.println(sender + ", you drew the tile: " + tile.getSymbol());  // Assuming Tile has a getSymbol() method or customize as needed.
 
@@ -408,7 +449,7 @@ public class TUI implements View {
     }
 
 
-    @Override
+
     public void askBatteryTile(String sender) {
         out.println(sender + ", choose a tile to place or remove a battery:");
 
@@ -460,7 +501,7 @@ public class TUI implements View {
 
 
 
-    @Override
+
     public void askPassengerTile(String sender) {
         out.println(sender + ", choose a tile to place or take a passenger from:");
 
@@ -802,14 +843,14 @@ public class TUI implements View {
     // === HELPERS ================================
     // ============================================
 
-    private boolean promptInputError(boolean firstError, String errorMessage) {
+    public boolean promptInputError(boolean firstError, String errorMessage) {
         out.print(ColorUI.CLEAR_LINE);
         if (!firstError) { out.print(ColorUI.CLEAR_LINE); }
         out.println(errorMessage);
         return false;
     }
 
-    private void promptError(String message, boolean waitForInput) {
+    public void promptError(String message, boolean waitForInput) {
         out.println(ColorUI.RED_TEXT + message + ColorUI.RESET);
         if (waitForInput) {
             out.println("Press Enter to continue...");
@@ -818,7 +859,7 @@ public class TUI implements View {
     }
 
 
-    private int readIntegerNumber() {
+    public int readIntegerNumber() {
         int number;
         try { number = Integer.parseInt(in.nextLine()); }
         catch (NumberFormatException ignored) { number = 0; }
@@ -890,7 +931,7 @@ public class TUI implements View {
         return col;
     }
 
-    private int askChoice() {
+    public int askChoice() {
         int choice = -1;
         do {
             out.print(">>> ");  // Prompt for input

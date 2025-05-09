@@ -20,10 +20,17 @@ public class RmiClientConnection implements ClientConnection {
         this.nickname = nickname;
     }
 
+    public void setRmiClient(GameClientImpl client)
+    {
+        this.clientStub = client;
+    }
+
     @Override
     public String getNickname() {
         return nickname;
     }
+
+    public void
 
     @Override
     public void sendMessage(Message message){
@@ -35,5 +42,17 @@ public class RmiClientConnection implements ClientConnection {
             e.printStackTrace();
         }
 
+    }
+
+
+    public void createConnectionClient(GameServerImpl server, ClientConnection connection, int connectionType, String username, String address, int port)
+    {
+        try{
+            server.createConnectionServer(connection, connectionType, username, address, port);
+        }
+        catch (RemoteException remoteException) {
+            System.out.println("Errore nell'invio del messaggio via RMI al client " + nickname);
+            remoteException.printStackTrace();
+        }
     }
 }

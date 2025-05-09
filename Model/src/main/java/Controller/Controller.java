@@ -1,4 +1,5 @@
 package Controller;
+import View.View;
 
 import Message.*;
 import Model.*;
@@ -26,16 +27,17 @@ public class Controller implements CardVisitor, Serializable {
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
     private final Map<String, ClientConnection> connectedClients = new HashMap<>();
-
+    private View view;
 
 
 
     //Constructor
-    public Controller(Game game){
+    public Controller(Game game, View view){
+        this.view = view;
         this.game = game;
-        allGood = false;
+        this.allGood = false;
         this.lobby = new ArrayList<>();
-        refreshed = false;
+        this.refreshed = false;
     }
 
     public Controller() {}
@@ -77,13 +79,14 @@ public class Controller implements CardVisitor, Serializable {
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     //
     public void startFlightPhase() {
+
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
 
-        //lista giocatori che non hanno finito la nave
+        // Lista giocatori che non hanno finito la nave
         List<Player> incompletes = new ArrayList<>();
 
-        //debug
+        // Debug
         System.out.println("[DEBUG] Transitioning to FLIGHT phase. Preparing players...");
 
         // Prepara i giocatori che hanno finito la nave (dalla GUI)
@@ -98,7 +101,7 @@ public class Controller implements CardVisitor, Serializable {
             update(new StartFlightPhaseMessage(player.getNickname()));
         }
 
-        //mischio i giocatori incompleti
+        // Mischio i giocatori incompleti
         Collections.shuffle(incompletes);
 
         //preparo i giocatori che al termine della clessidra non hanno finito la nave
@@ -110,7 +113,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("You can play the first card.");
         startNextAdventureCard();
     }
-    //Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
+    // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
     public void onPlayerFinished(String nickname) {
         Player player = game.getPlayerByNickname(nickname);
         player.setHasCompletedAssembly(true);
@@ -139,6 +142,7 @@ public class Controller implements CardVisitor, Serializable {
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
         System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
+
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
@@ -276,7 +280,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
 
-//            case COLOR_RESPONSE:
+//ì         case COLOR_RESPONSE:
 //                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
 //                String sender = colorResp.getSender();
 //                String color = colorResp.getChosenColor();
@@ -547,7 +551,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
-//            case MOVE_PHASE:
+//          case MOVE_PHASE:
 //
 //                if (game.getGameState() != GameState.BUILDING) {
 //                    System.out.println("Cannot move to FLIGHT phase. Current state: " + game.getGameState());
@@ -677,6 +681,8 @@ public class Controller implements CardVisitor, Serializable {
         this.update(message);
         return future;
     }
+
+
     public CompletableFuture<Integer> askPlanetChoiceAsync(String nickname, Message message) {
         CompletableFuture<Integer> future = new CompletableFuture<>();
 
@@ -687,6 +693,8 @@ public class Controller implements CardVisitor, Serializable {
         this.update(message);
         return future;
     }
+
+
     public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
         CompletableFuture<String> future = new CompletableFuture<>();
         pendingPassengerTypeResponses.put(playerNickname, future::complete);

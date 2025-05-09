@@ -60,8 +60,8 @@ public class Storage extends Tile implements Serializable {
      */
     public static boolean addCargo(int type){
         // Controllo per il cargo rosso
-        if (type == 4 && !canRed) {
-            System.out.println("Error: This storage (row "+ row + ", column " + column + ") can't contain a red cargo.");
+        if (type == 4 && !this.canRed) {
+            System.out.println("Error: This storage (row "+ this.row + ", column " + column + ") can't contain a red cargo.");
             return false;
         }
 

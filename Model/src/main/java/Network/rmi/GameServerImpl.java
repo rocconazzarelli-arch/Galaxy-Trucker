@@ -1,9 +1,11 @@
 package Network.rmi;
 
 import Controller.Controller;
-import Message.Message;
+import Message.*;
 import Model.Game;
 import Network.ClientConnection;
+import Network.socket.SocketClient;
+import View.TUI.TUI;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -50,6 +52,44 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
         System.out.println("[Server] Lista dei client nel controller:");
         for (String key : controller.getConnectedClients().keySet()) {
             System.out.println(" - " + key);
+        }
+    }
+
+
+    public void createConnectionServer(ClientConnection connection, int connectionType, String username, String address, int port) throws Exception {
+
+        ConnectionResponse response;
+        try {
+            if (connectionType == 0) {
+                // Socket connection
+                SocketClient client = new SocketClient(address, port, username, view);
+                connection.setClient(client); // store reference in connection
+                client.start(); // start listening for messages
+
+                response = new ConnectionResponse("Connection Message","Connected via Socket.", MessageStatus.OK);
+                this.controller.onMessageReceived(response, connection);
+
+            } else {
+                // RMI connection
+                String serverURL = "//" + address + ":" + port + "/GalaxyTruckerServer";
+                GameServerInterface server = (GameServerInterface) Naming.lookup(serverURL);
+                GameClientHandlerImpl handler = new GameClientHandlerImpl();
+                GameClientImpl clientStub = new GameClientImpl(handler, connection.getNickname());
+
+                connection.setRmiClient(clientStub);
+
+                // Register the client with the server
+                server.registerClient(username, clientStub);
+
+                response = new ConnectionResponse("Connection Message","Connected via RMI.", MessageStatus.OK);
+                this.controller.onMessageReceived(response, connection);
+
+            }
+        } catch (Exception e) {
+            // If any exception happens, return an error response
+            response = new ConnectionResponse("Connection Message", "Connection failed: " + e.getMessage(), MessageStatus.ERROR);
+            this.controller.onMessageReceived(response, connection);
+
         }
     }
 

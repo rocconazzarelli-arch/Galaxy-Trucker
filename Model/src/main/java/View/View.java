@@ -27,7 +27,7 @@ public interface View {
     void switchToGameRoom();
 
     // Core actions
-    void askColumnAndPositions();
+    //void askColumnAndPositions();
 
     // Galaxy Trucker-specific runtime interactions
     void askTileDecision(String sender, Tile tile);                       // PLACE, DISCARD, RESERVE
@@ -36,8 +36,8 @@ public interface View {
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<String> availablePlanets);
     void askCargoPlacement(String sender, int cargoType);
-    void askBatteryTile(String sender);
-    void askPassengerTile(String sender);
+    //void askBatteryTile(String sender);
+    //void askPassengerTile(String sender);
     void askUseBatteryShield(String sender, int direction);
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
