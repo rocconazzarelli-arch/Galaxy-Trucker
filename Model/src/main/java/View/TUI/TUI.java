@@ -272,6 +272,7 @@ public class TUI implements View {
         System.out.println("Game started!");
     }
 
+
     @Override
     public void showLoginResponse (boolean validNickname, boolean connectionEstablished) {
         if (!connectionEstablished) {
@@ -311,7 +312,7 @@ public class TUI implements View {
                 in.nextLine(); // Consume the newline character
             } else {
                 in.nextLine(); // Consume the invalid input
-                out.println("Invalid input. Please enter 1, 2, or 3.");
+                out.println("❌ Invalid input. Please enter 1, 2, or 3.");
             }
         } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
 
@@ -361,7 +362,7 @@ public class TUI implements View {
                     validPositions[row][col]) {
                 valid = true;
             } else {
-                out.println("Invalid position! Try again.");
+                out.println("❌ Invalid position! Try again.");
             }
         }
 
@@ -369,7 +370,6 @@ public class TUI implements View {
         //controller.handleMessage(new TilePlacementResponseMessage(sender, row, col));
     }
 
-    @Override
     public void updateShip(UpdateShipMessage msg) {
         this.currentShipGrid = msg.getShipGrid();
         showModelUpdate();
@@ -406,6 +406,122 @@ public class TUI implements View {
 
         //controller.handleMessage(new PlanetChoiceResponseMessage(sender, availablePlanets.get(choice - 1)));
     }
+
+
+    @Override
+    public void askBatteryTile(String sender) {
+        out.println(sender + ", choose a tile to place or remove a battery:");
+
+        // Show the current ship grid (battery tiles)
+        printShipWithSymbols(out, currentShipGrid, validPositions);
+
+        // Ask the user to select a row and column where to place/take a battery
+        int row = askRow();  // Method to ask for row
+        int column = askColumn();  // Method to ask for column
+
+        Tile selectedTile = currentShipGrid[row][column];
+
+        // Check if the selected tile is a PowerCenter
+        if (selectedTile instanceof PowerCenter powerCenterTile) {
+
+            // Ask whether the player wants to place or remove a battery
+            out.println("Do you want to place or remove a battery?");
+            out.println("1. Place a battery");
+            out.println("2. Remove a battery");
+
+            int choice = askChoice();  // Method to ask for the player's choice
+
+            switch (choice) {
+                case 1:
+                    if (powerCenterTile.checkBattery() > 0) {
+                        // Place a battery on the PowerCenter
+                        powerCenterTile.removeBattery();  // Assuming one battery is used each time
+                        out.println("Battery placed successfully!");
+                    } else {
+                        out.println("Failed to place battery: No batteries available on this PowerCenter.");
+                    }
+                    break;
+                case 2:
+                    if (powerCenterTile.checkBattery() < powerCenterTile.capacityBattery) {
+                        // Add a battery back to the PowerCenter (if space available)
+                        powerCenterTile.addBattery();  // Assuming a method to add battery
+                        out.println("Battery removed successfully!");
+                    } else {
+                        out.println("Failed to remove battery: No battery to remove.");
+                    }
+                    break;
+                default:
+                    out.println("Invalid choice. Please choose 1 or 2.");
+            }
+        } else {
+            out.println("Selected tile is not a valid PowerCenter tile.");
+        }
+    }
+
+
+
+    @Override
+    public void askPassengerTile(String sender) {
+        out.println(sender + ", choose a tile to place or take a passenger from:");
+
+        // Show the current ship grid (passenger tiles)
+        printShipWithSymbols(out, currentShipGrid, validPositions);
+
+        // Ask the user to select a row and column where to place/take a passenger
+        int row = askRow();  // Method to ask for row
+        int column = askColumn();  // Method to ask for column
+
+        Tile selectedTile = currentShipGrid[row][column];
+
+        // Check if the selected tile is a HousingUnit
+        if (selectedTile instanceof HousingUnit housingTile) {
+
+            // Ask whether the player wants to place or remove a passenger
+            out.println("Do you want to place or remove a passenger?");
+            out.println("1. Place a passenger");
+            out.println("2. Remove a passenger");
+
+            int choice = askChoice();  // Method to ask for the player's choice
+
+            switch (choice) {
+                case 1:
+                    // Ask for passenger type (Astronaut or Alien)
+                    out.println("Choose passenger type: ");
+                    out.println("1. Astronaut");
+                    out.println("2. Alien");
+
+                    int passengerChoice = askChoice();  // Method to ask for passenger type
+
+                    if (passengerChoice == 1) {
+                        // Add an astronaut
+                        housingTile.addAstronauts();
+                        out.println("Astronaut added successfully!");
+                    } else if (passengerChoice == 2) {
+                        // Add an alien
+                        housingTile.addAlien();
+                        out.println("Alien added successfully!");
+                    } else {
+                        out.println("Invalid choice. No passenger added.");
+                    }
+                    break;
+                case 2:
+                    if (housingTile.countPassengers() > 0) {
+                        // Remove the passenger (either an astronaut or alien)
+                        housingTile.removeAstronauts();  // Assume this handles removing a passenger
+                        out.println("Passenger removed successfully!");
+                    } else {
+                        out.println("No passengers to remove.");
+                    }
+                    break;
+                default:
+                    out.println("Invalid choice. Please choose 1 or 2.");
+            }
+        } else {
+            out.println("Selected tile is not a valid HousingUnit tile.");
+        }
+    }
+
+
 
     @Override
     public void askCargoPlacement(String sender, int cargo) {
@@ -773,6 +889,27 @@ public class TUI implements View {
         }
         return col;
     }
+
+    private int askChoice() {
+        int choice = -1;
+        do {
+            out.print(">>> ");  // Prompt for input
+
+            if (in.hasNextInt()) {
+                choice = in.nextInt();
+                in.nextLine();  // Consume the newline character
+                if (choice < 1 || choice > 2) {
+                    out.println("Invalid choice. Please choose 1 or 2.");
+                }
+            } else {
+                in.nextLine();  // Consume the invalid input
+                out.println("Invalid input. Please enter 1 or 2.");
+            }
+        } while (choice < 1 || choice > 2);  // Repeat until a valid choice is entered
+
+        return choice;
+    }
+
 
 
     @Override
