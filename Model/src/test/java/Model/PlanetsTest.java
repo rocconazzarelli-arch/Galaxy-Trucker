@@ -17,7 +17,7 @@ class PlanetsTest {
     @Test
     public void playCardTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -30,16 +30,16 @@ class PlanetsTest {
         Card card= new Planets(null, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,2,1,1,1)), 2, new ArrayList<>(List.of(4,3,1)), 3, new ArrayList<>(List.of(4, 1,1,1)),4, new ArrayList<>(List.of(4, 2)))));
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new WhichPlanetResponseMessage("Alice", 2));
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,8));
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,8));
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,9));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new WhichPlanetResponseMessage("Alice", 2), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,8), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,8), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,9), null);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Bob", false));
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
 
     }
     public void setShip(Game game, int index){

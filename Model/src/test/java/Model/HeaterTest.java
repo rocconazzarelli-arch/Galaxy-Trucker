@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class HeaterTest {
     @Test
     public void testGetPowerAsync_type1() {
-        Controller controller= new Controller(new Game(2, null, null));
+        Controller controller= new Controller(new Game(2, null, null), null);
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -26,7 +26,7 @@ class HeaterTest {
 
     @Test
     public void testGetPowerAsync_type2_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
+        Controller controller= new Controller(new Game(2, null, null), null);
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -38,14 +38,14 @@ class HeaterTest {
 
         // Chiama getPowerAsync e verifica che la potenza sia 2.0
         CompletableFuture<Double> future = heater.getValueAsync(controller);
-        controller.onMessageReceived(new BooleanResponseMessage("Bob", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6));
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
         future.thenAccept(power -> System.out.println("Power calculated: " + power));
     }
 
     @Test
     public void testGetPowerAsync_type2_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
+        Controller controller= new Controller(new Game(2, null, null), null);
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -57,7 +57,7 @@ class HeaterTest {
 
         // Chiama getPowerAsync e verifica che la potenza sia 0.0
         CompletableFuture<Double> future = heater.getValueAsync(controller);
-        controller.onMessageReceived(new BooleanResponseMessage("Bob", false));
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
         future.thenAccept(power -> System.out.println("Power calculated: " + power));
     }
 }

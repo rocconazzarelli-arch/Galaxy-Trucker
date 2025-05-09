@@ -16,7 +16,7 @@ public class GameboardTest {
     @Test
     public void testMovePlayer() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         Player Alice = game.getPlayerByNickname("Alice");
@@ -25,7 +25,7 @@ public class GameboardTest {
         controller.startBuildPhase();
 
         Thread.sleep(4_000);
-        controller.onMessageReceived(new FinishedBuildingMessage("Alice"));
+        controller.onMessageReceived(new FinishedBuildingMessage("Alice"), null);
         Thread.sleep(4_000);
 
         // Muove il razzo di 3 passi

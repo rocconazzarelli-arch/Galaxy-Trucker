@@ -15,7 +15,7 @@ class CombatZoneTest {
     @Test
     void playCardTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -28,16 +28,16 @@ class CombatZoneTest {
         Card card= new CombatZone(null, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7));
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", false));
-        controller.onMessageReceived(new BooleanResponseMessage("Bob", false));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", false), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
 
     }
     @Test
     void playCardTest_1player() {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.initializeGameBoard();
         game.initializeDeck();

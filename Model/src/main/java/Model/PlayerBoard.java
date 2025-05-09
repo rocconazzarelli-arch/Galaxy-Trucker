@@ -79,8 +79,7 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    public void setPlayer (Player player)
-    {
+    public void setPlayer (Player player) {
         this.player = player;
     }
 
@@ -94,17 +93,17 @@ public class PlayerBoard implements Serializable {
                 "5,4", "5,5","5,7", "5,9", "5,10", "6,4", "6,10", "9,7"));
         String pos = row + "," + col;
 
-        if (row >= 0 && row < numRows && col >= 0 && col < numColumns && matrixBoard[row][col] == null) {
-            if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
-                if (!posVietate.contains(pos))
-                {matrixBoard[row][col] = tile;
+        if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
+            if (matrixBoard[row][col] == null) {
+                if (!posVietate.contains(pos)) {
+                    matrixBoard[row][col] = tile;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                 }
                 else {
-                    System.out.println("You are not allowed to insert a cell in that position!");
+                    System.out.println("There's no cell to insert a tile here");
                 }
             } else {
-                System.out.println("You are not allowed to insert a cell in that position");
+                System.out.println("There's already a tile here");
             }
         }
     }

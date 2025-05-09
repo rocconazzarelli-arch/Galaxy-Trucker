@@ -12,7 +12,7 @@ class SlaversTest {
     @Test
     void playCard_winningTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -28,7 +28,7 @@ class SlaversTest {
     @Test
     void playCard_loserAndWinnerTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -40,8 +40,8 @@ class SlaversTest {
         controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());
         Card card= new Slavers(null, 5, 1,1, 6, 3);
         card.accept(controller, game.getBoard(), controller);
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",7,9 ));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,7 ));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",7,9 ), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,7 ), null);
     }
     public void setShip(Game game, int index){
         // Prendiamo la PlayerBoard di Bob

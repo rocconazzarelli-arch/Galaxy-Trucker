@@ -9,7 +9,7 @@ class AbandonedShipTest {
     @Test
     public void testAbandonedShip() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -23,9 +23,9 @@ class AbandonedShipTest {
         Card card= new AbandonedShip(null, 3, 1,1, 2);
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
 
     }
 
