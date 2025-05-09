@@ -1,10 +1,10 @@
-package Socket;
+package Network.socket;
 
 import Controller.Controller;
 
+import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.io.IOException;
 
 /**Per non bloccare il controller che aspetta nuove connessioni, c'è un manager che per
  * ogni client, accetta la sua connessione e avvia l'handler dei suoi messaggi in un thread separato
@@ -13,7 +13,7 @@ import java.io.IOException;
 
 
 
-/**
+
 public class SocketServerManager extends Thread {
     private ServerSocket serverSocket;
     private Controller controller;
@@ -36,7 +36,8 @@ public class SocketServerManager extends Thread {
                 Socket clientSocket = serverSocket.accept(); // Aspetta un client
                 System.out.println("Nuovo client collegato: " + clientSocket.getInetAddress());
 
-                SocketClientHandler handler = new SocketClientHandler(clientSocket, controller);
+                SocketClientConnection handler = new SocketClientConnection(clientSocket, nickname, controller);
+                controller.registerClient(nickname, handler);
                 controller.addSocketClientHandler(handler); // Aggiungiamo il nuovo client nella lista
 
                 handler.start(); // Avviamo il nuovo client su un suo thread
@@ -50,4 +51,4 @@ public class SocketServerManager extends Thread {
 
 }
 
- **/
+

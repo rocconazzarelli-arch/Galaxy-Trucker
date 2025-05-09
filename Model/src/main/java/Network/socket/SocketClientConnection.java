@@ -1,28 +1,33 @@
-package Socket;
+package Network.socket;
 
 import Controller.Controller;
 import Message.Message;
+import Network.ClientConnection;
 
+import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
-import java.io.IOException;
 
 
-/**rappresenta un client che ascolta i messaggi in arrivo dal client e quando riceve
+/**rappresenta un client che ascolta i messaggi in arrivo dal server e quando riceve
  * un message chiama il controller e ha un metodo per inviare il messaggio a quel client
  */
-public class SocketClientHandler extends Thread {
+public class SocketClientConnection extends Thread implements ClientConnection {
     private Socket socket;
     private ObjectInputStream in;
     private ObjectOutputStream out;
     private Controller controller;
+    private String nickname;
 
 
 
-    public SocketClientHandler(Socket socket, Controller controller) {
+
+    public SocketClientConnection(Socket socket, String nickname, Controller controller) throws IOException {
         this.socket = socket;
+        this.nickname = nickname;
         this.controller = controller;
+
 
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
@@ -40,7 +45,7 @@ public class SocketClientHandler extends Thread {
                 Message message = (Message) in.readObject(); // Leggiamo il messaggio dal client
                 System.out.println("Ricevuto messaggio: " + message.getType());
 
-                controller.onMessageReceived(message); // Passiamo il messaggio al controller
+                controller.onMessageReceived(message, this); // Passiamo il messaggio al controller
             }
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Errore nella comunicazione con il client");
@@ -62,6 +67,12 @@ public class SocketClientHandler extends Thread {
             e.printStackTrace();
             close();
         }
+    }
+
+    @Override
+    public String getNickname() {
+        return nickname;
+
     }
 
     public void close() {

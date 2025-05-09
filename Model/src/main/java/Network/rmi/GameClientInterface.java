@@ -1,4 +1,4 @@
-package RMI;
+package Network.rmi;
 //interfaccia usata dal server per interagire con il client
 
 import Message.Message;

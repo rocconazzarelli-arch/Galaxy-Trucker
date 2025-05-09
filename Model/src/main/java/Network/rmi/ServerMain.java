@@ -1,11 +1,11 @@
-package RMI;
+package Network.rmi;
 
 import Controller.Controller;
 import Model.Deck;
 import Model.Game;
 import Model.GameState;
 import Model.Gameboard;
-import RMI.GameServerImpl;
+
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ public class ServerMain {
     public static void main(String[] args) {
         try {
             // Imposta l'hostname della macchina server (necessario se ci si collega da altre macchine nella rete)
-            System.setProperty("java.rmi.server.hostname", "172.20.10.3");
+            System.setProperty("java.rmi.server.hostname", "localhost");
 
             // Crea il registry RMI sulla porta predefinita 1099
             LocateRegistry.createRegistry(1099);

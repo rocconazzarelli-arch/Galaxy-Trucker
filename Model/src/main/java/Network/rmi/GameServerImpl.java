@@ -1,14 +1,13 @@
-package RMI;
+package Network.rmi;
 
 import Controller.Controller;
 import Message.Message;
 import Model.Game;
+import Network.ClientConnection;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.ArrayList;
-import java.util.List;
 
 //implemento i metodi delle interfacce
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
@@ -43,7 +42,8 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Informa il controller che ora sa a chi inviare i messaggi
      */
     public void registerClient(String nickname, GameClientInterface client) throws RemoteException {
-       controller.registerClient(nickname, client); //metodo del controller
+        // Salvo direttamente un RmiClientConnection nella mappa
+        controller.registerClient(nickname, new RmiClientConnection(client, nickname));
        System.out.println("[server] Client registered on the server: " + nickname);
 
         // Stampa la mappa subito dopo la registrazione
@@ -58,9 +58,10 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Metodo chiamato dal client per inviare azione al server
      * il controller riceve il messaggio e decide cosa fare
      */
-    public void sendMessage(Message message) throws RemoteException {
+    public void sendMessageToController(Message message) throws RemoteException {
         try {
-            this.controller.onMessageReceived(message); //giro il messaggio al controller
+
+            this.controller.onMessageReceived(message, this  ); //giro il messaggio al controller
 
         } catch (Exception e) {
             System.out.println("Errore nella gestione del messaggio: " + e.getMessage());
@@ -69,8 +70,8 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     }
         @Override
         public void broadcast (Message message) throws RemoteException {
-            for (GameClientInterface client : this.controller.getConnectedClients().values()) {
-                client.notify(message);
+            for (ClientConnection client : this.controller.getConnectedClients().values()) {
+                client.sendMessage(message);
             }
         }
     }

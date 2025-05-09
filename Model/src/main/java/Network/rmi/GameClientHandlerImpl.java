@@ -1,38 +1,6 @@
-package RMI;
-import Message.MessageType;
-import Message.StartBuildPhaseMessage;
-import Message.StartFlightPhaseMessage;
-import Message.AskTileDecisionMessage;
-import Message.AskTilePlacementMessage;
-import Message.AskDrawCardMessage;
-import Message.AskExploreMessage;
-import Message.AskWhichPlanetMessage;
-import Message.AskCargoPlacementMessage;
-import Message.AskBatteryTileMessage;
-import Message.AskPassengerTileMessage;
-import Message.AskUseBatteryShieldMessage;
-import Message.AskUseBatteryDrillMessage;
-import Message.AskUseBatteryHeaterMessage;
-import Message.AskPassengerTypeMessage;
-import Message.PassengerTypeStringMessage;
-import Message.TilePlacementResponseMessage;
-import Message.StartBuildPhaseMessage;
-import Message.GenericModelChangeMessage;
-import Message.AskMaxPlayersMessage;
-import Message.AskColorMessage;
-import Message.WinnerMessage;
-import Message.ShowLobbyMessage;
-import Message.AskReEnterGameMessage;
-import Message.FirstPlayerMessage;
-import Message.GenericConfirmationMessage;
-import Message.GenericErrorMessage;
+package Network.rmi;
 
-
-
-import static Message.MessageType.*;
-
-
-import Message.Message;
+import Message.*;
 
 public class GameClientHandlerImpl implements GameClientHandler {
 
