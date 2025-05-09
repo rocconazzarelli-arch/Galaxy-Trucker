@@ -12,17 +12,14 @@ public class Deck  implements Serializable {
     // Mazzo della partita, composto da 12 carte selezionate da mainDeck e divise in subdeck
     private List <Card>  gameDeck; //mazzo di gioco da 12 carte
     // Array di 4 subdeck, ciascuno contenente 3 carte (2 livello 2, 1 livello 1)
-    private List<Card>[] subdecks;
+    List<List<Card>> subDecks;
     // Generatore di numeri casuali utilizzato per mescolare i mazzi
     private Random random;
 
     // Costruttore: inizializza il mazzo principale, i subdeck, il gameDeck e il generatore casuale
     public Deck (){
         this.mainDeck = new ArrayList<>();
-        this.subdecks = (List<Card>[]) new ArrayList[4];
-        for (int i = 0; i < 4; i++) {
-            this.subdecks[i] = new ArrayList<>();
-        }
+        this.subDecks = new ArrayList<>();
         this.gameDeck = new ArrayList<>();
         this.random = new Random();
         initializeDeck();
@@ -98,133 +95,54 @@ public class Deck  implements Serializable {
      * Tutti i subdeck vengono uniti per formare il gameDeck, che viene inizialmente reso non accessibile.
      */
     public void create4SubDecks() {
-
         ArrayList<Card> level1Cards = new ArrayList<>();
         ArrayList<Card> level2Cards = new ArrayList<>();
 
-        int i = 0;
-
-//        System.out.println(this.mainDeck.size());
-//
-//        System.out.println(level1Cards.size());
-//        System.out.println(level2Cards.size());
-
-        // Conta quante carte di ciascun livello sono nel mainDeck, fino a un massimo di 4 livello 1 e 8 livello 2
-        while (i < this.mainDeck.size()) {
-
-            Card c = mainDeck.get(i);
-
-//            System.out.println(c);
-//
-//            System.out.println(c.getLevel());
-
-            if (c.getLevel() == 1 && (level1Cards.size() < 4 || level2Cards.size() < 8)) {
-
+        // Seleziona le carte dai primi 12
+        for (Card c : mainDeck) {
+            if (c.getLevel() == 1 && level1Cards.size() < 4) {
                 level1Cards.add(c);
-
-            }
-            if (c.getLevel() == 2 && (level1Cards.size() < 4 || level2Cards.size() < 8)) {
-
+            } else if (c.getLevel() == 2 && level2Cards.size() < 8) {
                 level2Cards.add(c);
-
-            }
-
-            i++;
-
-        }
-
-        System.out.println("Livello 1 trovate: " + level1Cards.size());
-        System.out.println("Livello 2 trovate: " + level2Cards.size());
-
-        List<Card> twelveCards = new ArrayList<>();
-        List<Integer> used = new ArrayList<>();
-
-        twelveCards.addAll(level1Cards);
-        twelveCards.addAll(level2Cards);
-
-        System.out.println(twelveCards.size());
-
-        // Inizializza la lista "used" per tracciare quali carte sono già state assegnate ai subdeck
-        for (int h = 0; h < twelveCards.size(); h++) {
-            used.add(1); // 1 = non ancora usata
-        }
-
-
-        // Costruisce i 4 subdeck da 3 carte (1 livello 1 + 2 livello 2)
-        for (List<Card> subDeck : this.subdecks) {
-
-            int level1 = 0;
-            int level2 = 0;
-
-            for (int j = 0; j < twelveCards.size(); j++) {
-
-                if (used.get(j) == 1) {
-
-                    Card card = twelveCards.get(j);
-
-                    if (card.getLevel() == 1 && level1 < 1) {
-
-                        subDeck.add(card);
-                        level1++;
-                        used.set(j, 0);
-//                        System.out.println("Carta di livello 1 aggiunta!");
-
-                    } else if (card.getLevel() == 2 && level2 < 2) {
-
-                        subDeck.add(card);
-                        level2++;
-                        used.set(j, 0);
-//                        System.out.println("Carta di livello 2 aggiunta!");
-
-                    }
-                }
-                if (subDeck.size() == 3) break;
             }
         }
 
+        //Creo i 4 sottomazzi
+        for (int i = 0; i < 4; i++) {
+            List<Card> subdeck = new ArrayList<>();
 
-        // For per il testing
-        for(int u = 0; u < 4; u++) {
-            //System.out.println("La lunghezza del deck " + (u + 1) + " è :" + this.subdecks[u].size());
+            // Aggiungi 1 carta di livello 1 e 2 carte di livello 2 a ciascun subdeck
+            subdeck.add(level1Cards.get(i));  // 1 carta di livello 1
+            subdeck.add(level2Cards.get(i * 2));  // 1° carta di livello 2
+            subdeck.add(level2Cards.get(i * 2 + 1));  // 2° carta di livello 2
+
+            subDecks.add(subdeck);
         }
 
         // Imposta le carte del quarto subdeck come non accessibili
-        for (Card card : this.subdecks[3]) {
+        for (Card card : subDecks.get(3)) {
             card.setAccessible(false);
-            //System.out.println("Carta del subdeck 4 impostata a false!");
         }
 
         // Unisce tutti i subdeck nel gameDeck
-        for (List<Card> deck : subdecks) {
+        for (List<Card> deck : subDecks) {
             this.gameDeck.addAll(deck);
         }
-
-//        // Imposta tutte le carte del gameDeck come non accessibili
-//        for (Card card : this.gameDeck) {
-//
-//            card.setAccessible(false);
-//            System.out.println("Tutti settati a false nel gamedeck!");
-//
-//        }
-
     }
+
     public List <Card> getGameDeck() {
         return this.gameDeck;
     }
 
 
     /**
-     * Rende tutte le carte del gameDeck accessibili e lo mescola finché la prima carta non è di livello 2.
-     * Garantisce che il primo evento della partita sia sufficientemente impegnativo.
+     * Rende tutte le carte del gameDeck accessibili e lo mescola.
      */
     public void initializeGameDeck() {
         for (Card card : this.gameDeck) {
             card.setAccessible(true);
         }
-
-        do {
-            Collections.shuffle(gameDeck, random);
-        } while (!gameDeck.isEmpty() && gameDeck.get(0).getLevel() != 2);
+        Collections.shuffle(gameDeck, random);
     }
 
 

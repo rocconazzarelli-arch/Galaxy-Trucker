@@ -54,8 +54,4 @@ public class Rocket implements Serializable {
     public void setBoardLocation(int boardLocation) {
         this.boardLocation = boardLocation;
     }
-
-    // Metodo placeholder per resettare lo stato del razzo (attualmente vuoto)
-    public void resetState() {
-    }
 }

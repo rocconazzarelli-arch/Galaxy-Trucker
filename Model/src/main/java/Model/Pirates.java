@@ -56,7 +56,7 @@ public class Pirates extends Enemies implements Serializable {
                 for (Pair pair : shootsMap) {
                     int dice = new Random().nextInt(12) + 1;
                     for(Player p : defeatedPlayers){
-                        p.getMyBoard().shoot1(pair, dice, controller);
+                        p.getMyBoard().shoot(pair, dice, controller);
                     }
                 }
             }
@@ -77,7 +77,7 @@ public class Pirates extends Enemies implements Serializable {
                             for (Pair pair : shootsMap) {
                                 int dice = new Random().nextInt(12) + 1;
                                 for(Player p : defeatedPlayers){
-                                    p.getMyBoard().shoot1(pair, dice, controller);
+                                    p.getMyBoard().shoot(pair, dice, controller);
                                 }
                             }
                         }

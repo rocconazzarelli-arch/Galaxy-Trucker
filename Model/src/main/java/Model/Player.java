@@ -40,7 +40,6 @@ public class Player implements Serializable {
         this.myRocket = myRocket;
         this.hasCompletedAssembly = false;
         this.pickedCard = null;
-
     }
 
     // Restituisce il nickname del giocatore
@@ -94,21 +93,8 @@ public class Player implements Serializable {
         return hasCompletedAssembly;
     }
 
-
-
     // Imposta se il giocatore ha completato la costruzione della nave
     public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
         this.hasCompletedAssembly = hasCompletedAssembly;
     }
-
-    // Restituisce la carta evento pescata dal giocatore
-    public Card getPickedCard() {
-        return pickedCard;
-    }
-
-    // Imposta la carta evento pescata dal giocatore
-    public void setPickedCard(Card pickedCard) {
-        this.pickedCard = pickedCard;
-    }
-
 }

@@ -42,11 +42,7 @@ public class PlayCardVisitor implements CardVisitor, Serializable{
     public void visit(Planets card,  Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, new Controller());
     }
-    // Visita la carta Sabotage ed esegue il suo effetto chiamando playCard
-    public void visit(Sabotage card, Gameboard gameboard, Controller controller) {
-        card.playCard(gameboard, new Controller());
-    }
-    // Visita la carta Slavers ed esegue il suo effetto chiamando playCard
+   // Visita la carta Slavers ed esegue il suo effetto chiamando playCard
     public void visit(Slavers card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, new Controller());
     }

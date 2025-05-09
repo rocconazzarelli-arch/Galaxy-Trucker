@@ -343,4 +343,5 @@ public class ControllerTest extends TestCase {
     }
 
 
+    //TEST SULLE ELIMINAZIONI: ritiro, sorpasso, fine di un giocatore e gestione del gioco..
 }

@@ -42,7 +42,7 @@ public class Smugglers extends Enemies implements Serializable {
     }
     /**
      * Applica ricorsivamente l'effetto della carta a ciascun razzo.
-     * Se il razzo ha potenza di fuoco >= firePower, riceve carico e avanza.
+     * Se il razzo ha potenza di fuoco >= firePower, riceve carico e indietreggia.
      * Altrimenti perde carico (e se necessario batterie).
      * @param rockets Lista dei razzi da elaborare
      * @param index Indice corrente nella lista
@@ -57,10 +57,11 @@ public class Smugglers extends Enemies implements Serializable {
 
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
-
+        System.out.println(index +1 +" player to be processed: "+ player.getNickname());
         player.getMyBoard().checkFirePowerAsync(controller)
                 .thenAccept(firePowerResult -> {
                     if (firePowerResult >= firePower) {
+                        System.out.println("Player " + player.getNickname() + " has won the battle!");
                         player.getMyBoard().addStorage(rewardLoad, controller);
                         gameBoard.movePlayer(rocket, -steps);
                         controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta

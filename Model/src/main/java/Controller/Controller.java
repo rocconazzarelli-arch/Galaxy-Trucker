@@ -77,6 +77,8 @@ public class Controller implements CardVisitor, Serializable {
     public void startFlightPhase() {
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
+        //Imposto tutte le carte come accessibili
+        game.getDeck().initializeGameDeck();
 
         //lista giocatori che non hanno finito la nave
         List<Player> incompletes = new ArrayList<>();
@@ -240,7 +242,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 try {
-                    game.addToLobby(nickname); //il metodo rifa il controllo del nickname, se non lo passa il player ne viene inserito nella lobby ne gli si richiede di inserire un nome
+                    game.addToLobby(nickname);
                     System.out.println("Player " + nickname + " added to the lobby."); //scrive anche se non è stato aggiunto
 
                     // Build player list
@@ -1108,11 +1110,6 @@ public class Controller implements CardVisitor, Serializable {
     @Override
     public void visit(Smugglers smugglers, Gameboard gameboard,  Controller controller) {
         smugglers.playCard(gameboard, controller);
-    }
-
-    @Override
-    public void visit(Sabotage sabotage, Gameboard gameboard,  Controller controller) {
-        sabotage.playCard(gameboard, controller);
     }
 
     @Override

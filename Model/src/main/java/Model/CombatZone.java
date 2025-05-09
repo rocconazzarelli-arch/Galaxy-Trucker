@@ -63,7 +63,7 @@ public class CombatZone extends Card implements Serializable {
                 System.out.println("The player is going to be shot at");
                 for (Pair pair : shoots) {
                     int dice = new Random().nextInt(12) + 1;
-                    loser.getRocketPlayer().getMyBoard().shoot1(pair, dice, controller);
+                    loser.getRocketPlayer().getMyBoard().shoot(pair, dice, controller);
                 }
                 processAction(actions, index + 1, rockets, board, controller);
             } else {
