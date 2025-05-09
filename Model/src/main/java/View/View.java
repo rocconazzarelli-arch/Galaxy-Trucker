@@ -35,7 +35,7 @@ public interface View {
     void askDrawCard(String sender);
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<String> availablePlanets);
-    void askCargoPlacement(String sender, String cargoType);
+    void askCargoPlacement(String sender, int cargoType);
     void askBatteryTile(String sender);
     void askPassengerTile(String sender);
     void askUseBatteryShield(String sender, int direction);

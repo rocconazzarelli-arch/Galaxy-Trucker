@@ -47,7 +47,7 @@ public class Game implements Serializable {
     private int numPlayers ;
 
     // Lobby con i nickname dei giocatori che si stanno unendo
-    private List<String> lobby = new ArrayList<>();
+    private static List<String> lobby = new ArrayList<>();
 
     private Random random;
 
