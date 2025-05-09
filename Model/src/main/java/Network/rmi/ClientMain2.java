@@ -1,24 +1,11 @@
-package RMI;
-import java.util.ArrayList;
+package Network.rmi;
 
-import Controller.Controller;
 import Message.JoinGameMessage;
 import Message.MaxPlayersMessage;
-import Message.ReEnterGameMessage;
-import Message.UserInfoForLoginMessage;
-import Model.*;
-import RMI.GameClientImpl;
-import RMI.GameServerInterface;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
-import java.util.List;
-import java.util.Map;
 
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.util.Scanner;
-import RMI.*;
-import Message.*;
 
 public class ClientMain2 {
     public static void main(String[] args) {
@@ -42,13 +29,13 @@ public class ClientMain2 {
 
             if (input.equalsIgnoreCase("max")) {
                 // INVIA JOIN_GAME PRIMA DI IMPOSTARE I MAX PLAYERS
-                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                server.sendMessageToController(new JoinGameMessage(nickname, nickname));
                 System.out.print("Enter max number of players: ");
                 int maxPlayers = Integer.parseInt(scanner.nextLine());
-                server.sendMessage(new MaxPlayersMessage(nickname, maxPlayers));
+                server.sendMessageToController(new MaxPlayersMessage(nickname, maxPlayers));
                 System.out.println("[CLIENT " + nickname + "] Sent MaxPlayersMessage: " + maxPlayers);
             } else if (input.equalsIgnoreCase("wait")) {
-                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                server.sendMessageToController(new JoinGameMessage(nickname, nickname));
                 System.out.println("Waiting for other players...");
             } else {
                 System.out.println("Invalid input, please restart the client and enter 'max' or 'wait'.");

@@ -1,9 +1,11 @@
 package Controller;
+import View.View;
 
 import Message.*;
 import Model.*;
-import RMI.GameClientInterface;
-import Socket.SocketClientHandler;
+import Network.ClientConnection;
+import Network.rmi.GameClientInterface;
+import Network.socket.SocketClientConnection;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -19,23 +21,23 @@ public class Controller implements CardVisitor, Serializable {
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
-    private Map<String, Consumer<TileToDeleteFromResponse>> pendingTileDeleteResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
     private final Map<String, Consumer<Integer>> pendingMaxPlayersRequests = new HashMap<>();
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
-    private final Map<String, GameClientInterface> connectedClients = new HashMap<>();
-
+    private final Map<String, ClientConnection> connectedClients = new HashMap<>();
+    private View view;
 
 
 
     //Constructor
-    public Controller(Game game){
+    public Controller(Game game, View view){
+        this.view = view;
         this.game = game;
-        allGood = false;
+        this.allGood = false;
         this.lobby = new ArrayList<>();
-        refreshed = false;
+        this.refreshed = false;
     }
 
     public Controller() {}
@@ -43,6 +45,7 @@ public class Controller implements CardVisitor, Serializable {
     public Game getGame(){return game;}
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
+    //(da collegare all'RMI)
     public void startBuildPhase() {
 
         //setup iniziale così ho già in memoria gameboard e deck per dopo
@@ -72,18 +75,20 @@ public class Controller implements CardVisitor, Serializable {
 
         System.out.println("Building Phase Started !");
     }
-
+//
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
+    //
     public void startFlightPhase() {
+
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
         //Imposto tutte le carte come accessibili
         game.getDeck().initializeGameDeck();
 
-        //lista giocatori che non hanno finito la nave
+        // Lista giocatori che non hanno finito la nave
         List<Player> incompletes = new ArrayList<>();
 
-        //debug
+        // Debug
         System.out.println("[DEBUG] Transitioning to FLIGHT phase. Preparing players...");
 
         // Prepara i giocatori che hanno finito la nave (dalla GUI)
@@ -98,7 +103,7 @@ public class Controller implements CardVisitor, Serializable {
             update(new StartFlightPhaseMessage(player.getNickname()));
         }
 
-        //mischio i giocatori incompleti
+        // Mischio i giocatori incompleti
         Collections.shuffle(incompletes);
 
         //preparo i giocatori che al termine della clessidra non hanno finito la nave
@@ -110,7 +115,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("You can play the first card.");
         startNextAdventureCard();
     }
-    //Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
+    // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
     public void onPlayerFinished(String nickname) {
         Player player = game.getPlayerByNickname(nickname);
         player.setHasCompletedAssembly(true);
@@ -137,8 +142,9 @@ public class Controller implements CardVisitor, Serializable {
     }
 
 
-    public void onMessageReceived(Message receivedMessage) throws Exception {
+    public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
         System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
+
         switch (receivedMessage.getType()) {
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
@@ -224,7 +230,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 String nickname = joinMessage.getNickname();
-
+/**
                 // Check if nickname is taken or invalid
                 if (game.isNicknameTaken(nickname) || !game.isValidNickname(nickname)) {
                     String reason = game.isNicknameTaken(nickname) ? "already taken" : "invalid";
@@ -233,7 +239,7 @@ public class Controller implements CardVisitor, Serializable {
                     this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
                 }
-
+**/
                 // Check if the lobby is already full BEFORE adding
                 //if it's the first player, "maxPlayers" =1
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
@@ -276,7 +282,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
 
-//            case COLOR_RESPONSE:
+//ì         case COLOR_RESPONSE:
 //                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
 //                String sender = colorResp.getSender();
 //                String color = colorResp.getChosenColor();
@@ -509,28 +515,27 @@ public class Controller implements CardVisitor, Serializable {
                 break;
             case TILE_PLACEMENT:
 
-                TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
+                TilePlacementResponseMessage response = (TilePlacementResponseMessage) receivedMessage;
                 String p = response.getSender();
 
                 // BATTERY
                 String batteryKey = makeKey(p, "BATTERY");
-                if (pendingTileDeleteResponses.containsKey(batteryKey)) {
-                    pendingTileDeleteResponses.remove(batteryKey).accept(response);
+                if (pendingTileResponses.containsKey(batteryKey)) {
+                    pendingTileResponses.remove(batteryKey).accept(response);
                     break;
                 }
 
                 // CARGO
                 String cargoKey = makeKey(p, "CARGO");
-                if (pendingTileDeleteResponses.containsKey(cargoKey)) {
-                    pendingTileDeleteResponses.remove(cargoKey).accept(response);
+                if (pendingTileResponses.containsKey(cargoKey)) {
+                    pendingTileResponses.remove(cargoKey).accept(response);
                     break;
                 }
 
                 //PASSENGER
                 String passengerKey = makeKey(p, "PASSENGER");
-                System.out.println("Recived key: " + passengerKey);
-                if (pendingTileDeleteResponses.containsKey(passengerKey)) {
-                    pendingTileDeleteResponses.remove(passengerKey).accept(response);
+                if (pendingTileResponses.containsKey(passengerKey)) {
+                    pendingTileResponses.remove(passengerKey).accept(response);
                     break;
                 }
 
@@ -548,7 +553,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
-//            case MOVE_PHASE:
+//          case MOVE_PHASE:
 //
 //                if (game.getGameState() != GameState.BUILDING) {
 //                    System.out.println("Cannot move to FLIGHT phase. Current state: " + game.getGameState());
@@ -678,6 +683,8 @@ public class Controller implements CardVisitor, Serializable {
         this.update(message);
         return future;
     }
+
+
     public CompletableFuture<Integer> askPlanetChoiceAsync(String nickname, Message message) {
         CompletableFuture<Integer> future = new CompletableFuture<>();
 
@@ -688,6 +695,8 @@ public class Controller implements CardVisitor, Serializable {
         this.update(message);
         return future;
     }
+
+
     public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
         CompletableFuture<String> future = new CompletableFuture<>();
         pendingPassengerTypeResponses.put(playerNickname, future::complete);
@@ -702,11 +711,9 @@ public class Controller implements CardVisitor, Serializable {
         return future;
     }
 
-    public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String player, String actionType, Message message) {
-        CompletableFuture<TileToDeleteFromResponse> future = new CompletableFuture<>();
-        String key = makeKey(player, actionType);
-        System.out.println("Expected key: " + key);
-        pendingTileDeleteResponses.put(makeKey(player, actionType), future::complete);
+    public CompletableFuture<TilePlacementResponseMessage> askTilePlacementAsync(String player, String actionType, Message message) {
+        CompletableFuture<TilePlacementResponseMessage> future = new CompletableFuture<>();
+        pendingTileResponses.put(makeKey(player, actionType), future::complete);
         this.update(message);
         return future;
     }
@@ -911,14 +918,10 @@ public class Controller implements CardVisitor, Serializable {
 
         System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
 
-        GameClientInterface client = connectedClients.get(cleanNickname);
+        ClientConnection client = connectedClients.get(cleanNickname);
         System.out.println(client);
         if (client != null) {
-            try {
-                client.notify(message);
-            } catch (RemoteException e) {
-                System.out.println("Error sending the message to " + cleanNickname + ": " + e.getMessage());
-            }
+            client.sendMessage(message);
         } else {
             System.out.println("NO such client registered with the name: " + cleanNickname);
         }
@@ -959,10 +962,6 @@ public class Controller implements CardVisitor, Serializable {
                         ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
                 break;
 
-            case ASK_KEEP_CARGO:
-                AskKeepCargoMessage keepCargoMsg = (AskKeepCargoMessage) message;
-                System.out.println("Player " + keepCargoMsg.getSender() + ", do you want to place the cargo of value " + keepCargoMsg.getCargoType());
-                break;
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
                 System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
@@ -1030,16 +1029,12 @@ public class Controller implements CardVisitor, Serializable {
     public void broadcast(Message message) {
         System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : connectedClients.keySet()) {
-            GameClientInterface client = connectedClients.get(nickname);
-            try {
-                client.notify(message);
-            } catch (RemoteException e) {
-                System.out.println("Error sending broadcast to " + nickname + ": " + e.getMessage());
-            }
+            ClientConnection client = connectedClients.get(nickname);
+            client.sendMessage(message);
         }
     }
 
-    public Map<String, GameClientInterface> getConnectedClients()
+    public Map<String, ClientConnection> getConnectedClients()
     {
         return this.connectedClients;
     }
@@ -1050,12 +1045,11 @@ public class Controller implements CardVisitor, Serializable {
     /**
      *
      * @param nickname
-     * @param client
      * Salva client anche nel controller che ha una mappa nickname e stub
      * serve a rispondere al client dopo aver elaborato un messaggio.
      */
-    public void registerClient(String nickname, GameClientInterface client) {
-        this.connectedClients.put(nickname, client);
+    public void registerClient(String nickname, ClientConnection clientConnection) {
+        this.connectedClients.put(nickname, clientConnection);
         System.out.println("[Controller] Client " + nickname + " registered in controller.");
     }
 
@@ -1117,6 +1111,6 @@ public class Controller implements CardVisitor, Serializable {
         stardust.playCard(gameboard, controller);
     }
 
-    public void addSocketClientHandler(SocketClientHandler handler) {
+    public void addSocketClientHandler(SocketClientConnection handler) {
     }
 }

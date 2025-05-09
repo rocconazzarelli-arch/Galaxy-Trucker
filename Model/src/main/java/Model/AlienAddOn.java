@@ -25,4 +25,9 @@ public class AlienAddOn extends Tile implements Serializable {
     public AlienColor getColor() {
         return this.color;
     }
+
+    @Override
+    public String getSymbol() {
+        return "A";  // Symbol for AlienAddOn tile
+    }
 }

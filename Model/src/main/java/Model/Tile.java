@@ -93,4 +93,10 @@ public class Tile implements Serializable {
         this.column = column;
     }
 
+    // Default getSymbol implementation for generic tiles
+    public String getSymbol() {
+        return " "; // Empty tile symbol, to be overridden by subclasses
+    }
+
+
 }

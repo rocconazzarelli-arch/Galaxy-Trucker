@@ -91,5 +91,10 @@ public class Heater extends Tile implements Serializable {
         }
         directions[0] = last;
     }
+
+    @Override
+    public String getSymbol() {
+        return "E";  // Symbol for Heater tile
+    }
 }
 

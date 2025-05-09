@@ -61,4 +61,9 @@ public class CentralHousingUnit extends Tile implements Serializable {
             System.out.println("No passengers in this housing unit");
         }
     }
+
+    @Override
+    public String getSymbol() {
+        return "H";  // Symbol for Central Housing Unit
+    }
 }

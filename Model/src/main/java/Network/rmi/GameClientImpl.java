@@ -1,6 +1,7 @@
-package RMI;
+package Network.rmi;
 
 import Message.Message;
+import Network.ClientConnection;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;

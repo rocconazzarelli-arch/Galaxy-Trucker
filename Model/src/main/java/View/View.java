@@ -15,6 +15,9 @@ public interface View {
     String askNickname() throws IOException;
     void askPlayersNumber();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
+
+    void askCargoPlacement(String sender, int cargo);
+
     void showGenericMessage(String genericMessage);
     void showPlayersList(List<String> players);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
@@ -24,7 +27,7 @@ public interface View {
     void switchToGameRoom();
 
     // Core actions
-    void askColumnAndPositions();
+    //void askColumnAndPositions();
 
     // Galaxy Trucker-specific runtime interactions
     void askTileDecision(String sender, Tile tile);                       // PLACE, DISCARD, RESERVE
@@ -32,9 +35,9 @@ public interface View {
     void askDrawCard(String sender);
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<String> availablePlanets);
-    void askCargoPlacement(String sender, String cargoType);
-    void askBatteryTile(String sender);
-    void askPassengerTile(String sender);
+    void askCargoPlacement(String sender, int cargoType);
+    //void askBatteryTile(String sender);
+    //void askPassengerTile(String sender);
     void askUseBatteryShield(String sender, int direction);
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
@@ -50,3 +53,5 @@ public interface View {
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, int score);
 }
+
+

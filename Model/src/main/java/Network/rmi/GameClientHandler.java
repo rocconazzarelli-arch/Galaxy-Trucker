@@ -1,4 +1,4 @@
-package RMI;
+package Network.rmi;
 
 import Message.Message;
 

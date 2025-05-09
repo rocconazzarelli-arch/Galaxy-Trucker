@@ -1,37 +1,24 @@
-package RMI;
-import java.util.ArrayList;
+package Network.rmi;
 
-import Controller.Controller;
 import Message.JoinGameMessage;
 import Message.MaxPlayersMessage;
-import Message.ReEnterGameMessage;
-import Message.UserInfoForLoginMessage;
-import Model.*;
-import RMI.GameClientImpl;
-import RMI.GameServerInterface;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
-import java.util.List;
-import java.util.Map;
 
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.util.Scanner;
-import RMI.*;
-import Message.*;
 
 public class ClientMain {
     public static void main(String[] args) {
         try {
 
-            System.setProperty("java.rmi.server.hostname", "172.20.10.9");
+            System.setProperty("java.rmi.server.hostname", "localhost");
             Scanner scanner = new Scanner(System.in);
 
             System.out.print("Enter your nickname: ");
             String nickname = scanner.nextLine();
 
             System.out.println("[DEBUG] Tentativo di connessione al registry RMI...");
-            Registry registry = LocateRegistry.getRegistry("172.20.10.3", 1099);
+            Registry registry = LocateRegistry.getRegistry("localhost", 1099);
 
             System.out.println("[DEBUG] Lookup del GameServerInterface...");
             GameServerInterface server = (GameServerInterface) registry.lookup("GameServer");
@@ -49,11 +36,11 @@ public class ClientMain {
             if (input.equalsIgnoreCase("max")) {
                 System.out.print("Enter max number of players: ");
                 int maxPlayers = Integer.parseInt(scanner.nextLine());
-                server.sendMessage(new MaxPlayersMessage(nickname, maxPlayers));
+                server.sendMessageToController(new MaxPlayersMessage(nickname, maxPlayers));
                 System.out.println("[CLIENT " + nickname + "] Sent MaxPlayersMessage: " + maxPlayers);
-                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                server.sendMessageToController(new JoinGameMessage(nickname, nickname));
             } else if (input.equalsIgnoreCase("wait")) {
-                server.sendMessage(new JoinGameMessage(nickname, nickname));
+                server.sendMessageToController(new JoinGameMessage(nickname, nickname));
                 System.out.println("Waiting for other players...");
             } else {
                 System.out.println("Invalid input, please restart the client and enter 'max' or 'wait'.");
