@@ -12,13 +12,34 @@ import java.rmi.RemoteException;
  * implementa geetNickname() per recuperare il nome del client
  */
 public class RmiClientConnection implements ClientConnection {
+    private GameServerImpl myserver;
     private GameClientInterface clientStub;
     private String nickname;
 
-    public RmiClientConnection(GameClientInterface clientStub, String nickname) {
+    public RmiClientConnection(GameClientInterface clientStub, String nickname, GameServerImpl myserver) {
         this.clientStub = clientStub;
         this.nickname = nickname;
+        this.myserver = myserver;
     }
+
+
+    public void setMyServer(GameServerImpl myserver)
+    {
+        this.myserver = myserver;
+    }
+
+
+    public void sendMessageToServer(Message message){
+        try{
+            this.myserver.sendMessageToController(message); //chiamo metodo remoto sul client
+
+        } catch (RemoteException e) {
+            System.out.println("Errore nell'invio del messaggio via RMI al server " + myserver);
+            e.printStackTrace();
+        }
+
+    }
+
 
     public void setRmiClient(GameClientImpl client)
     {
@@ -30,9 +51,7 @@ public class RmiClientConnection implements ClientConnection {
         return nickname;
     }
 
-    public void
 
-    @Override
     public void sendMessage(Message message){
         try{
             clientStub.notify(message); //chiamo metodo remoto sul client
@@ -45,16 +64,4 @@ public class RmiClientConnection implements ClientConnection {
     }
 
 
-    public void createConnectionClient(GameServerImpl server, RmiClientConnection connection, int connectionType, String username, String address, int port)
-    {
-        try{
-            server.createConnectionServer(connection, connectionType, username, address, port);
-        }
-        catch (RemoteException remoteException) {
-            System.out.println("Errore nell'invio del messaggio via RMI al client " + nickname);
-            remoteException.printStackTrace();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

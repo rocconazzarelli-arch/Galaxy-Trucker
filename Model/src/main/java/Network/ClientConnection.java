@@ -9,4 +9,5 @@ public interface ClientConnection {
     void sendMessage(Message message);
     String getNickname();
     void setRmiClient(GameClientImpl client);
+    void sendMessageToServer(Message message);
 }

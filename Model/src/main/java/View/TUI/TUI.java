@@ -61,7 +61,7 @@ public class TUI implements View {
 
     private void sendMessageTUI(Message message) {
         try {
-            connection.sendMessage(message);
+            this.connection.sendMessageToServer(message);
         } catch (Exception e) {
             System.out.println("Errore nell'invio del messaggio: " + e.getMessage());
         }
