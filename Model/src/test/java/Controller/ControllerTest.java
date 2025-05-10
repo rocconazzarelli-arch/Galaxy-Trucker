@@ -5,7 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import Model.*;
 import Message.*;
-import RMI.*;
+//import RMI.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +19,7 @@ public class ControllerTest extends TestCase {
     public void testStartBuildPhase() {
         // Preparo un Game vuoto per ogni test
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN); //quando i player entrano mandano un joinGameMessage
 
         game.newPlayer("Alice"); //crea il player, il rocket e la playerboard
@@ -46,7 +46,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromFaceDown() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -56,7 +56,7 @@ public class ControllerTest extends TestCase {
 
         // Simula il messaggio per pescare una tile (da quelle a faccia in giù)
         PickTileMessage msg = new PickTileMessage("Bob", false, -1, false, -1);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
@@ -66,7 +66,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromFaceUp() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -77,7 +77,7 @@ public class ControllerTest extends TestCase {
 
         // Simula il messaggio per pescare la tile
         PickTileMessage msg = new PickTileMessage("Bob", true, 0, false, -1);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
@@ -87,7 +87,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromStock() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -100,7 +100,7 @@ public class ControllerTest extends TestCase {
 
         // Simula il messaggio per pescare la tile
         PickTileMessage msg = new PickTileMessage("Bob", false, -1, true, 0);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         assertNotNull(player.getTileInHand());
         System.out.println("✅ Tile was picked and assigned.");
@@ -111,7 +111,7 @@ public class ControllerTest extends TestCase {
      */
     public void testTileDecision_Discard() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -123,7 +123,7 @@ public class ControllerTest extends TestCase {
 
         // Manda la decisione di scartare
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia stata messa tra le faceUp
         assertTrue(game.getFaceUpTiles().contains(tile));
@@ -132,7 +132,7 @@ public class ControllerTest extends TestCase {
     }
     public void testTileDecision_RESERVE() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -144,7 +144,7 @@ public class ControllerTest extends TestCase {
 
         // Manda la decisione di scartare
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia nello stock e non più in mano
         Tile[] stock = player.getMyBoard().getStockInitialArray();
@@ -154,7 +154,7 @@ public class ControllerTest extends TestCase {
     }
     public void testTileDecision_PLACE() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -166,7 +166,7 @@ public class ControllerTest extends TestCase {
 
         // Manda la decisione di scartare
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile);
-        controller.onMessageReceived(msg);
+        controller.onMessageReceived(msg, null);
 
         // La tile dovrebbe essere ancora in mano (si aspetta solo che venga piazzata)
         assertEquals(tile, player.getTileInHand());
@@ -175,7 +175,7 @@ public class ControllerTest extends TestCase {
 
     public void testPlaceTileSuccessfully() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
@@ -195,7 +195,7 @@ public class ControllerTest extends TestCase {
 
         // Invia messaggio di piazzamento
         TilePlacementResponseMessage placementMessage = new TilePlacementResponseMessage("Bob", row, col);
-        controller.onMessageReceived(placementMessage);
+        controller.onMessageReceived(placementMessage, null);
 
         // Verifica che la tile sia stata piazzata nella matrice
         assertEquals(tile, player.getMyBoard().getMatrixBoard()[row][col]);
@@ -206,7 +206,7 @@ public class ControllerTest extends TestCase {
 
     public void testRotateTileInHand() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
@@ -219,7 +219,7 @@ public class ControllerTest extends TestCase {
 
         // Invia messaggio ROTATE_TILE
         Message rotateMessage = new Message("Bob", MessageType.ROTATE_TILE);
-        controller.onMessageReceived(rotateMessage);
+        controller.onMessageReceived(rotateMessage, null);
 
         // Connettori attesi dopo rotazione a destra: {3, 0, 1, 2}
         int[] expected = {3, 0, 1, 2};
@@ -228,7 +228,7 @@ public class ControllerTest extends TestCase {
 
     public void testOptionalFlipHourglass() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
@@ -247,7 +247,7 @@ public class ControllerTest extends TestCase {
         Thread.sleep(10_000);
 
         // ✅ TEST PLAYER FINISCE → raggiunge il 3° flip → fase di volo
-        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
         //assertEquals(3, game.getBoard().getHourglassFlip());
         //Waiting
         Thread.sleep(10_000);
@@ -257,14 +257,14 @@ public class ControllerTest extends TestCase {
 
     public void testStartFlightPhase_preparePlayerForGame() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         controller.startBuildPhase();
 
         Thread.sleep(5_000);
-        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
         Thread.sleep(5_000);
 
         game.getBoard().printPathArray();
@@ -274,7 +274,7 @@ public class ControllerTest extends TestCase {
     }
     public void testDRAWCARD() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
@@ -283,10 +283,10 @@ public class ControllerTest extends TestCase {
         Thread.sleep(4_000);
         setShip(game, 0);//bob
         setShip(game, 1);//alice
-        controller.onMessageReceived(new FinishedBuildingMessage("Bob"));
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
         Thread.sleep(4_000);
 
-        controller.onMessageReceived(new DrawCardMessage("Bob"));
+        controller.onMessageReceived(new DrawCardMessage("Bob"), null);
     }
     public void setShip(Game game, int index){
         // Prendiamo la PlayerBoard di Bob
@@ -343,4 +343,5 @@ public class ControllerTest extends TestCase {
     }
 
 
+    //TEST SULLE ELIMINAZIONI: ritiro, sorpasso, fine di un giocatore e gestione del gioco..
 }

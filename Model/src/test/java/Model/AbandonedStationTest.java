@@ -15,7 +15,7 @@ class AbandonedStationTest {
     @Test
     public void testAbandonedStation() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -28,13 +28,13 @@ class AbandonedStationTest {
         Card card= new AbandonedStation(null, 0, 1,1, 5, new ArrayList<>(List.of(3,2)));
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 8));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 8), null);
         Thread.sleep(1_000);
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", true));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
         //controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 8));
-        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 9));
+        controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 9), null);
 
     }
 

@@ -58,7 +58,7 @@ public class Storage extends Tile implements Serializable {
      * @param type Tipo di cargo (valore da 1 a 4)
      * @return true se l'aggiunta ha avuto successo, false altrimenti
      */
-    public static boolean addCargo(int type){
+    public boolean addCargo(int type){
         // Controllo per il cargo rosso
         if (type == 4 && !this.canRed) {
             System.out.println("Error: This storage (row "+ this.row + ", column " + column + ") can't contain a red cargo.");
@@ -96,7 +96,7 @@ public class Storage extends Tile implements Serializable {
     }
 
     @Override
-    public static String getSymbol() {
+    public String getSymbol() {
         return "T";  // Symbol for Storage tile
     }
 }

@@ -43,7 +43,7 @@ public class Slavers extends Enemies implements Serializable {
     /**
      * Metodo ricorsivo che applica l'effetto della carta Slavers a ciascun razzo.
      * Elabora uno alla volta i razzi dei giocatori confrontando la loro potenza con quella degli schiavisti.
-     * Se è superiore, guadagnano crediti e avanzano; se è inferiore, perdono potenza passeggeri.
+     * Se è superiore, guadagnano crediti e indietreggiano; se è inferiore, perdono potenza passeggeri.
      * Al termine dell'elaborazione di tutti i razzi, passa alla prossima carta.
      * @param rockets Lista dei razzi
      * @param index Indice corrente nella lista

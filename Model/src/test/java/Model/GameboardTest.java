@@ -1,17 +1,177 @@
 package Model;
 
-import junit.framework.TestCase;
+
+import Controller.Controller;
+import Message.FinishedBuildingMessage;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 
-public class GameboardTest extends TestCase {
+public class GameboardTest {
+    @Test
+    public void testMovePlayer() throws Exception {
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game, null);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Alice");
+        Player Alice = game.getPlayerByNickname("Alice");
+        game.newPlayer("Bob");
+        Player Bob = game.getPlayerByNickname("Bob");
+        controller.startBuildPhase();
+
+        Thread.sleep(4_000);
+        controller.onMessageReceived(new FinishedBuildingMessage("Alice"), null);
+        Thread.sleep(4_000);
+
+        // Muove il razzo di 3 passi
+        game.getBoard().movePlayer(Alice.getMyRocket(), 3);
+        // Verifica che la posizione del razzo sia cambiata correttamente
+        assertEquals(2, Alice.getMyRocket().getBoardLocation(), "The rocket should move 3 steps forward.");
+
+        // Muove il razzo di -2 passi
+        game.getBoard().movePlayer(Alice.getMyRocket(), -2);
+        // Verifica che la posizione del razzo sia cambiata correttamente
+        assertEquals(0, Alice.getMyRocket().getBoardLocation(), "The rocket should move 3 steps forward.");
+
+        // Muove il razzo di 2.5 passi (si deve spostare solo di 2)
+        game.getBoard().movePlayer(Alice.getMyRocket(), 2.5);
+        // Verifica che la posizione del razzo sia cambiata correttamente
+        assertEquals(2, Alice.getMyRocket().getBoardLocation(), "The rocket should move 3 steps forward.");
+
+        // Muove il secondo rocket nella stessa casella del primo
+        game.getBoard().movePlayer(Bob.getMyRocket(), 6);
+        // Verifica che la posizione del razzo non abbia fatto "collisione" con il razzo 2 ma lo sorpassi
+        assertEquals(3, Bob.getMyRocket().getBoardLocation(), "The rocket should skip the occupied tile.");
+    }
 
 
-    public void testAllGame()
-    {
+
+
+    @Test
+    public void testOrderPlayer() {
+        // Crea RocketPlayer e Rocket per 3 giocatori
+        Rocket r1 = new Rocket(null);
+        Player player1 = new Player("Alice", 0.0, "RED", null, r1);
+        r1.setRocketPlayer(player1);
+        Rocket r2 = new Rocket(null);
+        Player player2 = new Player("Bob", 0.0, "BLUE", null, r2);
+        r2.setRocketPlayer(player2);
+        Rocket r3 = new Rocket(null);
+        Player player3 = new Player("Charlie", 0.0, "YELLOW", null, r3);
+        r3.setRocketPlayer(player3);
+
+        // Imposta numRounds e boardLocation per i giocatori
+        player1.getMyRocket().setNumRounds(3);
+        player1.getMyRocket().setBoardLocation(5);
+
+        player2.getMyRocket().setNumRounds(5);
+        player2.getMyRocket().setBoardLocation(7);
+
+        player3.getMyRocket().setNumRounds(5);
+        player3.getMyRocket().setBoardLocation(6);
+
+        // Crea un Gameboard e aggiungi i razzi dei giocatori
+        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        gameboard.getRocketArray().add(player1.getMyRocket());
+        gameboard.getRocketArray().add(player2.getMyRocket());
+        gameboard.getRocketArray().add(player3.getMyRocket());
+
+        // Stampa l'ordine prima del sorting
+        System.out.println("Before sorting:");
+        for (Rocket rocket : gameboard.getRocketArray()) {
+            System.out.println(rocket.getRocketPlayer().getNickname() + " => rounds: " + rocket.getNumRounds() + " loc: " + rocket.getBoardLocation());
+        }
+
+        // Ordina i giocatori con orderPlayer
+        gameboard.orderPlayer();
+
+        // Stampa l'ordine dopo il sorting
+        System.out.println("After sorting:");
+        for (Rocket rocket : gameboard.getRocketArray()) {
+            System.out.println(rocket.getRocketPlayer().getNickname() + " => rounds: " + rocket.getNumRounds() + " loc: " + rocket.getBoardLocation());
+        }
+
+        // Verifica che i giocatori siano ordinati correttamente
+        assertEquals("Bob", gameboard.getRocketArray().get(0).getRocketPlayer().getNickname(), "First player should be Bob");
+        assertEquals("Charlie", gameboard.getRocketArray().get(1).getRocketPlayer().getNickname(), "Second player should be Charlie");
+        assertEquals("Alice", gameboard.getRocketArray().get(2).getRocketPlayer().getNickname(), "Third player should be Alice");
+    }
+
+    @Test
+    public void testDeletePlayer() {
+        // Crea RocketPlayer e Rocket per un giocatore
+        Rocket rocket = new Rocket(null);
+        Player player = new Player("Alice", 0.0, "RED", null, rocket);
+        rocket.setRocketPlayer(player);
+
+        // Imposta il razzo nella gameboard e una posizione
+        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        gameboard.getRocketArray().add(rocket);
+        gameboard.getPathArray()[5] = player.getColor(); // Associa il colore alla posizione 5
+
+        // Verifica che prima della rimozione, il razzo e il colore siano presenti
+        assertEquals(1, gameboard.getRocketArray().size(), "Rocket array should contain 1 rocket before deletion.");
+        assertEquals("RED", gameboard.getPathArray()[5], "The color RED should be associated with position 5 before deletion.");
+
+        // Chiama deletePlayer per rimuovere il giocatore
+        gameboard.deletePlayer(player);
+
+        // Verifica che il razzo sia stato rimosso
+        assertEquals(0, gameboard.getRocketArray().size(), "Rocket array should be empty after deletion.");
+        // Verifica che il colore sia stato rimosso dalla posizione sulla board
+        assertNull(gameboard.getPathArray()[5], "The color at position 5 should be null after deletion.");
+    }
+
+    @Test
+    public void testStartFirstHourglass() throws InterruptedException {
+        Controller controller = new Controller();
+        Rocket rocket = new Rocket(null);
+        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        gameboard.getRocketArray().add(rocket);
+        // Simula la chiamata per iniziare la prima clessidra
+        gameboard.startFirstHourglass();
+
+        // Verifica che il timer sia in esecuzione
+        assertTrue(gameboard.isTimerRunning(), "The timer should be running after starting the first hourglass.");
+        assertEquals(1, gameboard.getHourglassFlip(), "Hourglass flip count should be 1 after first flip.");
+
+        // Verifica che non possiamo avviare una seconda clessidra mentre la prima è ancora in esecuzione
+        gameboard.startFirstHourglass();
+        assertTrue(gameboard.isTimerRunning(), "The timer should still be running after trying to start it again.");
+    }
+
+    @Test
+    public void testOptionalFlipByPlayer() throws InterruptedException {
+        Controller controller = new Controller();
+        Rocket rocket = new Rocket(null);
+        Player player = new Player("Bob", 0.0, "RED", null, rocket);
+        rocket.setRocketPlayer(player);
+        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        // Simula il primo avvio della clessidra
+        gameboard.startFirstHourglass();
+        Thread.sleep(4_000);
+
+        // Test per verificare che la clessidra possa essere girata solo se il giocatore ha completato l'assemblaggio
+        gameboard.optionalFlipByPlayer(rocket);  // Dovrebbe fallire perché non ha completato l'assemblaggio
+
+        // Impostiamo il giocatore come "ha completato l'assemblaggio" per il secondo tentativo
+        rocket.getRocketPlayer().setHasCompletedAssembly(true);
+
+        // Ora, prova a girare la clessidra
+        gameboard.optionalFlipByPlayer(rocket);
+        assertEquals(2, gameboard.getHourglassFlip(), "The hourglass flip count should increase after the player flips it.");
+    }
+
+
+
+
+    @Test
+    public void testAllGame() {
 
         Map<Integer, List<Integer>> planetCargo = new HashMap<>();
         planetCargo.put(1, List.of(1, 2, 3));
@@ -44,7 +204,6 @@ public class GameboardTest extends TestCase {
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
         Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
-        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
         Card carta12 = new Stardust(mainDeck, 2, 5, 1);
@@ -57,7 +216,6 @@ public class GameboardTest extends TestCase {
         mainDeck.addToMainDeck(carta6);
         mainDeck.addToMainDeck(carta7);
         mainDeck.addToMainDeck(carta8);
-        mainDeck.addToMainDeck(carta9);
         mainDeck.addToMainDeck(carta10);
         mainDeck.addToMainDeck(carta11);
         mainDeck.addToMainDeck(carta12);
@@ -142,6 +300,7 @@ public class GameboardTest extends TestCase {
 
     }
 
+    @Test
     public void testGameBoardPlayerDoubled() {
 
         Map<Integer, List<Integer>> planetCargo = new HashMap<>();
@@ -175,7 +334,6 @@ public class GameboardTest extends TestCase {
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
         Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
-        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
         Card carta12 = new Stardust(mainDeck, 2, 5, 1);
@@ -189,7 +347,6 @@ public class GameboardTest extends TestCase {
         mainDeck.addToMainDeck(carta6);
         mainDeck.addToMainDeck(carta7);
         mainDeck.addToMainDeck(carta8);
-        mainDeck.addToMainDeck(carta9);
         mainDeck.addToMainDeck(carta10);
         mainDeck.addToMainDeck(carta11);
         mainDeck.addToMainDeck(carta12);
@@ -308,6 +465,7 @@ public class GameboardTest extends TestCase {
 
     }
 
+    @Test
     public void testGameBoardSoprassi() {
 
         Map<Integer, List<Integer>> planetCargo = new HashMap<>();
@@ -341,7 +499,6 @@ public class GameboardTest extends TestCase {
         Card carta6 = new Slavers(mainDeck, 3, 2, 1, 5,  3);
         Card carta7 = new Stardust(mainDeck, 2, 4, 2);
         Card carta8 = new OpenSpace(mainDeck, 0, 5, 2, null);
-        Card carta9 = new Sabotage(mainDeck, 2, 5, 2);
         Card carta10 = new Pirates(mainDeck, 3, 4, 2, 1, null);
         Card carta11 = new Slavers(mainDeck, 3, 4, 1, 5,  3);
         Card carta12 = new Stardust(mainDeck, 2, 5, 1);
@@ -354,7 +511,6 @@ public class GameboardTest extends TestCase {
         mainDeck.addToMainDeck(carta6);
         mainDeck.addToMainDeck(carta7);
         mainDeck.addToMainDeck(carta8);
-        mainDeck.addToMainDeck(carta9);
         mainDeck.addToMainDeck(carta10);
         mainDeck.addToMainDeck(carta11);
         mainDeck.addToMainDeck(carta12);
@@ -477,6 +633,7 @@ public class GameboardTest extends TestCase {
      * verifica il primo flip della clessidra quando il gioco è in stato di BUILDING
      *
      */
+    @Test
     public void testFirstHourglassStart() throws InterruptedException {
 
         Deck deck = new Deck();
@@ -498,12 +655,8 @@ public class GameboardTest extends TestCase {
 
         // verifiche
         Thread.sleep(350);
-        assertTrue("La clessidra dovrebbe essere attiva", gameboard.isTimerRunning());
-        assertEquals("La clessidra dovrebbe essere alla fase 1", 1, gameboard.getHourglassFlip());
-
-
-
-
+        assertEquals(true, gameboard.isTimerRunning(), "La clessidra dovrebbe essere attiva");
+        assertEquals( 1, gameboard.getHourglassFlip(),"La clessidra dovrebbe essere alla fase 1");
     }
 
     /**
@@ -514,6 +667,7 @@ public class GameboardTest extends TestCase {
      * e che il timer non sia piu attivo
      */
 
+    @Test
     public void testOptionalFlipValid() throws InterruptedException {
         Deck deck = new Deck();
         Rocket rocket = new Rocket(null);
@@ -536,13 +690,14 @@ public class GameboardTest extends TestCase {
 
         // Verifica che ora siamo al secondo flip e il timer non è più attivo
         assertEquals(2, gameboard.getHourglassFlip());
-        assertFalse("Timer should have finished", gameboard.isTimerRunning());
+        assertEquals(false, gameboard.isTimerRunning(), "Timer should have finished");
     }
 
     /**
      *
      * Simula flip finale da parte di giocatore che ha terminato assemblaggio nave
      */
+    @Test
     public void testFinalFlipByCompletedPlayer() throws InterruptedException {
         Deck deck = new Deck();
         Rocket rocket = new Rocket(null);
@@ -564,8 +719,8 @@ public class GameboardTest extends TestCase {
         gameboard.optionalFlipByPlayer(rocket); // Flip 3
         Thread.sleep(4000);
 
-        assertEquals("Il gioco deve essere alla fase finale", 3, gameboard.getHourglassFlip());
-        assertFalse("Il timer deve essere finito", gameboard.isTimerRunning());
+        assertEquals( 3, gameboard.getHourglassFlip(), "Il gioco deve essere alla fase finale");
+        assertEquals(false, gameboard.isTimerRunning(),"Il timer deve essere finito");
     }
 
 

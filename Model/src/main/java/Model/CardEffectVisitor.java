@@ -67,12 +67,6 @@ public class CardEffectVisitor implements CardVisitor {
     }
 
     @Override
-    public void visit(Sabotage sabotage, Gameboard gameboard, Controller controller) {
-        System.out.println("Applying Sabotage effect...");
-        sabotage.playCard(gameboard, controller);
-    }
-
-    @Override
     public void visit(Stardust stardust, Gameboard gameboard, Controller controller) {
         System.out.println("Applying Stardust effect...");
         stardust.playCard(gameboard, controller);

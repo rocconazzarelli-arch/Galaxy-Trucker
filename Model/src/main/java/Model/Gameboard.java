@@ -164,10 +164,6 @@ public class Gameboard implements Serializable {
         return rocketArray;
     }
 
-    public void addRocket(Rocket rocket) {
-        this.rocketArray.add(rocket);
-    }
-
     // Rimuove un giocatore dalla gameboard, eliminando il suo razzo e il colore associato alla posizione
     //Per eliminare il giocatore va messo a null il rocket associato nel rocketArray e il colore associato alla gameboard
     public void deletePlayer(Player player) {
@@ -213,7 +209,6 @@ public class Gameboard implements Serializable {
             System.out.println("Only who has finished the spacecraft can flip the final hourglass !");
             return;
         }
-
         hourglassFlip++;
         timerRunning = true;
         System.out.println("Hourglass flipped by " +player.getNickname());
@@ -244,15 +239,9 @@ public class Gameboard implements Serializable {
                     controller.startFlightPhase();
                 }
             }
-
-
-
         };
-
         Thread t = new Thread(timerTask);
         t.start();
-
-
     }
     // Ritorna true se il timer della clessidra è attualmente attivo
     public boolean isTimerRunning() {

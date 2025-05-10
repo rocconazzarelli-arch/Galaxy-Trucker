@@ -12,7 +12,7 @@ class PiratesTest {
     @Test
     void playCardTest_immediateDefeat() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -27,13 +27,13 @@ class PiratesTest {
         Card card= new Pirates(null,4, 1,1, 5, new ArrayList<>(List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) ));
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", false));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", false), null);
 
     }
     @Test
     void playCardTest_losing() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game);
+        Controller controller = new Controller(game, null);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -48,7 +48,7 @@ class PiratesTest {
         Card card= new Pirates(null,4, 1,1, 5, new ArrayList<>(List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) ));
         card.accept(controller, game.getBoard(), controller);
 
-        controller.onMessageReceived(new BooleanResponseMessage("Alice", false));
+        controller.onMessageReceived(new BooleanResponseMessage("Alice", false), null);
 
     }
     public void setShip_winning(Game game, int index){

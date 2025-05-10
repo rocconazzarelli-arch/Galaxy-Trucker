@@ -79,8 +79,7 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    public void setPlayer (Player player)
-    {
+    public void setPlayer (Player player) {
         this.player = player;
     }
 
@@ -94,17 +93,17 @@ public class PlayerBoard implements Serializable {
                 "5,4", "5,5","5,7", "5,9", "5,10", "6,4", "6,10", "9,7"));
         String pos = row + "," + col;
 
-        if (row >= 0 && row < numRows && col >= 0 && col < numColumns && matrixBoard[row][col] == null) {
-            if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
-                if (!posVietate.contains(pos))
-                {matrixBoard[row][col] = tile;
+        if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
+            if (matrixBoard[row][col] == null) {
+                if (!posVietate.contains(pos)) {
+                    matrixBoard[row][col] = tile;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                 }
                 else {
-                    System.out.println("You are not allowed to insert a cell in that position!");
+                    System.out.println("There's no cell to insert a tile here");
                 }
             } else {
-                System.out.println("You are not allowed to insert a cell in that position");
+                System.out.println("There's already a tile here");
             }
         }
     }
@@ -558,6 +557,7 @@ public class PlayerBoard implements Serializable {
                                         return;
                                     }
                                 }
+                                System.out.println("This storage is full, testing if it's possible to switch with a less valuable cargo...");
                                 // Se pieno: valutiamo la sostituzione
                                 List<Integer> values = new ArrayList<>(storage.getCargoValues());
                                 values.sort(Integer::compareTo);  // ordina valori crescenti
@@ -632,7 +632,7 @@ public class PlayerBoard implements Serializable {
     }
 
     //SHOOT
-    public void shoot1(Pair pair, int dice, Controller controller) {
+    public void shoot(Pair pair, int dice, Controller controller) {
         int size = pair.first;
         int direction = pair.second;
         System.out.println("Dice: " + dice + ", Pair: size " + size + ", direction " + direction);
@@ -831,17 +831,21 @@ public class PlayerBoard implements Serializable {
         if (direction == 1) { // sinistra
             row = dice;
             //looking for the first tile on the upper row
-            for (col = 3; col < numColumns; col++) {
-                if (matrixBoard[row-1][col] != null) {
-                    tileUp = matrixBoard[row-1][col];
-                    break;
+            if ( row-1 > 4 ){
+                for (col = 3; col < numColumns; col++) {
+                    if (matrixBoard[row-1][col] != null) {
+                        tileUp = matrixBoard[row-1][col];
+                        break;
+                    }
                 }
             }
             //looking for the first tile on the lower row
-            for (col = 3; col < numColumns; col++) {
-                if (matrixBoard[row+1][col] != null) {
-                    tileLow = matrixBoard[row+1][col];
-                    break;
+            if ( row+1 < 10 ){
+                for (col = 3; col < numColumns; col++) {
+                    if (matrixBoard[row+1][col] != null) {
+                        tileLow = matrixBoard[row+1][col];
+                        break;
+                    }
                 }
             }
             for (col = 3; col < numColumns; col++) {
@@ -917,19 +921,24 @@ public class PlayerBoard implements Serializable {
         } else if (direction == 3) { // destra
             row = dice;
             //looking for the first tile on the upper row
-            for (col = numColumns - 1; col >= 3; col--) {
-                if (matrixBoard[row-1][col] != null) {
-                    tileUp = matrixBoard[row-1][col];
-                    break;
+            if (4 < row-1){
+                for (col = numColumns - 1; col >= 3; col--) {
+                    if (matrixBoard[row-1][col] != null) {
+                        tileUp = matrixBoard[row-1][col];
+                        break;
+                    }
                 }
             }
             //looking for the first tile on the lower row
-            for (col = numColumns - 1; col >= 3; col--) {
-                if (matrixBoard[row+1][col] != null) {
-                    tileLow = matrixBoard[row+1][col];
-                    break;
+            if (row+1 < 10) {
+                for (col = numColumns - 1; col >= 3; col--) {
+                    if (matrixBoard[row+1][col] != null) {
+                        tileLow = matrixBoard[row+1][col];
+                        break;
+                    }
                 }
             }
+
             for (col = numColumns - 1; col >= 3; col--) {
                 Tile tile = matrixBoard[row][col];
                 if (tile != null) {
@@ -967,17 +976,21 @@ public class PlayerBoard implements Serializable {
         } else if (direction == 4) { // giù
             col = dice;
             //looking for the first tile on the left col
-            for (row = numRows - 1; row >= 3; row--) {
-                if (matrixBoard[row][col-1] != null) {
-                    tileUp = matrixBoard[row][col-1];
-                    break;
+            if (col-1 > 3){
+                for (row = numRows - 1; row >= 3; row--) {
+                    if (matrixBoard[row][col-1] != null) {
+                        tileUp = matrixBoard[row][col-1];
+                        break;
+                    }
                 }
             }
             //looking for the first tile on the right col
-            for (row = numRows - 1; row >= 3; row--) {
-                if (matrixBoard[row][col+1] != null) {
-                    tileLow = matrixBoard[row][col+1];
-                    break;
+            if (col+1 < 11) {
+                for (row = numRows - 1; row >= 3; row--) {
+                    if (matrixBoard[row][col+1] != null) {
+                        tileLow = matrixBoard[row][col+1];
+                        break;
+                    }
                 }
             }
             for (row = numRows - 1; row >= 3; row--) {

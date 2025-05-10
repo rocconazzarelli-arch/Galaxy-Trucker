@@ -11,18 +11,8 @@ public class Game implements Serializable {
     // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
     private GameState gameState;
 
-//    public static String getFirstPlayer() {
-//    }
-
-
-    public GameState getGameState()
-    {
-        return this.gameState;
-    }
-
     // Numero massimo di giocatori per partita
     public static int MAX_PLAYERS = 4;
-    public static final int MIN_PLAYERS = 2;
 
     // Numero di giocatori scelto all'inizio della partita
     private int chosenPlayersNumber = -1;
@@ -47,7 +37,7 @@ public class Game implements Serializable {
     private int numPlayers ;
 
     // Lobby con i nickname dei giocatori che si stanno unendo
-    private static List<String> lobby = new ArrayList<>();
+    private List<String> lobby;
 
     private Random random;
 
@@ -71,6 +61,10 @@ public class Game implements Serializable {
         this.deckGame =  deck;
         this.deckGame.shuffleMainDeck();
         System.out.println("Deck created and shuffled");
+    }
+
+    public GameState getGameState() {
+        return this.gameState;
     }
 
     // Restituisce il mazzo corrente
@@ -261,7 +255,9 @@ public class Game implements Serializable {
     // Pesca la prima tile coperta e la rimuove dal mazzo
     public Tile drawTileFromFaceDown() {
         if (!faceDownTiles.isEmpty()) {
-            return faceDownTiles.remove(0); // pescata e rimossa
+            Tile tile = faceDownTiles.get(0);
+            faceDownTiles.remove(0);
+            return tile;
         }
         return null; // mazzo finito
     }
@@ -273,8 +269,12 @@ public class Game implements Serializable {
     }
     // Restituisce la lista di tile visibili
     public List<Tile> getFaceUpTiles() {
-        return faceUpTiles;
+        return this.faceUpTiles;
     }
+    public List<Tile> getFaceDownTiles() {
+        return this.faceDownTiles;
+    }
+
     // Verifica se ci sono tile coperte da pescare
     public boolean hasFaceDownTiles() {
         return !faceDownTiles.isEmpty();
@@ -323,11 +323,6 @@ public class Game implements Serializable {
         if (gameState == GameState.BUILDING) {
             gameBoard.startFirstHourglass(); // qui parte il timer
         }
-    }
-
-    // Restituisce il numero massimo di giocatori
-    public int numMaxOfPlayers(){
-        return chosenPlayersNumber;
     }
 
     // Restituisce la board corrente
@@ -393,26 +388,12 @@ public class Game implements Serializable {
 
 
     // Verifica se un nickname è già preso nella lobby
-    public static boolean isNicknameTaken(String username) {
+    public boolean isNicknameTaken(String username) {
         return lobby.stream().anyMatch(nick -> nick.equalsIgnoreCase(username));
     }
 
-    // Aggiunge un nickname alla lobby se valido
+    // Aggiunge un nickname alla lobby se la lobby non è piena
     public void addToLobby(String nickname) {
-        if (nickname == null || !nickname.matches("^[a-zA-Z0-9_]+$") || nickname.length() < 3) {
-            return;
-        }
-
-        if(lobby.size() >= chosenPlayersNumber){
-            return;
-        }
-
-        for (String existing : lobby) {
-            if (existing.equalsIgnoreCase(nickname)) {
-                return; // Prevent duplicates, case-insensitive
-            }
-        }
-
         lobby.add(nickname);
     }
 

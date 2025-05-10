@@ -17,6 +17,5 @@ public interface CardVisitor {
     void visit(Planets planets, Gameboard gameboard,   Controller controller);
     void visit(Slavers slavers, Gameboard gameboard,  Controller controller);
     void visit(Smugglers smugglers, Gameboard gameboard,  Controller controller);
-    void visit(Sabotage sabotage, Gameboard gameboard,  Controller controller);
     void visit(Stardust stardust, Gameboard gameboard,  Controller controller);
 }
