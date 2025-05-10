@@ -43,9 +43,9 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Salva il client nella mappa cosi puo essere usato per inviare messaggi in futuro
      * Informa il controller che ora sa a chi inviare i messaggi
      */
-    public void registerClient(String nickname, GameClientInterface client) throws RemoteException {
+    public void registerClient(String nickname, RmiClientConnection connection) throws RemoteException {
         // Salvo direttamente un RmiClientConnection nella mappa
-        controller.registerClient(nickname, new RmiClientConnection(client, nickname));
+        controller.registerClient(nickname, connection);
        System.out.println("[server] Client registered on the server: " + nickname);
 
         // Stampa la mappa subito dopo la registrazione
@@ -56,7 +56,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     }
 
 
-    public void createConnectionServer(ClientConnection connection, int connectionType, String username, String address, int port) throws Exception {
+    public void createConnectionServer(RmiClientConnection connection, int connectionType, String username, String address, int port) throws Exception {
 
         ConnectionResponse response;
         try {
@@ -79,7 +79,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
                 connection.setRmiClient(clientStub);
 
                 // Register the client with the server
-                server.registerClient(username, clientStub);
+                server.registerClient(username, connection);
 
                 response = new ConnectionResponse("Connection Message","Connected via RMI.", MessageStatus.OK);
                 this.controller.onMessageReceived(response, connection);
@@ -101,7 +101,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     public void sendMessageToController(Message message) throws RemoteException {
         try {
 
-            this.controller.onMessageReceived(message, this  ); //giro il messaggio al controller
+            this.controller.onMessageReceived(message, this); //giro il messaggio al controller
 
         } catch (Exception e) {
             System.out.println("Errore nella gestione del messaggio: " + e.getMessage());

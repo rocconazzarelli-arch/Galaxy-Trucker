@@ -45,7 +45,7 @@ public class RmiClientConnection implements ClientConnection {
     }
 
 
-    public void createConnectionClient(GameServerImpl server, ClientConnection connection, int connectionType, String username, String address, int port)
+    public void createConnectionClient(GameServerImpl server, RmiClientConnection connection, int connectionType, String username, String address, int port)
     {
         try{
             server.createConnectionServer(connection, connectionType, username, address, port);
@@ -53,6 +53,8 @@ public class RmiClientConnection implements ClientConnection {
         catch (RemoteException remoteException) {
             System.out.println("Errore nell'invio del messaggio via RMI al client " + nickname);
             remoteException.printStackTrace();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }

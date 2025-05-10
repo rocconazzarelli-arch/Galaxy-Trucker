@@ -12,7 +12,7 @@ public interface GameServerInterface extends Remote {
     //List<String> getConnectedClientsNicknames() throws RemoteException;
 
     //metodo che il client chiama per registrarsi al server RMI
-    void registerClient(String nickname, GameClientInterface client) throws RemoteException;
+    void registerClient(String nickname, RmiClientConnection connection) throws RemoteException;
     //metodo per ricevere messaggi a specifico client
     void sendMessageToController(Message message) throws RemoteException;
 
