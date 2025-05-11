@@ -52,8 +52,14 @@ public class CombatZone extends Card implements Serializable {
                     System.out.println("The player is going to lose " + penaltyValue + " days.");
                     board.movePlayer(loser, -penaltyValue);
                 } else if (penaltyType.equals("passenger")) {
-                    System.out.println("The player is going to lose " + penaltyValue + " passengers.");
-                    loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
+                    int playerCurrentPassengers = loser.getRocketPlayer().getMyBoard().checkPassengersPower();
+                    if (playerCurrentPassengers <= penaltyValue){
+                        System.out.println("The player is going to lose all their passengers.");
+                        loser.getRocketPlayer().getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
+                    }else{
+                        System.out.println("The player is going to lose " + penaltyValue + " passengers.");
+                        loser.getRocketPlayer().getMyBoard().modifyPassengerPower(penaltyValue, controller);
+                    }
                 } else if (penaltyType.equals("cargo")) {
                     System.out.println("The player is going to lose " + penaltyValue + " of their most valuable cargo.");
                     loser.getRocketPlayer().getMyBoard().removeStorage(penaltyValue);
@@ -98,14 +104,36 @@ public class CombatZone extends Card implements Serializable {
         }
 
         Rocket current = rockets.get(index);
-        current.getRocketPlayer().getMyBoard().checkFirePowerAsync(controller)
-                .thenAccept(power -> {
-                    if (power < minPower[0]) {
-                        minPower[0] = power;
-                        loser[0] = current;
+        if(controller.getOfflinePlayers().contains(current.getRocketPlayer())){
+            double power= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=current.getRocketPlayer().getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Drill) {
+                        Drill drill = (Drill) matrixBoard[i][j];
+                        power += drill.getPower();
+
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.PURPLE) {
+                        power += 2;
                     }
-                    processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
-                });
+                }
+            }
+            if (power < minPower[0]) {
+                minPower[0] = power;
+                loser[0] = current;
+            }
+            processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
+        }else{
+            current.getRocketPlayer().getMyBoard().checkFirePowerAsync(controller)
+                    .thenAccept(power -> {
+                        if (power < minPower[0]) {
+                            minPower[0] = power;
+                            loser[0] = current;
+                        }
+                        processFirePower(rockets, controller, index + 1, minPower, loser, onComplete);
+                    });
+        }
     }
 
     private void findRocketWithMinHeaterPower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
@@ -121,14 +149,36 @@ public class CombatZone extends Card implements Serializable {
         }
 
         Rocket current = rockets.get(index);
-        current.getRocketPlayer().getMyBoard().checkHeaterPowerAsync(controller)
-                .thenAccept(power -> {
-                    if (power < min[0]) {
-                        min[0] = power;
-                        loser[0] = current;
+        if(controller.getOfflinePlayers().contains(current.getRocketPlayer())){
+            double power= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=current.getRocketPlayer().getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Heater) {
+                        Heater heater = (Heater) matrixBoard[i][j];
+                        power += heater.getPower();
+
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.BROWN) {
+                        power += 2;
                     }
-                    processHeater(rockets, controller, index + 1, min, loser, onComplete);
-                });
+                }
+            }
+            if (power < min[0]) {
+                min[0] = power;
+                loser[0] = current;
+            }
+            processHeater(rockets, controller, index + 1, min, loser, onComplete);
+        }else{
+            current.getRocketPlayer().getMyBoard().checkHeaterPowerAsync(controller)
+                    .thenAccept(power -> {
+                        if (power < min[0]) {
+                            min[0] = power;
+                            loser[0] = current;
+                        }
+                        processHeater(rockets, controller, index + 1, min, loser, onComplete);
+                    });
+        }
     }
 
     private Rocket findRocketWithMinPassengerPower(List<Rocket> rockets) {

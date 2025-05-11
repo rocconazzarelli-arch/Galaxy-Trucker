@@ -66,6 +66,15 @@ public class Heater extends Tile implements Serializable {
         return future;
     }
 
+    /**Method used when the player is offline, so the dill of type 2 is automatically 0*/
+    public double getPower() {
+        if (heaterType == 1) {
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+
     // Restituisce l'array delle direzioni attive del propulsore
     public int[] getDirections() {
         return directions;

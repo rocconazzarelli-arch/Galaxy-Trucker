@@ -47,18 +47,26 @@ public class AbandonedStation extends Card implements Serializable {
         }
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
+
         if (player.getMyBoard().checkPassengersPower() >= requiredPassengers) {
-            controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
-                    .thenAccept(response -> {
-                        if (response) {
-                            // Il giocatore ha accettato → applica effetti e STOP
-                            gameBoard.movePlayer(rocket, -steps);
-                            player.getMyBoard().addStorage(rewardLoad, controller);
-                            controller.startNextAdventureCard();
-                        } else { // Non ha accettato → passa al prossimo giocatore
-                            processExploreSequentially(rockets, index + 1, gameBoard, controller);
-                        }
-                    });
+            //checking online or offline
+            if(controller.getOfflinePlayers().contains(player)){
+                // GOING TO THE NEXT ROCKET
+                processExploreSequentially(rockets, index + 1, gameBoard, controller);
+            }
+            else{
+                controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
+                        .thenAccept(response -> {
+                            if (response) {
+                                // Il giocatore ha accettato → applica effetti e STOP
+                                gameBoard.movePlayer(rocket, -steps);
+                                player.getMyBoard().addStorage(rewardLoad, controller);
+                                controller.startNextAdventureCard();
+                            } else { // Non ha accettato → passa al prossimo giocatore
+                                processExploreSequentially(rockets, index + 1, gameBoard, controller);
+                            }
+                        });
+            }
         } else {
             // Non valido → passa subito al prossimo
             processExploreSequentially(rockets, index + 1, gameBoard, controller);

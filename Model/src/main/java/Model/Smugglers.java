@@ -57,24 +57,54 @@ public class Smugglers extends Enemies implements Serializable {
 
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
-        System.out.println(index +1 +" player to be processed: "+ player.getNickname());
-        player.getMyBoard().checkFirePowerAsync(controller)
-                .thenAccept(firePowerResult -> {
-                    if (firePowerResult >= firePower) {
-                        System.out.println("Player " + player.getNickname() + " has won the battle!");
-                        player.getMyBoard().addStorage(rewardLoad, controller);
-                        gameBoard.movePlayer(rocket, -steps);
-                        controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
-                        return;
-                    } else if (firePowerResult < firePower) {
-                        int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
-                        while(leftToRemove > 0){
-                            rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
-                            leftToRemove--;
-                        }
-                        processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+        if(controller.getOfflinePlayers().contains(player)){
+            double firePowerResult= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=player.getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Drill) {
+                        Drill drill = (Drill) matrixBoard[i][j];
+                        firePowerResult += drill.getPower();
+
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.PURPLE) {
+                        firePowerResult += 2;
                     }
-                });
+                }
+            }
+            if (firePowerResult >= firePower) {
+                System.out.println("Player " + player.getNickname() + " has won the battle!");
+                player.getMyBoard().addStorage(rewardLoad, controller);
+                gameBoard.movePlayer(rocket, -steps);
+                controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
+                return;
+            } else if (firePowerResult < firePower) {
+                int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
+                while(leftToRemove > 0){
+                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                    leftToRemove--;
+                }
+                processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+            }
+        }else{
+            player.getMyBoard().checkFirePowerAsync(controller)
+                    .thenAccept(firePowerResult -> {
+                        if (firePowerResult >= firePower) {
+                            System.out.println("Player " + player.getNickname() + " has won the battle!");
+                            player.getMyBoard().addStorage(rewardLoad, controller);
+                            gameBoard.movePlayer(rocket, -steps);
+                            controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
+                            return;
+                        } else if (firePowerResult < firePower) {
+                            int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
+                            while(leftToRemove > 0){
+                                rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                                leftToRemove--;
+                            }
+                            processSmugglersEffect(rockets, index + 1, gameBoard, controller);
+                        }
+                    });
+        }
     }
 
     /**

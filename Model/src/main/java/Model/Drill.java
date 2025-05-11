@@ -22,6 +22,10 @@ public class Drill extends Tile implements Serializable {
         this.drillType = drillType;
     }
 
+    public int getDrillType() {
+        return drillType;
+    }
+
     /**
      * Calcola la potenza del trapano in base alla sua direzione e al tipo.
      * Se il trapano è di tipo 2 e punta verso l'alto o in altre direzioni, può richiedere una batteria per funzionare.
@@ -77,6 +81,19 @@ public class Drill extends Tile implements Serializable {
             return future;
         }
         return future;
+    }
+    /**Method used when the player is offline, so the dill of type 2 is automatically 0*/
+    public double getPower() {
+        if (drillType == 1) {
+            // If the direction is UP, it's full power (1.0), otherwise it's half power (0.5)
+            if (directions[1] == 1) {
+                return 1;
+            } else {
+                return 0.5;
+            }
+        }else{
+            return 0;
+        }
     }
 
 

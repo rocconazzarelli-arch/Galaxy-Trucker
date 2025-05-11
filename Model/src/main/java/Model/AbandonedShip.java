@@ -40,19 +40,27 @@ public class AbandonedShip extends Card implements Serializable {
         }
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
+
+
         if (player.getMyBoard().checkPassengersPower() >= passengerLoss) { //you can lose all your astronauts and still play
-            controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
-                    .thenAccept(response -> {
-                        if (response) {
-                            player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
-                            player.addScore(credit);
-                            gameBoard.movePlayer(rocket, -steps);
-                            controller.startNextAdventureCard();
-                            return;
-                        } else { // PASSA AL PROSSIMO ROCKET
-                            processRocketSequentially(rockets, index + 1, gameBoard, controller);
-                        }
-                    });
+            //checking online or offline
+            if(controller.getOfflinePlayers().contains(player)){ //The player won't explore the ship
+                // GOING TO THE NEXT ROCKET
+                processRocketSequentially(rockets, index + 1, gameBoard, controller);
+            }else{
+                controller.askPlayerAsync(player.getNickname(), new AskExploreMessage(player.getNickname()))
+                        .thenAccept(response -> {
+                            if (response) {
+                                player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                                player.addScore(credit);
+                                gameBoard.movePlayer(rocket, -steps);
+                                controller.startNextAdventureCard();
+                                return;
+                            } else { // GOING TO THE NEXT ROCKET
+                                processRocketSequentially(rockets, index + 1, gameBoard, controller);
+                            }
+                        });
+            }
         } else {
             // Se non ha abbastanza passengers → passa direttamente al prossimo
             System.out.println(player.getNickname()+"Non hai abbastanza passeggeri per esplorare la nave abbandonata");

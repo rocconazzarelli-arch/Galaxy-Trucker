@@ -4,6 +4,7 @@ import Controller.Controller;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Random;
 
 // Carta evento "Slavers" che rappresenta un attacco da parte di schiavisti spaziali.
 // I giocatori con potenza di fuoco inferiore a quella degli schiavisti perdono potenza passeggeri.
@@ -59,18 +60,59 @@ public class Slavers extends Enemies implements Serializable {
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
 
-        player.getMyBoard().checkFirePowerAsync(controller)
-                .thenAccept(firePowerResult -> {
-                    if (firePowerResult >= firePower) {
-                        player.addScore(credit);
-                        gameBoard.movePlayer(rocket, -steps);
-                        controller.startNextAdventureCard(); // appena vengono sconfitti
-                        return;
-                    } else if (firePowerResult < firePower) {
-                        player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+        if(controller.getOfflinePlayers().contains(player)){
+            double firePowerResult= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=player.getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Drill) {
+                        Drill drill = (Drill) matrixBoard[i][j];
+                        firePowerResult += drill.getPower();
+
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.PURPLE) {
+                        firePowerResult += 2;
                     }
-                    processSlaversEffect(rockets, index + 1, gameBoard, controller);
-                });
+                }
+            }
+            if (firePowerResult >= firePower) {
+                player.addScore(credit);
+                gameBoard.movePlayer(rocket, -steps);
+                controller.startNextAdventureCard(); // appena vengono sconfitti
+                return;
+            } else if (firePowerResult < firePower) {
+                int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
+                if (playerCurrentPassengers <= passengerLoss){
+                    System.out.println("The player is going to lose all their passengers.");
+                    player.getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
+                }else{
+                    System.out.println("The player is going to lose " + passengerLoss + " passengers.");
+                    player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                }
+            }
+            processSlaversEffect(rockets, index + 1, gameBoard, controller);
+
+        }else{
+            player.getMyBoard().checkFirePowerAsync(controller)
+                    .thenAccept(firePowerResult -> {
+                        if (firePowerResult >= firePower) {
+                            player.addScore(credit);
+                            gameBoard.movePlayer(rocket, -steps);
+                            controller.startNextAdventureCard(); // appena vengono sconfitti
+                            return;
+                        } else if (firePowerResult < firePower) {
+                            int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
+                            if (playerCurrentPassengers <= passengerLoss){
+                                System.out.println("The player is going to lose all their passengers.");
+                                player.getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
+                            }else{
+                                System.out.println("The player is going to lose " + passengerLoss + " passengers.");
+                                player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
+                            }
+                        }
+                        processSlaversEffect(rockets, index + 1, gameBoard, controller);
+                    });
+        }
     }
 
     /**

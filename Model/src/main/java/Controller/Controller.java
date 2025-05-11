@@ -18,6 +18,8 @@ public class Controller implements CardVisitor, Serializable {
     boolean allGood;
     private List<String> lobby = new ArrayList<>();
     boolean refreshed;
+    private List<Player> onlinePlayers = new ArrayList<>();
+    private List<Player> offlinePlayers = new ArrayList<>();
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
     private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
@@ -44,6 +46,23 @@ public class Controller implements CardVisitor, Serializable {
     public Controller() {}
 
     public Game getGame(){return game;}
+
+    public List<Player> getOnlinePlayers() {
+        return onlinePlayers;
+    }
+    public void setOnline(Player player){
+        if (offlinePlayers.contains(player)) {
+            offlinePlayers.remove(player);}
+        onlinePlayers.add(player);
+    }
+    public List<Player> getOfflinePlayers() {
+        return offlinePlayers;
+    }
+    public void setOffline(Player player){
+        if (onlinePlayers.contains(player)) {
+            onlinePlayers.remove(player);}
+        offlinePlayers.add(player);
+    }
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
@@ -653,7 +672,7 @@ public class Controller implements CardVisitor, Serializable {
         PlayerBoard board = player.getMyBoard();
         board.checkBoardConnections();
         board.setNumberBatteries();
-        board.setPassengerPower(this); // va a chiedere anche alieni ecc
+        //board.setPassengerPower(this); // va a chiedere anche alieni ecc
     }
 
 
@@ -744,7 +763,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
 
-    private void checkPlayersToEliminate() {
+    public void checkPlayersToEliminate() {
         List<Rocket> rockets = game.getPlayers();
         List<Player> toEliminate = new ArrayList<>();
 
@@ -790,13 +809,17 @@ public class Controller implements CardVisitor, Serializable {
         if (index >= rockets.size()) return;
 
         Player player = rockets.get(index).getRocketPlayer();
-        this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
-                .thenAccept(answer -> {
-                    if (answer) {
-                        eliminatedPlayer(player);
-                    }
-                    askAllPlayersIfTheyWantToRetire(index + 1);  // CHIAMA IL PROSSIMO
-                });
+        if(offlinePlayers.contains(player)){
+            askAllPlayersIfTheyWantToRetire(index + 1);
+        }else{
+            this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
+                    .thenAccept(answer -> {
+                        if (answer) {
+                            eliminatedPlayer(player);
+                        }
+                        askAllPlayersIfTheyWantToRetire(index + 1);  // CHIAMA IL PROSSIMO
+                    });
+        }
     }
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");

@@ -288,6 +288,48 @@ public class ControllerTest extends TestCase {
 
         controller.onMessageReceived(new DrawCardMessage("Bob"), null);
     }
+
+    /**Test per il metodo checkPlayersToEliminate
+// Questo test verifica che il metodo checkPlayersToEliminate elimini correttamente i giocatori che:
+// 1. Non hanno astronauti nella loro CentralHousingUnit.
+// 2. Sono doppiati rispetto al leader.
+// Inoltre, verifica che il leader venga eliminato **solo** se non ha astronauti. */
+    public void testCheckPlayersToEliminate() throws Exception {
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game, null);
+        game.setGameState(GameState.LOGIN);
+        game.newPlayer("Alice");
+        Player Alice = game.getPlayerByNickname("Alice");
+        game.newPlayer("Bob");
+        Player Bob = game.getPlayerByNickname("Bob");
+        controller.startBuildPhase();
+
+        Thread.sleep(4_000);
+        setShip(game, 0);
+        setShip(game, 1);
+        controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
+        Thread.sleep(4_000);
+
+        //Test doppiaggio
+        game.getBoard().movePlayer(Bob.getMyRocket(), 25);
+
+        controller.checkPlayersToEliminate();
+
+        assertTrue(game.getBoard().getRocketArray().stream().noneMatch(p -> Alice.equals(p.getRocketPlayer())));
+        assertTrue(game.getBoard().getRocketArray().stream().anyMatch(p -> Bob.equals(p.getRocketPlayer())));
+
+        // Test astronauti CHU
+        Tile [][] board = Bob.getMyBoard().getMatrixBoard();
+        CentralHousingUnit CHU = (CentralHousingUnit) board [7][7];
+        CHU.removeAstronauts();
+        CHU.removeAstronauts();
+
+        controller.checkPlayersToEliminate();
+
+        assertTrue(game.getBoard().getRocketArray().stream().noneMatch(p -> Bob.equals(p.getRocketPlayer()))); }
+
+
+
     public void setShip(Game game, int index){
         // Prendiamo la PlayerBoard di Bob
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();

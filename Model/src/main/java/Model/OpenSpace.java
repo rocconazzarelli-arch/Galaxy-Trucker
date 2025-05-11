@@ -56,6 +56,29 @@ public class OpenSpace extends Card implements Serializable {
         }
 
         Rocket rocket = rockets.get(index);
+        if(controller.getOfflinePlayers().contains(rocket.getRocketPlayer())){
+            double steps= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=rocket.getRocketPlayer().getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Heater) {
+                        Heater heater = (Heater) matrixBoard[i][j];
+                        steps += heater.getPower();
+
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.BROWN) {
+                        steps += 2;
+                    }
+                }
+            }
+            if (steps == 0) {
+                System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
+                toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
+            } else {
+                board.movePlayer(rocket, steps);
+            }
+            processHeaterPowerForRockets(rockets, board, controller, index + 1);
+        }
         rocket.getRocketPlayer().getMyBoard().checkHeaterPowerAsync(controller)
                 .thenAccept(steps -> {
                     if (steps == 0) {

@@ -66,29 +66,65 @@ public class Pirates extends Enemies implements Serializable {
 
         Rocket rocket = rockets.get(index);
         Player player = rocket.getRocketPlayer();
+        if(controller.getOfflinePlayers().contains(player)){
+            double firePowerResult= 0;
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 11; j++) {
+                    Tile[][] matrixBoard=player.getMyBoard().getMatrixBoard();
+                    Tile tile = matrixBoard[i][j];
+                    if (tile instanceof Drill) {
+                        Drill drill = (Drill) matrixBoard[i][j];
+                        firePowerResult += drill.getPower();
 
-        player.getMyBoard().checkFirePowerAsync(controller)
-                .thenAccept(firePowerResult -> {
-                    if (firePowerResult >= firePower) {
-                        player.addScore(credit);
-                        gameBoard.movePlayer(rocket, -steps);
-                        if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
-                            System.out.println("Defeated players will now be shot");
-                            for (Pair pair : shootsMap) {
-                                int dice = new Random().nextInt(12) + 1;
-                                for(Player p : defeatedPlayers){
-                                    p.getMyBoard().shoot(pair, dice, controller);
+                    } else if (tile instanceof HousingUnit && ((HousingUnit) tile).getAlien() != null && ((HousingUnit) tile).getAlienColor() == AlienColor.PURPLE) {
+                        firePowerResult += 2;
+                    }
+                }
+            }
+            if (firePowerResult >= firePower) {
+                player.addScore(credit);
+                gameBoard.movePlayer(rocket, -steps);
+                if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                    System.out.println("Defeated players will now be shot");
+                    for (Pair pair : shootsMap) {
+                        int dice = new Random().nextInt(12) + 1;
+                        for(Player p : defeatedPlayers){
+                            p.getMyBoard().shoot(pair, dice, controller);
+                        }
+                    }
+                }
+                controller.startNextAdventureCard(); // appena vengono sconfitti
+                return;
+            } else if (firePowerResult < firePower) {
+                System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                defeatedPlayers.add(player);
+            }
+            processRocketFirepower(rockets, index + 1, gameBoard, controller);
+
+        }else{
+            player.getMyBoard().checkFirePowerAsync(controller)
+                    .thenAccept(firePowerResult -> {
+                        if (firePowerResult >= firePower) {
+                            player.addScore(credit);
+                            gameBoard.movePlayer(rocket, -steps);
+                            if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                                System.out.println("Defeated players will now be shot");
+                                for (Pair pair : shootsMap) {
+                                    int dice = new Random().nextInt(12) + 1;
+                                    for(Player p : defeatedPlayers){
+                                        p.getMyBoard().shoot(pair, dice, controller);
+                                    }
                                 }
                             }
+                            controller.startNextAdventureCard(); // appena vengono sconfitti
+                            return;
+                        } else if (firePowerResult < firePower) {
+                            System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                            defeatedPlayers.add(player);
                         }
-                        controller.startNextAdventureCard(); // appena vengono sconfitti
-                        return;
-                    } else if (firePowerResult < firePower) {
-                        System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
-                        defeatedPlayers.add(player);
-                    }
-                    processRocketFirepower(rockets, index + 1, gameBoard, controller);
-                });
+                        processRocketFirepower(rockets, index + 1, gameBoard, controller);
+                    });
+        }
     }
 
     /**
