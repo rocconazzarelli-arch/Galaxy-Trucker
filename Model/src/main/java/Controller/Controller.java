@@ -676,7 +676,7 @@ public class Controller implements CardVisitor, Serializable {
         PlayerBoard board = player.getMyBoard();
         board.checkBoardConnections();
         board.setNumberBatteries();
-        //board.setPassengerPower(this); // va a chiedere anche alieni ecc
+        board.setPassengerPower(this); // va a chiedere anche alieni ecc
     }
 
 

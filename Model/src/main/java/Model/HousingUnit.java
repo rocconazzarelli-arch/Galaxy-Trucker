@@ -167,30 +167,7 @@ public class HousingUnit extends Tile implements Serializable {
         System.out.println("No " + color + " alien add on");
         return false;
     }
-    // Chiede al giocatore che tipo di passeggero aggiungere (alieno o astronauti) in questa tile
-//    public void setPassengers(Controller controller) {
-//        Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
-//        Tile tile = matrixBoard[row][column];
-//        controller.askPassengerTypeAsync(
-//                getPlayerBoard().getPlayer().getNickname(),
-//                new AskPassengerTypeMessage(getPlayerBoard().getPlayer().getNickname(), row, column)
-//        ).thenAccept(choice -> {
-//            boolean added = false;
-//
-//            if (choice.equalsIgnoreCase("BROWN")) {
-//                added = ((HousingUnit) tile).addAlien(AlienColor.BROWN);
-//            } else if (choice.equalsIgnoreCase("PURPLE")) {
-//                added = ((HousingUnit) tile).addAlien(AlienColor.PURPLE);
-//            } else {
-//                ((HousingUnit) tile).addAstronauts();
-//                added = true;
-//            }
-//
-//            if (!added) { // Se non è riuscito → richiedi di nuovo
-//                setPassengers(controller);
-//            }
-//        });
-//    }
+    //Chiede al giocatore che tipo di passeggero aggiungere (alieno o astronauti) in questa tile
     public void setPassengers(Controller controller) {
         Tile [][] matrixBoard = getPlayerBoard().getMatrixBoard();
         Tile tile = matrixBoard[row][column];
