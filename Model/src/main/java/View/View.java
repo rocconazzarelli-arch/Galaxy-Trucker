@@ -35,7 +35,7 @@ public interface View {
     void askDrawCard(String sender);
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<String> availablePlanets);
-    //void askCargoPlacement(String sender, int cargoType);
+    void askCargoPlacement(String sender, int cargoType);
     //void askBatteryTile(String sender);
     //void askPassengerTile(String sender);
     void askUseBatteryShield(String sender, int direction);
@@ -48,6 +48,7 @@ public interface View {
 
     void showModelUpdate();
 
+    void askColor(String sender, List<String> availableColors);
     void askReEnterGame(String nickname);
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, int score);

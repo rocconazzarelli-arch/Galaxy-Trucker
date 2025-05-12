@@ -52,7 +52,8 @@ public class RmiClientConnection implements ClientConnection {
     }
 
 
-    public void sendMessage(Message message){
+    public void notifyClient
+            (Message message){
         try{
             clientStub.notify(message); //chiamo metodo remoto sul client
 

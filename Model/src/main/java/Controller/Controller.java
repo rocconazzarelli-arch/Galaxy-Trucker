@@ -948,7 +948,7 @@ public class Controller implements CardVisitor, Serializable {
         ClientConnection client = connectedClients.get(cleanNickname);
         System.out.println(client);
         if (client != null) {
-            client.sendMessage(message);
+            client.notifyClient(message);
         } else {
             System.out.println("NO such client registered with the name: " + cleanNickname);
         }
@@ -1061,7 +1061,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : connectedClients.keySet()) {
             ClientConnection client = connectedClients.get(nickname);
-            client.sendMessage(message);
+            client.notifyClient(message);
         }
     }
 

@@ -59,7 +59,7 @@ public class TUI implements View {
     public void initGame(){}
 
 
-    private void sendMessageTUI(Message message) {
+    public void sendMessageTUI(Message message) {
         try {
             this.connection.sendMessageToServer(message);
         } catch (Exception e) {
@@ -165,7 +165,7 @@ public class TUI implements View {
 
 
         try {
-//            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
+            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
 //            startMessageListener();
         } catch (Exception e) {
             promptError(e.getMessage(), true);
@@ -360,8 +360,7 @@ public class TUI implements View {
             default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
         };
 
-
-        sendMessageTUI(new AskTileDecisionMessage(connection.getNickname(), tile));
+        sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), decision, tile));
     }
 
 

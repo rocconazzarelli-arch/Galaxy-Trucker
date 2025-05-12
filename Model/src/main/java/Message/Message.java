@@ -1,6 +1,6 @@
 package Message;
 
-import RMI.GameClientHandler;
+
 
 import java.io.Serializable;
 

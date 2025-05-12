@@ -6,6 +6,7 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
     @Override
     public void handleMessage(Message message) {
+
         System.out.println("[DEBUG][ClientHandler] Ricevuto messaggio: " + message.getType());
 
 
