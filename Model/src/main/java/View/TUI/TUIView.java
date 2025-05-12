@@ -266,16 +266,6 @@ public class TUIView implements View {
         System.out.println("Modello aggiornato.");
     }
 
-    @Override
-    public void askColor(String sender, List<String> availableColors) {
-        System.out.println(sender + ", scegli un colore:");
-        for (int i = 0; i < availableColors.size(); i++) {
-            System.out.println((i + 1) + ": " + availableColors.get(i));
-        }
-        int choice = scanner.nextInt();
-        scanner.nextLine();
-        sendMessageTUI(new ColorResponseMessage(sender, availableColors.get(choice - 1)));
-    }
 
     @Override
     public void askReEnterGame(String nickname) {

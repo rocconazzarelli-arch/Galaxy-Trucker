@@ -166,5 +166,26 @@ public class Deck  implements Serializable {
         return this.gameDeck.remove(0);
     }
 
-
+    /**
+     * Pesca una carta dal sottomazzo indicato
+     * @return la prima carta del subdeck indicato
+     */
+    public Card pickCardFrom(int index){
+        Card card = null;
+        if (index < 1 || index > 4) {
+            System.out.println("Invalid subdeck index: " + index + ". Yu must choose between subdeck 1, 2 or 3.");
+        }else{
+            for (Card c : subDecks.get(index-1)) {
+                if (c.isAccessible()) {
+                    card = c;
+                    c.setAccessible(false);
+                    break;
+                }
+            }
+            if (card == null) {
+                System.out.println("No accessible cards left in deck " + index);
+            }
+        }
+        return card;
+    }
 }

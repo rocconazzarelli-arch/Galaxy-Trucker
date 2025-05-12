@@ -106,11 +106,6 @@ public class GameClientHandlerImpl implements GameClientHandler {
                 System.out.println(" " + msg.getSender() + ": How many players should join the game?");
             }
 
-            case ASK_COLOR -> {
-                AskColorMessage msg = (AskColorMessage) message;
-                System.out.println(" " + msg.getSender() + ": Choose a color among: " + msg.getAvailableColors());
-            }
-
             case WINNER -> {
                 WinnerMessage msg = (WinnerMessage) message;
                 System.out.println(" Game Over! The winner is " + msg.getWinnerName() + " with " + msg.getScore() + " points!");

@@ -95,10 +95,10 @@ public class TUI implements View {
         do {
             out.print(">>> ");
             input = in.nextLine();
-            if (!Game.isValidNickname(input) || Game.isNicknameTaken(input)) {
-                firstError = promptInputError(firstError, "Invalid username!");
-                input = null;
-            }
+//            if (!Game.isValidNickname(input) || Game.isNicknameTaken(input)) {
+//                firstError = promptInputError(firstError, "Invalid username!");
+//                input = null;
+//            }
         } while (input == null);
         TuiPrinter.clearConsole(out);
         this.username = input; // store username!
@@ -165,8 +165,8 @@ public class TUI implements View {
 
 
         try {
-            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
-            startMessageListener();
+//            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
+//            startMessageListener();
         } catch (Exception e) {
             promptError(e.getMessage(), true);
         }
@@ -192,8 +192,8 @@ public class TUI implements View {
 
                 if (address.isEmpty()) {
                     return "localhost";
-                } else if (ServerAddressValidator.isAddressValid(address)) {
-                    return address;
+//                } else if (ServerAddressValidator.isAddressValid(address)) {
+//                    return address;
                 } else {
                     firstError = promptInputError(firstError, "Invalid address!");
                 }
@@ -226,11 +226,11 @@ public class TUI implements View {
                 if (line.isEmpty()) {
                     return defaultPort;
                 } else {
-                    if (ServerAddressValidator.isPortValid(line)) {
-                        return Integer.parseInt(line);
-                    } else {
-                        firstError = promptInputError(firstError, "Invalid Port!");
-                    }
+//                    if (ServerAddressValidator.isPortValid(line)) {
+//                        return Integer.parseInt(line);
+//                    } else {
+//                        firstError = promptInputError(firstError, "Invalid Port!");
+//                    }
                 }
             } else {
                 in.nextLine();
@@ -290,7 +290,7 @@ public class TUI implements View {
         do {
             System.out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
-        }while (numOfPlayers < Game.MIN_PLAYERS || numOfPlayers > Game.MAX_PLAYERS);
+        }while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
          //clientManager.onUpdatePlayersNumber(numOfPlayers);
 
@@ -567,7 +567,7 @@ public class TUI implements View {
 
     @Override
     public void askCargoPlacement(String sender, int cargo) {
-        out.println(sender + ", you received cargo with value: " + cargo.getValue());
+        out.println(sender + ", you received cargo with value: " + cargo);
 
         // Step 1: Ask for the storage tile placement (where to place the cargo).
         out.println("Please choose a storage tile to place your cargo:");
@@ -598,7 +598,7 @@ public class TUI implements View {
             }
 
             // Step 5: Add the cargo to the storage.
-            boolean success = Storage.addCargo(cargo);
+            boolean success = storageTile.addCargo(cargo);
             if (success) {
                 out.println("Cargo placed successfully on the storage tile.");
             } else {
@@ -753,34 +753,6 @@ public class TUI implements View {
         } while (true);
 
         sendMessageTUI(new PassengerTypeResponse(this.connection.getNickname(), choice));
-    }
-
-
-    @Override
-    public void askColor(String sender, List<String> availableColors) {
-        out.println(sender + ", choose your color:");
-        for (int i = 0; i < availableColors.size(); i++) {
-            out.println((i + 1) + ". " + availableColors.get(i));
-        }
-
-        int choice = -1;
-        do {
-            out.print(">>> ");
-            if (in.hasNextInt()) {
-                choice = in.nextInt();
-                in.nextLine();
-                if (choice >= 1 && choice <= availableColors.size()) {
-                    break;
-                }
-            } else {
-                in.nextLine();
-            }
-            out.println("❌ Invalid input. Please enter a number between 1 and " + availableColors.size() + ".");
-        } while (true);
-
-        out.println("✅ You chose: " + availableColors.get(choice - 1));
-
-        sendMessageTUI(new ColorResponseMessage(this.connection.getNickname(), availableColors.get(choice-1)));
     }
 
 

@@ -3,7 +3,7 @@ package Message;
 import java.util.ArrayList;
 
 /**
- * Message which contains the coordinates of the object picked from the board.
+ * Message where the player chooses if to pick up a tile from the face-down pile, the face-up pile or their stock
  */
 public class PickTileMessage extends Message{
     private boolean fromFaceUp;     // true se vuole pescare tra quelle visibili

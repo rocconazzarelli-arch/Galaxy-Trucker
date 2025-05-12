@@ -298,18 +298,23 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
+            case PICK_CARD:
+                PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
+                Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
-//ì         case COLOR_RESPONSE:
-//                ColorResponseMessage colorResp = (ColorResponseMessage) receivedMessage;
-//                String sender = colorResp.getSender();
-//                String color = colorResp.getChosenColor();
-//
-//                if (pendingColorResponses.containsKey(sender)) {
-//                    pendingColorResponses.remove(sender).accept(color);
-//                } else {
-//                    System.out.println("Unexpected color response from: " + sender);
-//                }
-//                break;
+                if (game.getGameState() != GameState.BUILDING) {
+                    System.out.println("You can't pick a card to look at right now.");
+                    break;
+                }
+
+                int subdeckIndex= pickCardMessage.getSubdeckIndex();
+                Card card = game.getDeck().pickCardFrom(subdeckIndex);
+                if (card != null) {
+                    //Showing the cart to the player
+                    //da fare
+                }
+                break;
+
 
             case PICK_TILE: //deve avere un tasto
 
@@ -490,8 +495,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 Card drawnCard = game.getDeck().drawCard();
-//                Card drawnCard = new Planets(null, 0, 2,1, new HashMap<>(Map.of(1, List.of(4,2,1,1,1), 2, List.of(4,3,1), 3, List.of(4, 1,1,1),4, List.of(4, 2))));//GT-cards_I_IT_0112.jpg
-
+//
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
                     System.out.println("No more cards to draw.");
@@ -1138,6 +1142,6 @@ public class Controller implements CardVisitor, Serializable {
         stardust.playCard(gameboard, controller);
     }
 
-//    public void addSocketClientHandler(SocketClientConnection handler) {
-//    }
+    public void addSocketClientHandler(SocketClientConnection handler) {
+    }
 }
