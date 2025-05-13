@@ -10,7 +10,7 @@ public class AskCargoPlacementMessage extends Message {
         this.cargoType = cargoType;
     }
 
-    public List<String> getCargoType() {
+    public int getCargoType() {
         return cargoType;
     }
 }

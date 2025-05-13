@@ -1,7 +1,7 @@
 package Message;
 
 /**
- * Message where the player chooses tho look at a card from the 3 available subdecks
+ * Message where the player chooses to look at a card from the 3 available subdecks
  */
 public class PickCardMessage extends Message{
     private int subdeckIndex; // 1, 2 o 3
