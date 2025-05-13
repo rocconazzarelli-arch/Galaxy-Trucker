@@ -626,6 +626,8 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
+
+
             case RE_ENTER_GAME:
 
                 ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
@@ -965,6 +967,53 @@ public class Controller implements CardVisitor, Serializable {
      * Usa la mappa connected clients e trova il destinatario e chiama il metodo notify sul client
      * @param message
      */
+
+
+    /**
+     * metodo che il server chiama ogni pochi secondi per verificare
+     * lo stato di ogni client collegato
+     */
+//
+    public void checkAlivePlayers() {
+        List<Rocket> toMoveOffline = new ArrayList<>();
+        List<Rocket> toMoveOnline = new ArrayList<>();
+
+        for (Rocket rocket : game.getPlayers()) {
+            Player player = rocket.getRocketPlayer();
+
+
+            ClientConnection connection = connectedClients.get(player.getNickname());
+
+            if (connection == null) {
+                continue;
+            }
+
+            boolean reachable = connection.ping();
+
+            if (reachable && offlinePlayers.contains(player)){
+                toMoveOnline.add(rocket);
+            } else if (!reachable && onlinePlayers.contains(player)) {
+                toMoveOffline.add(rocket);
+            }
+        }
+
+        for (Rocket rocket : toMoveOffline) {
+            Player player = rocket.getRocketPlayer();
+            setOffline(player);
+            System.out.println("[DISCONNECTION] " + player.getNickname() + " is now OFFLINE.");
+        }
+
+        for (Rocket rocket: toMoveOnline) {
+            Player player = rocket.getRocketPlayer();
+            setOnline(player);
+            System.out.println("[RECONNECTED] " + player.getNickname() + " is now ONLINE.");
+        }
+    }
+
+
+
+
+
 
     public void update(Message message) {
 

@@ -39,6 +39,16 @@ public class RmiClientConnection implements ClientConnection {
         }
 
     }
+//
+    @Override
+    public boolean ping() {
+        try {
+            return clientStub.ping();
+        } catch (RemoteException e) {
+            return false;
+        }
+
+    }
 
 
     public void setRmiClient(GameClientImpl client)
