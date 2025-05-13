@@ -1,8 +1,9 @@
-package Network.rmi;
+package Network;
 
 import Message.*;
 
 public class GameClientHandlerImpl implements GameClientHandler {
+
 
     @Override
     public void handleMessage(Message message) {

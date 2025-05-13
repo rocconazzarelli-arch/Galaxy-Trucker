@@ -954,7 +954,7 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
-
+/**
         switch (message.getType()) {
 
             case ASK_TILE_DECISION:
@@ -1050,6 +1050,7 @@ public class Controller implements CardVisitor, Serializable {
                         ", would you like to re-enter the game? Please confirm.");
                 break;
         }
+ **/
 
 
 

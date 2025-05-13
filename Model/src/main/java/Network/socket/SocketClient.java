@@ -1,93 +1,74 @@
 package Network.socket;
 
 import Message.Message;
-import Network.ServerConnection;
-import Network.rmi.GameClientHandler;
+import Network.ClientConnection;
+import Network.GameClientHandler;
+import Network.rmi.GameClientImpl;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.Socket;
 
 /**
- * SocketClient si connette al server via socket, invia messaggi e riceve messaggi,
- * passando i messaggi ricevuti a un GameClientHandler (come per RMI).
+ * Gestisce comunicazione con il server socket invia e riceve oggetti Message
+ * si connette alla porta e apre un output e input stream per inviare o
+ * ricevere messaggi
+ * Ogni messaggio ricevuto dal server lo passa all'handler che lo inoltra
+ * alla tui
+ *
  */
-public class SocketClient implements ServerConnection, Runnable {
+
+public class SocketClient implements ClientConnection, Runnable {
     private Socket socket;
     private ObjectOutputStream out;
     private ObjectInputStream in;
-    private GameClientHandler handler; // L'handler condiviso con RMI
-    private boolean running = true;
+    private GameClientHandler handler;
+    private String nickname;
 
-    /**
-     * Costruttore del SocketClient
-     *
-     * @param serverAddress indirizzo del server
-     * @param serverPort    porta del server
-     * @param handler       handler per la gestione dei messaggi ricevuti
-     * @throws IOException eccezione di connessione
-     */
-    public SocketClient(String serverAddress, int serverPort, GameClientHandler handler) throws IOException {
+    public SocketClient(String serverAddress, int port, GameClientHandler handler, String nickname) throws IOException {
         this.handler = handler;
-        this.socket = new Socket(serverAddress, serverPort);
-        System.out.println("[SocketClient] Connesso al server: " + serverAddress + ":" + serverPort);
-
-        // Creazione stream per invio e ricezione
+        this.nickname = nickname;
+        this.socket = new Socket(serverAddress, port);
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
-
-        // Avvia il thread di ascolto per i messaggi
         new Thread(this).start();
+        System.out.println("[SocketClient] Connected to server.");
     }
 
-    /**
-     * Metodo per inviare un messaggio al server
-     *
-     * @param message messaggio da inviare
-     */
     @Override
-    public void sendMessage(Message message) {
+    public void sendMessageToServer(Message message) {
         try {
             out.writeObject(message);
             out.flush();
-            System.out.println("[SocketClient] Messaggio inviato al server: " + message.getType());
         } catch (IOException e) {
-            System.out.println("[SocketClient] Errore nell'invio del messaggio: " + e.getMessage());
-            close();
+            System.out.println("[SocketClient] Error sending message: " + e.getMessage());
         }
     }
 
-    /**
-     * Thread di ascolto: riceve messaggi dal server e li passa all'handler
-     */
+    @Override
+    public void notifyClient(Message message) {
+        handler.handleMessage(message);
+    }
+
+    @Override
+    public String getNickname() {
+        return nickname;
+    }
+
+    @Override
+    public void setRmiClient(GameClientImpl client) {
+        // not used for socket
+    }
+
     @Override
     public void run() {
         try {
-            while (running) {
+            while (true) {
                 Message message = (Message) in.readObject();
-                System.out.println("[SocketClient] Messaggio ricevuto: " + message.getType());
-
-                // Passa il messaggio all'handler (uguale all'RMI handler)
+                System.out.println("[SocketClient] Message received: " + message.getType());
                 handler.handleMessage(message);
             }
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("[SocketClient] Connessione chiusa o errore: " + e.getMessage());
-            close();
-        }
-    }
-
-    /**
-     * Chiude la connessione
-     */
-    private void close() {
-        running = false;
-        try {
-            if (in != null) in.close();
-            if (out != null) out.close();
-            if (socket != null) socket.close();
-        } catch (IOException e) {
-            System.out.println("[SocketClient] Errore durante la chiusura: " + e.getMessage());
+            System.out.println("[SocketClient] Connection closed.");
         }
     }
 }

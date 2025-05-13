@@ -1,18 +1,18 @@
 package Network.socket;
 
 import Controller.Controller;
+import Message.JoinGameMessage;
 import Message.Message;
 import Network.ClientConnection;
+import Network.rmi.GameClientImpl;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.Socket;
 
-
-/**rappresenta un client che ascolta i messaggi in arrivo dal server e quando riceve
- * un message chiama il controller e ha un metodo per inviare il messaggio a quel client
+/**
+ *Riceve i messaggi dal controller con notifyClient e li manda al client
  */
+
 public class SocketClientConnection extends Thread implements ClientConnection {
     private Socket socket;
     private ObjectInputStream in;
@@ -20,70 +20,55 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     private Controller controller;
     private String nickname;
 
-
-
-
-    public SocketClientConnection(Socket socket, String nickname, Controller controller) throws IOException {
+    public SocketClientConnection(Socket socket, Controller controller) throws IOException {
         this.socket = socket;
-        this.nickname = nickname;
         this.controller = controller;
-
-
-        try {
-            out = new ObjectOutputStream(socket.getOutputStream());
-            in = new ObjectInputStream(socket.getInputStream());
-        } catch (IOException e) {
-            System.out.println("Errore nella creazione degli stream");
-            e.printStackTrace();
-        }
+        this.out = new ObjectOutputStream(socket.getOutputStream());
+        this.in = new ObjectInputStream(socket.getInputStream());
     }
 
     @Override
     public void run() {
         try {
             while (true) {
-                Message message = (Message) in.readObject(); // Leggiamo il messaggio dal client
-                System.out.println("Ricevuto messaggio: " + message.getType());
+                Message message = (Message) in.readObject();
+                System.out.println("[SocketClientConnection] Received: " + message.getType());
 
-                controller.onMessageReceived(message, this); // Passiamo il messaggio al controller
+                if (nickname == null && message instanceof JoinGameMessage join) {
+                    this.nickname = join.getNickname();
+                    controller.registerClient(nickname, this);
+                    System.out.println("[SocketClientConnection] Registered client: " + nickname);
+                }
+
+                controller.onMessageReceived(message, this);
             }
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Errore nella comunicazione con il client");
-            e.printStackTrace();
-            close();
-
-            //non so se è giusto me dava errore
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println("[SocketClientConnection] Disconnected: " + e.getMessage());
         }
     }
 
-    public void sendMessage(Message message) {
+    @Override
+    public void sendMessageToServer(Message message) {
+        // not used for server-side connection
+    }
+
+    @Override
+    public void notifyClient(Message message) {
         try {
             out.writeObject(message);
             out.flush();
         } catch (IOException e) {
-            System.out.println("Errore nell'invio del messaggio al client");
-            e.printStackTrace();
-            close();
+            System.out.println("[SocketClientConnection] Error sending message: " + e.getMessage());
         }
     }
 
     @Override
     public String getNickname() {
         return nickname;
-
     }
 
-    public void close() {
-        try {
-            socket.close();
-        } catch (IOException e) {
-            System.out.println("Errore nella chiusura del socket");
-            e.printStackTrace();
-        }
+    @Override
+    public void setRmiClient(GameClientImpl client) {
+        // not used
     }
-
-
 }
-

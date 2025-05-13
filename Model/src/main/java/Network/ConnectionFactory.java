@@ -1,25 +1,31 @@
 package Network;
 
-import Network.rmi.RmiClientConnection;
+import Message.Message;
+import Network.rmi.*;
 import Network.socket.SocketClient;
-import Network.rmi.GameServerInterface;
-import Network.rmi.GameClientInterface;
-import Network.rmi.GameClientImpl;
+import View.TUI.TUI;
 
+/**
+ * Factory per creare la connessione Socket o RMI, restituendo un ClientConnection.
+ */
 public class ConnectionFactory {
 
     public static ClientConnection createConnection(int connectionType, String username, String address, int port, View.View view) throws Exception {
+        // handler comune per entrambe le connessioni
+        GameClientHandlerImpl handler = new GameClientHandlerImpl((TUI) view);
+
         if (connectionType == 0) {
-            SocketClient socketClient = new SocketClient(address, port, username, view);
-            socketClient.start();
-            return (ClientConnection) socketClient;
+            //  SOCKET CONNECTION
+            SocketClient socketClient = new SocketClient(address, port, handler, username);
+            return socketClient; // socketClient implementa ClientConnection
+
         } else {
-
-            GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GalaxyTruckerServer");
-            GameClientInterface clientStub = new GameClientImpl(view);
-            java.rmi.Naming.rebind("//" + address + ":" + port + "/Client_" + username, clientStub);
-            return new RmiClientConnection(server, clientStub);
-
+            //  RMI CONNECTION
+            GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
+            GameClientImpl clientStub = new GameClientImpl(handler, username);
+            RmiClientConnection connection = new RmiClientConnection(clientStub, username, (GameServerImpl) server);
+            server.registerClient(username, connection);
+            return connection;
         }
     }
 }

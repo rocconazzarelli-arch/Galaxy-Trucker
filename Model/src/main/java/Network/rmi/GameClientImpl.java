@@ -2,6 +2,7 @@ package Network.rmi;
 
 import Message.Message;
 import Network.ClientConnection;
+import Network.GameClientHandler;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -10,13 +11,13 @@ import java.rmi.server.UnicastRemoteObject;
 public class GameClientImpl extends UnicastRemoteObject implements GameClientInterface, Serializable {
 
     private String nickname;
-    private GameClientHandler handler;
+    private Network.GameClientHandlerImpl handler;
 
     public GameClientImpl (GameClientHandler handler, String nickname) throws RemoteException {
 
         super();
         this.nickname = nickname;
-        this.handler = handler;
+        this.handler = (Network.GameClientHandlerImpl) handler;
 
     }
 
@@ -29,9 +30,5 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
         handler.handleMessage(message); //Entrano in gioco gli handler
     }
 
-    @Override
-    public void registerClient(GameClientInterface client, String nickname) throws RemoteException {
-
-    }
 
 }

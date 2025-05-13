@@ -64,7 +64,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     public void sendMessageToController(Message message) throws RemoteException {
         try {
 
-            this.controller.onMessageReceived(message, this); //giro il messaggio al controller
+            this.controller.onMessageReceived(message, null); //giro il messaggio al controller
 
         } catch (Exception e) {
             System.out.println("Errore nella gestione del messaggio: " + e.getMessage());

@@ -11,7 +11,6 @@ public interface GameClientInterface extends Remote {
    //chiamato dal server(controller) quando vuole inviare un messaggio al client
     void notify(Message message) throws RemoteException;
 
-    void registerClient(GameClientInterface client, String nickname) throws RemoteException;
 
 
 }
