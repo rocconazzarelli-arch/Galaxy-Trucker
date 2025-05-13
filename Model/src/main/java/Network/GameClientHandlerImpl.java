@@ -1,104 +1,120 @@
 package Network;
 
 import Message.*;
-import View.TUI.TUI;
+import View.TUI.*;
+import View.*;
+
 
 public class GameClientHandlerImpl implements GameClientHandler {
 
+    private TUI myTUI;
 
-    public GameClientHandlerImpl(TUI view) {
+
+    public GameClientHandlerImpl (TUI myTUI)
+    {
+        this.myTUI = myTUI;
     }
+
 
     @Override
     public void handleMessage(Message message) {
 
-        System.out.println("[DEBUG][ClientHandler] Ricevuto messaggio: " + message.getType());
+        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
 
 
         switch (message.getType()) {
 
 
-            case ASK_TILE_DECISION -> {
+            case ASK_TILE_DECISION:
 
-            }
+                AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
 
-            case ASK_TILE_PLACEMENT -> {
+                myTUI.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile());
+
+            case ASK_TILE_PLACEMENT:
+
                 AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
-                System.out.println("Player " + placementMsg.getSender() +
-                        ", choose where to place the tile: " + placementMsg.getTile());
-            }
 
-            case TILE_PLACEMENT -> {
-                TilePlacementResponseMessage tileResp = (TilePlacementResponseMessage) message;
-                System.out.println("Player " + tileResp.getSender() + " chose to place a tile at: (" + tileResp.getRow() + ", " + tileResp.getCol() + ")");
-            }
+                myTUI.askTileDecision(placementMsg.getSender(), placementMsg.getTile());
 
-            case ASK_DRAW_CARD -> {
+
+            case ASK_DRAW_CARD:
+
                 AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                System.out.println("Player " + drawMsg.getSender() + ", draw the next adventure card.");
-            }
 
-            case ASK_EXPLORE -> {
+                myTUI.askDrawCard(drawMsg.getSender());
+
+
+            case ASK_EXPLORE:
+
                 AskExploreMessage exploreMsg = (AskExploreMessage) message;
-                System.out.println("Player " + exploreMsg.getSender() +
-                        ", do you want to explore?");
-            }
 
-            case ASK_WHICH_PLANET -> {
+                myTUI.askExplore(exploreMsg.getSender());
+
+
+            case ASK_WHICH_PLANET:
+
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
-                System.out.println("Player " + whichPlanetMsg.getSender() +
-                        ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
-            }
 
-            case ASK_CARGO_TILE -> {
+                myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+
+
+            case ASK_CARGO_TILE:
+
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
-            }
 
-            case ASK_BATTERY_TILE -> {
+                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
+
+            case ASK_BATTERY_TILE:
+
                 AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                System.out.println("Player " + batteryMsg.getSender() + ", choose the tile from which to remove a battery.");
-            }
 
-            case ASK_PASSENGER_TILE -> {
+                myTUI.askBatteryTile(batteryMsg.getSender());
+
+            case ASK_PASSENGER_TILE:
+
                 AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                System.out.println("Player " + passMsg.getSender() +
-                        ", choose a tile to remove a passenger from.");
-            }
 
-            case ASK_USE_BATTERY_SHIELD -> {
+                myTUI.askPassengerTile(passMsg.getSender());
+
+            case ASK_USE_BATTERY_SHIELD:
+
                 AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
-                System.out.println("Player " + shieldMsg.getSender() + ", do you want to use a battery to activate your shield from direction " + shieldMsg.getDirection() + "?");
-            }
 
-            case ASK_USE_BATTERY_DRILL -> {
+                myTUI.askUseBatteryShield(shieldMsg.getSender(), shieldMsg.getDirection());
+
+
+            case ASK_USE_BATTERY_DRILL:
+
                 AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;
-                System.out.println("Player " + drillMsg.getSender() + ", do you want to use a battery to power the drill?");
-            }
 
-            case ASK_USE_BATTERY_HEATER -> {
+                myTUI.askUseBatteryDrill(drillMsg.getSender());
+
+            case ASK_USE_BATTERY_HEATER:
+
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
-                System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
-            }
 
-            case START_FLIGHT_PHASE -> {
-                System.out.println("Flight Phase Started !");
-            }
+                myTUI.askUseBatteryDrill(heaterMsg.getSender());
 
-            case ASK_PASSENGER_TYPE -> {
+
+            case START_FLIGHT_PHASE:
+
+                myTUI.notifyBuildPhaseStarted();
+
+
+            case ASK_PASSENGER_TYPE:
+
                 AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE.");
-            }
 
-            case PASSENGER_TYPE_RESPONSE -> {
-                PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;
-                System.out.println("Player " + reply.getSender() + " chose passenger type: " + reply.getChoice());
-            }
+                myTUI.askPassengerType(askMsg.getSender());
 
-            case START_BUILD_PHASE -> {
+
+            case START_BUILD_PHASE:
+
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                System.out.println(" Build phase started! Hourglass time: " + msg.getHourglassTime() + "s, max flips: " + msg.getMaxFlips());
-            }
+
+                myTUI.askPassengerType(msg.getHourglassTime(), msg.getMaxFlips());
+
 
             case GENERIC_MODEL_CHANGE -> {
                 System.out.println(" Model updated. Refresh your view.");

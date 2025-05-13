@@ -2,23 +2,15 @@ package View.TUI;
 
 import Message.*;
 import Model.*;
-import Network.ClientConnection;
-
+import Controller.*;
 import Network.*;
-
-
-import View.*;
+import View.View;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-import Controller.*;
-
-import static View.TUI.TuiPrinter.printShipWithSymbols;
-
 
 public class TUI implements View {
-
     //Output stream
     private final GalaxyTruckersPrintStream out;
     private Scanner in = new Scanner(System.in);
@@ -48,7 +40,8 @@ public class TUI implements View {
      */
 
 
-    public void initGame(){}
+    public void initGame() {
+    }
 
 
     public void sendMessageTUI(Message message) {
@@ -62,6 +55,7 @@ public class TUI implements View {
 
     // Start the TUI and handle connection info
     public void startView() {
+
         String galaxyTruckerLogo =
                 "  ____       _                   _______             _             \n" +
                         " / ___| __ _| | _____ _ __ ___  |__   __|           | |            \n" +
@@ -94,10 +88,14 @@ public class TUI implements View {
         } while (input == null);
         TuiPrinter.clearConsole(out);
         this.username = input; // store username!
+
+
         return username;
     }
 
+
     public void firstPlayerCommunication(String firstPlayer) {
+
         if (getUsername().equals(firstPlayer)) {
             out.println("You are the first player\n");
         } else {
@@ -114,6 +112,8 @@ public class TUI implements View {
      * Asks the connection type
      */
     public void doConnection() {
+
+
         boolean validConnection = false;
         boolean firstError = true;
         int connection = -1;
@@ -170,7 +170,10 @@ public class TUI implements View {
      *
      * @return a verified address
      */
+
     public String askAddress() {
+
+
         String address;
         boolean firstError = true;
 
@@ -235,6 +238,8 @@ public class TUI implements View {
 
         TuiPrinter.clearConsole(out);
         if (response.getStatus() == MessageStatus.ERROR) {
+
+
             promptError(response.getMessage(), false);
             out.println();
             doConnection();
@@ -276,15 +281,15 @@ public class TUI implements View {
 
 
     @Override
-    public void askPlayersNumber () {
+    public void askPlayersNumber() {
 
         int numOfPlayers;           // Default players number
         do {
             System.out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
-        }while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
+        } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
-         //clientManager.onUpdatePlayersNumber(numOfPlayers);
+        //clientManager.onUpdatePlayersNumber(numOfPlayers);
 
     }
 
@@ -301,7 +306,7 @@ public class TUI implements View {
 
 
     @Override
-    public void showLoginResponse (boolean validNickname, boolean connectionEstablished) {
+    public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
         if (!connectionEstablished) {
             System.out.println("For some stuff, it's impossible to establish a connection with the server.");
             System.exit(-1);
@@ -320,6 +325,7 @@ public class TUI implements View {
         }
     }
 
+    //Messages
     @Override
     public void askTileDecision(String sender, Tile tile) {
 
@@ -412,7 +418,7 @@ public class TUI implements View {
 
 
     @Override
-    public void askWhichPlanet(String sender, List<String> availablePlanets) {
+    public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
         out.println(sender + ", choose a planet:");
         for (int i = 0; i < availablePlanets.size(); i++) {
             out.println((i + 1) + ". " + availablePlanets.get(i));
@@ -435,9 +441,9 @@ public class TUI implements View {
     }
 
 
-
     public void askBatteryTile(String sender) {
-        out.println(sender + ", choose a tile to place or remove a battery:");
+
+        out.println(this.connection.getNickname() + ", choose a tile to remove a battery:");
 
         // Show the current ship grid (battery tiles)
         printShipWithSymbols(out, currentShipGrid, validPositions);
@@ -446,89 +452,29 @@ public class TUI implements View {
         int row = askRow();  // Method to ask for row
         int column = askColumn();  // Method to ask for column
 
-        Tile selectedTile = currentShipGrid[row][column];
+        sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
 
-        // Check if the selected tile is a PowerCenter
-        int choice = 0;
-        if (selectedTile instanceof PowerCenter powerCenterTile) {
-
-            // Ask whether the player wants to place or remove a battery
-            out.println("Do you want to place or remove a battery?");
-            out.println("1. Place a battery");
-            out.println("2. Remove a battery");
-
-            choice = askChoice();
-
-            switch (choice) {
-                case 1:
-                    if (powerCenterTile.checkBattery() > 0) {
-                        // Place a battery on the PowerCenter
-                        powerCenterTile.removeBattery();  // Assuming one battery is used each time
-                        out.println("Battery placed successfully!");
-                    } else {
-                        out.println("Failed to place battery: No batteries available on this PowerCenter.");
-                    }
-                    break;
-                case 2:
-                    if (powerCenterTile.checkBattery() < powerCenterTile.capacityBattery) {
-                        // Add a battery back to the PowerCenter (if space available)
-                        powerCenterTile.addBattery();  // Assuming a method to add battery
-                        out.println("Battery removed successfully!");
-                    } else {
-                        out.println("Failed to remove battery: No battery to remove.");
-                    }
-                    break;
-                default:
-                    out.println("Invalid choice. Please choose 1 or 2.");
-            }
-        } else {
-            out.println("Selected tile is not a valid PowerCenter tile.");
-        }
-
-        sendMessageTUI(new BatteryTileResponse(this.connection.getNickname(), choice));
     }
 
 
-
-
     public void askPassengerTile(String sender) {
-        out.println(sender + ", choose a tile to place or take a passenger from:");
+
+        out.println(sender + ", choose a tile to remove a passenger from:");
 
         // Show the current ship grid (passenger tiles)
         printShipWithSymbols(out, currentShipGrid, validPositions);
 
-        // Ask the user to select a row and column where to place/take a passenger
+        // Ask the user to select a row and column where to take a passenger
         int row = askRow();  // Method to ask for row
         int column = askColumn();  // Method to ask for column
 
-        Tile selectedTile = currentShipGrid[row][column];
-
-        // Check if the selected tile is a HousingUnit
-        int choice = 0;
-        int passengerChoice = 0;
-        if (selectedTile instanceof HousingUnit housingTile) {
-
-            // Ask whether the player wants to place or remove a passenger
-            out.println("Do you want to place or remove a passenger?");
-            out.println("1. Place a passenger");
-            out.println("2. Remove a passenger");
-
-            choice = askChoice();
-
-            out.println("Choose passenger type: ");
-            out.println("1. Astronaut");
-            out.println("2. Alien");
-
-            passengerChoice = askChoice();
-        }
-
-        sendMessageTUI(new PassengerTileResponse(this.connection.getNickname(), choice, passengerChoice, selectedTile));
+        sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
     }
-
 
 
     @Override
     public void askCargoPlacement(String sender, int cargo) {
+
         out.println(sender + ", you received cargo with value: " + cargo);
 
         // Step 1: Ask for the storage tile placement (where to place the cargo).
@@ -540,47 +486,27 @@ public class TUI implements View {
         // Ask the user to select a tile (row and column)
         int row = askRow();
         int col = askColumn();
-        // Get the selected tile from the ship grid
-        Tile selectedTile = currentShipGrid[row][col];
 
-        // Step 2: Check if the selected tile is a valid StorageTile.
-        if (selectedTile.getSymbol().equals("T")) {  // "T" is the symbol for StorageTile
-            Storage storageTile = (Storage) selectedTile;
-
-            // Step 3: Check if the StorageTile has capacity to hold more cargo.
-            if (storageTile.checkCapacity() <= 0) {
-                out.println("Error: The selected storage tile is full.");
-                return;  // Tile is full, return without placing the cargo
-            }
-
-            // Step 4: Check if the storage can accept the cargo type (especially red cargo).
-            if (cargo == 4 && !storageTile.checkRed()) {
-                out.println("Error: This storage cannot accept red cargo.");
-                return;  // Red cargo cannot be placed here
-            }
-
-
-        sendMessageTUI(new CargoPlacementResponse(this.connection.getNickname(), row, col, storageTile, cargo));
-        }
+        sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, col));
+    }
 
     @Override
-    public void askDrawCard(String sender){
+    public void askDrawCard(String sender) {
 
-         out.println(sender + ", do you want to draw a card? (y/n)");
-         String input;
-         do {
+        out.println(sender + ", do you want to draw a card? (y/n)");
+        String input;
+        do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
             out.println("Invalid input. Please enter 'y' or 'n'.");
-         } while (true);
+        } while (true);
 
-         if(input.equals("y"))
-         {
+        if (input.equals("y")) {
             sendMessageTUI(new DrawCardMessage(this.connection.getNickname()));
-         }
+        }
     }
 
 
@@ -597,13 +523,17 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else
 
-        sendMessageTUI(new ExplorResponse(connection.getNickname(), input));
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
     }
 
 
     @Override
     public void askUseBatteryShield(String sender, int direction) {
+
         String dirText = switch (direction) {
             case 0 -> "up";
             case 1 -> "right";
@@ -611,9 +541,11 @@ public class TUI implements View {
             case 3 -> "left";
             default -> "unknown";
         };
+
         out.println(sender + ", a meteor is coming from " + dirText + ". Do you want to use a battery to activate the shield? (y/n)");
 
         String input;
+
         do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
@@ -623,18 +555,11 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-
-
-        if (input.equals("y"))
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
-        else
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
-        }
-
-
     }
 
 
@@ -651,14 +576,26 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
-        else
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
-        }
+    }
+
+    /**
+     * Notifies that the build phase has started (basic message).
+     */
+    public void notifyBuildPhaseStarted() {
+        out.println("🔧 Build Phase has started!");
+    }
+
+    /**
+     * Notifies that the flight phase has started (basic message).
+     */
+    public void notifyFlightPhaseStarted(int hourglassTime, int maxFLips) {
+        out.println("🚀 Flight Phase has started!!");
+        out.println("🚀HourglassTime:" + hourglassTime + " and MaxFlips: " + maxFLips);
     }
 
 
@@ -675,19 +612,17 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
-        }
-        else
-        {
-            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
 
 
     @Override
     public void askPassengerType(String sender) {
+
         out.println(sender + ", choose the type of passenger to add:");
         out.println("1. Astronaut");
         out.println("2. Brown Alien");
@@ -725,13 +660,10 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
-            sendMessageTUI(new ReEnterGameResponse(this.connection.getNickname(), true));
-        }
-        else
-        {
-            sendMessageTUI(new ReEnterGameResponse(this.connection.getNickname(), false));
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
 
@@ -787,28 +719,27 @@ public class TUI implements View {
 
 
     /**
-    @Override
-    public void askColumnAndPositions() {
-    }
-    **/
+     * @Override public void askColumnAndPositions() {
+     * }
+     **/
 
 
-
-    // ============================================
-    // === END GAME ===============================
-    // ============================================
-
+// ============================================
+// === END GAME ===============================
+// ============================================
     public void endGame(String outcome) {
         out.println(ColorUI.YELLOW_TEXT + outcome + ColorUI.RESET);
     }
 
-    // ============================================
-    // === HELPERS ================================
-    // ============================================
+// ============================================
+// === HELPERS ================================
+// ============================================
 
     public boolean promptInputError(boolean firstError, String errorMessage) {
         out.print(ColorUI.CLEAR_LINE);
-        if (!firstError) { out.print(ColorUI.CLEAR_LINE); }
+        if (!firstError) {
+            out.print(ColorUI.CLEAR_LINE);
+        }
         out.println(errorMessage);
         return false;
     }
@@ -824,8 +755,11 @@ public class TUI implements View {
 
     public int readIntegerNumber() {
         int number;
-        try { number = Integer.parseInt(in.nextLine()); }
-        catch (NumberFormatException ignored) { number = 0; }
+        try {
+            number = Integer.parseInt(in.nextLine());
+        } catch (NumberFormatException ignored) {
+            number = 0;
+        }
         return number;
     }
 
@@ -843,24 +777,24 @@ public class TUI implements View {
     }
 
     /**
-    private boolean sendRequest(Message message) {
-        try {
-            // Send the message to the controller for processing
-            controller.handleMessage(message);
-            return true;  // Message handled successfully
-        } catch (IOException e) {
-            // Handle I/O specific errors
-            System.err.println("I/O error while sending the request: " + e.getMessage());
-        } catch (RemoteException e) {
-            // Handle RMI specific errors
-            System.err.println("Remote connection error: " + e.getMessage());
-        } catch (Exception e) {
-            // Handle other types of exceptions
-            System.err.println("An error occurred while sending the request: " + e.getMessage());
-        }
-        return false;  // Return false if any error occurred
-    }
-    **/
+     * private boolean sendRequest(Message message) {
+     * try {
+     * // Send the message to the controller for processing
+     * controller.handleMessage(message);
+     * return true;  // Message handled successfully
+     * } catch (IOException e) {
+     * // Handle I/O specific errors
+     * System.err.println("I/O error while sending the request: " + e.getMessage());
+     * } catch (RemoteException e) {
+     * // Handle RMI specific errors
+     * System.err.println("Remote connection error: " + e.getMessage());
+     * } catch (Exception e) {
+     * // Handle other types of exceptions
+     * System.err.println("An error occurred while sending the request: " + e.getMessage());
+     * }
+     * return false;  // Return false if any error occurred
+     * }
+     **/
 
     public int askRow() {
         out.print("Enter the row number (0 to " + (currentShipGrid.length - 1) + "): ");
@@ -915,16 +849,9 @@ public class TUI implements View {
     }
 
 
-
     @Override
-    public void showGenericMessage (String message) {
+    public void showGenericMessage(String message) {
         System.out.println(message);
     }
-
-
-    }
-
-
-
-
+}
 

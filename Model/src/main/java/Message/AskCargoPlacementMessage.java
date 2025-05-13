@@ -1,5 +1,7 @@
 package Message;
 
+import java.util.List;
+
 public class AskCargoPlacementMessage extends Message {
     private final int cargoType;
 
