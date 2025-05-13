@@ -48,6 +48,7 @@ public interface View {
     void askReEnterGame(String nickname);
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, int score);
+    void startBuildPhase(String sender);
 }
 
 

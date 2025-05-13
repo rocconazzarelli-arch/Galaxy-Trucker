@@ -24,6 +24,30 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
         switch (message.getType()) {
 
+            //Messages with an answer
+            case ASK_BATTERY_TILE:
+
+                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
+                myTUI.askBatteryTile(batteryMsg.getSender());
+
+            case ASK_CARGO_TILE:
+
+                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
+                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
+
+            case ASK_PASSENGER_TILE:
+
+                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
+                myTUI.askPassengerTile(passMsg.getSender());
+
+            case ASK_MAX_PLAYERS :
+                AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
+                myTUI.askPlayersNumber();
+
+            case ASK_PASSENGER_TYPE:
+
+                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
+                myTUI.askPassengerType(askMsg.getSender());
 
             case ASK_TILE_DECISION:
 
@@ -36,44 +60,31 @@ public class GameClientHandlerImpl implements GameClientHandler {
                 myTUI.askTilePlacement(placementMsg.getSender(), placementMsg.getTile());
 
 
-            case ASK_DRAW_CARD:
-
-                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                myTUI.askDrawCard(drawMsg.getSender());
-
-
-            case ASK_EXPLORE:
-
-                AskExploreMessage exploreMsg = (AskExploreMessage) message;
-                myTUI.askExplore(exploreMsg.getSender());
-
-
             case ASK_WHICH_PLANET:
 
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
                 myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
 
 
-            case ASK_CARGO_TILE:
+                //Yes/NO messages
 
-                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
+            case ASK_EXPLORE:
 
-            case ASK_BATTERY_TILE:
+                AskExploreMessage exploreMsg = (AskExploreMessage) message;
+                myTUI.askExplore(exploreMsg.getSender());
 
-                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                myTUI.askBatteryTile(batteryMsg.getSender());
+            case ASK_KEEP_CARGO:
+                AskKeepCargoMessage keepCargoMsg = (AskKeepCargoMessage) message;
+                myTUI.askKeepCargo(keepCargoMsg.getSender(), keepCargoMsg.getCargoType());
 
-            case ASK_PASSENGER_TILE:
-
-                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                myTUI.askPassengerTile(passMsg.getSender());
+            case ASK_RETIRE:
+                AskRetireMessage retireMsg = (AskRetireMessage) message;
+                myTUI.askRetire(retireMsg.getSender());
 
             case ASK_USE_BATTERY_SHIELD:
 
                 AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
                 myTUI.askUseBatteryShield(shieldMsg.getSender(), shieldMsg.getDirection());
-
 
             case ASK_USE_BATTERY_DRILL:
 
@@ -85,16 +96,16 @@ public class GameClientHandlerImpl implements GameClientHandler {
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
                 myTUI.askUseBatteryHeater(heaterMsg.getSender());
 
+                //UPDATE Messages
+            case ASK_DRAW_CARD:
+
+                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
+                myTUI.askDrawCard(drawMsg.getSender());
+
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
                 myTUI.notifyFlightPhaseStarted();
-
-
-            case ASK_PASSENGER_TYPE:
-
-                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                myTUI.askPassengerType(askMsg.getSender());
 
 
             case START_BUILD_PHASE:
@@ -102,31 +113,37 @@ public class GameClientHandlerImpl implements GameClientHandler {
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
                 myTUI.startBuildPhase(msg.getSender());
 
+            case START_GAME:
+                StartGameMessage startGameMsg = (StartGameMessage) message;
+                //
 
-            case ASK_MAX_PLAYERS :
-                AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
-                myTUI.askPlayersNumber();
-
-            case WINNER:
-                WinnerMessage Winnermsg = (WinnerMessage) message;
-
-
-            case SHOW_LOBBY :
-                ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
-
-
-
-            case ASK_RE_ENTER_GAME :
-                AskReEnterGameMessage ReEntermsg = (AskReEnterGameMessage) message;
-
+            case JOIN_GAME:
+                JoinGameMessage joinGameMsg = (JoinGameMessage) message;
+                //
 
             case FIRST_PLAYER_MESSAGE :
                 FirstPlayerMessage Firstmsg = (FirstPlayerMessage) message;
 
+            case WINNER:
+                WinnerMessage Winnermsg = (WinnerMessage) message;
+                //
+
+            case SHOW_LOBBY :
+                ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
+                //
+
+            case UPDATE_SHIP:
+                UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
+                //
+
+
+                //Messaggi in forse
+
+            case ASK_RE_ENTER_GAME :
+                AskReEnterGameMessage ReEntermsg = (AskReEnterGameMessage) message;
 
             case GENERIC_CONFIRMATION :
                 System.out.println("[CONFIRMATION] " + ((GenericConfirmationMessage) message).getConfirmationMessage());
-
 
             case GENERIC_ERROR :
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
