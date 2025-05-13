@@ -1,23 +1,14 @@
 package View.TUI;
 
-import java.rmi.RemoteException;
-import java.rmi.NotBoundException;
-import java.net.MalformedURLException;
-
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
 
-import Network.rmi.*;
 import Network.*;
-import Network.socket.SocketClient;
 
 
 import View.*;
-import Utility.*;
 
-import java.io.IOException;
-import java.rmi.RemoteException;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -38,11 +29,12 @@ public class TUI implements View {
     private String clientToken;
     private ClientConnection connection;
 
-    public TUI(Controller controller, ClientConnection connection) {
+    public TUI(Controller controller, ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.controller = controller;
         this.connection = connection;
+        this.currentShipGrid = currentShipGrid;
     }
 
     // ============================================
@@ -513,6 +505,7 @@ public class TUI implements View {
 
         // Check if the selected tile is a HousingUnit
         int choice = 0;
+        int passengerChoice = 0;
         if (selectedTile instanceof HousingUnit housingTile) {
 
             // Ask whether the player wants to place or remove a passenger
@@ -522,44 +515,14 @@ public class TUI implements View {
 
             choice = askChoice();
 
-            switch (choice) {
-                case 1:
-                    // Ask for passenger type (Astronaut or Alien)
-                    out.println("Choose passenger type: ");
-                    out.println("1. Astronaut");
-                    out.println("2. Alien");
+            out.println("Choose passenger type: ");
+            out.println("1. Astronaut");
+            out.println("2. Alien");
 
-                    int passengerChoice = askChoice();  // Method to ask for passenger type
-
-                    if (passengerChoice == 1) {
-                        // Add an astronaut
-                        housingTile.addAstronauts();
-                        out.println("Astronaut added successfully!");
-                    } else if (passengerChoice == 2) {
-                        // Add an alien
-                        housingTile.addAlien();
-                        out.println("Alien added successfully!");
-                    } else {
-                        out.println("Invalid choice. No passenger added.");
-                    }
-                    break;
-                case 2:
-                    if (housingTile.countPassengers() > 0) {
-                        // Remove the passenger (either an astronaut or alien)
-                        housingTile.removeAstronauts();  // Assume this handles removing a passenger
-                        out.println("Passenger removed successfully!");
-                    } else {
-                        out.println("No passengers to remove.");
-                    }
-                    break;
-                default:
-                    out.println("Invalid choice. Please choose 1 or 2.");
-            }
-        } else {
-            out.println("Selected tile is not a valid HousingUnit tile.");
+            passengerChoice = askChoice();
         }
 
-        sendMessageTUI(new PassengerTileResponse(this.connection.getNickname(), choice));
+        sendMessageTUI(new PassengerTileResponse(this.connection.getNickname(), choice, passengerChoice, selectedTile));
     }
 
 
@@ -596,38 +559,28 @@ public class TUI implements View {
                 return;  // Red cargo cannot be placed here
             }
 
-            // Step 5: Add the cargo to the storage.
-            boolean success = storageTile.addCargo(cargo);
-            if (success) {
-                out.println("Cargo placed successfully on the storage tile.");
-            } else {
-                out.println("Error: Unable to place cargo.");
-            }
-        } else {
-            out.println("Error: The selected tile is not a valid StorageTile.");
+
+        sendMessageTUI(new CargoPlacementResponse(this.connection.getNickname(), row, col, storageTile, cargo));
         }
 
-        sendMessageTUI(new CargoPlacementResponse(this.connection.getNickname(), row, col));
-    }
-
     @Override
-    public void askDrawCard(String sender) {
+    public void askDrawCard(String sender){
 
-        out.println(sender + ", do you want to draw a card? (y/n)");
-        String input;
-        do {
+         out.println(sender + ", do you want to draw a card? (y/n)");
+         String input;
+         do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
             out.println("Invalid input. Please enter 'y' or 'n'.");
-        } while (true);
+         } while (true);
 
-        if(input.equals("y"))
-        {
+         if(input.equals("y"))
+         {
             sendMessageTUI(new DrawCardMessage(this.connection.getNickname()));
-        }
+         }
     }
 
 
@@ -670,14 +623,18 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
+
+
         if (input.equals("y"))
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
         }
         else
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
         }
+
+
     }
 
 
@@ -696,11 +653,11 @@ public class TUI implements View {
 
         if (input.equals("y"))
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
         }
         else
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
         }
     }
 
@@ -720,11 +677,11 @@ public class TUI implements View {
 
         if (input.equals("y"))
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), true));
         }
         else
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
+            sendMessageTUI(new UseBatteryResponse(this.connection.getNickname(), false));
         }
     }
 
@@ -770,11 +727,11 @@ public class TUI implements View {
 
         if (input.equals("y"))
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+            sendMessageTUI(new ReEnterGameResponse(this.connection.getNickname(), true));
         }
         else
         {
-            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
+            sendMessageTUI(new ReEnterGameResponse(this.connection.getNickname(), false));
         }
     }
 

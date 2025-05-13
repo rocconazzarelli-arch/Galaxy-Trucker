@@ -416,6 +416,7 @@ public class PlayerBoard implements Serializable {
         }
         return power;
     }
+
     public void resetPassengers() {
         this.passengersPower = checkPassengersPower();
     }
@@ -1230,7 +1231,7 @@ public class PlayerBoard implements Serializable {
                         int col = response.getCol();
 
                         if (matrixBoard[row][col] == null) {
-                            System.out.println("There is no tile in that position.");
+                            System.out.println("There is no tile in that position. Try an other position!");
                             removeBatteries(controller); // Ask again
                             return;
                         }

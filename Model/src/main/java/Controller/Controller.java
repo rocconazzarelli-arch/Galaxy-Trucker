@@ -4,11 +4,9 @@ import View.View;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
-import Network.rmi.GameClientInterface;
 import Network.socket.*;
 
 import java.io.Serializable;
-import java.rmi.RemoteException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -238,6 +236,7 @@ public class Controller implements CardVisitor, Serializable {
 //                break;
 
             case JOIN_GAME:
+
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
 
                 if (game.getGameState() != GameState.LOGIN) {
@@ -299,6 +298,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case PICK_CARD:
+
                 PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
                 Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -382,7 +382,9 @@ public class Controller implements CardVisitor, Serializable {
                 this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
 
                 break;
+
             case ROTATE_TILE: //deve avere un tasto
+
                 Player rotatingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToRotate = rotatingPlayer.getTileInHand();
 
@@ -396,7 +398,30 @@ public class Controller implements CardVisitor, Serializable {
 
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
                 break;
+
+            case EXPLORE:
+
+                ExplorResponse exploreResponse = (ExplorResponse)receivedMessage;
+
+                Player player = game.getPlayerByNickname(receivedMessage.getSender());
+
+                String answer = exploreResponse.getAnswer();
+
+                if(answer.equals("y"))
+                {
+                    int number_of_players = player.getMyBoard().checkPassengersPower();
+                    this.game.getBoard().movePlayer(player.getMyRocket(), number_of_players);
+                    this.game.getBoard().orderPlayer();
+                    this.checkPlayersToEliminate();
+                    System.out.println("Movements done!!!");
+                }
+                else
+                {
+                    System.out.println("No movements done!");
+                }
+
             case TILE_DECISION:
+
                 TileDecisionResponseMessage decisionMessage = (TileDecisionResponseMessage) receivedMessage;
                 Player currentPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tile = currentPlayer.getTileInHand();
@@ -429,6 +454,7 @@ public class Controller implements CardVisitor, Serializable {
                         break;
                 }
                 break;
+
             case PLACE_TILE:
                 TilePlacementResponseMessage placementMessage = (TilePlacementResponseMessage) receivedMessage;
                 Player placingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
@@ -460,6 +486,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 // Place the tile
                 placingPlayer.getMyBoard().getMatrixBoard()[row][col] = tileToPlace;
+                placingPlayer.getMyBoard().addTile(tileToPlace, row, col);
                 //setting the parametres
                 tileToPlace.setRow(row);
                 tileToPlace.setCol(col);
@@ -469,6 +496,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 System.out.println("Tile placed at position: " + pos);
                 break;
+
             case OPTIONAL_FLIP_HOURGLASS:
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -477,6 +505,7 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("[DEBUG] " + playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip());
                 game.getBoard().optionalFlipByPlayer(rocket);
                     break;
+
             case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 onPlayerFinished(msg.getSender());
@@ -512,9 +541,14 @@ public class Controller implements CardVisitor, Serializable {
                 // drawnCard.accept(new CardEffectVisitor(), game.getBoard(), this);
 
                 break;
+
             case BOOLEAN_RESPONSE:
+
+
                 BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
                 String sender1 = booleanResponse.getSender();
+
+
 
                 if (pendingYesNoResponses.containsKey(sender1)) {
                     Consumer<Boolean> callback = pendingYesNoResponses.remove(sender1);
@@ -523,6 +557,39 @@ public class Controller implements CardVisitor, Serializable {
                     System.out.println("No pending yes/no response expected from " + sender1);
                 }
                 break;
+
+
+            case USE_BATTERY_SHIELD:
+
+                UseBatteryResponse useBatteryShieldResponse = (UseBatteryResponse) receivedMessage;
+                String sender = useBatteryShieldResponse.getSender();
+                Player shieldPlayer = game.getPlayerByNickname(sender);
+
+                shieldPlayer.getMyBoard().removeBatteries(this);
+
+                System.out.println("A battery has been removed from the " + sender + "'s playerboard!!");
+
+                break;
+
+            case CARGO_PLACEMENT_RESPONSE:
+                CargoPlacementResponse cargoPlacementResponse = (CargoPlacementResponse) cargoPlacementResponse;
+
+                String sender = cargoPlacementResponse.getSender();
+
+                int row = cargoPlacementResponse.getRow();
+                int col = cargoPlacementResponse.getCol();
+                Storage tile = cargoPlacementResponse.getTile();
+
+                // Step 5: Add the cargo to the storage.
+                boolean success = tile.addCargo(cargoPlacementResponse.getCargo());
+                if (success) {
+                    System.out.println("Cargo placed successfully on the storage tile.");
+                 } else {
+                    System.out.println("Error: Unable to place cargo.");
+                 }
+
+
+
             case WHICH_PLANET_RESPONSE:
                 WhichPlanetResponseMessage planetChoiceMsg = (WhichPlanetResponseMessage) receivedMessage;
                 String sender = planetChoiceMsg.getSender();
@@ -533,7 +600,11 @@ public class Controller implements CardVisitor, Serializable {
                 } else {
                     System.out.println("No pending planet choice for: " + sender);
                 }
+
+
+
                 break;
+
             case TILE_PLACEMENT:
                 TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
                 String p = response.getSender();
@@ -554,7 +625,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 //PASSENGER
                 String passengerKey = makeKey(p, "PASSENGER");
-                System.out.println("Recived key: " + passengerKey);
+                System.out.println("Received key: " + passengerKey);
                 if (pendingTileDeleteResponses.containsKey(passengerKey)) {
                     pendingTileDeleteResponses.remove(passengerKey).accept(response);
                     break;
@@ -562,6 +633,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 System.out.println("No pending tile placement action found for: " + p);
                 break;
+
             case PASSENGER_TYPE_RESPONSE:
                 PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
                 String sender2 = response1.getSender();
@@ -573,6 +645,54 @@ public class Controller implements CardVisitor, Serializable {
                     System.out.println("No pending passenger type response for " + sender2);
                 }
                 break;
+
+            case PASSENGER_TILE_RESPONSE:
+
+                PassengerTileResponse response = (PassengerTileResponse)receivedMessage;
+                Player player = this.game.getPlayerByNickname(response.getSender());
+                String sender = response.getSender();
+                int answer = response.getAnswer();
+                int passengerChoice = response.getPassengerChoice();
+                Tile selectedTile = response.getSelectedTile();
+
+                if (selectedTile instanceof HousingUnit housingTile) {
+
+                    if (answer == 1)
+                    {
+                        //Add
+                        if(housingTile.countPassengers() <= 2 || !housingTile.hasAlien())
+                        {
+                            if (passengerChoice == 1) {
+                                // Add an astronaut
+                                housingTile.addAstronauts();
+                                System.out.println("Astronaut added successfully!");
+                            } else if (passengerChoice == 2) {
+                                // Add an alien
+                                housingTile.addAlien();
+                                System.out.println("Alien added successfully!");
+                            } else {
+                                System.out.println("Invalid choice. No passenger added.");
+                            }
+                        }
+                    }
+                    else
+                    {
+                        //Remove
+                        if (housingTile.countPassengers() > 0) {
+                            // Remove the passenger (either an astronaut or alien)
+                            housingTile.removeAstronauts();  // Assume this handles removing a passenger
+                            System.out.println("Passenger removed successfully!");
+                        } else {
+                            System.out.println("No passengers to remove.");
+                        }
+                    }
+
+                }
+                else
+                {
+                    System.out.println("The selected tile is not an housing unit!");
+                }
+
 
 //          case MOVE_PHASE:
 //
@@ -599,6 +719,8 @@ public class Controller implements CardVisitor, Serializable {
                     System.out.println(p1.getNickname() + ": " + p1.getScore() + " points");
                 }
                 break;
+
+                case
 
             case RE_ENTER_GAME:
                 ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
@@ -646,7 +768,7 @@ public class Controller implements CardVisitor, Serializable {
     }
 
     //metodo da usare per ogni giocatore che finisce la playerBoard
-    // o per tutti quelli che non l'hanno finita quando finisce il timer ( poi capire in che ordine)
+    // o per tutti quelli che non l'hanno finita quando finisce il timer (poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
         int[] possiblePositions = {23, 20, 18, 17};
         Integer chosenPosition = null;
@@ -938,6 +1060,7 @@ public class Controller implements CardVisitor, Serializable {
      * Usa la mappa connected clients e trova il destinatario e chiama il metodo notify sul client
      * @param message
      */
+
     public void update(Message message) {
 
         String nickname = message.getSender();

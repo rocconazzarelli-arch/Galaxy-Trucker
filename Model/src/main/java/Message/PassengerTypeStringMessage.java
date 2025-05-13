@@ -9,6 +9,8 @@ public class PassengerTypeStringMessage extends Message {
     }
 
     public String getChoice() {
-        return choice;
+        return this.choice;
     }
+
+
 }

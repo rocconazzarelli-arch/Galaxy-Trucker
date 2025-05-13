@@ -14,10 +14,7 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
 
             case ASK_TILE_DECISION -> {
-                AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;
-                System.out.println("Player " + tileDecisionMsg.getSender() +
-                        ", do you want to PLACE, DISCARD, or RESERVE this tile: " +
-                        tileDecisionMsg.getTile());
+          myTUI.askTileDecision();
             }
 
             case ASK_TILE_PLACEMENT -> {
