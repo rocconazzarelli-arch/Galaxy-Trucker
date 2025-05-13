@@ -10,7 +10,7 @@ public class AskWhichPlanetMessage extends Message {
         this.availablePlanets = availablePlanets;
     }
 
-    public List<Integer> getAvailablePlanets() {
+    public List<String> getAvailablePlanets() {
         return availablePlanets;
     }
 }
