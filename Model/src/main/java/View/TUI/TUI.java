@@ -615,7 +615,7 @@ public class TUI implements View {
  * Notifies that the flight phase has started (basic message).
  */
    public void notifyFlightPhaseStarted(int hourglassTime, int maxFLips) {
-            out.println("🚀 Flight Phase has started!");
+            out.println("🚀 Flight Phase has started!!");
             out.println("🚀HourglassTime:" + hourglassTime + " and MaxFlips: " + maxFLips);
    }
 
