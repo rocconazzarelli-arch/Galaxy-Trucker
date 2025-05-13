@@ -2,23 +2,15 @@ package View.TUI;
 
 import Message.*;
 import Model.*;
-import Network.ClientConnection;
-
+import Controller.*;
 import Network.*;
-
-
-import View.*;
+import View.View;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-import Controller.*;
-
-import static View.TUI.TuiPrinter.printShipWithSymbols;
-
 
 public class TUI implements View {
-
     //Output stream
     private final GalaxyTruckersPrintStream out;
     private Scanner in = new Scanner(System.in);
@@ -48,7 +40,8 @@ public class TUI implements View {
      */
 
 
-    public void initGame(){}
+    public void initGame() {
+    }
 
 
     public void sendMessageTUI(Message message) {
@@ -288,15 +281,15 @@ public class TUI implements View {
 
 
     @Override
-    public void askPlayersNumber () {
+    public void askPlayersNumber() {
 
         int numOfPlayers;           // Default players number
         do {
             System.out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
-        }while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
+        } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
-         //clientManager.onUpdatePlayersNumber(numOfPlayers);
+        //clientManager.onUpdatePlayersNumber(numOfPlayers);
 
     }
 
@@ -313,7 +306,7 @@ public class TUI implements View {
 
 
     @Override
-    public void showLoginResponse (boolean validNickname, boolean connectionEstablished) {
+    public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
         if (!connectionEstablished) {
             System.out.println("For some stuff, it's impossible to establish a connection with the server.");
             System.exit(-1);
@@ -332,6 +325,7 @@ public class TUI implements View {
         }
     }
 
+    //Messages
     @Override
     public void askTileDecision(String sender, Tile tile) {
 
@@ -424,7 +418,6 @@ public class TUI implements View {
 
 
     @Override
-
     public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
         out.println(sender + ", choose a planet:");
         for (int i = 0; i < availablePlanets.size(); i++) {
@@ -448,7 +441,6 @@ public class TUI implements View {
     }
 
 
-
     public void askBatteryTile(String sender) {
 
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery:");
@@ -465,8 +457,6 @@ public class TUI implements View {
     }
 
 
-
-
     public void askPassengerTile(String sender) {
 
         out.println(sender + ", choose a tile to remove a passenger from:");
@@ -480,7 +470,6 @@ public class TUI implements View {
 
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
     }
-
 
 
     @Override
@@ -499,26 +488,25 @@ public class TUI implements View {
         int col = askColumn();
 
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, col));
-        }
+    }
 
     @Override
-    public void askDrawCard(String sender){
+    public void askDrawCard(String sender) {
 
-         out.println(sender + ", do you want to draw a card? (y/n)");
-         String input;
-         do {
+        out.println(sender + ", do you want to draw a card? (y/n)");
+        String input;
+        do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
             out.println("Invalid input. Please enter 'y' or 'n'.");
-         } while (true);
+        } while (true);
 
-         if(input.equals("y"))
-         {
+        if (input.equals("y")) {
             sendMessageTUI(new DrawCardMessage(this.connection.getNickname()));
-         }
+        }
     }
 
 
@@ -535,14 +523,11 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if(input.equals("y"))
-        {
-                sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
-        }
-        else
+        if (input.equals("y")) {
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
+        } else
 
-                sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
-        }
+            sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
     }
 
 
@@ -570,12 +555,9 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
+        if (input.equals("y")) {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
-        }
-        else
-        {
+        } else {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
@@ -594,30 +576,27 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
+        if (input.equals("y")) {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
-        }
-        else
-        {
+        } else {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
 
-/**
-* Notifies that the build phase has started (basic message).
-*/
-   public void notifyBuildPhaseStarted() {
-            out.println("🔧 Build Phase has started!");
-   }
+    /**
+     * Notifies that the build phase has started (basic message).
+     */
+    public void notifyBuildPhaseStarted() {
+        out.println("🔧 Build Phase has started!");
+    }
 
-/**
- * Notifies that the flight phase has started (basic message).
- */
-   public void notifyFlightPhaseStarted(int hourglassTime, int maxFLips) {
-            out.println("🚀 Flight Phase has started!!");
-            out.println("🚀HourglassTime:" + hourglassTime + " and MaxFlips: " + maxFLips);
-   }
+    /**
+     * Notifies that the flight phase has started (basic message).
+     */
+    public void notifyFlightPhaseStarted(int hourglassTime, int maxFLips) {
+        out.println("🚀 Flight Phase has started!!");
+        out.println("🚀HourglassTime:" + hourglassTime + " and MaxFlips: " + maxFLips);
+    }
 
 
     @Override
@@ -633,12 +612,9 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
+        if (input.equals("y")) {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
-        }
-        else
-        {
+        } else {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
@@ -683,12 +659,9 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 'y' or 'n'.");
         } while (true);
 
-        if (input.equals("y"))
-        {
+        if (input.equals("y")) {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), true));
-        }
-        else
-        {
+        } else {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
@@ -745,28 +718,27 @@ public class TUI implements View {
 
 
     /**
-    @Override
-    public void askColumnAndPositions() {
-    }
-    **/
+     * @Override public void askColumnAndPositions() {
+     * }
+     **/
 
 
-
-    // ============================================
-    // === END GAME ===============================
-    // ============================================
-
+// ============================================
+// === END GAME ===============================
+// ============================================
     public void endGame(String outcome) {
         out.println(ColorUI.YELLOW_TEXT + outcome + ColorUI.RESET);
     }
 
-    // ============================================
-    // === HELPERS ================================
-    // ============================================
+// ============================================
+// === HELPERS ================================
+// ============================================
 
     public boolean promptInputError(boolean firstError, String errorMessage) {
         out.print(ColorUI.CLEAR_LINE);
-        if (!firstError) { out.print(ColorUI.CLEAR_LINE); }
+        if (!firstError) {
+            out.print(ColorUI.CLEAR_LINE);
+        }
         out.println(errorMessage);
         return false;
     }
@@ -782,8 +754,11 @@ public class TUI implements View {
 
     public int readIntegerNumber() {
         int number;
-        try { number = Integer.parseInt(in.nextLine()); }
-        catch (NumberFormatException ignored) { number = 0; }
+        try {
+            number = Integer.parseInt(in.nextLine());
+        } catch (NumberFormatException ignored) {
+            number = 0;
+        }
         return number;
     }
 
@@ -801,24 +776,24 @@ public class TUI implements View {
     }
 
     /**
-    private boolean sendRequest(Message message) {
-        try {
-            // Send the message to the controller for processing
-            controller.handleMessage(message);
-            return true;  // Message handled successfully
-        } catch (IOException e) {
-            // Handle I/O specific errors
-            System.err.println("I/O error while sending the request: " + e.getMessage());
-        } catch (RemoteException e) {
-            // Handle RMI specific errors
-            System.err.println("Remote connection error: " + e.getMessage());
-        } catch (Exception e) {
-            // Handle other types of exceptions
-            System.err.println("An error occurred while sending the request: " + e.getMessage());
-        }
-        return false;  // Return false if any error occurred
-    }
-    **/
+     * private boolean sendRequest(Message message) {
+     * try {
+     * // Send the message to the controller for processing
+     * controller.handleMessage(message);
+     * return true;  // Message handled successfully
+     * } catch (IOException e) {
+     * // Handle I/O specific errors
+     * System.err.println("I/O error while sending the request: " + e.getMessage());
+     * } catch (RemoteException e) {
+     * // Handle RMI specific errors
+     * System.err.println("Remote connection error: " + e.getMessage());
+     * } catch (Exception e) {
+     * // Handle other types of exceptions
+     * System.err.println("An error occurred while sending the request: " + e.getMessage());
+     * }
+     * return false;  // Return false if any error occurred
+     * }
+     **/
 
     public int askRow() {
         out.print("Enter the row number (0 to " + (currentShipGrid.length - 1) + "): ");
@@ -873,16 +848,9 @@ public class TUI implements View {
     }
 
 
-
     @Override
-    public void showGenericMessage (String message) {
+    public void showGenericMessage(String message) {
         System.out.println(message);
     }
-
-
-
-
-
-
-
+}
 

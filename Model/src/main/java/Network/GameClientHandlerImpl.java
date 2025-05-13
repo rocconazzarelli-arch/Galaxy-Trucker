@@ -1,9 +1,8 @@
 package Network;
 
 import Message.*;
-import View.TUI.*;
+import View.*;
 
-import static Message.MessageType.ASK_TILE_PLACEMENT;
 
 public class GameClientHandlerImpl implements GameClientHandler {
 
