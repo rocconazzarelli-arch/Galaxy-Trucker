@@ -56,14 +56,14 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
 
-                myTUI.aaskWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+                myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
 
 
             case ASK_CARGO_TILE:
 
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
 
-                myTUI.ask
+                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
 
             case ASK_BATTERY_TILE:
 

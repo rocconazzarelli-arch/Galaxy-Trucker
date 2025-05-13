@@ -622,6 +622,7 @@ public class TUI implements View {
 
     @Override
     public void askPassengerType(String sender) {
+
         out.println(sender + ", choose the type of passenger to add:");
         out.println("1. Astronaut");
         out.println("2. Brown Alien");
