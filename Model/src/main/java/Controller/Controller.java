@@ -400,6 +400,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case EXPLORE:
+                int a =1 ;
 
                 ExplorResponse exploreResponse = (ExplorResponse)receivedMessage;
 
