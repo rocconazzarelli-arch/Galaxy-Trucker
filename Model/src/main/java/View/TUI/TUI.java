@@ -158,7 +158,7 @@ public class TUI implements View {
 
         try {
             this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
-//            startMessageListener();
+//           startMessageListener();
         } catch (Exception e) {
             promptError(e.getMessage(), true);
         }
