@@ -488,7 +488,7 @@ public class Controller implements CardVisitor, Serializable {
                 // Place the tile
                 placingPlayer.getMyBoard().getMatrixBoard()[row][col] = tileToPlace;
                 placingPlayer.getMyBoard().addTile(tileToPlace, row, col);
-                //setting the parametres
+                // Setting the parametres
                 tileToPlace.setRow(row);
                 tileToPlace.setCol(col);
                 tileToPlace.setPlayerBoard(placingPlayer.getMyBoard());
