@@ -161,6 +161,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
 
         switch (receivedMessage.getType()) {
+
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
                 System.out.println("[DEBUG] game.getMaxPlayers() attuale: " + game.getMaxPlayers());
@@ -297,6 +298,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
+
             case PICK_CARD:
 
                 PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
@@ -399,27 +401,6 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
                 break;
 
-            case EXPLORE:
-
-
-                ExplorResponse exploreResponse = (ExplorResponse)receivedMessage;
-
-                Player player = game.getPlayerByNickname(receivedMessage.getSender());
-
-                String answer = exploreResponse.getAnswer();
-
-                if(answer.equals("y"))
-                {
-                    int number_of_players = player.getMyBoard().checkPassengersPower();
-                    this.game.getBoard().movePlayer(player.getMyRocket(), number_of_players);
-                    this.game.getBoard().orderPlayer();
-                    this.checkPlayersToEliminate();
-                    System.out.println("Movements done!!!");
-                }
-                else
-                {
-                    System.out.println("No movements done!");
-                }
 
             case TILE_DECISION:
 
@@ -457,6 +438,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case PLACE_TILE:
+
                 TilePlacementResponseMessage placementMessage = (TilePlacementResponseMessage) receivedMessage;
                 Player placingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToPlace = placingPlayer.getTileInHand();
@@ -499,6 +481,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case OPTIONAL_FLIP_HOURGLASS:
+
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
 
                 Rocket rocket = playerFlipping.getMyRocket();
@@ -507,12 +490,14 @@ public class Controller implements CardVisitor, Serializable {
                 game.getBoard().optionalFlipByPlayer(rocket);
                     break;
 
-            case FINISHED_BUILDING: //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
+            case FINISHED_BUILDING:
+                //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 onPlayerFinished(msg.getSender());
                 break;
 
             case DRAW_CARD:
+
                 if (game.getGameState() != GameState.FLIGHT) {
                     System.out.println("Cannot start adventure phase, game is not in FLIGHT state.");
                     break;
@@ -545,7 +530,6 @@ public class Controller implements CardVisitor, Serializable {
 
             case BOOLEAN_RESPONSE:
 
-
                 BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
                 String sender1 = booleanResponse.getSender();
 
@@ -560,37 +544,6 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
 
-            case USE_BATTERY_SHIELD:
-
-                UseBatteryResponse useBatteryShieldResponse = (UseBatteryResponse) receivedMessage;
-                String sender = useBatteryShieldResponse.getSender();
-                Player shieldPlayer = game.getPlayerByNickname(sender);
-
-                shieldPlayer.getMyBoard().removeBatteries(this);
-
-                System.out.println("A battery has been removed from the " + sender + "'s playerboard!!");
-
-                break;
-
-            case CARGO_PLACEMENT_RESPONSE:
-                CargoPlacementResponse cargoPlacementResponse = (CargoPlacementResponse) cargoPlacementResponse;
-
-                String sender = cargoPlacementResponse.getSender();
-
-                int row = cargoPlacementResponse.getRow();
-                int col = cargoPlacementResponse.getCol();
-                Storage tile = cargoPlacementResponse.getTile();
-
-                // Step 5: Add the cargo to the storage.
-                boolean success = tile.addCargo(cargoPlacementResponse.getCargo());
-                if (success) {
-                    System.out.println("Cargo placed successfully on the storage tile.");
-                 } else {
-                    System.out.println("Error: Unable to place cargo.");
-                 }
-
-
-
             case WHICH_PLANET_RESPONSE:
                 WhichPlanetResponseMessage planetChoiceMsg = (WhichPlanetResponseMessage) receivedMessage;
                 String sender = planetChoiceMsg.getSender();
@@ -601,8 +554,6 @@ public class Controller implements CardVisitor, Serializable {
                 } else {
                     System.out.println("No pending planet choice for: " + sender);
                 }
-
-
 
                 break;
 
@@ -647,52 +598,6 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
-            case PASSENGER_TILE_RESPONSE:
-
-                PassengerTileResponse response = (PassengerTileResponse)receivedMessage;
-                Player player = this.game.getPlayerByNickname(response.getSender());
-                String sender = response.getSender();
-                int answer = response.getAnswer();
-                int passengerChoice = response.getPassengerChoice();
-                Tile selectedTile = response.getSelectedTile();
-
-                if (selectedTile instanceof HousingUnit housingTile) {
-
-                    if (answer == 1)
-                    {
-                        //Add
-                        if(housingTile.countPassengers() <= 2 || !housingTile.hasAlien())
-                        {
-                            if (passengerChoice == 1) {
-                                // Add an astronaut
-                                housingTile.addAstronauts();
-                                System.out.println("Astronaut added successfully!");
-                            } else if (passengerChoice == 2) {
-                                // Add an alien
-                                housingTile.addAlien();
-                                System.out.println("Alien added successfully!");
-                            } else {
-                                System.out.println("Invalid choice. No passenger added.");
-                            }
-                        }
-                    }
-                    else
-                    {
-                        //Remove
-                        if (housingTile.countPassengers() > 0) {
-                            // Remove the passenger (either an astronaut or alien)
-                            housingTile.removeAstronauts();  // Assume this handles removing a passenger
-                            System.out.println("Passenger removed successfully!");
-                        } else {
-                            System.out.println("No passengers to remove.");
-                        }
-                    }
-
-                }
-                else
-                {
-                    System.out.println("The selected tile is not an housing unit!");
-                }
 
 
 //          case MOVE_PHASE:
@@ -724,6 +629,7 @@ public class Controller implements CardVisitor, Serializable {
                 case
 
             case RE_ENTER_GAME:
+
                 ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
                 String nick = reEnterMessage.getNickname();
 
@@ -1078,108 +984,6 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
-/**
-        switch (message.getType()) {
-
-            case ASK_TILE_DECISION:
-                AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;
-                System.out.println("Player " + tileDecisionMsg.getSender() +
-                        ", do you want to PLACE, DISCARD, or RESERVE this tile: " +
-                        tileDecisionMsg.getTile());
-                break;
-
-            case ASK_TILE_PLACEMENT:
-                AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
-                System.out.println("Player " + placementMsg.getSender() +
-                        ", choose where to place the tile: " + placementMsg.getTile());
-                break;
-            case TILE_PLACEMENT:
-                TilePlacementResponseMessage tileResp = (TilePlacementResponseMessage) message;
-                System.out.println("Player " + tileResp.getSender() + " chose to place a tile at: (" + tileResp.getRow() + ", " + tileResp.getCol() + ")");
-                break;
-            case ASK_DRAW_CARD:
-                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                System.out.println("Player " + drawMsg.getSender() + ", draw the next adventure card.");
-                break;
-            case ASK_EXPLORE:
-                AskExploreMessage exploreMsg = (AskExploreMessage) message;
-                System.out.println("Player " + exploreMsg.getSender() +
-                        ", do you want to explore?");
-                break;
-
-            case ASK_WHICH_PLANET:
-                AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
-                System.out.println("Player " + whichPlanetMsg.getSender() +
-                        ", choose a planet to explore from: " + whichPlanetMsg.getAvailablePlanets());
-                break;
-
-            case ASK_KEEP_CARGO:
-                AskKeepCargoMessage keepCargoMsg = (AskKeepCargoMessage) message;
-                System.out.println("Player " + keepCargoMsg.getSender() + ", do you want to place the cargo of value " + keepCargoMsg.getCargoType());
-                break;
-            case ASK_CARGO_TILE:
-                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                System.out.println("Player " + cargoMsg.getSender() + ", choose where to place cargo value: " + cargoMsg.getCargoType());
-                break;
-
-            case ASK_BATTERY_TILE:
-                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                System.out.println("Player " + batteryMsg.getSender() + ", choose the tile from which to remove a battery.");
-                break;
-            case ASK_PASSENGER_TILE:
-                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                System.out.println("Player " + passMsg.getSender() +
-                        ", choose a tile to remove a passenger from.");
-                break;
-
-            case ASK_USE_BATTERY_SHIELD:
-                AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
-                System.out.println("Player " + shieldMsg.getSender() + ", do you want to use a battery to activate your shield from direction " + shieldMsg.getDirection() + "?");
-                break;
-            case ASK_USE_BATTERY_DRILL:
-                AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;
-                System.out.println("Player " + drillMsg.getSender() + ", do you want to use a battery to power the drill?");
-                break;
-            case ASK_USE_BATTERY_HEATER:
-                AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
-                System.out.println("Player " + heaterMsg.getSender() + ", do you want to use a battery to power the heater?");
-                break;
-
-            case START_FLIGHT_PHASE:
-                System.out.println("Flight Phase Started!");
-                break;
-
-            //per settare i passengers
-            case ASK_PASSENGER_TYPE:
-                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                System.out.println("Player " + askMsg.getSender() + ", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE for tile at row "
-                    + askMsg.getRow() + ", column " + askMsg.getColumn() + ".");
-                break;
-            case PASSENGER_TYPE_RESPONSE:
-                PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;
-                System.out.println("Player " + reply.getSender() + " chose passenger type: " + reply.getChoice());
-                break;
-
-            // Handle the new ASK_MAX_PLAYERS case
-            case ASK_MAX_PLAYERS:
-                AskMaxPlayersMessage maxPlayersMsg = (AskMaxPlayersMessage) message;
-                System.out.println("Player " + maxPlayersMsg.getSender() +
-                        ", how many players should be in the game? Please specify a number.");
-                break;
-
-            // Handle the new ASK_REENTER_GAME case
-            case ASK_RE_ENTER_GAME:
-                AskReEnterGameMessage reEnterMsg = (AskReEnterGameMessage) message;
-                System.out.println("Player " + reEnterMsg.getSender() +
-                        ", would you like to re-enter the game? Please confirm.");
-                break;
-        }
- **/
-
-
-
-
-
     }
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {

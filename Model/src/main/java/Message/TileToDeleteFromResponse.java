@@ -1,6 +1,7 @@
 package Message;
 
 public class TileToDeleteFromResponse extends Message{
+
     private final int row;
     private final int col;
 

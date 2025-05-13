@@ -25,6 +25,7 @@ class TUITest {
 
     @Test
     void testAskColor_SendsCorrectColorResponse() throws Exception {
+
         // Arrange
         ByteArrayInputStream inContent = new ByteArrayInputStream("2\n".getBytes());
         System.setIn(inContent);

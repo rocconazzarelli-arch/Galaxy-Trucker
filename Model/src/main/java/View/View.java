@@ -42,12 +42,9 @@ public interface View {
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
     void askPassengerType(String sender);
-
     void startBuildPhase(int hourglassTime, int maxFlips);
     void startFlightPhase();
-
     void showModelUpdate();
-
     void askColor(String sender, List<String> availableColors);
     void askReEnterGame(String nickname);
     void showFirstPlayerMessage(String message);

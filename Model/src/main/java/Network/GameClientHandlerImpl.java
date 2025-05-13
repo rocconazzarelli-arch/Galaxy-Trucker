@@ -19,7 +19,7 @@ public class GameClientHandlerImpl implements GameClientHandler {
     @Override
     public void handleMessage(Message message) {
 
-        System.out.println("[DEBUG][ClientHandler] Ricevuto messaggio: " + message.getType());
+        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
 
 
         switch (message.getType()) {
@@ -56,14 +56,14 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
 
-                myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+                myTUI.aaskWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
 
 
             case ASK_CARGO_TILE:
 
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
 
-                myTUI.askWhichPlanet(cargoMsg.getSender(), cargoMsg.getCargoType());
+                myTUI.ask
 
             case ASK_BATTERY_TILE:
 
@@ -92,14 +92,15 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case ASK_USE_BATTERY_HEATER:
 
-
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
 
                 myTUI.askUseBatteryDrill(heaterMsg.getSender());
 
+
             case START_FLIGHT_PHASE:
 
                 myTUI.notifyBuildPhaseStarted();
+
 
             case ASK_PASSENGER_TYPE:
 

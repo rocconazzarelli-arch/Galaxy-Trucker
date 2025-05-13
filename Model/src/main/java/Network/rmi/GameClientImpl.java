@@ -24,6 +24,8 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
 
     }
 
+
+
     /**
      * Metodo che server chiama quando vuole inviare qualcosa al client
      */
