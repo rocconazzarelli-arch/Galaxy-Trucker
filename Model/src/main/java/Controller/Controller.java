@@ -626,8 +626,6 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
-                case
-
             case RE_ENTER_GAME:
 
                 ReEnterGameMessage reEnterMessage = (ReEnterGameMessage) receivedMessage;
