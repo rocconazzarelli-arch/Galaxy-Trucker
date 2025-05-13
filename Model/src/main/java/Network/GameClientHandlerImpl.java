@@ -1,9 +1,13 @@
 package Network;
 
 import Message.*;
+import View.TUI.TUI;
 
 public class GameClientHandlerImpl implements GameClientHandler {
 
+
+    public GameClientHandlerImpl(TUI view) {
+    }
 
     @Override
     public void handleMessage(Message message) {

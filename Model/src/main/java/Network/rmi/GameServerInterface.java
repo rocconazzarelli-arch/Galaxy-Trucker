@@ -21,4 +21,6 @@ public interface GameServerInterface extends Remote {
 
     Controller getController() throws RemoteException;
 
+
+
 }

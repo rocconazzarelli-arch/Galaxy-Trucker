@@ -3,7 +3,8 @@ package Network.socket;
 import Message.Message;
 import Network.ClientConnection;
 import Network.GameClientHandler;
-import Network.rmi.GameClientImpl;
+import Message.PingMessage;
+
 
 import java.io.*;
 import java.net.Socket;
@@ -70,10 +71,27 @@ public class SocketClient implements ClientConnection, Runnable {
         try {
             while (true) {
                 Message msg = (Message) in.readObject();
+                // (ping silenzioso che non va in handle message
+                if (msg instanceof PingMessage) {
+                    continue;
+                }
+                //gestione dei messaggi
                 handler.handleMessage(msg);
             }
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("[SocketClient] Disconnected: " + e.getMessage());
         }
     }
+
+    @Override
+    public boolean ping() {
+        try {
+            out.writeObject(new PingMessage());
+            out.flush();
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
 }

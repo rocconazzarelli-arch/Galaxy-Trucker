@@ -8,6 +8,6 @@ public interface ClientConnection {
 
     void notifyClient(Message message);
     String getNickname();
-    void setRmiClient(GameClientImpl client);
     void sendMessageToServer(Message message);
+    boolean ping();
 }

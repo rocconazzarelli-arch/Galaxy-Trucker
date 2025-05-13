@@ -4,6 +4,7 @@ import Controller.Controller;
 import Message.JoinGameMessage;
 import Message.Message;
 import Network.ClientConnection;
+import Message.PingMessage;
 
 
 import java.io.*;
@@ -66,5 +67,17 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     public String getNickname() {
         return nickname;
     }
+
+    @Override
+    public boolean ping() {
+        try {
+            out.writeObject(new PingMessage());
+            out.flush();
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
 
 }

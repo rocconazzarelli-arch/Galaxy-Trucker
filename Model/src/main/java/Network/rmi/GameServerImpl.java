@@ -74,7 +74,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
         @Override
         public void broadcast (Message message) throws RemoteException {
             for (ClientConnection client : this.controller.getConnectedClients().values()) {
-                client.sendMessage(message);
+                client.notifyClient(message);
             }
         }
     }
