@@ -7,14 +7,16 @@ import java.net.ServerSocket;
 import java.net.Socket;
 
 /**
- *accetta connessioni e crea e avvia un handler
- *
- *
+ * SocketServerManager gestisce il ciclo di ascolto del server socket.
+ * Per ogni nuova connessione, crea e avvia un SocketClientConnection.
  */
 public class SocketServerManager extends Thread {
     private ServerSocket serverSocket;
-    private Controller controller;
+    private final Controller controller;
 
+    /**
+     * Costruttore. Inizializza il server socket e stampa che la porta è in ascolto.
+     */
     public SocketServerManager(int port, Controller controller) {
         this.controller = controller;
         try {
@@ -25,6 +27,9 @@ public class SocketServerManager extends Thread {
         }
     }
 
+    /**
+     * Ciclo principale che accetta nuove connessioni e avvia un handler per ciascun client.
+     */
     @Override
     public void run() {
         while (true) {
@@ -33,7 +38,7 @@ public class SocketServerManager extends Thread {
                 System.out.println("[SocketServerManager] Client connected: " + clientSocket.getInetAddress());
 
                 SocketClientConnection handler = new SocketClientConnection(clientSocket, controller);
-                handler.start(); // si registra autonomamente quando riceve il primo messaggio
+                handler.start(); // Il client verrà registrato al primo JoinGameMessage
             } catch (IOException e) {
                 System.out.println("[SocketServerManager] Error accepting connection: " + e.getMessage());
             }

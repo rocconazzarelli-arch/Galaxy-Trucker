@@ -9,31 +9,31 @@ import java.io.*;
 import java.net.Socket;
 
 /**
- * Gestisce comunicazione con il server socket invia e riceve oggetti Message
- * si connette alla porta e apre un output e input stream per inviare o
- * ricevere messaggi
- * Ogni messaggio ricevuto dal server lo passa all'handler che lo inoltra
- * alla tui
- *
+ * SocketClient gestisce la comunicazione lato client verso il server socket.
+ * Implementa ClientConnection per permettere alla TUI di inviare messaggi in modo uniforme (come con RMI).
  */
-
 public class SocketClient implements ClientConnection, Runnable {
-    private Socket socket;
-    private ObjectOutputStream out;
-    private ObjectInputStream in;
-    private GameClientHandler handler;
-    private String nickname;
+    private final ObjectOutputStream out;
+    private final ObjectInputStream in;
+    private final GameClientHandler handler;
+    private final String nickname;
 
-    public SocketClient(String serverAddress, int port, GameClientHandler handler, String nickname) throws IOException {
-        this.handler = handler;
+    /**
+     * Costruttore del client socket.
+     * Si connette al server, apre i flussi di input/output e avvia il thread di ascolto.
+     */
+    public SocketClient(String address, int port, GameClientHandler handler, String nickname) throws IOException {
         this.nickname = nickname;
-        this.socket = new Socket(serverAddress, port);
+        this.handler = handler;
+        Socket socket = new Socket(address, port);
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
         new Thread(this).start();
-        System.out.println("[SocketClient] Connected to server.");
     }
 
+    /**
+     * Invia un messaggio serializzato al server.
+     */
     @Override
     public void sendMessageToServer(Message message) {
         try {
@@ -44,31 +44,36 @@ public class SocketClient implements ClientConnection, Runnable {
         }
     }
 
+    /**
+     * Riceve un messaggio dal server e lo inoltra all'handler (GameClientHandlerImpl).
+     */
     @Override
     public void notifyClient(Message message) {
         handler.handleMessage(message);
     }
 
+    /**
+     * Restituisce il nickname del client.
+     */
     @Override
     public String getNickname() {
         return nickname;
     }
 
-    @Override
-    public void setRmiClient(GameClientImpl client) {
-        // not used for socket
-    }
 
+    /**
+     * Thread che ascolta continuamente i messaggi dal server.
+     * Ogni messaggio ricevuto viene gestito dall'handler.
+     */
     @Override
     public void run() {
         try {
             while (true) {
-                Message message = (Message) in.readObject();
-                System.out.println("[SocketClient] Message received: " + message.getType());
-                handler.handleMessage(message);
+                Message msg = (Message) in.readObject();
+                handler.handleMessage(msg);
             }
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("[SocketClient] Connection closed.");
+            System.out.println("[SocketClient] Disconnected: " + e.getMessage());
         }
     }
 }

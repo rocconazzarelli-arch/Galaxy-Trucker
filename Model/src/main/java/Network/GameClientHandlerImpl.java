@@ -15,7 +15,7 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
 
             case ASK_TILE_DECISION -> {
-          myTUI.askTileDecision();
+
             }
 
             case ASK_TILE_PLACEMENT -> {

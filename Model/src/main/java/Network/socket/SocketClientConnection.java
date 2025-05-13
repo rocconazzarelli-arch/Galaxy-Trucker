@@ -4,7 +4,7 @@ import Controller.Controller;
 import Message.JoinGameMessage;
 import Message.Message;
 import Network.ClientConnection;
-import Network.rmi.GameClientImpl;
+
 
 import java.io.*;
 import java.net.Socket;
@@ -67,8 +67,4 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         return nickname;
     }
 
-    @Override
-    public void setRmiClient(GameClientImpl client) {
-        // not used
-    }
 }
