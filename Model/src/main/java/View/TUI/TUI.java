@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+import static View.TUI.TuiPrinter.printShipWithSymbols;
+
 public class TUI implements View {
     //Output stream
     private final GalaxyTruckersPrintStream out;
@@ -643,7 +645,20 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 1, 2, or 3.");
         } while (true);
 
-        sendMessageTUI(new PassengerTypeResponse(this.connection.getNickname(), choice));
+        if( choice == 1)
+        {
+            sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
+        }
+
+        if( choice == 2)
+        {
+            sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN ALIEN"));
+        }
+
+        if( choice == 3)
+        {
+            sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE ALIEN"));
+        }
     }
 
 
