@@ -973,7 +973,7 @@ public class Controller implements CardVisitor, Serializable {
      * metodo che il server chiama ogni pochi secondi per verificare
      * lo stato di ogni client collegato
      */
-
+//
     public void checkAlivePlayers() {
         List<Rocket> toMoveOffline = new ArrayList<>();
         List<Rocket> toMoveOnline = new ArrayList<>();

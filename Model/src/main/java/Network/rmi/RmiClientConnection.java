@@ -39,7 +39,7 @@ public class RmiClientConnection implements ClientConnection {
         }
 
     }
-
+//
     @Override
     public boolean ping() {
         try {

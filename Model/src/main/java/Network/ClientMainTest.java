@@ -4,9 +4,9 @@ import Controller.Controller;
 import Network.socket.SocketClient;
 import Network.rmi.RmiClientConnection;
 import View.TUI.TUI;
-
+//
 import java.util.Scanner;
-
+//
 /**
  * Client universale che permette di connettersi al server via RMI o Socket.
  */

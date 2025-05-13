@@ -34,6 +34,7 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
         System.out.println("Messaggio ricevuto da server:  " + message.getType());
         handler.handleMessage(message); //Entrano in gioco gli handler
     }
+    //
     @Override
     public boolean ping() throws RemoteException {
         return true;

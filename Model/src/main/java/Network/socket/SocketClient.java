@@ -82,7 +82,7 @@ public class SocketClient implements ClientConnection, Runnable {
             System.out.println("[SocketClient] Disconnected: " + e.getMessage());
         }
     }
-
+//
     @Override
     public boolean ping() {
         try {

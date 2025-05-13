@@ -27,7 +27,7 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
     }
-
+//
     @Override
     public void run() {
         try {

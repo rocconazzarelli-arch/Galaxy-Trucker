@@ -10,6 +10,7 @@ import java.net.Socket;
  * SocketServerManager gestisce il ciclo di ascolto del server socket.
  * Per ogni nuova connessione, crea e avvia un SocketClientConnection.
  */
+//
 public class SocketServerManager extends Thread {
     private ServerSocket serverSocket;
     private final Controller controller;
