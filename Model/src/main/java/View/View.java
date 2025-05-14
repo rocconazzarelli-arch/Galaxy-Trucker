@@ -11,44 +11,28 @@ import Model.*;
  * virtual views on the server...) must implement this interface.
  */
 public interface View {
-    // Initial setup and login
     String askNickname() throws IOException;
     void askPlayersNumber();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
-
     void askWhichPlanet(String sender, List<Integer> availablePlanets);
-
     void askCargoPlacement(String sender, int cargo);
-
     void showGenericMessage(String genericMessage);
     void showPlayersList(List<String> players);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
-
-    // Game screen management
-    void switchToWaitingRoom();
-    void switchToGameRoom();
-
-    // Core actions
-    //void askColumnAndPositions();
-
-    // Galaxy Trucker-specific runtime interactions
     void askTileDecision(String sender, Tile tile); // PLACE, DISCARD, RESERVE
     void askTilePlacement(String sender, Tile tile);
     void askDrawCard(String sender);
     void askExplore(String sender);
-    //void askBatteryTile(String sender);
-    //void askPassengerTile(String sender);
     void askUseBatteryShield(String sender, int direction);
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
-    void askPassengerType(String sender);
+    void askPassengerType(String sender, int row, int col);
     void startBuildPhase(int hourglassTime, int maxFlips);
     void startFlightPhase();
     void showModelUpdate();
     void askReEnterGame(String nickname);
     void showFirstPlayerMessage(String message);
-    void showWinner(String winnerName, int score);
-    void startBuildPhase(String sender);
+    void showWinner(String winnerName, double score);
 }
 
 

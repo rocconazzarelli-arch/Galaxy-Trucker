@@ -47,7 +47,7 @@ public class GameClientHandlerImpl implements GameClientHandler {
             case ASK_PASSENGER_TYPE:
 
                 AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                myTUI.askPassengerType(askMsg.getSender());
+                myTUI.askPassengerType(askMsg.getSender(), askMsg.getRow(), askMsg.getColumn());
 
             case ASK_TILE_DECISION:
 
@@ -105,13 +105,12 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myTUI.notifyFlightPhaseStarted();
+                System.out.println("🚀 Flight Phase has started!!");
 
 
             case START_BUILD_PHASE:
-
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                myTUI.startBuildPhase(msg.getSender());
+                System.out.println("🔧 Build Phase has started!");
 
             case START_GAME:
                 StartGameMessage startGameMsg = (StartGameMessage) message;
@@ -123,10 +122,11 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case FIRST_PLAYER_MESSAGE :
                 FirstPlayerMessage Firstmsg = (FirstPlayerMessage) message;
+                myTUI.firstPlayerCommunication(Firstmsg.getSender());
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                //
+                myTUI.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore());
 
             case SHOW_LOBBY :
                 ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
@@ -134,13 +134,14 @@ public class GameClientHandlerImpl implements GameClientHandler {
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                //
+                myTUI.updateShip(UpdateShipmsg);
 
 
                 //Messaggi in forse
 
             case ASK_RE_ENTER_GAME :
                 AskReEnterGameMessage ReEntermsg = (AskReEnterGameMessage) message;
+                myTUI.askReEnterGame(ReEntermsg.getSender());
 
             case GENERIC_CONFIRMATION :
                 System.out.println("[CONFIRMATION] " + ((GenericConfirmationMessage) message).getConfirmationMessage());
