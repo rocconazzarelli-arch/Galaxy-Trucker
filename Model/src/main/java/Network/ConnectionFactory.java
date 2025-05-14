@@ -8,7 +8,9 @@ import View.TUI.TUI;
 /**
  * Factory per creare la connessione Socket o RMI, restituendo un ClientConnection.
  */
+
 public class ConnectionFactory {
+
 
     public static ClientConnection createConnection(int connectionType, String username, String address, int port, View.View view) throws Exception {
         // handler comune per entrambe le connessioni
@@ -22,7 +24,7 @@ public class ConnectionFactory {
         } else {
             //  RMI CONNECTION
             GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
-            GameClientImpl clientStub = new GameClientImpl(handler, username);
+            GameClientImpl clientStub = new GameClientImpl(handler, username, (TUI)view  );
             RmiClientConnection connection = new RmiClientConnection(clientStub, username, (GameServerImpl) server);
             server.registerClient(username, connection);
             return connection;

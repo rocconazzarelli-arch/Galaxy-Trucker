@@ -5,12 +5,14 @@ package Utility;
 public class ServerAddressValidator {
     public static final int MAX_ADDRESS_LENGTH = 15;
     public static final int MAX_PORT_LENGTH = 5;
+    }
+
+    /**
 
     private ServerAddressValidator()  {
         throw new IllegalStateException("Utility class");
     }
 
-    @Contract("null -> true")
     public static boolean isAddressValid(String address) {
         if (address == null || address.equals("localhost")) {
             return true;
@@ -31,4 +33,4 @@ public class ServerAddressValidator {
 
         return false;
     }
-}
+}**/
