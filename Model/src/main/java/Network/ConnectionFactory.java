@@ -21,7 +21,9 @@ public class ConnectionFactory {
             SocketClient socketClient = new SocketClient(address, port, handler, username);
             return socketClient;  // socketClient implementa ClientConnection
 
-        } else {
+        }
+        else
+        {
 
             //  RMI CONNECTION
             GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
@@ -29,8 +31,10 @@ public class ConnectionFactory {
             RmiClientConnection connection = new RmiClientConnection(clientStub, username, (GameServerImpl) server);
             TUI myTUI = ((TUI) view);
             myTUI.setConnection(connection);
+            connection.setMyServer((GameServerImpl) server);
             server.registerClient(username, connection);
             return connection;
+
         }
     }
 }

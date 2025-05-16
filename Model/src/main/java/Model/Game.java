@@ -348,6 +348,7 @@ public class Game implements Serializable {
 
     // Inizializza il mazzo della partita
     public void initializeDeck() {
+
         this.deckGame = new Deck();
         // Additional setup for the deck, such as shuffling, setting up sub-decks, etc.
         deckGame.shuffleMainDeck();

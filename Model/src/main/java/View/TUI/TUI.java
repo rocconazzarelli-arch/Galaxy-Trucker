@@ -13,20 +13,19 @@ import java.util.Scanner;
 import static View.TUI.TuiPrinter.printShipWithSymbols;
 
 public class TUI implements View {
+
     //Output stream
     private final GalaxyTruckersPrintStream out;
     private Scanner in = new Scanner(System.in);
-    private final Controller controller;
     private Tile[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
     private String clientToken;
     private ClientConnection connection;
 
-    public TUI(Controller controller, ClientConnection connection, Tile[][] currentShipGrid) {
+    public TUI( ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
-        this.controller = controller;
         this.connection = connection;
         this.currentShipGrid = currentShipGrid;
     }

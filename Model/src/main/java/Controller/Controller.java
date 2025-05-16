@@ -55,10 +55,13 @@ public class Controller implements CardVisitor, Serializable {
     public List<Player> getOfflinePlayers() {
         return offlinePlayers;
     }
+
     public void setOffline(Player player){
+
         if (onlinePlayers.contains(player)) {
             onlinePlayers.remove(player);}
         offlinePlayers.add(player);
+
     }
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
@@ -67,7 +70,6 @@ public class Controller implements CardVisitor, Serializable {
         //setup iniziale così ho già in memoria gameboard e deck per dopo
         game.initializeGameBoard();
         game.initializeDeck();
-
 
         // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
@@ -92,8 +94,10 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("Building Phase Started !");
     }
 
+
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
     public void startFlightPhase() {
+
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
         //Imposto tutte le carte come accessibili
@@ -125,6 +129,7 @@ public class Controller implements CardVisitor, Serializable {
             preparePlayerForGame(p);
             System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
         }
+
 
         System.out.println("You can play the first card!");
         startNextAdventureCard();
@@ -288,7 +293,7 @@ public class Controller implements CardVisitor, Serializable {
                     if (game.getLobbySize() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
                         startBuildPhase();
-                        this.broadcast(new GenericModelChangeMessage());
+                        this.broadcast(new StartBuildPhaseMessage());
                         System.out.println("Game is starting! Build phase begins.");
                     }
 
@@ -676,6 +681,7 @@ public class Controller implements CardVisitor, Serializable {
     //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer (poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
+
         int[] possiblePositions = {23, 20, 18, 17};
         Integer chosenPosition = null;
 
