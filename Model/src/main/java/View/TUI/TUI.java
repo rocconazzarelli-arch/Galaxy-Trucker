@@ -126,7 +126,6 @@ public class TUI implements View {
      */
     public void doConnection() {
 
-
         boolean validConnection = false;
         boolean firstError = true;
         int connection = -1;
@@ -156,9 +155,12 @@ public class TUI implements View {
 
         TuiPrinter.clearConsole(out);
 
-        if (connection == 0) {
+        if (connection == 0)
+        {
             out.println("You chose Socket connection\n");
-        } else {
+        }
+        else
+        {
             out.println("You chose RMI connection\n");
         }
 
@@ -198,7 +200,8 @@ public class TUI implements View {
             if (in.hasNextLine())
             {
                 address = in.nextLine();
-
+                return address;
+                /**
                 if (address.isEmpty())
                 {
                     return "localhost";
@@ -208,6 +211,7 @@ public class TUI implements View {
                     in.nextLine();
                     firstError = promptInputError(firstError, "Invalid address!");
                 }
+                 **/
             }
         } while (true);
     }
@@ -218,8 +222,8 @@ public class TUI implements View {
      * @param connection type to set the default port
      * @return a verified port
      */
-    public int askPort(int connection) {
-        boolean firstError = true;
+    public int askPort(int connection)
+    {
 
         int defaultPort = (connection == 0 ? 2727 : 7272);
         out.println("\nEnter the server port (default " + defaultPort + "):");
@@ -228,21 +232,11 @@ public class TUI implements View {
         do {
             out.print(">>> ");
 
-            if (in.hasNextLine()) {
-                String line = in.nextLine();
-
-                if (line.isEmpty()) {
-                    return defaultPort;
-                } else {
-//                    if (ServerAddressValidator.isPortValid(line)) {
-//                        return Integer.parseInt(line);
-//                    } else {
-//                        firstError = promptInputError(firstError, "Invalid Port!");
-//                    }
-                }
-            } else {
+            if (in.hasNextInt()) {
+                int port = in.nextInt();
                 in.nextLine();
-                firstError = promptInputError(firstError, "Invalid Port!");
+
+                return port;
             }
         } while (true);
     }

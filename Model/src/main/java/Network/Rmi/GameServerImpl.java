@@ -40,7 +40,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Salva il client nella mappa cosi puo essere usato per inviare messaggi in futuro
      * Informa il controller che ora sa a chi inviare i messaggi
      */
-    public void registerClient(String nickname, RmiClientConnection connection) throws Exception
+    public void registerClient(String nickname, ClientConnection connection) throws Exception
     {
         // Salvo direttamente un RmiClientConnection nella mappa
         controller.registerClient(nickname, connection);

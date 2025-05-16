@@ -2,10 +2,12 @@ package Network;
 
 import Message.Message;
 
+import java.io.Serializable;
+
 //
 //gestione server(controller) -> client
 
-public interface ClientConnection {
+public interface ClientConnection extends Serializable {
 
     void notifyClient(Message message);
     String getNickname();

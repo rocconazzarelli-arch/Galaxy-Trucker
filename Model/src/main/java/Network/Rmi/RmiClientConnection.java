@@ -3,6 +3,7 @@ package Network.Rmi;
 import Message.Message;
 import Network.ClientConnection;
 
+import java.io.Serializable;
 import java.rmi.RemoteException;
 
 import View.TUI.TUI;
@@ -13,7 +14,7 @@ import View.TUI.TUI;
  * implementa e chiama clientStub.notify(message) per inviare messaggio remoto
  * implementa geetNickname() per recuperare il nome del client
  */
-public class RmiClientConnection implements ClientConnection {
+public class RmiClientConnection implements ClientConnection, Serializable {
     private GameServerImpl myserver;
     private GameClientInterface clientStub;
     private String nickname;

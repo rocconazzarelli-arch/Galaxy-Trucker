@@ -2,8 +2,6 @@ package Network;
 
 import Controller.Controller;
 import Model.*;
-
-
 import Network.Rmi.GameClientImpl;
 import Network.Rmi.GameServerImpl;
 import Network.Rmi.RmiClientConnection;
@@ -25,7 +23,7 @@ public class ClientMainTest {
         TUI myTUI = new TUI(null, null );  // devi solo aggiungere un costruttore vuoto in TUI
 
         try {
-            //myTUI.startViewAndConnection();      // avvia tutto, incluso doConnection
+            myTUI.startViewAndConnection();      // avvia tutto, incluso doConnection
         } catch (Exception e) {
             System.err.println("Errore avvio client: " + e.getMessage());
             e.printStackTrace();

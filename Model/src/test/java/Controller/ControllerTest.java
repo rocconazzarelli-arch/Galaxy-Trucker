@@ -19,7 +19,7 @@ public class ControllerTest extends TestCase {
     public void testStartBuildPhase() {
         // Preparo un Game vuoto per ogni test
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN); //quando i player entrano mandano un joinGameMessage
 
         game.newPlayer("Alice"); //crea il player, il rocket e la playerboard

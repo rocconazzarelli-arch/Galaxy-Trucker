@@ -5,6 +5,8 @@ import Message.*;
 //import Message.AskMaxPlayersMessage;
 import Model.*;
 import Network.ClientConnection;
+import Network.Rmi.GameClientInterface;
+import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
 
 import java.io.Serializable;
@@ -292,8 +294,8 @@ public class Controller implements CardVisitor, Serializable {
                     // If lobby is full after adding, start game
                     if (game.getLobbySize() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
-                        startBuildPhase();
-                        this.broadcast(new StartBuildPhaseMessage());
+                        this.startBuildPhase();
+                        this.broadcast(new StartBuildPhaseMessage(receivedMessage.getSender(), 0, 0));
                         System.out.println("Game is starting! Build phase begins.");
                     }
 

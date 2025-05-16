@@ -1,10 +1,8 @@
 package Network;
 
 import Controller.Controller;
-import Model.Deck;
-import Model.Game;
-import Model.GameState;
-import Model.Gameboard;
+import Message.FinishedBuildingMessage;
+import Model.*;
 import Network.Rmi.GameServerImpl;
 
 import java.rmi.Naming;
@@ -37,14 +35,18 @@ public class ServerMainTest {
             game.setGameState(GameState.LOGIN);
 
 
-
-
             // Avvia server RMI
             GameServerImpl rmiServer = new GameServerImpl(game, controller);
             Naming.rebind("//" + serverIp + ":1099/GameServer", rmiServer);
             System.out.println("[RMI] Server attivo su: " + serverIp + ":1099/GameServer");
 
 
+            /**
+            Thread.sleep(5_0000);
+            Player player1 = controller.getOnlinePlayers().get(0);
+            controller.onMessageReceived(new FinishedBuildingMessage(player1.getNickname()), controller.getConnectedClients().get(player1.getNickname()));
+            Thread.sleep(5_0000);
+             **/
 
 
         } catch (Exception e) {

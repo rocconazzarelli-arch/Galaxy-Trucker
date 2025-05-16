@@ -3,6 +3,7 @@ package Network.Rmi;
 
 import Controller.Controller;
 import Message.Message;
+import Network.ClientConnection;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
@@ -12,7 +13,7 @@ public interface GameServerInterface extends Remote {
     //List<String> getConnectedClientsNicknames() throws RemoteException;
 
     //metodo che il client chiama per registrarsi al server RMI
-    void registerClient(String nickname, RmiClientConnection connection) throws Exception;
+    void registerClient(String nickname, ClientConnection connection) throws Exception;
     //metodo per ricevere messaggi a specifico client
     void sendMessageToController(Message message) throws RemoteException;
 
