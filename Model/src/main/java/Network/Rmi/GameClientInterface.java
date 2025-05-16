@@ -3,10 +3,11 @@ package Network.Rmi;
 
 import Message.Message;
 
+import java.io.Serializable;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
-public interface GameClientInterface extends Remote {
+public interface GameClientInterface extends Remote, Serializable {
 
    //chiamato dal server(controller) quando vuole inviare un messaggio al client
     void notify(Message message) throws RemoteException;

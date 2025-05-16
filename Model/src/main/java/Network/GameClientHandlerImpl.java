@@ -4,8 +4,10 @@ import Message.*;
 import View.TUI.*;
 import View.*;
 
+import java.io.Serializable;
 
-public class GameClientHandlerImpl implements GameClientHandler {
+
+public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 //
     private final TUI myTUI;
 

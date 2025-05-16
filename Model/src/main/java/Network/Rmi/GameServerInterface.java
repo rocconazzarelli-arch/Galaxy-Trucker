@@ -5,10 +5,11 @@ import Controller.Controller;
 import Message.Message;
 import Network.ClientConnection;
 
+import java.io.Serializable;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 //
-public interface GameServerInterface extends Remote {
+public interface GameServerInterface extends Remote, Serializable {
 
     //List<String> getConnectedClientsNicknames() throws RemoteException;
 

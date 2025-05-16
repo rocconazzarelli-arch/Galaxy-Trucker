@@ -68,7 +68,7 @@ public class TUI implements View {
         out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
         out.println("Welcome to Galaxy Trucker – The Space Trucking Adventure!");
         out.println("Starting the connection phase...");
-        doConnection();
+        this.doConnection();
 
     }
 

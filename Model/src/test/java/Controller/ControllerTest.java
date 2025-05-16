@@ -46,7 +46,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromFaceDown() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -66,7 +66,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromFaceUp() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -87,7 +87,7 @@ public class ControllerTest extends TestCase {
     public void testPickTileFromStock() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -111,7 +111,7 @@ public class ControllerTest extends TestCase {
      */
     public void testTileDecision_Discard() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -130,9 +130,10 @@ public class ControllerTest extends TestCase {
         assertNull(player.getTileInHand());
         System.out.println("✅ Tile discarded successfully.");
     }
+
     public void testTileDecision_RESERVE() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
@@ -154,7 +155,7 @@ public class ControllerTest extends TestCase {
     }
     public void testTileDecision_PLACE() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
         controller.startBuildPhase();
