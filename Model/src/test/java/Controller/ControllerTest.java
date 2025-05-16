@@ -207,7 +207,7 @@ public class ControllerTest extends TestCase {
 
     public void testRotateTileInHand() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
