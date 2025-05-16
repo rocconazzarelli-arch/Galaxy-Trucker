@@ -1,6 +1,7 @@
 package Model;
 import Controller.*;
 import Message.*;
+import Model.Pair;
 
 import java.io.Serializable;
 import java.util.List;
@@ -244,6 +245,7 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+
     public boolean matchesConnectorVer(Tile tiledown, Tile tileup) {
         if (tiledown.getConnectors()[1] == tileup.getConnectors()[3] || (tiledown.getConnectors()[1] == 3 && tileup.getConnectors()[3] != 0) || (tiledown.getConnectors()[1] != 0 && tileup.getConnectors()[3] == 3)) {
             return true;
@@ -251,6 +253,7 @@ public class PlayerBoard implements Serializable {
             return false;
         }
     }
+
 
     private boolean[][] markConnectedTiles(int i, int j, boolean[][] connected) {
 

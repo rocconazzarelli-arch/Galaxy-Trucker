@@ -1,4 +1,4 @@
-package Network.socket;
+package Network.Socket;
 
 import Controller.Controller;
 

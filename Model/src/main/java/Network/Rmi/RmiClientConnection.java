@@ -1,9 +1,11 @@
-package Network.rmi;
+package Network.Rmi;
 
 import Message.Message;
 import Network.ClientConnection;
 
 import java.rmi.RemoteException;
+
+import View.TUI.TUI;
 
 
 /**
@@ -15,12 +17,15 @@ public class RmiClientConnection implements ClientConnection {
     private GameServerImpl myserver;
     private GameClientInterface clientStub;
     private String nickname;
+    private TUI myTUI;
+
 
     public RmiClientConnection(GameClientInterface clientStub, String nickname, GameServerImpl myserver) {
         this.clientStub = clientStub;
         this.nickname = nickname;
         this.myserver = myserver;
     }
+
 
 
     public void setMyServer(GameServerImpl myserver)

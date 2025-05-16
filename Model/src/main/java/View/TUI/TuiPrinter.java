@@ -15,11 +15,11 @@ public class TuiPrinter {
 
     private static final String POINTS_TEXT = "Points: ";
 
-    private TuiPrinter() {
+    public TuiPrinter() {
         throw new IllegalStateException("Utility class");
     }
 
-    static void printShip(GalaxyTruckersPrintStream out, Tile[][] shipGrid) {
+    public static void printShip(GalaxyTruckersPrintStream out, Tile[][] shipGrid) {
         out.println("╔══════════════╗");
         for (Tile[] row : shipGrid) {
             out.print("║ ");
@@ -44,7 +44,7 @@ public class TuiPrinter {
     }
 
 
-    static void printLobby(GalaxyTruckersPrintStream out, List<String> playerNames) {
+    public static void printLobby(GalaxyTruckersPrintStream out, List<String> playerNames) {
         out.println("Lobby players:");
         for (String name : playerNames) {
             out.println("- " + name);
@@ -87,7 +87,7 @@ public class TuiPrinter {
     /**
      * Clears the console
      */
-    static void clearConsole(GalaxyTruckersPrintStream out) {
+    public static void clearConsole(GalaxyTruckersPrintStream out) {
         out.print(ColorUI.CLEAR_CONSOLE);
         out.flush();
     }

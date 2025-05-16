@@ -6,9 +6,9 @@ import java.io.Serializable;
 // Utilizzata per rappresentare dimensioni e direzioni nei meteoriti e in altre logiche di gioco.
 public class Pair implements Serializable {
     // Primo valore della coppia (es. dimensione del meteorite)
-    int first;
+    public int first;
     // Secondo valore della coppia (es. direzione del meteorite)
-    int second;
+    public int second;
 
     /**
      * Costruttore della coppia.

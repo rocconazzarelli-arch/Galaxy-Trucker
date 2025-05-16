@@ -1,4 +1,4 @@
-package Network.rmi;
+package Network.Rmi;
 //Interfaccia usata dai client per interagire con il server
 
 import Controller.Controller;

@@ -1,10 +1,11 @@
-package Network.socket;
+package Network.Socket;
 
 import Controller.Controller;
-import Message.JoinGameMessage;
-import Message.Message;
+import Message.*;
+//import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Message.PingMessage;
+import View.TUI.TUI;
 
 
 import java.io.*;
@@ -20,6 +21,7 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     private ObjectOutputStream out;
     private Controller controller;
     private String nickname;
+    private TUI tui;
 
     public SocketClientConnection(Socket socket, Controller controller) throws IOException {
         this.socket = socket;
@@ -27,6 +29,7 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
     }
+
 //
     @Override
     public void run() {

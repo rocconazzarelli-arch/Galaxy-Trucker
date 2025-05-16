@@ -243,10 +243,12 @@ public class Game implements Serializable {
         addAllTilesToFaceDown(tiles);
         shuffleTiles();
     }
+
     // Aggiunge un insieme di tile al mazzo coperto
     public void addAllTilesToFaceDown(List<Tile> tiles) {
         faceDownTiles.addAll(tiles);
     }
+
     // Mescola il mazzo principale usando il generatore casuale
     public void shuffleTiles() {
         Collections.shuffle(this.faceDownTiles, random);
@@ -261,12 +263,14 @@ public class Game implements Serializable {
         }
         return null; // mazzo finito
     }
+
     // Aggiunge una tile a quelle scoperte
     public void addToFaceUp(Tile tile) {
         if (tile != null) {
             faceUpTiles.add(tile);
         }
     }
+
     // Restituisce la lista di tile visibili
     public List<Tile> getFaceUpTiles() {
         return this.faceUpTiles;

@@ -56,7 +56,7 @@ public class TUI implements View {
 
 
     // Start the TUI and handle connection info
-    public void startView() {
+    public void startViewAndConnection() {
 
         String galaxyTruckerLogo =
                 "  ____       _                   _______             _             \n" +
@@ -68,8 +68,20 @@ public class TUI implements View {
 
         out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
         out.println("Welcome to Galaxy Trucker – The Space Trucking Adventure!");
+        out.println("Starting the connection phase...");
         doConnection();
 
+    }
+
+
+    public void setConnection(ClientConnection connection)
+    {
+        this.connection = connection;
+    }
+
+    public void setCurrentShipGrid(Tile[][] currentShipGrid)
+    {
+        this.currentShipGrid = currentShipGrid;
     }
 
     /**
@@ -157,14 +169,14 @@ public class TUI implements View {
         int port = askPort(connection);
         out.println("\nServer Port: " + port);
 
-
         try {
             this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
-//           startMessageListener();
+            if (this.connection == null) {
+                promptError("Connection failed unexpectedly.", true);
+            }
         } catch (Exception e) {
             promptError(e.getMessage(), true);
         }
-
     }
 
     /**
@@ -184,19 +196,19 @@ public class TUI implements View {
         do {
             out.print(">>> ");
 
-            if (in.hasNextLine()) {
+            if (in.hasNextLine())
+            {
                 address = in.nextLine();
 
-                if (address.isEmpty()) {
+                if (address.isEmpty())
+                {
                     return "localhost";
-//                } else if (ServerAddressValidator.isAddressValid(address)) {
-//                    return address;
-                } else {
+                }
+                else
+                {
+                    in.nextLine();
                     firstError = promptInputError(firstError, "Invalid address!");
                 }
-            } else {
-                in.nextLine();
-                firstError = promptInputError(firstError, "Invalid address!");
             }
         } while (true);
     }

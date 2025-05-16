@@ -147,6 +147,7 @@ public class Gameboard implements Serializable {
     public void setPathArray(int position, String color){
         this.pathArray[position] = color;
     }
+    
     public void printPathArray() {
         System.out.print("Gameboard: [");
         for (int i = 0; i < pathArray.length; i++) {

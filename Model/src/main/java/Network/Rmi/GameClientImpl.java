@@ -1,7 +1,6 @@
-package Network.rmi;
+package Network.Rmi;
 
 import Message.Message;
-import Network.ClientConnection;
 import Network.GameClientHandler;
 import View.TUI.*;
 
@@ -29,11 +28,13 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     /**
      * Metodo che server chiama quando vuole inviare qualcosa al client
      */
+
     @Override
     public void notify(Message message) throws RemoteException {
         System.out.println("Messaggio ricevuto da server:  " + message.getType());
         handler.handleMessage(message); //Entrano in gioco gli handler
     }
+
     //
     @Override
     public boolean ping() throws RemoteException {

@@ -1,11 +1,9 @@
-package Network.rmi;
+package Network.Rmi;
 
 import Controller.Controller;
 import Message.*;
 import Model.Game;
 import Network.ClientConnection;
-import Network.socket.SocketClient;
-import View.TUI.TUI;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -31,7 +29,6 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      **/
 
     @Override
-
     public Controller getController()
     {
         return this.controller;
@@ -43,7 +40,8 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      * Salva il client nella mappa cosi puo essere usato per inviare messaggi in futuro
      * Informa il controller che ora sa a chi inviare i messaggi
      */
-    public void registerClient(String nickname, RmiClientConnection connection) throws RemoteException {
+    public void registerClient(String nickname, RmiClientConnection connection) throws RemoteException
+    {
         // Salvo direttamente un RmiClientConnection nella mappa
         controller.registerClient(nickname, connection);
        System.out.println("[server] Client registered on the server: " + nickname);

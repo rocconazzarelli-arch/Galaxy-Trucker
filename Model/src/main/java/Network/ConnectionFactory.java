@@ -1,8 +1,7 @@
 package Network;
 
-import Message.Message;
-import Network.rmi.*;
-import Network.socket.SocketClient;
+import Network.Rmi.*;
+import Network.Socket.SocketClient;
 import View.TUI.TUI;
 
 /**
@@ -17,15 +16,19 @@ public class ConnectionFactory {
         GameClientHandlerImpl handler = new GameClientHandlerImpl((TUI) view);
 
         if (connectionType == 0) {
+
             //  SOCKET CONNECTION
             SocketClient socketClient = new SocketClient(address, port, handler, username);
-            return socketClient; // socketClient implementa ClientConnection
+            return socketClient;  // socketClient implementa ClientConnection
 
         } else {
+
             //  RMI CONNECTION
             GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
             GameClientImpl clientStub = new GameClientImpl(handler, username, (TUI)view  );
             RmiClientConnection connection = new RmiClientConnection(clientStub, username, (GameServerImpl) server);
+            TUI myTUI = ((TUI) view);
+            myTUI.setConnection(connection);
             server.registerClient(username, connection);
             return connection;
         }

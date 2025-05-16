@@ -1,43 +1,71 @@
 package Network;
 
 import Controller.Controller;
-import Network.socket.SocketClient;
-import Network.rmi.RmiClientConnection;
+import Model.*;
+
+
+import Network.Rmi.GameClientImpl;
+import Network.Rmi.GameServerImpl;
+import Network.Rmi.RmiClientConnection;
+
 import View.TUI.TUI;
 //
-import java.util.Scanner;
+import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
 //
+
 /**
  * Client universale che permette di connettersi al server via RMI o Socket.
  */
+
+
 public class ClientMainTest {
     public static void main(String[] args) {
-        TUI tui = new TUI(new Controller(),null, null );  // devi solo aggiungere un costruttore vuoto in TUI
-        tui.startView();      // avvia tutto, incluso doConnection
+
+        TUI myTUI = new TUI(new Controller(),null, null );  // devi solo aggiungere un costruttore vuoto in TUI
 
         try {
-            Scanner scanner = new Scanner(System.in);
-
-            System.out.println("=== Galaxy Trucker Client ===");
-            System.out.print("🔗 Inserisci IP del server: ");
-            String serverIp = scanner.nextLine();
-
-            System.out.print("👤 Inserisci il tuo nickname: ");
-            String nickname = scanner.nextLine();
-
-            System.out.print("🔌 Tipo di connessione (0 = Socket, 1 = RMI): ");
-            int connType = Integer.parseInt(scanner.nextLine());
-
-
-            // Crea connessione tramite ConnectionFactory (già fornisce GameClientHandler e TUI)
-            ClientConnection connection = ConnectionFactory.createConnection(connType, nickname, serverIp, (connType == 0 ? 2727 : 1099), tui);
-
-
-
-
+            //myTUI.startViewAndConnection();      // avvia tutto, incluso doConnection
         } catch (Exception e) {
             System.err.println("Errore avvio client: " + e.getMessage());
             e.printStackTrace();
         }
+
+        // Initialization of the Model's Objects
+        Player player = new Player(myTUI.askNickname(), 0.0, "red", null, null);
+        Rocket myRocket = new Rocket(player);
+        player.setMyRocket(myRocket);
+        PlayerBoard myPlayerBoard = new PlayerBoard(player);
+        player.setMyBoard(myPlayerBoard);
+        myTUI.setCurrentShipGrid(myPlayerBoard.getMatrixBoard());
+
+        try
+        {
+            String serverIp = "localhost";
+            System.setProperty("java.rmi.server.hostname", serverIp);
+
+            // Avvia RMI registry sulla porta 1099
+            LocateRegistry.createRegistry(1099);
+
+            // Inizializza model e controller
+            Deck deck = new Deck();
+            Gameboard board = new Gameboard(null, deck);
+            Game game = new Game(0, deck, board);
+            Controller controller = new Controller(game);
+
+            // Avvia server RMI
+            GameServerImpl rmiServer = new GameServerImpl(game, controller);
+            Naming.rebind("//" + serverIp + ":1099/GameServer", rmiServer);
+            System.out.println("[RMI] Server attivo su: " + serverIp + ":1099/GameServer");
+
+            rmiServer.registerClient("Rocky", new RmiClientConnection(new GameClientImpl(new GameClientHandlerImpl(myTUI), "Rocky", myTUI),"Rocky", rmiServer));
+
+            controller.preparePlayerForGame(player);
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        
+
     }
 }

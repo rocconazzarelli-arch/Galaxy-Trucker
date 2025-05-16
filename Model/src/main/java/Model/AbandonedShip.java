@@ -1,11 +1,16 @@
 package Model;
+
 import Controller.*;
 import Message.*;
+
+import Model.Card;
+
 
 import java.io.Serializable;
 import java.util.List;
 
 public class AbandonedShip extends Card implements Serializable {
+
     // Numero di passeggeri (astronauti/alieni) che il giocatore perderà se decide di esplorare la nave abbandonata
     private int passengerLoss;
 

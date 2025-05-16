@@ -1,10 +1,11 @@
 package Controller;
-import View.View;
 
 import Message.*;
+//import Message.TilePlacementResponseMessage;
+//import Message.AskMaxPlayersMessage;
 import Model.*;
 import Network.ClientConnection;
-import Network.socket.*;
+import Network.Socket.*;
 
 import java.io.Serializable;
 import java.util.*;
@@ -20,7 +21,7 @@ public class Controller implements CardVisitor, Serializable {
     private List<Player> offlinePlayers = new ArrayList<>();
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
-    private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
+    //private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private Map<String, Consumer<TileToDeleteFromResponse>> pendingTileDeleteResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
@@ -28,13 +29,11 @@ public class Controller implements CardVisitor, Serializable {
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
     private final Map<String, ClientConnection> connectedClients = new HashMap<>();
-    private View view;
 
 
 
     //Constructor
-    public Controller(Game game, View view){
-        this.view = view;
+    public Controller(Game game){
         this.game = game;
         this.allGood = false;
         this.lobby = new ArrayList<>();
@@ -127,7 +126,7 @@ public class Controller implements CardVisitor, Serializable {
             System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
         }
 
-        System.out.println("You can play the first card.");
+        System.out.println("You can play the first card!");
         startNextAdventureCard();
     }
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
@@ -715,6 +714,7 @@ public class Controller implements CardVisitor, Serializable {
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 
+    /**
     // Method to ask the player for the maximum number of players in the game
     public void askMaxPlayers(String playerNickname, AskMaxPlayersMessage message, Consumer<Integer> callback) {
         // Save the callback associated with the player
@@ -722,6 +722,7 @@ public class Controller implements CardVisitor, Serializable {
         // Send the message to the player asking for the number of players
         this.update(message);
     }
+     **/
 
     public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();

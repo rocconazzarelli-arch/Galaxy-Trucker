@@ -4,8 +4,7 @@ import Controller.Controller;
 import Model.Deck;
 import Model.Game;
 import Model.Gameboard;
-import Network.rmi.GameServerImpl;
-import Network.socket.SocketServerManager;
+import Network.Rmi.GameServerImpl;
 
 import java.rmi.Naming;
 import java.rmi.registry.LocateRegistry;
@@ -16,6 +15,7 @@ import java.rmi.registry.LocateRegistry;
  */
 //
 public class ServerMainTest {
+
     public static void main(String[] args) {
         try {
             // Sostituisci con il tuo IP locale o pubblico
@@ -29,21 +29,24 @@ public class ServerMainTest {
             Deck deck = new Deck();
             Gameboard board = new Gameboard(null, deck);
             Game game = new Game(0, deck, board);
-            Controller controller = new Controller(game, null);
+            Controller controller = new Controller(game);
 
             // Avvia server RMI
             GameServerImpl rmiServer = new GameServerImpl(game, controller);
             Naming.rebind("//" + serverIp + ":1099/GameServer", rmiServer);
             System.out.println("[RMI] Server attivo su: " + serverIp + ":1099/GameServer");
 
+            /**
             // Avvia server Socket sulla porta 2727
             SocketServerManager socketServer = new SocketServerManager(2727, controller);
             socketServer.start();
             System.out.println("[Socket] Server in ascolto su porta 2727");
+            **/
 
         } catch (Exception e) {
             System.err.println("Errore avvio server: " + e.getMessage());
             e.printStackTrace();
         }
     }
+
 }

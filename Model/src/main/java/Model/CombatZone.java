@@ -1,4 +1,6 @@
 package Model;
+
+
 import Controller.*;
 import Message.*;
 
@@ -14,7 +16,7 @@ import java.util.function.Consumer;
 // Classe Combat Zone
 public class CombatZone extends Card implements Serializable {
     // Lista di azioni da eseguire nella zona di combattimento, ciascuna associata a una condizione e a una penalità
-    private List<Action> actions;
+    public List<Action> actions;
 
     public CombatZone(Deck deck, int credit, int steps, int cardLevel, List<Action>  actions ) { //aggiungere le map
         super(deck, credit, steps, cardLevel);
