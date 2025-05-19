@@ -264,7 +264,9 @@ public class Controller implements CardVisitor, Serializable {
                 }
 **/
                 // Check if the lobby is already full BEFORE adding
-                //if it's the first player, "maxPlayers" =1
+                //if it's the first player, "maxPlayers" =-1
+                System.out.println("game.getLobbySize() = " + game.getLobbySize());
+                System.out.println("game.getMaxPlayers() = " + game.getMaxPlayers());
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join."));
                     break;
