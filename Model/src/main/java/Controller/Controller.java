@@ -23,7 +23,7 @@ public class Controller implements CardVisitor, Serializable {
     private List<Player> offlinePlayers = new ArrayList<>();
     private Map<String, Consumer<Boolean>> pendingYesNoResponses = new HashMap<>();
     private Map<String, Consumer<Integer>> planetChoices= new HashMap<>();
-    private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
+    //private Map<String, Consumer<TilePlacementResponseMessage>> pendingTileResponses = new HashMap<>();
     private Map<String, Consumer<TileToDeleteFromResponse>> pendingTileDeleteResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();

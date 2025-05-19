@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class HeaterTest {
     @Test
     public void testGetPowerAsync_type1() {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -26,7 +26,7 @@ class HeaterTest {
 
     @Test
     public void testGetPowerAsync_type2_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -45,7 +45,7 @@ class HeaterTest {
 
     @Test
     public void testGetPowerAsync_type2_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
