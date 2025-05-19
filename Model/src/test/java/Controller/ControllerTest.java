@@ -176,7 +176,7 @@ public class ControllerTest extends TestCase {
 
     public void testPlaceTileSuccessfully() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
@@ -229,7 +229,7 @@ public class ControllerTest extends TestCase {
 
     public void testOptionalFlipHourglass() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
         controller.startBuildPhase();
@@ -258,7 +258,7 @@ public class ControllerTest extends TestCase {
 
     public void testStartFlightPhase_preparePlayerForGame() throws Exception {
         Game game = new Game(4, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
@@ -275,7 +275,7 @@ public class ControllerTest extends TestCase {
     }
     public void testDRAWCARD() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
@@ -297,7 +297,7 @@ public class ControllerTest extends TestCase {
 // Inoltre, verifica che il leader venga eliminato **solo** se non ha astronauti. */
     public void testCheckPlayersToEliminate() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         Player Alice = game.getPlayerByNickname("Alice");

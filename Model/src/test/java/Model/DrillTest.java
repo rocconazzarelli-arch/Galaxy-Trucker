@@ -13,7 +13,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type1_upDirection() {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -27,7 +27,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type1_nonUpDirection() {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -45,7 +45,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type2_upDirection_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -64,7 +64,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type2_upDirection_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -82,7 +82,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type2_nonUpDirection_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
@@ -104,7 +104,7 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type2_nonUpDirection_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null), null);
+        Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player);
         player.setMyBoard(playerBoard);
