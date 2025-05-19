@@ -5,6 +5,7 @@ import View.TUI.*;
 import View.*;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 
 public class GameClientHandlerImpl implements GameClientHandler, Serializable {
@@ -44,7 +45,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myTUI.askPassengerTile(passMsg.getSender());
                 break;
 
-            case ASK_MAX_PLAYERS :
+            case ASK_MAX_PLAYER :
                 AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
                 myTUI.askPlayersNumber();
                 break;
@@ -151,7 +152,8 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case SHOW_LOBBY :
                 ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
-                //
+                ArrayList<String> lobby= Lobbymsg.getLobbyPlayers();
+                myTUI.playersLobbyUpdate(lobby);
                 break;
 
             case UPDATE_SHIP:
