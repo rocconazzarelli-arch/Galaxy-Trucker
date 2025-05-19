@@ -37,5 +37,6 @@ public class ClientMainTest {
         player.setMyBoard(myPlayerBoard);
         myTUI.setCurrentShipGrid(myPlayerBoard.getMatrixBoard());
 
+
     }
 }

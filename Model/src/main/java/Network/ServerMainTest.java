@@ -19,7 +19,7 @@ public class ServerMainTest {
         try {
 
             // Sostituisci con il tuo IP locale o pubblico
-            String serverIp = "172.20.10.12";
+            String serverIp = "localhost";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
             // Avvia RMI registry sulla porta 1099
