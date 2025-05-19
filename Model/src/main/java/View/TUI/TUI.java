@@ -300,6 +300,21 @@ public class TUI implements View {
         sendMessageTUI(new MaxPlayersMessage(connection.getNickname(), numOfPlayers));
     }
 
+    //ASK_NICKNAME
+    public void askNicknameControl(){
+        boolean firstError = true;
+        String input = null;
+        out.println("Enter your username:");
+        do {
+            out.print(">>> ");
+            input = in.nextLine();
+        } while (input == null);
+        TuiPrinter.clearConsole(out);
+        this.username = input; // store username!
+
+        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), this.username));
+    }
+
 
 
     @Override

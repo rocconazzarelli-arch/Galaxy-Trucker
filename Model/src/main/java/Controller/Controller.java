@@ -216,7 +216,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 String nickname = joinMessage.getNickname();
-/**
+
                 // Check if nickname is taken or invalid
                 if (game.isNicknameTaken(nickname) || !game.isValidNickname(nickname)) {
                     String reason = game.isNicknameTaken(nickname) ? "already taken" : "invalid";
@@ -225,7 +225,7 @@ public class Controller implements CardVisitor, Serializable {
                     this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
                 }
-**/
+
                 // Check if the lobby is already full BEFORE adding
                 //if it's the first player, "maxPlayers" =1
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
@@ -258,7 +258,6 @@ public class Controller implements CardVisitor, Serializable {
                     if (game.getLobbySize() == game.getMaxPlayers() && game.getLobbySize() > 1) {
                         game.addFromLobbyToGame();
                         this.startBuildPhase();
-                        this.broadcast(new StartBuildPhaseMessage(receivedMessage.getSender(), 0, 0));
                         System.out.println("Game is starting! Build phase begins.");
                     }
 
@@ -457,7 +456,7 @@ public class Controller implements CardVisitor, Serializable {
                 //debug
                 System.out.println("[DEBUG] " + playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip());
                 game.getBoard().optionalFlipByPlayer(rocket);
-                    break;
+                break;
 
             case FINISHED_BUILDING:
                 //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
