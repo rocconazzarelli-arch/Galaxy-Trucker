@@ -70,8 +70,6 @@ public class TUI implements View {
         out.println("Starting the connection phase...");
         this.doConnection();
 
-        //prova
-        askPlayersNumber();
     }
 
 
@@ -289,13 +287,13 @@ public class TUI implements View {
     // ============================================
 
 
-    //ASK_MAX_PLAYERS
+    //ASK_MAX_PLAYER
     @Override
     public void askPlayersNumber() {
 
         int numOfPlayers;           // Default players number
         do {
-            System.out.print("How many players do you want to play with (between 2 and 4)? ");
+            out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
         } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
