@@ -70,6 +70,8 @@ public class TUI implements View {
         out.println("Starting the connection phase...");
         this.doConnection();
 
+        //prova
+        askPlayersNumber();
     }
 
 
@@ -351,10 +353,10 @@ public class TUI implements View {
         } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
 
         // Handle the decision based on user input
-        TileDecision decision = switch (choice) {
-            case 1 -> TileDecision.PLACE;
-            case 2 -> TileDecision.DISCARD;
-            case 3 -> TileDecision.RESERVE;
+        TileDecisionType decision = switch (choice) {
+            case 1 -> TileDecisionType.PLACE;
+            case 2 -> TileDecisionType.DISCARD;
+            case 3 -> TileDecisionType.RESERVE;
             default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
         };
 

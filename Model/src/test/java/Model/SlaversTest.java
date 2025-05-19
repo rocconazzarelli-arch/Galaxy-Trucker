@@ -12,7 +12,7 @@ class SlaversTest {
     @Test
     void playCard_winningTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -28,7 +28,7 @@ class SlaversTest {
     @Test
     void playCard_loserAndWinnerTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();

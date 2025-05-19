@@ -6,8 +6,6 @@ import View.TUI.TUI;
 
 import java.io.Serializable;
 
-import java.rmi.Naming;
-
 /**
  * Factory per creare la connessione Socket o RMI, restituendo un ClientConnection.
  */
@@ -17,7 +15,7 @@ public class ConnectionFactory implements Serializable {
 
     public static ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view) throws Exception {
         // handler comune per entrambe le connessioni
-        GameClientHandlerImpl handler = new GameClientHandlerImpl((TUI)view);
+        GameClientHandlerImpl handler = new GameClientHandlerImpl((TUI) view);
 
         if (connectionType == 0) {
 
@@ -30,17 +28,13 @@ public class ConnectionFactory implements Serializable {
         {
 
             //  RMI CONNECTION
-            GameServerInterface server = (GameServerInterface) Naming.lookup("//" + address + ":" + port + "/GameServer");
-            if (!(view instanceof TUI)) {
-                throw new IllegalArgumentException("View must be of type TUI for RMI connection");
-            }
-            TUI myTUI = (TUI) view;
-            GameClientImpl clientStub = new GameClientImpl(handler, username, myTUI);
-            RmiClientConnection connection = new RmiClientConnection(server);
-
-            // Registra il client sul server
-            server.registerClient(username, clientStub);
-
+            GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
+            GameClientImpl clientStub = new GameClientImpl(handler, username, (TUI)view  );
+            RmiClientConnection connection = new RmiClientConnection(clientStub, username,  server);
+            TUI myTUI = ((TUI) view);
+            myTUI.setConnection(connection);
+            connection.setMyServer( server);
+            server.registerClient(username, connection);
             return connection;
 
         }

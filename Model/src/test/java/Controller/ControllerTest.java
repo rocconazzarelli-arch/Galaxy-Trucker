@@ -1,6 +1,3 @@
-
-
-
 package Controller;
 
 import junit.framework.TestCase;
@@ -18,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ControllerTest extends TestCase {
     /**
      * Test that set the game and simulate a LOGIN
-
+     */
     public void testStartBuildPhase() {
         // Preparo un Game vuoto per ogni test
         Game game = new Game(4, null, null); // Esempio: 4 giocatori
@@ -125,7 +122,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecision.DISCARD, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile);
         controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia stata messa tra le faceUp
@@ -147,7 +144,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecision.RESERVE, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile);
         controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia nello stock e non più in mano
@@ -169,7 +166,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecision.PLACE, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile);
         controller.onMessageReceived(msg, null);
 
         // La tile dovrebbe essere ancora in mano (si aspetta solo che venga piazzata)
@@ -179,7 +176,6 @@ public class ControllerTest extends TestCase {
 
     public void testPlaceTileSuccessfully() throws Exception {
         Game game = new Game(4, null, null);
-
         Controller controller = new Controller(game);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Bob");
@@ -392,4 +388,3 @@ public class ControllerTest extends TestCase {
 
     //TEST SULLE ELIMINAZIONI: ritiro, sorpasso, fine di un giocatore e gestione del gioco..
 }
-
