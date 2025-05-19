@@ -15,7 +15,7 @@ class CombatZoneTest {
     @Test
     void playCardTest() throws Exception {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -37,7 +37,7 @@ class CombatZoneTest {
     @Test
     void playCardTest_1player() {
         Game game = new Game(2, null, null);
-        Controller controller = new Controller(game, null);
+        Controller controller = new Controller(game);
         game.newPlayer("Alice");
         game.initializeGameBoard();
         game.initializeDeck();

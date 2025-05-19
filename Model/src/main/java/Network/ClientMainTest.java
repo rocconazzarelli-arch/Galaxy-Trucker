@@ -30,12 +30,13 @@ public class ClientMainTest {
         }
 
         // Initialization of the Model's Objects
-        Player player = new Player(myTUI.askNickname(), 0.0, "red", null, null);
-        Rocket myRocket = new Rocket(player);
-        player.setMyRocket(myRocket);
-        PlayerBoard myPlayerBoard = new PlayerBoard(player);
-        player.setMyBoard(myPlayerBoard);
-        myTUI.setCurrentShipGrid(myPlayerBoard.getMatrixBoard());
+//        Player player = new Player(myTUI.askNickname(), 0.0, "red", null, null);
+//        Rocket myRocket = new Rocket(player);
+//        player.setMyRocket(myRocket);
+//        PlayerBoard myPlayerBoard = new PlayerBoard(player);
+//        player.setMyBoard(myPlayerBoard);
+//        myTUI.setCurrentShipGrid(myPlayerBoard.getMatrixBoard());
+
 
     }
 }

@@ -30,10 +30,10 @@ public class ConnectionFactory implements Serializable {
             //  RMI CONNECTION
             GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
             GameClientImpl clientStub = new GameClientImpl(handler, username, (TUI)view  );
-            RmiClientConnection connection = new RmiClientConnection(clientStub, username, (GameServerImpl) server);
+            RmiClientConnection connection = new RmiClientConnection(clientStub, username,  server);
             TUI myTUI = ((TUI) view);
             myTUI.setConnection(connection);
-            connection.setMyServer((GameServerImpl) server);
+            connection.setMyServer( server);
             server.registerClient(username, connection);
             return connection;
 

@@ -287,13 +287,13 @@ public class TUI implements View {
     // ============================================
 
 
-    //ASK_MAX_PLAYERS
+    //ASK_MAX_PLAYER
     @Override
     public void askPlayersNumber() {
 
         int numOfPlayers;           // Default players number
         do {
-            System.out.print("How many players do you want to play with (between 2 and 4)? ");
+            out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
         } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
@@ -351,10 +351,10 @@ public class TUI implements View {
         } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
 
         // Handle the decision based on user input
-        TileDecision decision = switch (choice) {
-            case 1 -> TileDecision.PLACE;
-            case 2 -> TileDecision.DISCARD;
-            case 3 -> TileDecision.RESERVE;
+        TileDecisionType decision = switch (choice) {
+            case 1 -> TileDecisionType.PLACE;
+            case 2 -> TileDecisionType.DISCARD;
+            case 3 -> TileDecisionType.RESERVE;
             default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
         };
 

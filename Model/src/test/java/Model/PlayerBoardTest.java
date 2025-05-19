@@ -138,7 +138,7 @@ public class PlayerBoardTest extends TestCase {
      * 1: The storages are empty and there is a red one
      */
     public void testCheckStorage1() throws Exception {
-        Controller controller = new Controller(new Game(2,null, null), null);
+        Controller controller = new Controller(new Game(2,null, null));
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Alice", 0.0, "green", null, rocket);

@@ -62,7 +62,6 @@ public enum MessageType {
     MOVE_ROCKET,
     NEXT_PLAYER,
     END_GAME,
-    ASK_MAX_PLAYERS,
     MOVE_PHASE,
     FIRST_PLAYER_MESSAGE,
     ASK_RE_ENTER_GAME,

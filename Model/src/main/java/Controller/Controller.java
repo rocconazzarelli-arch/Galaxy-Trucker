@@ -176,10 +176,10 @@ public class Controller implements CardVisitor, Serializable {
 
                 if (game.getGameState() == GameState.LOGIN) {
 
-                    if (game.getMaxPlayers() > 0) {
+                    if (game.getMaxPlayers() > 1) {
                         this.update(new GenericErrorMessage(
                                 maxPlayersMessage.getSender().concat(":GENERIC"),
-                                "The players for this game are already set."
+                                "The players for this game are already set at : " + game.getMaxPlayers()
                         ));
                     } else if (!game.isInBounds(maxPlayersMessage.getPlayers())) {
                         allGood = false;
@@ -191,12 +191,6 @@ public class Controller implements CardVisitor, Serializable {
                         int numPlayers = maxPlayersMessage.getPlayers();
                         game.setMaxPlayers(numPlayers);
                         allGood = true;
-
-                        // Optionally: preallocate lobby or game player list (empty but with initial capacity)
-                        game.initializeEmptyLobby(numPlayers);  // You can define this method in Game
-
-                        // Send an empty lobby list back
-                        this.broadcast(new ShowLobbyMessage(new ArrayList<>()));
                     }
 
                 } else {
@@ -210,37 +204,6 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("allGood is " + allGood);
                 break;
 
-//            case USER_INFO:
-//                UserInfoForLoginMessage userInfoForLoginMessage = (UserInfoForLoginMessage) receivedMessage;
-//
-//                if (game.getGameState() == GameState.LOGIN) {
-//                    // Check if the nickname is already taken
-//                    if (game.isNicknameTaken(userInfoForLoginMessage.getUsername())) {
-//                        this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":NICKNAME"),
-//                                "Username is already taken."));
-//                        this.update(new AskNicknameMessage(receivedMessage.getSender()));
-//                    } else {
-//                        try {
-//                            // Add the player to the lobby and move them to the game once the lobby is full
-//                            game.addToLobby(userInfoForLoginMessage.getUsername());
-//
-//                            if (game.getPlayers().size() == Game.MAX_PLAYERS) {
-//                                // Once the lobby is full, start the game
-//                                game.addFromLobbyToGame();
-//                                startBuildPhase();  // start the building phase
-//                                this.update(new GenericModelChangeMessage());  // Notify of model change
-//                            }
-//                        } catch (Exception e) {
-//                            throw new RuntimeException(e);
-//                        }
-//                    }
-//                } else {
-//                    // Handle invalid message type for the current game state
-//                    this.update(new GenericErrorMessage(userInfoForLoginMessage.getSender().concat(":GENERIC"),
-//                            "This message type: " + receivedMessage.getType() +
-//                                    " is not available for this game state: " + game.getGameState()));
-//                }
-//                break;
 
             case JOIN_GAME:
 
@@ -266,7 +229,7 @@ public class Controller implements CardVisitor, Serializable {
                 // Check if the lobby is already full BEFORE adding
                 //if it's the first player, "maxPlayers" =1
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join."));
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join. game.getLobbySize() = " + game.getLobbySize() + " and game.getMaxPlayers() = " + game.getMaxPlayers()));
                     break;
                 }
 
@@ -292,7 +255,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
                     // If lobby is full after adding, start game
-                    if (game.getLobbySize() == game.getMaxPlayers()) {
+                    if (game.getLobbySize() == game.getMaxPlayers() && game.getLobbySize() > 1) {
                         game.addFromLobbyToGame();
                         this.startBuildPhase();
                         this.broadcast(new StartBuildPhaseMessage(receivedMessage.getSender(), 0, 0));
