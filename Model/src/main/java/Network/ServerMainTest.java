@@ -23,11 +23,11 @@ public class ServerMainTest {
             // Avvia RMI registry sulla porta 1099
             LocateRegistry.createRegistry(1099);
 
-            // Inizializza model e controller
-            Deck deck = new Deck();
-            Gameboard board = new Gameboard(null, deck);
-            Game game = new Game(0, deck, board);
-            Controller controller = new Controller(game);
+//            // Inizializza model e controller
+//            Deck deck = new Deck();
+//            Gameboard board = new Gameboard(null, deck);
+              Game game = new Game(0, null, null);
+              Controller controller = new Controller(game);
 
             game.setGameState(GameState.LOGIN);
 

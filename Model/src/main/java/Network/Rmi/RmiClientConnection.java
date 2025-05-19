@@ -15,13 +15,13 @@ import View.TUI.TUI;
  * implementa geetNickname() per recuperare il nome del client
  */
 public class RmiClientConnection implements ClientConnection, Serializable {
-    private GameServerImpl myserver;
+    private GameServerInterface myserver;
     private GameClientInterface clientStub;
     private String nickname;
     private TUI myTUI;
 
 
-    public RmiClientConnection(GameClientInterface clientStub, String nickname, GameServerImpl myserver) {
+    public RmiClientConnection(GameClientInterface clientStub, String nickname, GameServerInterface myserver) {
         this.clientStub = clientStub;
         this.nickname = nickname;
         this.myserver = myserver;
@@ -29,7 +29,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
 
 
 
-    public void setMyServer(GameServerImpl myserver)
+    public void setMyServer(GameServerInterface myserver)
     {
         this.myserver = myserver;
     }

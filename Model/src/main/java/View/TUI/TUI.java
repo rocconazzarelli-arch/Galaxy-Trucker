@@ -70,6 +70,8 @@ public class TUI implements View {
         out.println("Starting the connection phase...");
         this.doConnection();
 
+        //prova
+        askPlayersNumber();
     }
 
 
