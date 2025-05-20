@@ -176,17 +176,11 @@ public class Controller implements CardVisitor, Serializable {
 
             case MAX_PLAYERS_FOR_GAME:
                 MaxPlayersMessage maxPlayersMessage = (MaxPlayersMessage) receivedMessage;
-                System.out.println("[DEBUG] game.getMaxPlayers() attuale: " + game.getMaxPlayers());
-                System.out.println("[DEBUG] game.getGameState(): " + game.getGameState());
-
 
                 if (game.getGameState() == GameState.LOGIN) {
 
                     if (game.getMaxPlayers() > 1) {
-                        this.update(new GenericErrorMessage(
-                                maxPlayersMessage.getSender().concat(":GENERIC"),
-                                "The players for this game are already set at : " + game.getMaxPlayers()
-                        ));
+                        this.update(new GenericErrorMessage(maxPlayersMessage.getSender().concat(":GENERIC"),  "The players for this game are already set at : " + game.getMaxPlayers()));
                     } else if (!game.isInBounds(maxPlayersMessage.getPlayers())) {
                         allGood = false;
                         this.update(new GenericErrorMessage(
@@ -279,7 +273,7 @@ public class Controller implements CardVisitor, Serializable {
                 Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
                 if (game.getGameState() != GameState.BUILDING) {
-                    System.out.println("You can't pick a card to look at right now.");
+                    this.update(new GenericErrorMessage(player1.getNickname(), "You can't pick a card to look at right now."));
                     break;
                 }
 
@@ -297,12 +291,12 @@ public class Controller implements CardVisitor, Serializable {
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
 
                 if (game.getGameState() != GameState.BUILDING) {
-                    System.out.println("You can't pick a tile right now.");
+                    this.update(new GenericErrorMessage(player.getNickname(), "You can't pick a tile right now."));
                     break;
                 }
 
                 if (player.getTileInHand() != null) {
-                    System.out.println("Error: the player already has a tile in hand.");
+                    this.update(new GenericErrorMessage(player.getNickname(), "The player already has a tile in hand"));
                     break;
                 }
 
@@ -315,7 +309,7 @@ public class Controller implements CardVisitor, Serializable {
 
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
                     if (stockIndex < 0 || stockIndex >= stock.length || stock[stockIndex] == null) {
-                        System.out.println("Invalid index or empty stock slot.");
+                        this.update(new GenericErrorMessage(player.getNickname(), "Invalid index or empty stock slot."));
                         break;
                     }
 
@@ -327,12 +321,12 @@ public class Controller implements CardVisitor, Serializable {
                 // If the player wants to pick from face-up tiles
                 else if (pickTileMessage.isFromFaceUp()) {
                     if (!game.hasFaceUpTiles()){
-                        System.out.println("No face-up tiles available.");
+                        this.update(new GenericErrorMessage(player.getNickname(), "No face-up tiles available."));
                         break;
                     }
                     int index = pickTileMessage.getFaceUpIndex();
                     if (index < 0 || index >= game.getFaceUpTiles().size()) {
-                        System.out.println("Invalid index for face-up tiles.");
+                        this.update(new GenericErrorMessage(player.getNickname(), "Invalid index for face-up tiles."));
                         break;
                     }
 
@@ -343,7 +337,7 @@ public class Controller implements CardVisitor, Serializable {
                 // Otherwise, draw from face-down deck
                 else {
                     if (!game.hasFaceDownTiles()) {
-                        System.out.println("No face-down tiles available.");
+                        this.update(new GenericErrorMessage(player.getNickname(), "No face-down tiles available."));
                         break;
                     }
                     drawnTile = game.drawTileFromFaceDown();
@@ -364,7 +358,7 @@ public class Controller implements CardVisitor, Serializable {
                 Tile tileToRotate = rotatingPlayer.getTileInHand();
 
                 if (tileToRotate == null) {
-                    System.out.println("Error: no tile in hand to rotate.");
+                    this.update(new GenericErrorMessage(rotatingPlayer.getNickname(), "No tile in hand to rotate."));
                     break;
                 }
 
@@ -382,7 +376,7 @@ public class Controller implements CardVisitor, Serializable {
                 Tile tile = currentPlayer.getTileInHand();
 
                 if (tile == null) {
-                    System.out.println("Error: no tile in hand to decide on.");
+                    this.update(new GenericErrorMessage(currentPlayer.getNickname(), "No tile in hand to decide on."));
                     break;
                 }
 
@@ -396,7 +390,7 @@ public class Controller implements CardVisitor, Serializable {
                     case RESERVE:
                         boolean success = currentPlayer.getMyBoard().addToStock(tile);
                         if (!success) {
-                            System.out.println("Stock is full, tile discarded instead.");
+                            this.update(new GenericErrorMessage(currentPlayer.getNickname(), "Stock is full, tile discarded instead."));
                             game.addToFaceUp(tile);
                         } else {
                             System.out.println("Tile reserved successfully.");
@@ -417,7 +411,7 @@ public class Controller implements CardVisitor, Serializable {
                 Tile tileToPlace = placingPlayer.getTileInHand();
 
                 if (tileToPlace == null) {
-                    System.out.println("Error: no tile in hand to place.");
+                    this.update(new GenericErrorMessage(placingPlayer.getNickname(), "No tile in hand to place."));
                     break;
                 }
 
@@ -430,13 +424,13 @@ public class Controller implements CardVisitor, Serializable {
                 ));
 
                 if (row < 5 || row > 9 || col < 4 || col > 10 || forbiddenPositions.contains(pos)) {
-                    System.out.println("Invalid position: " + pos);
+                    this.update(new GenericErrorMessage(placingPlayer.getNickname(), "Invalid position: " + pos));
                     break;
                 }
 
                 // Check if the cell is already occupied
                 if (placingPlayer.getMyBoard().getMatrixBoard()[row][col] != null) {
-                    System.out.println("Error: a tile already exists at that position.");
+                    this.update(new GenericErrorMessage(placingPlayer.getNickname(), "A tile already exists at that position. "));
                     break;
                 }
 
@@ -450,16 +444,14 @@ public class Controller implements CardVisitor, Serializable {
 
                 placingPlayer.setTileInHand(null); // remove tile from hand now that it's placed
 
-                System.out.println("Tile placed at position: " + pos);
+                this.update(new GenericConfirmationMessage(placingPlayer.getNickname(), "Tile placed at position: " + pos));
                 break;
 
             case OPTIONAL_FLIP_HOURGLASS:
-
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
-
                 Rocket rocket = playerFlipping.getMyRocket();
-                //debug
-                System.out.println("[DEBUG] " + playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip());
+
+                this.broadcast(new GenericConfirmationMessage(playerFlipping.getNickname(),  playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip()));
                 game.getBoard().optionalFlipByPlayer(rocket);
                 break;
 
@@ -470,9 +462,10 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case DRAW_CARD:
+                Player p2 = game.getPlayerByNickname(receivedMessage.getSender());
 
                 if (game.getGameState() != GameState.FLIGHT) {
-                    System.out.println("Cannot start adventure phase, game is not in FLIGHT state.");
+                    this.update(new GenericErrorMessage(p2.getNickname(), "Cannot start adventure phase, game is not in FLIGHT state."));
                     break;
                 }
 
@@ -486,14 +479,14 @@ public class Controller implements CardVisitor, Serializable {
 //
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
-                    System.out.println("No more cards to draw.");
+                    this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
                     // Move to END phase
                     endGame();
                     break;
                 }
 
                 // Showing the card to everyone (con grafica)
-                System.out.println("Card drawn: " + drawnCard);
+                this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"Card drawn: " + drawnCard));
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
@@ -502,17 +495,14 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case BOOLEAN_RESPONSE:
-
                 BooleanResponseMessage booleanResponse = (BooleanResponseMessage) receivedMessage;
                 String sender1 = booleanResponse.getSender();
-
-
 
                 if (pendingYesNoResponses.containsKey(sender1)) {
                     Consumer<Boolean> callback = pendingYesNoResponses.remove(sender1);
                     callback.accept(booleanResponse.getAnswer());
                 } else {
-                    System.out.println("No pending yes/no response expected from " + sender1);
+                    this.update(new GenericErrorMessage(sender1,"No pending yes/no response expected from " + sender1));
                 }
                 break;
 
@@ -525,9 +515,8 @@ public class Controller implements CardVisitor, Serializable {
                 if (planetChoices.containsKey(sender)) {
                     planetChoices.remove(sender).accept(planetId);
                 } else {
-                    System.out.println("No pending planet choice for: " + sender);
+                    this.update(new GenericErrorMessage(sender,"No pending planet choice for: " + sender));
                 }
-
                 break;
 
             case TILE_PLACEMENT:
@@ -556,7 +545,7 @@ public class Controller implements CardVisitor, Serializable {
                     break;
                 }
 
-                System.out.println("No pending tile placement action found for: " + p);
+                this.update(new GenericErrorMessage(p,"No pending tile placement action found for: " + p));
                 break;
 
             case PASSENGER_TYPE_RESPONSE:
@@ -567,26 +556,10 @@ public class Controller implements CardVisitor, Serializable {
                 if (pendingPassengerTypeResponses.containsKey(sender2)) {
                     pendingPassengerTypeResponses.remove(sender2).accept(choice);
                 } else {
-                    System.out.println("No pending passenger type response for " + sender2);
+                    this.update(new GenericErrorMessage(sender2,"No pending passenger type response for " + sender2));
                 }
                 break;
 
-
-
-//          case MOVE_PHASE:
-//
-//                if (game.getGameState() != GameState.BUILDING) {
-//                    System.out.println("Cannot move to FLIGHT phase. Current state: " + game.getGameState());
-//                    break;
-//                }
-//
-//                System.out.println("Moving to FLIGHT phase...");
-//
-//                // Update the game state
-//                game.setGameState(GameState.FLIGHT);
-//
-//                System.out.println("Game is now in FLIGHT phase.");
-//                break;
 
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");
