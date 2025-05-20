@@ -126,7 +126,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " for each hourglass and " + msg.getMaxFlips() + " flips.");
+                System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " second for each hourglass and " + msg.getMaxFlips() + " flips.");
                 break;
 
             case START_GAME:
@@ -176,6 +176,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
 
+
+                //Messaggi per simulazione
+            case SIMULAZIONE:
+                SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
+                myTUI.simulateBuildingPhaseActions();
+                break;
         }
 
 

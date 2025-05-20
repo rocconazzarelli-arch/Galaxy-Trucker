@@ -74,6 +74,7 @@ public enum MessageType {
     EXPLORE,
     CARGO_PLACEMENT_RESPONSE,
     PASSENGER_TILE_RESPONSE,
+    SIMULAZIONE,
 
 
 }

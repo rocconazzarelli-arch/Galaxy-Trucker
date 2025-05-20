@@ -90,10 +90,16 @@ public class Controller implements CardVisitor, Serializable {
         for (Rocket rocket : game.getPlayers()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
-            broadcast(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
         }
 
         System.out.println("Building Phase Started !");
+
+        //simulazione
+        for (Rocket rocket : game.getPlayers()) {
+            String nickname = rocket.getRocketPlayer().getNickname();
+            update(new SimulazioneMessage(nickname));
+        }
     }
 
 
@@ -280,8 +286,7 @@ public class Controller implements CardVisitor, Serializable {
                 int subdeckIndex= pickCardMessage.getSubdeckIndex();
                 Card card = game.getDeck().pickCardFrom(subdeckIndex);
                 if (card != null) {
-                    //Showing the cart to the player
-                    //da fare
+                    this.update(new GenericConfirmationMessage(player1.getNickname(), "The card is: " + card));
                 }
                 break;
 

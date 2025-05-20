@@ -383,7 +383,7 @@ public class TUI implements View {
         out.println(sender + ", where do you want to place the tile: " + tile.getSymbol());
 
         // Show the current ship grid to the player
-        printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
+        //printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
 
         // Ask the user to select a tile (row and column)
         int row = askRow();
@@ -825,32 +825,46 @@ public class TUI implements View {
      **/
 
     public int askRow() {
-        out.print("Enter the row number (0 to " + (currentShipGrid.length - 1) + "): ");
         int row = -1;
-        while (row < 0 || row >= currentShipGrid.length) {
-            try {
-                row = Integer.parseInt(in.nextLine());
-                if (row < 0 || row >= currentShipGrid.length) {
-                    out.println("Invalid row. Please enter a value between 0 and " + (currentShipGrid.length - 1) + ".");
+        boolean valid = false;
+
+        // Chiedi la riga finché l'input non è valido
+        while (!valid) {
+            out.print("Enter row (between 5 and 9): ");
+            if (in.hasNextInt()) {
+                row = in.nextInt();
+                in.nextLine();  // Clear the buffer
+                if (row >= 5 && row <= 9) {
+                    valid = true;
+                } else {
+                    out.println("Invalid input. Please enter a row between 5 and 9.");
                 }
-            } catch (NumberFormatException e) {
-                out.println("Invalid input. Please enter a valid integer for the row.");
+            } else {
+                in.nextLine(); // Clear the invalid input
+                out.println("Please enter a valid integer.");
             }
         }
         return row;
     }
 
     public int askColumn() {
-        out.print("Enter the column number (0 to " + (currentShipGrid[0].length - 1) + "): ");
         int col = -1;
-        while (col < 0 || col >= currentShipGrid[0].length) {
-            try {
-                col = Integer.parseInt(in.nextLine());
-                if (col < 0 || col >= currentShipGrid[0].length) {
-                    out.println("Invalid column. Please enter a value between 0 and " + (currentShipGrid[0].length - 1) + ".");
+        boolean valid = false;
+
+        // Chiedi la colonna finché l'input non è valido
+        while (!valid) {
+            out.print("Enter column (between 4 and 10): ");
+            if (in.hasNextInt()) {
+                col = in.nextInt();
+                in.nextLine();  // Clear the buffer
+                if (col >= 4 && col <= 10) {  // Ora accetta anche 10
+                    valid = true;
+                } else {
+                    out.println("Invalid input. Please enter a column between 4 and 10.");
                 }
-            } catch (NumberFormatException e) {
-                out.println("Invalid input. Please enter a valid integer for the column.");
+            } else {
+                in.nextLine(); // Clear the invalid input
+                out.println("Please enter a valid integer.");
             }
         }
         return col;
@@ -860,6 +874,46 @@ public class TUI implements View {
     @Override
     public void showGenericMessage(String message) {
         System.out.println(message);
+    }
+
+
+
+    //metodo per simulare i tasti
+    public void simulateBuildingPhaseActions() {
+        boolean buildingPhaseActive = true;
+
+        while (buildingPhaseActive) {
+            // Stampa le opzioni che il giocatore può scegliere
+            out.println("Choose an action:");
+            out.println("1. Pick a tile");
+            out.println("2. Pick a card");
+            out.println("3. Flip hourglass");
+            out.println("4. Finished building");
+
+            // Chiedi al giocatore di fare una scelta
+            int choice = readIntegerNumber(); // Metodo che legga l'input da console
+
+            switch (choice) {
+                case 1:
+                    sendMessageTUI(new PickTileMessage(this.connection.getNickname(), false, -1, false, -1));
+                    break;
+                case 2:
+                    sendMessageTUI(new PickCardMessage(this.connection.getNickname(), 1));
+                    break;
+                case 3:
+                    sendMessageTUI(new FlipHourglassMessage(this.connection.getNickname()));
+                    break;
+                case 4:
+                    buildingPhaseActive = false;
+                    sendMessageTUI(new FinishedBuildingMessage(this.connection.getNickname()));
+                    break;
+                default:
+                    out.println("Invalid choice. Please select a valid action.");
+                    break;
+            }
+        }
+
+
     }
 }
 
