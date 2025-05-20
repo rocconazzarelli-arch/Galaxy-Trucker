@@ -29,18 +29,15 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             //Messages with an answer
             case ASK_BATTERY_TILE:
-
                 AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
                 myTUI.askBatteryTile(batteryMsg.getSender());
 
             case ASK_CARGO_TILE:
-
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
                 myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
                 break;
 
             case ASK_PASSENGER_TILE:
-
                 AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
                 myTUI.askPassengerTile(passMsg.getSender());
                 break;
@@ -51,27 +48,29 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case ASK_PASSENGER_TYPE:
-
                 AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
                 myTUI.askPassengerType(askMsg.getSender(), askMsg.getRow(), askMsg.getColumn());
                 break;
-            case ASK_TILE_DECISION:
 
+            case ASK_TILE_DECISION:
                 AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
                 myTUI.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile());
                 break;
 
             case ASK_TILE_PLACEMENT:
-
                 AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
                 myTUI.askTilePlacement(placementMsg.getSender(), placementMsg.getTile());
                 break;
 
 
             case ASK_WHICH_PLANET:
-
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
                 myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+                break;
+
+            case ASK_NICKNAME:
+                AskNicknameMessage nicknameMsg = (AskNicknameMessage) message;
+                myTUI.askNicknameControl();
                 break;
 
 
@@ -127,7 +126,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                System.out.println("🔧 Build Phase has started!");
+                System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " second for each hourglass and " + msg.getMaxFlips() + " flips.");
                 break;
 
             case START_GAME:
@@ -177,6 +176,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
 
+
+                //Messaggi per simulazione
+            case SIMULAZIONE:
+                SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
+                myTUI.simulateBuildingPhaseActions();
+                break;
         }
 
 

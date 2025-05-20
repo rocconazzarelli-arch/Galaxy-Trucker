@@ -14,7 +14,7 @@ import java.net.Socket;
 /**
  *Riceve i messaggi dal controller con notifyClient e li manda al client
  */
-
+//
 public class SocketClientConnection extends Thread implements ClientConnection {
     private Socket socket;
     private ObjectInputStream in;
@@ -26,8 +26,8 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     public SocketClientConnection(Socket socket, Controller controller) throws IOException {
         this.socket = socket;
         this.controller = controller;
-        this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
+        this.out = new ObjectOutputStream(socket.getOutputStream());
     }
 
 //
@@ -63,6 +63,7 @@ public class SocketClientConnection extends Thread implements ClientConnection {
             out.flush();
         } catch (IOException e) {
             System.out.println("[SocketClientConnection] Error sending message: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -80,6 +81,10 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         } catch (IOException e) {
             return false;
         }
+    }
+
+    public Socket getSocket() {
+        return this.socket;
     }
 
 

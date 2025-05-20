@@ -430,10 +430,6 @@ public class Game implements Serializable {
         return this.lobby != null ? this.lobby.size() : 0;
     }
 
-    public void initializeEmptyLobby(int maxPlayers) {
-        this.lobby = new ArrayList<>(maxPlayers); // Preallocates internal array, still empty
-    }
-
 
     public int getNumPlayers()
     {

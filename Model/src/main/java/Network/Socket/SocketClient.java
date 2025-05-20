@@ -14,6 +14,7 @@ import java.net.Socket;
  * Implementa ClientConnection per permettere alla TUI di inviare messaggi in modo uniforme (come con RMI).
  */
 public class SocketClient implements ClientConnection, Runnable {
+    private Socket socket;
     private final ObjectOutputStream out;
     private final ObjectInputStream in;
     private final GameClientHandler handler;
@@ -26,11 +27,17 @@ public class SocketClient implements ClientConnection, Runnable {
     public SocketClient(String address, int port, GameClientHandler handler, String nickname) throws IOException {
         this.nickname = nickname;
         this.handler = handler;
-        Socket socket = new Socket(address, port);
+        this.socket = new Socket(address, port);
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.in = new ObjectInputStream(socket.getInputStream());
         new Thread(this).start();
+
+
+        System.out.println(" DEBUG [SocketClient] Connesso al server " + socket.getRemoteSocketAddress());
+
     }
+
+
 
     /**
      * Invia un messaggio serializzato al server.
@@ -82,7 +89,10 @@ public class SocketClient implements ClientConnection, Runnable {
             System.out.println("[SocketClient] Disconnected: " + e.getMessage());
         }
     }
-//
+
+
+
+    ////
     @Override
     public boolean ping() {
         try {
