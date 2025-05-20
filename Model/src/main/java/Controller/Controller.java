@@ -170,6 +170,9 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
+
+        System.out.println("[Controller] Messaggio ricevuto: " + receivedMessage.getType() +
+                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
         System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
 
         switch (receivedMessage.getType()) {

@@ -1,5 +1,6 @@
 package Network;
 
+import Message.JoinGameMessage;
 import Network.Rmi.*;
 import Network.Socket.SocketClient;
 import View.TUI.TUI;
@@ -21,6 +22,8 @@ public class ConnectionFactory implements Serializable {
 
             //  SOCKET CONNECTION
             SocketClient socketClient = new SocketClient(address, port, handler, username);
+            socketClient.sendMessageToServer(new JoinGameMessage(socketClient.getNickname(), username));
+
             return socketClient;  // socketClient implementa ClientConnection
 
         }
