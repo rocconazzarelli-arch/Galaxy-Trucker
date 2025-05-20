@@ -92,7 +92,7 @@ public class SocketClient implements ClientConnection, Runnable {
 
 
 
-    //
+    ////
     @Override
     public boolean ping() {
         try {

@@ -27,6 +27,7 @@ public class ConnectionFactory implements Serializable {
             return socketClient;  // socketClient implementa ClientConnection
 
         }
+        //
         else
         {
 

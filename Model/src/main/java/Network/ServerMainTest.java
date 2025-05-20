@@ -12,6 +12,7 @@ import java.rmi.registry.LocateRegistry;
  * Server che supporta sia client RMI che Socket.
  * Deve essere eseguito sul computer che funge da host della partita.
  */
+//
 public class ServerMainTest {
 
     public static void main(String[] args) {

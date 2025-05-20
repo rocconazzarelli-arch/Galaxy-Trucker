@@ -14,7 +14,7 @@ import java.net.Socket;
 /**
  *Riceve i messaggi dal controller con notifyClient e li manda al client
  */
-
+//
 public class SocketClientConnection extends Thread implements ClientConnection {
     private Socket socket;
     private ObjectInputStream in;
