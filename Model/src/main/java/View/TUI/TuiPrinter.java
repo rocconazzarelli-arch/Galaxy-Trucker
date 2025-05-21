@@ -24,7 +24,7 @@ public class TuiPrinter {
         for (Tile[] row : shipGrid) {
             out.print("║ ");
             for (Tile tile : row) {
-                out.print(tile == null ? "  " : tile.getSymbol() + " ");
+                out.print(tile == null ? "  " : tile + " ");
             }
             out.println("║");
         }
@@ -73,7 +73,7 @@ public class TuiPrinter {
                     if (tile == null) {
                         out.print("[ . ]"); // Empty valid slot
                     } else {
-                        out.print("[" + tile.getSymbol() + "]"); // Use polymorphism to get the symbol
+                        out.print("[" + tile + "]");
                     }
                 } else {
                     out.print("[ X ]"); // Invalid slot

@@ -33,6 +33,7 @@ public class Card implements Serializable {
         this.credit = credit;
         this.steps = steps;
         this.cardLevel = cardLevel;
+        this.isAccessible = true;
     }
 
     public Card(List<Card> gameDeck) {

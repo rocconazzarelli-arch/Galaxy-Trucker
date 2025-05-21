@@ -7,7 +7,7 @@ public class PickCardMessage extends Message{
     private int subdeckIndex; // 1, 2 o 3
 
     public PickCardMessage(String sender, int subdeckIndex) {
-        super(sender, MessageType.PICK_TILE);
+        super(sender, MessageType.PICK_CARD);
         this.subdeckIndex = subdeckIndex;
     }
 
