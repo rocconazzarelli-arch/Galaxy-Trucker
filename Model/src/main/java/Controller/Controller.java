@@ -136,8 +136,8 @@ public class Controller implements CardVisitor, Serializable {
         for(Player p : incompletes){
             preparePlayerForGame(p);
             System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
+            update(new GenericConfirmationMessage(p.getNickname(), "You didn't complete your ship. Ypu wll be put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation()));
         }
-
 
         System.out.println("You can play the first card!");
         startNextAdventureCard();
@@ -151,7 +151,7 @@ public class Controller implements CardVisitor, Serializable {
         int flips = game.getBoard().getHourglassFlip();
 
         if (flips == 1) {
-            System.out.println(nickname + " è il primo a finire! Fa partire subito due clessidre.");
+            broadcast(new GenericConfirmationMessage(nickname, nickname + " è il primo a finire! Fa partire subito due clessidre."));
             game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
 
             //Waiting
@@ -163,7 +163,7 @@ public class Controller implements CardVisitor, Serializable {
             game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
 
         } else if (flips == 2) {
-            System.out.println(nickname + " ha finito e fa partire l'ultima clessidra.");
+            broadcast(new GenericConfirmationMessage(nickname, nickname + " ha finito e fa partire l'ultima clessidra."));
             game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
         }
     }
@@ -171,9 +171,9 @@ public class Controller implements CardVisitor, Serializable {
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
 
-        System.out.println("[Controller] Messaggio ricevuto: " + receivedMessage.getType() +
-                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
-        System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
+//        System.out.println("[Controller] Messaggio ricevuto: " + receivedMessage.getType() +
+//                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
+//        System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
 
         switch (receivedMessage.getType()) {
 
