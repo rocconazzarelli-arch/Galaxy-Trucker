@@ -1,5 +1,4 @@
-package GUI;
-
+package View.GuiRunner.View.GUI;
 
 import javafx.application.Platform;
 import observer.ViewObservable;

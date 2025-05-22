@@ -1,6 +1,7 @@
-package GUI.scene;
+package View.GuiRunner.View.GUI.scene;
 
-import GUI.SceneController;
+import View.GuiRunner.View.GUI.SceneController;
+import View.GuiRunner.View.GUI.scene.GenericSceneController;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.scene.image.ImageView;

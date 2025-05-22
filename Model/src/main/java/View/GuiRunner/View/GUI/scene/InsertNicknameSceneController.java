@@ -1,4 +1,4 @@
-package GUI.scene;
+package View.GuiRunner.View.GUI.scene;
 
 import javafx.event.Event;
 import javafx.fxml.FXML;

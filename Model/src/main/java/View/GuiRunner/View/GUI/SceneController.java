@@ -1,4 +1,4 @@
-package GUI;
+package View.GuiRunner.View.GUI;
 
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
@@ -6,7 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 //import network.structure.ClientSocket;
-import GUI.scene.*;
+import View.GuiRunner.View.GUI.scene.*;
 import observer.ViewObservable;
 import observer.ViewObserver;
 

@@ -1,4 +1,4 @@
-package GUI.scene;
+package View.GuiRunner.View.GUI.scene;
 
 /**
  * Main interface for Scene Controller
