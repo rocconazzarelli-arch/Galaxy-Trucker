@@ -39,7 +39,7 @@ public class StartScreenController extends ViewObservable implements GenericScen
     // Action for the Play button
     @FXML
     private void onPlayButtonClick(Event event) {
-        SceneController.changeRootPane(observers, event, "ServerInfo.fxml");
+        SceneController.changeRootPane(observers, event, "ServerInformation.fxml");
     }
 
     // Action for the Exit button
