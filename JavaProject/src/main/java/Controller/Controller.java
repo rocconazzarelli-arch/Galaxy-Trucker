@@ -335,7 +335,6 @@ public class Controller implements CardVisitor, Serializable {
 
                 // If the player wants to pick from their personal stock
                 if (pickTileMessage.isFromStock()) {
-
                     int stockIndex = pickTileMessage.getStockIndex();
 
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
