@@ -189,7 +189,6 @@ public class Controller implements CardVisitor, Serializable {
                 game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
             }
         }
-
     }
 
 
