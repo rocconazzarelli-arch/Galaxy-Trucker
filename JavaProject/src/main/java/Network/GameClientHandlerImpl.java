@@ -30,21 +30,25 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             //Messages with an answer
             case ASK_BATTERY_TILE:
                 AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                myTUI.askBatteryTile(batteryMsg.getSender());
+                myTUI.askBatteryTile(batteryMsg.getSender(), batteryMsg.getController());
 
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
+                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType(), cargoMsg.getController());
                 break;
 
             case ASK_PASSENGER_TILE:
                 AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                myTUI.askPassengerTile(passMsg.getSender());
+                myTUI.askPassengerTile(passMsg.getSender(), passMsg.getController());
                 break;
 
             case ASK_MAX_PLAYER :
                 AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
                 myTUI.askPlayersNumber();
+                break;
+            case ASK_LEARNING_FLIGHT:
+                AskLearningFlightMessage learningFlightMsg = (AskLearningFlightMessage) message;
+                myTUI.askLearningFlight();
                 break;
 
             case ASK_PASSENGER_TYPE:
@@ -126,7 +130,11 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " second for each hourglass and " + msg.getMaxFlips() + " flips.");
+                if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
+                    System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " second for each hourglass and " + msg.getMaxFlips() + " flips.");
+                }else{ //learning flight
+                    System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
+                }
                 break;
 
             case START_GAME:

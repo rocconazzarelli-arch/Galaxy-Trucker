@@ -28,6 +28,7 @@ public class ServerMainTest {
             // Inizializza model e controller
               Game game = new Game(0, null, null);
               Controller controller = new Controller(game);
+              game.setController(controller);
               game.setGameState(GameState.LOGIN);
 
             // Avvia server RMI (binding al registry)

@@ -1,5 +1,7 @@
 package Model;
 
+import Controller.Controller;
+
 import java.io.Serializable;
 import java.util.*;
 import java.util.Random;
@@ -39,6 +41,9 @@ public class Game implements Serializable {
     // Lobby con i nickname dei giocatori che si stanno unendo
     private List<String> lobby;
 
+    //Controller
+    private Controller controller;
+
     private Random random;
 
 
@@ -59,12 +64,14 @@ public class Game implements Serializable {
     // Imposta un nuovo mazzo e lo mescola
     public void setDeck(Deck deck) {
         this.deckGame =  deck;
-        this.deckGame.shuffleMainDeck();
-        System.out.println("Deck created and shuffled");
     }
 
     public GameState getGameState() {
         return this.gameState;
+    }
+
+    public void setController(Controller controller){
+        this.controller = controller;
     }
 
     // Restituisce il mazzo corrente
@@ -289,8 +296,12 @@ public class Game implements Serializable {
     }
 
 
-    // Restituisce i Rocket dei giocatori attivi
+    // Restituisce i Rocket dei giocatori attivi (eliminare)
     public List<Rocket> getPlayers() {
+        return gameBoard.getRocketArray();
+    }
+    // Restituisce i Rocket dei giocatori attivi
+    public List<Rocket> getRockets() {
         return gameBoard.getRocketArray();
     }
 
@@ -324,9 +335,6 @@ public class Game implements Serializable {
     // Imposta lo stato corrente della partita
     public void setGameState(GameState gameState){
         this.gameState = gameState;
-        if (gameState == GameState.BUILDING) {
-            gameBoard.startFirstHourglass(); // qui parte il timer
-        }
     }
 
     // Restituisce la board corrente
@@ -336,23 +344,23 @@ public class Game implements Serializable {
 
     //Creates the Gameboard and creates a Rocket for each Player (not positioned yet, just added to the RocketArray)
     public void initializeGameBoard() {
-        this.gameBoard = new Gameboard(new ArrayList<Rocket>(), null);
-
-        // Adding the rocket to the rocketArray to the rocketArray
+        List<Rocket> rockets = new ArrayList<>();
         for (Player player : players) {
-            gameBoard.getRocketArray().add(player.getMyRocket());  // Add Rocket to the game board
+            rockets.add(player.getMyRocket());
         }
+        this.gameBoard = new Gameboard(this.controller.isLearningFlight(), rockets, controller);
 
         System.out.println("Game board initialized.");
     }
 
     // Inizializza il mazzo della partita
     public void initializeDeck() {
+        this.deckGame = new Deck(this.controller.isLearningFlight());
 
-        this.deckGame = new Deck();
         // Additional setup for the deck, such as shuffling, setting up sub-decks, etc.
-        deckGame.shuffleMainDeck();
-        deckGame.create4SubDecks();
+        if(!this.controller.isLearningFlight()){
+            deckGame.create4SubDecks();
+        }
         getBoard().setDeck(deckGame);
 
         System.out.println("Deck initialized.");
@@ -367,7 +375,8 @@ public class Game implements Serializable {
 
         //Setting the parameters
         Double score = 0.0; // or a default value
-        PlayerBoard myBoard = new PlayerBoard(null);
+        PlayerBoard myBoard = new PlayerBoard(null, controller);
+        myBoard.setPosVietate(controller.isLearningFlight());
         myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard), 7, 7);
 
         Rocket myRocket = new Rocket(null);

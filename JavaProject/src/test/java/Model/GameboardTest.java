@@ -76,7 +76,7 @@ public class GameboardTest {
         player3.getMyRocket().setBoardLocation(6);
 
         // Crea un Gameboard e aggiungi i razzi dei giocatori
-        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        Gameboard gameboard = new Gameboard(new ArrayList<>());
         gameboard.getRocketArray().add(player1.getMyRocket());
         gameboard.getRocketArray().add(player2.getMyRocket());
         gameboard.getRocketArray().add(player3.getMyRocket());
@@ -110,7 +110,7 @@ public class GameboardTest {
         rocket.setRocketPlayer(player);
 
         // Imposta il razzo nella gameboard e una posizione
-        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        Gameboard gameboard = new Gameboard(new ArrayList<>());
         gameboard.getRocketArray().add(rocket);
         gameboard.getPathArray()[5] = player.getColor(); // Associa il colore alla posizione 5
 
@@ -131,7 +131,7 @@ public class GameboardTest {
     public void testStartFirstHourglass() throws InterruptedException {
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
-        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        Gameboard gameboard = new Gameboard(new ArrayList<>());
         gameboard.getRocketArray().add(rocket);
         // Simula la chiamata per iniziare la prima clessidra
         gameboard.startFirstHourglass();
@@ -151,7 +151,7 @@ public class GameboardTest {
         Rocket rocket = new Rocket(null);
         Player player = new Player("Bob", 0.0, "RED", null, rocket);
         rocket.setRocketPlayer(player);
-        Gameboard gameboard = new Gameboard(new ArrayList<>(), null);
+        Gameboard gameboard = new Gameboard(new ArrayList<>());
         // Simula il primo avvio della clessidra
         gameboard.startFirstHourglass();
         Thread.sleep(4_000);
@@ -283,7 +283,8 @@ public class GameboardTest {
 
 
 
-        Gameboard gameboard = new Gameboard(rocketArray, mainDeck);
+        Gameboard gameboard = new Gameboard(rocketArray);
+        gameboard.setDeck(mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -413,7 +414,8 @@ public class GameboardTest {
 
 
 
-        Gameboard gameboard = new Gameboard( rocketArray, mainDeck);
+        Gameboard gameboard = new Gameboard( rocketArray);
+        gameboard.setDeck(mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -577,7 +579,8 @@ public class GameboardTest {
 
 
 
-        Gameboard gameboard = new Gameboard(List.of(rocketArray), mainDeck);
+        Gameboard gameboard = new Gameboard(List.of(rocketArray));
+        gameboard.setDeck(mainDeck);
 
         // Initiliaziation of the player position
         gameboard.locatePlayersStart();
@@ -646,9 +649,9 @@ public class GameboardTest {
         rocketArray.add(rocket);
 
         //credo gameboard con 1 rocket
-        Gameboard gameboard = new Gameboard(rocketArray, deck) {
+        Gameboard gameboard = new Gameboard(rocketArray);
+        gameboard.setDeck(deck);
 
-        };
         // avvio primo giro di clessidra
         gameboard.startFirstHourglass();
         Thread.sleep(2000);
@@ -678,7 +681,8 @@ public class GameboardTest {
         List<Rocket> rockets = new ArrayList<>();
         rockets.add(rocket);
 
-        Gameboard gameboard = new Gameboard(rockets, deck);
+        Gameboard gameboard = new Gameboard(rockets);
+        gameboard.setDeck(deck);
 
         // Simula già 1 flip
         gameboard.startFirstHourglass();
@@ -707,7 +711,8 @@ public class GameboardTest {
         player.setHasCompletedAssembly(true); // finito la nave
         List<Rocket> rockets = List.of(rocket);
 
-        Gameboard gameboard = new Gameboard(rockets, deck);
+        Gameboard gameboard = new Gameboard(rockets);
+        gameboard.setDeck(deck);
 
         gameboard.startFirstHourglass(); // Flip 1
         Thread.sleep(4000);

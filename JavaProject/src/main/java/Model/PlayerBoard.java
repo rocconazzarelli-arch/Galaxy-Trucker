@@ -15,9 +15,14 @@ import java.util.function.Consumer;
 public class PlayerBoard implements Serializable {
     // Numero di righe della plancia
     private int numRows;
+    private int minRows;
 
     // Numero di colonne della plancia
     private int numColumns;
+    private int minColumns;
+
+    //PosVietate
+    private Set<String> posVietate;
 
     // Matrice che rappresenta la disposizione delle tile del giocatore
     private Tile[][] matrixBoard;
@@ -34,26 +39,44 @@ public class PlayerBoard implements Serializable {
     // Array di tile riservate inizialmente dal giocatore (massimo 2)
     private Tile[] stockInitialArray;
 
+    //Controller
+    private Controller controller;
+
 
     // Costruttore
-    public PlayerBoard(Player player) {
+    public PlayerBoard(Player player, Controller controller) {
         this.numRows = 10;
+        this.minRows= 5;
         this.numColumns = 11;
+        this.minColumns = 4;
         this.matrixBoard = new Tile[numRows][numColumns];
         this.player = player;
         this.passengersPower = 0;
         this.numberBatteries = 0;
         this.stockInitialArray = new Tile[2];
+        this.controller = controller;
     }
 
+    public void setController(Controller controller) {
+        this.controller = controller;
+    }
+
+    public void setPosVietate(boolean isLearningFlight){
+        if(isLearningFlight){
+            posVietate = new HashSet<>(List.of(
+                    "5,4", "5,5", "5,6","5,8", "5,9", "5,10", "6,4", "6,5", "6,9",
+                    "6,10", "7,4", "7,10", "8,4", "8,10", "9,4", "9,7", "9,10"
+            ));
+        }else {
+            posVietate = new HashSet<>(List.of(
+                    "5,4", "5,5", "5,7", "5,9", "5,10", "6,4", "6,10", "9,7"
+            ));
+        }
+    }
 
     public void printGameBoard() {
-        Set<String> posVietate = new HashSet<>(List.of(
-                "5,4", "5,5", "5,7", "5,9", "5,10", "6,4", "6,10", "9,7"
-        ));
-
-        for (int i = 5; i < 10; i++) {
-            for (int j = 4; j < 11; j++) {
+        for (int i = minRows; i < numRows; i++) {
+            for (int j = minColumns; j < numColumns; j++) {
                 String pos = i + "," + j;
 
                 if (posVietate.contains(pos)) {
@@ -68,14 +91,10 @@ public class PlayerBoard implements Serializable {
         }
     }
     public void printPlayerBoard2(Controller controller) {
-        Set<String> posVietate = new HashSet<>(List.of(
-                "5,4", "5,5", "5,7", "5,9", "5,10", "6,4", "6,10", "9,7"
-        ));
-
         StringBuilder shipRepresentation = new StringBuilder();
 
-        for (int i = 5; i < 10; i++) {
-            for (int j = 4; j < 11; j++) {
+        for (int i = minRows; i < numRows; i++) {
+            for (int j = minColumns; j < numColumns; j++) {
                 String pos = i + "," + j;
 
                 if (posVietate.contains(pos)) {
@@ -103,12 +122,9 @@ public class PlayerBoard implements Serializable {
     public void addTile(Tile tile, int row, int col) {
         tile.setRow(row);
         tile.setCol(col);
-
-        Set<String> posVietate = new HashSet<>(List.of(
-                "5,4", "5,5","5,7", "5,9", "5,10", "6,4", "6,10", "9,7"));
         String pos = row + "," + col;
 
-        if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
+        if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {
                     matrixBoard[row][col] = tile;
@@ -325,10 +341,6 @@ public class PlayerBoard implements Serializable {
     public void deleteTile(int row, int col) {
         if (matrixBoard[row][col] == null) return;
 
-        if(matrixBoard[row][col] instanceof CentralHousingUnit){
-            System.out.println("Central Housing Unit deleted, you lost the game");
-            //metodo che fa perdere il giocatore
-        }
 
         //if an AlienAddOn gets deleted then the Alien dies and the number of passengers decreases
         if (matrixBoard[row][col] instanceof AlienAddOn) {
@@ -346,7 +358,13 @@ public class PlayerBoard implements Serializable {
         }
 
         matrixBoard[row][col] = null;
-        this.player.addScore(-1);
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile eliminated in (" + row + ", " + col + ")"));
+        System.out.println("Tile eliminated in (" + row + ", " + col + ")");
+
+        if(!(controller.isLearningFlight() && controller.getGame().getGameState()==GameState.BUILDING)){
+            this.player.addScore(-1);
+        }
+        player.getMyBoard().printPlayerBoard2(controller);
         checkBoardConnections();
     }
 
@@ -485,7 +503,7 @@ public class PlayerBoard implements Serializable {
                 deletePassenger(remaining, controller); // riprova
             }
         }
-        controller.askTilePlacementAsync(player.getNickname(), "PASSENGER", new AskPassengerTileMessage(player.getNickname()))
+        controller.askTilePlacementAsync(player.getNickname(), "PASSENGER", new AskPassengerTileMessage(player.getNickname(), controller))
                 .thenAccept(tileResponse -> {
                     int row = tileResponse.getRow();
                     int col = tileResponse.getCol();
@@ -603,6 +621,7 @@ public class PlayerBoard implements Serializable {
                             if (storage.checkCapacity() > 0) {
                                 if (storage.addCargo(cargo)) {
                                     System.out.println("Cargo placed in " + row + "," + col);
+                                    controller.update(new GenericConfirmationMessage(playerName, "Cargo placed in " + row + "," + col));
                                     load.remove(0);
                                     addStorage(load, controller); //starting again with the next cargo
                                     return;
@@ -626,7 +645,7 @@ public class PlayerBoard implements Serializable {
                             System.out.println("Couldn't place cargo. Asking again...");
                             addStorage(load, controller);
                         }else{
-                            controller.askTilePlacementAsync(playerName, "CARGO", new AskCargoPlacementMessage(playerName, cargo))
+                            controller.askTilePlacementAsync(playerName, "CARGO", new AskCargoPlacementMessage(playerName, cargo, controller))
                                     .thenAccept(tileResponse -> {
                                         int row = tileResponse.getRow();
                                         int col = tileResponse.getCol();
@@ -643,6 +662,7 @@ public class PlayerBoard implements Serializable {
                                         if (storage.checkCapacity() > 0) {
                                             if (storage.addCargo(cargo)) {
                                                 System.out.println("Cargo placed in " + row + "," + col);
+                                                controller.update(new GenericConfirmationMessage(playerName, "Cargo placed in " + row + "," + col));
                                                 load.remove(0);
                                                 addStorage(load, controller); //starting again with the next cargo
                                                 return;
@@ -734,10 +754,10 @@ public class PlayerBoard implements Serializable {
         // Iniziamo la logica di sparo in base alla direzione
         if (direction == 1) { // sinistra
             System.out.println("Hitting ship from left");
-            if (dice > 4 && dice < 10) {
+            if (dice >= minRows && dice < numRows) {
                 row = dice;
                 System.out.println("at row " + row);
-                for (col = 0; col < numColumns; col++) {
+                for (col = minColumns; col < numColumns; col++) {
                     if (matrixBoard[row][col] != null) {
                         final int finalRow = row;
                         final int finalCol = col;
@@ -782,7 +802,7 @@ public class PlayerBoard implements Serializable {
         } else if (direction == 2) { // su
             if (dice > 3 && dice < 11) {
                 col = dice;
-                for (row = 0; row < numRows; row++) {
+                for (row = minRows; row < numRows; row++) {
                     if (matrixBoard[row][col] != null) {
                         final int finalRow = row;
                         final int finalCol = col;
@@ -827,7 +847,7 @@ public class PlayerBoard implements Serializable {
         } else if (direction == 3) { // destra
             if (dice > 4 && dice < 10) {
                 row = dice;
-                for (col = numColumns - 1; col >= 0; col--) {
+                for (col = numColumns - 1; col >= minColumns; col--) {
                     if (matrixBoard[row][col] != null) {
                         final int finalRow = row;
                         final int finalCol = col;
@@ -873,7 +893,7 @@ public class PlayerBoard implements Serializable {
             System.out.println("Hitting ship from down");
             if (dice > 3 && dice < 11) {
                 col = dice;
-                for (row = numRows - 1; row >= 0; row--) {
+                for (row = numRows - 1; row >= minRows; row--) {
                     if (matrixBoard[row][col] != null) {
                         final int finalRow = row;
                         final int finalCol = col;
@@ -998,8 +1018,13 @@ public class PlayerBoard implements Serializable {
                             }
                             return; // esce per aspettare async
                         }
-                    } else if (size == 2 && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
+                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[0] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[0] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[0] == 1)) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
+                    } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
+                        if (((Drill) tile).getDirections()[0] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
                             return;
                         }
@@ -1101,8 +1126,13 @@ public class PlayerBoard implements Serializable {
                             }
                             return;
                         }
-                    } else if (size == 2 && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
+                    } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[2] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[2] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[2] == 1)) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
+                    }else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
+                        if (((Drill) tile).getDirections()[2] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
                             return;
                         }
@@ -1161,8 +1191,13 @@ public class PlayerBoard implements Serializable {
                             }
                             return;
                         }
-                    } else if (size == 2 && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
+                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[3] == 1|| (tileUp != null && ((Drill) tileUp).getDirections()[3] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[3] == 1)) {
+                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            return;
+                        }
+                    } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
+                        if (((Drill) tile).getDirections()[3] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
                             return;
                         }
@@ -1242,7 +1277,7 @@ public class PlayerBoard implements Serializable {
                 }
             }
         }else{
-            controller.askTilePlacementAsync(playerName, "BATTERY", new AskBatteryTileMessage(playerName))
+            controller.askTilePlacementAsync(playerName, "BATTERY", new AskBatteryTileMessage(playerName, controller))
                     .thenAccept(response -> {
                         int row = response.getRow();
                         int col = response.getCol();

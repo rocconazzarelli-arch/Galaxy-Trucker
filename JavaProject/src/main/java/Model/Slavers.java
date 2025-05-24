@@ -82,10 +82,12 @@ public class Slavers extends Enemies implements Serializable {
                 return;
             } else if (firePowerResult < firePower) {
                 int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
-                if (playerCurrentPassengers <= passengerLoss){
+                if (playerCurrentPassengers == 0){
+                    System.out.println("The player doesn't have any passengers to lose.");
+                } else if (playerCurrentPassengers <= passengerLoss) {
                     System.out.println("The player is going to lose all their passengers.");
                     player.getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
-                }else{
+                } else{
                     System.out.println("The player is going to lose " + passengerLoss + " passengers.");
                     player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
                 }

@@ -300,6 +300,26 @@ public class TUI implements View {
         sendMessageTUI(new MaxPlayersMessage(connection.getNickname(), numOfPlayers));
     }
 
+    //ASK_LEARNING_FLIGHT
+    public void askLearningFlight(){
+        out.println("Do you want to practice with a Learning Flight? (y/n)");
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("n")) {
+                break;
+            }
+            out.println("Invalid input. Please enter 'y' or 'n'.");
+        } while (true);
+        if (input.equals("y")) {
+            sendMessageTUI(new LearningFlightResponse(connection.getNickname(), true));
+        }else{
+            sendMessageTUI(new LearningFlightResponse(connection.getNickname(), false));
+        }
+
+    }
+
     //ASK_NICKNAME
     public void askNicknameControl(){
         boolean firstError = true;
@@ -533,12 +553,13 @@ public class TUI implements View {
 
 
     //ASK_BATTERY_TILE
-    public void askBatteryTile(String sender) {
+    public void askBatteryTile(String sender, Controller controller) {
 
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
 
-        // Show the current ship grid (battery tiles)
-        printShipWithSymbols(out, currentShipGrid, validPositions);
+        //Stampo la sua board
+        //Player player=  controller.getGame().getPlayerByNickname(sender);
+        //player.getMyBoard().printPlayerBoard2(controller);
 
         // Ask the user to select a row and column where to place/take a battery
         int row = askRow();  // Method to ask for row
@@ -549,12 +570,12 @@ public class TUI implements View {
 
 
     //ASK_PASSENGER_TILE
-    public void askPassengerTile(String sender) {
+    public void askPassengerTile(String sender, Controller controller) {
 
         out.println(sender + ", choose a tile to remove a passenger from:");
-
-        // Show the current ship grid (passenger tiles)
-        printShipWithSymbols(out, currentShipGrid, validPositions);
+        //Stampo la sua board
+//        Player player=  controller.getGame().getPlayerByNickname(sender);
+//        player.getMyBoard().printPlayerBoard2(controller);
 
         // Ask the user to select a row and column where to take a passenger
         int row = askRow();  // Method to ask for row
@@ -585,13 +606,14 @@ public class TUI implements View {
 
     //ASK_CARGO_PLACEMENT
     @Override
-    public void askCargoPlacement(String sender, int cargo) {
+    public void askCargoPlacement(String sender, int cargo, Controller controller) {
 
         out.println(sender + ", you received cargo with value: " + cargo);
         out.println("Please choose a storage tile to place your cargo:");
 
-        // Show the current ship grid (storage tiles) to the player
-        printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
+        //Stampo la sua board
+//        Player player=  controller.getGame().getPlayerByNickname(sender);
+//        player.getMyBoard().printPlayerBoard2(controller);
 
         // Ask the user to select a tile (row and column)
         int row = askRow();

@@ -16,13 +16,26 @@ public class Deck  implements Serializable {
     // Generatore di numeri casuali utilizzato per mescolare i mazzi
     private Random random;
 
-    // Costruttore: inizializza il mazzo principale, i subdeck, il gameDeck e il generatore casuale
+    // Costruttore: (si può togliere)
     public Deck (){
         this.mainDeck = new ArrayList<>();
         this.subDecks = new ArrayList<>();
         this.gameDeck = new ArrayList<>();
         this.random = new Random();
         initializeDeck();
+    }
+    //Constructor for the Learning FLight
+    public Deck(boolean isLearningDeck) {
+        this.gameDeck = new ArrayList<>();
+        this.random = new Random();
+
+        if (isLearningDeck) {
+            initializeLearningDeck();
+        }else{
+            this.mainDeck = new ArrayList<>();
+            this.subDecks = new ArrayList<>();
+            initializeDeck();
+        }
     }
 
 
@@ -190,23 +203,21 @@ public class Deck  implements Serializable {
     }
 
     //VOLO DI PROVA
-    private void initializeDeckTestFlight() {
-        mainDeck.add(new Smugglers(this, 0, 1,1, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg //
+    private void initializeLearningDeck() {
+        gameDeck.add(new Smugglers(this, 0, 1,1, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg //
 
-        mainDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg //
+        gameDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg //
 
-        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_015.jpg//
+        gameDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_015.jpg//
 
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg//
+        gameDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg//
 
-        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg//
+        gameDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg//
 
-        mainDeck.add(new CombatZone(this, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg //
+        gameDeck.add(new CombatZone(this, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg //
 
-        mainDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg//
+        gameDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg//
 
-        mainDeck.add(new AbandonedStation(this, 0, 1,1, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg//
-
-        shuffleMainDeck();
+        gameDeck.add(new AbandonedStation(this, 0, 1,1, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg//
     }
 }

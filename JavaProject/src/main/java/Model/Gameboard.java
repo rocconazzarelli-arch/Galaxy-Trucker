@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.List;
@@ -13,7 +14,7 @@ public class Gameboard implements Serializable {
     // Array di 24 caselle che rappresentano il percorso sulla board
     private String[] pathArray;
     // Lista dei razzi dei giocatori e la loro posizione attuale
-    private List<Rocket> rocketArray; // Posizione dei 4 giocatori (inizialmente a 0), Il primo si troverà in posizione 4
+    private List<Rocket> rocketArray;
     // Mazzo di gioco associato alla partita
     private Deck deck;
     // Indica se il timer della clessidra è attivo
@@ -28,12 +29,20 @@ public class Gameboard implements Serializable {
     private Controller controller;
 
 
-    // Costruttore: inizializza la gameboard con il mazzo e i razzi
-    //Costruttore
-    public Gameboard (List<Rocket> rocketArray,  Deck deck) {
+    // Costruttore (si può togliere)
+    public Gameboard (List<Rocket> rocketArray) {
         this.pathArray = new String[24];
         this.rocketArray = rocketArray;
-        this.deck = deck;
+    }
+    //Constructor for the Learning Flight
+    public Gameboard (boolean isLearningDeck, List<Rocket> rocketArray, Controller controller) {
+        this.controller = controller;
+        if (isLearningDeck) {
+            this.pathArray = new String[18];
+        }else {
+            this.pathArray = new String[24];
+        }
+        this.rocketArray = rocketArray;
     }
 
     public void setDeck(Deck deck) {
@@ -85,20 +94,30 @@ public class Gameboard implements Serializable {
 
 
 
-        System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps.");
+        controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), "Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
+
+        StringBuilder sb = new StringBuilder("Gameboard: [");
         System.out.print("Gameboard: [");
         for (int i = 0; i < pathArray.length; i++) {
             if (pathArray[i] != null) {
+                sb.append(pathArray[i]);
                 System.out.print(pathArray[i]);
             } else {
+                sb.append(" ");
                 System.out.print(" ");
             }
 
             if (i < pathArray.length - 1) {
+                sb.append("|");
                 System.out.print("|");
             }
         }
+        sb.append("]");
         System.out.println("]");
+
+        System.out.println(sb.toString());
+        controller.broadcast(new GenericConfirmationMessage(null,sb.toString()));
+
     }
 
 
@@ -121,6 +140,27 @@ public class Gameboard implements Serializable {
             }
             return Integer.compare(loc2, loc1); // altrimenti chi è più avanti nel giro
         });
+
+        StringBuilder sb = new StringBuilder("Gameboard: [");
+        System.out.print("Gameboard: [");
+        for (int i = 0; i < pathArray.length; i++) {
+            if (pathArray[i] != null) {
+                sb.append(pathArray[i]);
+                System.out.print(pathArray[i]);
+            } else {
+                sb.append(" ");
+                System.out.print(" ");
+            }
+
+            if (i < pathArray.length - 1) {
+                sb.append("|");
+                System.out.print("|");
+            }
+        }
+        sb.append("]");
+        System.out.println("]");
+
+        controller.broadcast(new GenericConfirmationMessage(null, sb.toString()));
     }
 
 
@@ -222,7 +262,7 @@ public class Gameboard implements Serializable {
         Runnable timerTask = new Runnable() {
             public void run() {
                 try {
-                    for (int i = 10; i > 0; i--) {
+                    for (int i = 5; i > 0; i--) {
                         System.out.println("Second: " + i);
                         Thread.sleep(1000); // 1 sec
                     }

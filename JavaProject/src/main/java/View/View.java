@@ -3,6 +3,8 @@ package View;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
+import Controller.Controller;
 import Model.*;
 
 
@@ -15,7 +17,7 @@ public interface View {
     void askPlayersNumber();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
     void askWhichPlanet(String sender, List<Integer> availablePlanets);
-    void askCargoPlacement(String sender, int cargo);
+    void askCargoPlacement(String sender, int cargo, Controller controller);
     void showGenericMessage(String genericMessage);
     void showPlayersList(List<String> players);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);

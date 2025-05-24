@@ -1,12 +1,8 @@
 package Controller;
 
 import Message.*;
-//import Message.TilePlacementResponseMessage;
-//import Message.AskMaxPlayersMessage;
 import Model.*;
 import Network.ClientConnection;
-import Network.Rmi.GameClientInterface;
-import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
 
 import java.io.Serializable;
@@ -27,10 +23,12 @@ public class Controller implements CardVisitor, Serializable {
     private Map<String, Consumer<TileToDeleteFromResponse>> pendingTileDeleteResponses = new HashMap<>();
     private List<Player> eliminatedPlayers = new ArrayList<>();
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
-    private final Map<String, Consumer<Integer>> pendingMaxPlayersRequests = new HashMap<>();
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
+
     private final Map<String, ClientConnection> connectedClients = new HashMap<>();
+    private boolean isLearningFlight = false;  // Flag per il volo di prova
+
 
 
 
@@ -46,6 +44,7 @@ public class Controller implements CardVisitor, Serializable {
 
     public Game getGame(){return game;}
 
+    //Online and Offline players
     public List<Player> getOnlinePlayers() {
         return onlinePlayers;
     }
@@ -66,28 +65,33 @@ public class Controller implements CardVisitor, Serializable {
 
     }
 
+    //Learning flight
+    public boolean isLearningFlight() {
+        return this.isLearningFlight;
+    }
+
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
+        game.setController(this);
 
         //setup iniziale così ho già in memoria gameboard e deck per dopo
         game.initializeGameBoard();
         game.initializeDeck();
 
-        // 1. Imposta lo stato su BUILDING
         game.setGameState(GameState.BUILDING);
 
-        // 2. Collega il controller alla gameboard (serve per il passaggio a fase FLIGHT)
-        game.getBoard().setController(this);
 
-        // 3. Avvia la prima clessidra
-        game.getBoard().startFirstHourglass();
+        //Avvia la prima clessidra
+        int hourglassTime= 0;
+        int maxFlips= 0;
+        if(!this.isLearningFlight) {
+            game.getBoard().startFirstHourglass();
 
-        // 4. Invia a ciascun giocatore il messaggio di inizio costruzione
-        int hourglassTime = 90; // secondi
-        int maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
-
-        System.out.println("Players connected: " + game.getPlayers().size());
-        for (Rocket rocket : game.getPlayers()) {
+            hourglassTime = 90; // secondi
+            maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
+        }
+        System.out.println("Players connected: " + game.getRockets().size());
+        for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
             update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
@@ -96,7 +100,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("Building Phase Started !");
 
         //simulazione
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             update(new SimulazioneMessage(nickname));
         }
@@ -118,7 +122,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("[DEBUG] Transitioning to FLIGHT phase. Preparing players...");
 
         // Prepara i giocatori che hanno finito la nave (dalla GUI)
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getRockets()) {
             Player player = rocket.getRocketPlayer();
             if (player.hasCompletedAssembly()) {
                 System.out.println(player.getNickname() + " ha completato la nave.");
@@ -142,6 +146,22 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("You can play the first card!");
         startNextAdventureCard();
     }
+    public void startLearningFlightPhase(){
+        // Imposta lo stato su FLIGHT
+        game.setGameState(GameState.FLIGHT);
+        //Imposto tutte le carte come accessibili
+        game.getDeck().initializeGameDeck();
+
+        // Prepara i giocatori che hanno finito la nave (dalla GUI)
+        for (Rocket rocket : game.getRockets()) {
+            Player player = rocket.getRocketPlayer();
+            update(new StartFlightPhaseMessage(player.getNickname()));
+        }
+
+        System.out.println("You can play the first card!");
+        startNextAdventureCard();
+    }
+
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
     //controllare che non ci siano già altre giocatori che hanno finito
     public void onPlayerFinished(String nickname) {
@@ -149,24 +169,27 @@ public class Controller implements CardVisitor, Serializable {
         player.setHasCompletedAssembly(true);
         preparePlayerForGame(player);
 
-        int flips = game.getBoard().getHourglassFlip();
+        //If it's the first player
+        if(player.getMyRocket().getBoardLocation()== 23){
+            int flips = game.getBoard().getHourglassFlip();
+            if (flips == 1) {
+                broadcast(new GenericConfirmationMessage(nickname, nickname + " è il primo a finire! Fa partire subito due clessidre."));
+                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
 
-        if (flips == 1) {
-            broadcast(new GenericConfirmationMessage(nickname, nickname + " è il primo a finire! Fa partire subito due clessidre."));
-            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
+                //Waiting
+                try{
+                    Thread.sleep(6000); //da mettere a 90 secondi
+                } catch (InterruptedException e) {
+                    System.out.println("The hourglass has been interrupted");
+                }
+                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
 
-            //Waiting
-            try{
-                Thread.sleep(11_000); //da mettere a 90 secondi
-            } catch (InterruptedException e) {
-                System.out.println("The hourglass has been interrupted");
+            } else if (flips == 2) {
+                broadcast(new GenericConfirmationMessage(nickname, nickname + " ha finito e fa partire l'ultima clessidra."));
+                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
             }
-            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
-
-        } else if (flips == 2) {
-            broadcast(new GenericConfirmationMessage(nickname, nickname + " ha finito e fa partire l'ultima clessidra."));
-            game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
         }
+
     }
 
 
@@ -208,6 +231,12 @@ public class Controller implements CardVisitor, Serializable {
                 System.out.println("allGood is " + allGood);
                 break;
 
+            case LEARNING_FLIGHT:
+                LearningFlightResponse lfMess= (LearningFlightResponse) receivedMessage;
+                if(lfMess.getResponse()){
+                    this.isLearningFlight = true;
+                }
+                break;
 
             case JOIN_GAME:
 
@@ -255,6 +284,7 @@ public class Controller implements CardVisitor, Serializable {
                         this.update(new FirstPlayerMessage(nickname, "Welcome, you are the first player to join!"));
                         firstPlayerMessagesSent.add(nickname);
                         this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?")); //Mettere a posto i messaggi
+                        this.update(new  AskLearningFlightMessage(nickname));
                     }
 
 
@@ -262,7 +292,6 @@ public class Controller implements CardVisitor, Serializable {
                     if (game.getLobbySize() == game.getMaxPlayers() && game.getLobbySize() > 1) {
                         game.addFromLobbyToGame();
                         this.startBuildPhase();
-                        System.out.println("Game is starting! Build phase begins.");
                     }
 
                 } catch (Exception e) {
@@ -462,9 +491,16 @@ public class Controller implements CardVisitor, Serializable {
             case FINISHED_BUILDING:
                 //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
+                Player playerDone = game.getPlayerByNickname(msg.getSender());
                 this.update(new GenericConfirmationMessage(msg.getSender(), "This is your PlayerBoard"));
-                game.getPlayerByNickname(msg.getSender()).getMyBoard().printPlayerBoard2(this);
-                onPlayerFinished(msg.getSender());
+                playerDone.getMyBoard().printPlayerBoard2(this);
+
+                if(isLearningFlight){
+                    playerDone.setHasCompletedAssembly(true);
+                    preparePlayerForGame(playerDone);
+                }else{
+                    onPlayerFinished(msg.getSender());
+                }
                 break;
 
             case DRAW_CARD:
@@ -476,7 +512,10 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 //After the first card, we check these every time
-                if(game.getDeck().getGameDeck().size() < 12 ){
+                if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight){
+                    checkPlayersToEliminate();
+                    askAllPlayersIfTheyWantToRetire(0);
+                }else if(game.getDeck().getGameDeck().size() < 8 && isLearningFlight){
                     checkPlayersToEliminate();
                     askAllPlayersIfTheyWantToRetire(0);
                 }
@@ -486,7 +525,11 @@ public class Controller implements CardVisitor, Serializable {
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
-                    // Move to END phase
+                    endGame();
+                    break;
+                }
+                if (game.getRockets().size() == 0) {
+                    this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"All players were eliminated."));
                     endGame();
                     break;
                 }
@@ -572,7 +615,7 @@ public class Controller implements CardVisitor, Serializable {
                 calcPoints();
 
                 System.out.println("=== FINAL SCORES ===");
-                for (Rocket r : game.getPlayers()) {
+                for (Rocket r : game.getRockets()) {
                     Player p1 = r.getRocketPlayer();
                     System.out.println(p1.getNickname() + ": " + p1.getScore() + " points");
                 }
@@ -590,7 +633,7 @@ public class Controller implements CardVisitor, Serializable {
                     Player existingPlayer = null;
 
                     // Check if the player is already in the game
-                    for (Rocket r2 : game.getPlayers()) {
+                    for (Rocket r2 : game.getRockets()) {
                         if (r2.getRocketPlayer().getNickname().equals(nick)) {
                             playerInGame = true;
                             existingPlayer = r2.getRocketPlayer();
@@ -610,27 +653,19 @@ public class Controller implements CardVisitor, Serializable {
                             "Re-entry not allowed at this stage of the game: " + game.getGameState()));
                 }
                 break;
-
-
-            //case CHAT:
-            // ChatMessage ncm = (ChatMessage) receivedMessage;
-            // if(!ncm.getDest().equals("SEE"))game.addChatMessage(ncm);
-            // this.update(ncm);
-            // break;
-            //case CHATLOG:
-            // ChatLogMessage clm = (ChatLogMessage)receivedMessage;
-            // this.update(new ChatLogMessage(clm.getSender(),game.getChatLog(),clm.getTurnState()));
-            // break;
-            // default:
-            // this.update(new GenericErrorMessage(game.getPlayerInTurn().getNickname().concat(":GENERIC"), "Message type: " + receivedMessage.getType().toString() + " is not valid."));
         }
     }
 
     //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer (poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
+        int[] possiblePositions;
+        if(isLearningFlight){
+            possiblePositions = new int[]{17, 15, 14, 13};
+        }else{
+            possiblePositions = new int[]{23, 20, 18, 17};
+        }
 
-        int[] possiblePositions = {23, 20, 18, 17};
         Integer chosenPosition = null;
 
         for (int pos : possiblePositions) {
@@ -659,24 +694,30 @@ public class Controller implements CardVisitor, Serializable {
         board.checkBoardConnections();
         board.setNumberBatteries();
         board.setPassengerPower(this); // va a chiedere anche alieni ecc
+
+        if(isLearningFlight){
+            int numPlayers;
+            switch(chosenPosition) {
+                case 17: numPlayers = 1; break;
+                case 15: numPlayers = 2; break;
+                case 14: numPlayers = 3; break;
+                case 13: numPlayers = 4; break;
+                default: numPlayers = 0; break;
+            }
+            if(game.getMaxPlayers()==numPlayers && numPlayers!=0){
+                startLearningFlightPhase();
+            }
+
+        }
     }
 
 
     public void startNextAdventureCard() {
         game.getBoard().orderPlayer(); //riordino il rocketArray
-        Player firstPlayer = game.getPlayers().get(0).getRocketPlayer();
+        Player firstPlayer = game.getRockets().get(0).getRocketPlayer();
         this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
     }
 
-    /**
-    // Method to ask the player for the maximum number of players in the game
-    public void askMaxPlayers(String playerNickname, AskMaxPlayersMessage message, Consumer<Integer> callback) {
-        // Save the callback associated with the player
-        pendingMaxPlayersRequests.put(playerNickname, callback);
-        // Send the message to the player asking for the number of players
-        this.update(message);
-    }
-     **/
 
     public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();
@@ -719,7 +760,7 @@ public class Controller implements CardVisitor, Serializable {
     public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String player, String actionType, Message message) {
         CompletableFuture<TileToDeleteFromResponse> future = new CompletableFuture<>();
         String key = makeKey(player, actionType);
-        System.out.println("Expected key: " + key);
+        //System.out.println("Expected key: " + key);
         pendingTileDeleteResponses.put(makeKey(player, actionType), future::complete);
         this.update(message);
         return future;
@@ -752,7 +793,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void checkPlayersToEliminate() {
-        List<Rocket> rockets = game.getPlayers();
+        List<Rocket> rockets = game.getRockets();
         List<Player> toEliminate = new ArrayList<>();
 
         if (rockets.isEmpty()){
@@ -793,7 +834,7 @@ public class Controller implements CardVisitor, Serializable {
     }
 
     public void askAllPlayersIfTheyWantToRetire(int index) {
-        List<Rocket> rockets = game.getPlayers();
+        List<Rocket> rockets = game.getRockets();
         if (index >= rockets.size()) return;
 
         Player player = rockets.get(index).getRocketPlayer();
@@ -845,7 +886,7 @@ public class Controller implements CardVisitor, Serializable {
         double highestScore = -1;
 
         // Print scores for all players and find the highest score
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getRockets()) {
             Player pl = rocket.getRocketPlayer();
             System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
 
@@ -876,13 +917,19 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void calcPoints() {
-        int[] arrivalPoints = {8, 6, 4, 2};
         int index = 0;
+        int[] arrivalPoints = new int[4];  // Dichiarazione dell'array con 4 elementi
+
+        if (isLearningFlight) {
+            arrivalPoints = new int[] {4, 3, 2, 1};
+        } else {
+            arrivalPoints = new int[] {8, 6, 4, 2};;
+        }
 
         Player bestShipPlayer = null;
         int minOpenConnectors = Integer.MAX_VALUE;
 
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getRockets()) {
             Player player = rocket.getRocketPlayer();
             // Assegna punti per ordine d'arrivo
             if (index < arrivalPoints.length) {
@@ -911,11 +958,14 @@ public class Controller implements CardVisitor, Serializable {
 
         //Assegna i punti bonus alla nave migliore
         if (bestShipPlayer != null) {
-            bestShipPlayer.addScore(4);
+            if(isLearningFlight){
+                bestShipPlayer.addScore(2);
+            }else{
+                bestShipPlayer.addScore(4);
+            }
         }
     }
 
-    //da modificare ogni volta che si usa con un nuovo caso
 
     /**
      * Chiamato dal controller ogni volta che vuole inviare un messaggio al client
@@ -933,7 +983,7 @@ public class Controller implements CardVisitor, Serializable {
         List<Rocket> toMoveOffline = new ArrayList<>();
         List<Rocket> toMoveOnline = new ArrayList<>();
 
-        for (Rocket rocket : game.getPlayers()) {
+        for (Rocket rocket : game.getRockets()) {
             Player player = rocket.getRocketPlayer();
 
 
@@ -975,7 +1025,7 @@ public class Controller implements CardVisitor, Serializable {
         String nickname = message.getSender();
         String cleanNickname = nickname.split(":")[0];// Prendi solo la parte prima dei ":"
 
-        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
+        //System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
 
         ClientConnection client = connectedClients.get(cleanNickname);
         System.out.println(client);
@@ -985,11 +1035,11 @@ public class Controller implements CardVisitor, Serializable {
             System.out.println("NO such client registered with the name: " + cleanNickname);
         }
 
-        System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
+        //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
     }
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
-        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
+        //System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : connectedClients.keySet()) {
             ClientConnection client = connectedClients.get(nickname);
             client.notifyClient(message);

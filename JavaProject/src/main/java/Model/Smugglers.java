@@ -3,6 +3,7 @@ package Model;
 import Controller.Controller;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 // Carta evento "Smugglers" che rappresenta un incontro con contrabbandieri.
@@ -37,8 +38,8 @@ public class Smugglers extends Enemies implements Serializable {
      * @param controller Il controller della partita
      */
     public void playCard(Gameboard gameBoard, Controller controller) {
-        List<Rocket> rockets =gameBoard.getRocketArray();
-        processSmugglersEffect(rockets, 0, gameBoard, controller);
+        List<Rocket> rocketsCopy = new ArrayList<>(gameBoard.getRocketArray());
+        processSmugglersEffect(rocketsCopy, 0, gameBoard, controller);
     }
     /**
      * Applica ricorsivamente l'effetto della carta a ciascun razzo.
