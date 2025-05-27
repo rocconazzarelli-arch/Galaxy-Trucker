@@ -246,7 +246,8 @@ public class GameboardTest {
         List<Rocket> rocketArray = new ArrayList<>(4);
 
         //First player
-        PlayerBoard playerBoard1 = new PlayerBoard(null);
+        Controller controller = new Controller();
+        PlayerBoard playerBoard1 = new PlayerBoard(null, controller);
         Rocket rocket1 = new Rocket(null);
         rocket1.setBoardLocation(1);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
@@ -255,7 +256,7 @@ public class GameboardTest {
         rocketArray.add(rocket1);
 
         //Second player
-        PlayerBoard playerBoard2 = new PlayerBoard(null);
+        PlayerBoard playerBoard2 = new PlayerBoard(null, controller);
         Rocket rocket2 = new Rocket(null);
         rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
@@ -264,7 +265,8 @@ public class GameboardTest {
         rocketArray.add(rocket2);
 
         //Third player
-        PlayerBoard playerBoard3 = new PlayerBoard(null);
+
+        PlayerBoard playerBoard3 = new PlayerBoard(null, controller);
         Rocket rocket3 = new Rocket(null);
         rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
@@ -273,7 +275,7 @@ public class GameboardTest {
         rocketArray.add(rocket3);
 
         //Fourth player
-        PlayerBoard playerBoard4 = new PlayerBoard(null);
+        PlayerBoard playerBoard4 = new PlayerBoard(null, controller);
         Rocket rocket4 = new Rocket(null);
         rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
@@ -377,7 +379,8 @@ public class GameboardTest {
         List<Rocket> rocketArray = new ArrayList<>(4);
 
         //First player
-        PlayerBoard playerBoard1 = new PlayerBoard(null);
+        Controller controller = new Controller();
+        PlayerBoard playerBoard1 = new PlayerBoard(null, controller);
         Rocket rocket1 = new Rocket(null);
         rocket1.setBoardLocation(0);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
@@ -386,7 +389,7 @@ public class GameboardTest {
         rocketArray.add(rocket1);
 
         //Second player
-        PlayerBoard playerBoard2 = new PlayerBoard(null);
+        PlayerBoard playerBoard2 = new PlayerBoard(null, controller);
         Rocket rocket2 = new Rocket(null);
         rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
@@ -395,7 +398,7 @@ public class GameboardTest {
         rocketArray.add(rocket2);
 
         //Third player
-        PlayerBoard playerBoard3 = new PlayerBoard(null);
+        PlayerBoard playerBoard3 = new PlayerBoard(null, controller);
         Rocket rocket3 = new Rocket(null);
         rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
@@ -404,7 +407,7 @@ public class GameboardTest {
         rocketArray.add(rocket3);
 
         //Fourth player
-        PlayerBoard playerBoard4 = new PlayerBoard(null);
+        PlayerBoard playerBoard4 = new PlayerBoard(null, controller);
         Rocket rocket4 = new Rocket(null);
         rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
@@ -542,7 +545,8 @@ public class GameboardTest {
         Rocket[] rocketArray = new Rocket[4];
 
         //First player
-        PlayerBoard playerBoard1 = new PlayerBoard(null);
+        Controller controller = new Controller();
+        PlayerBoard playerBoard1 = new PlayerBoard(null, controller);
         Rocket rocket1 = new Rocket(null);
         rocket1.setBoardLocation(0);
         Player player1 = new Player("Rocky", 0.0, "green", playerBoard1, rocket1);
@@ -551,7 +555,7 @@ public class GameboardTest {
         rocketArray[0] = rocket1;
 
         //Second player
-        PlayerBoard playerBoard2 = new PlayerBoard(null);
+        PlayerBoard playerBoard2 = new PlayerBoard(null, controller);
         Rocket rocket2 = new Rocket(null);
         rocket2.setBoardLocation(1);
         Player player2 = new Player("David", 0.0, "yellow", playerBoard2, rocket2);
@@ -560,7 +564,7 @@ public class GameboardTest {
         rocketArray[1] = rocket2;
 
         //Third player
-        PlayerBoard playerBoard3 = new PlayerBoard(null);
+        PlayerBoard playerBoard3 = new PlayerBoard(null, controller);
         Rocket rocket3 = new Rocket(null);
         rocket3.setBoardLocation(2);
         Player player3 = new Player("Nicolas", 0.0, "red", playerBoard3, rocket3);
@@ -569,7 +573,7 @@ public class GameboardTest {
         rocketArray[2] = rocket3;
 
         //Fourth player
-        PlayerBoard playerBoard4 = new PlayerBoard(null);
+        PlayerBoard playerBoard4 = new PlayerBoard(null, controller);
         Rocket rocket4 = new Rocket(null);
         rocket4.setBoardLocation(3);
         Player player4 = new Player("Anita", 0.0, "blue", playerBoard4, rocket4);
