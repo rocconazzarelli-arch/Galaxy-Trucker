@@ -23,7 +23,8 @@ public class TUI implements View {
     private String clientToken;
     private ClientConnection connection;
 
-    public TUI( ClientConnection connection, Tile[][] currentShipGrid) {
+
+    public TUI(ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
@@ -73,13 +74,11 @@ public class TUI implements View {
     }
 
 
-    public void setConnection(ClientConnection connection)
-    {
+    public void setConnection(ClientConnection connection) {
         this.connection = connection;
     }
 
-    public void setCurrentShipGrid(Tile[][] currentShipGrid)
-    {
+    public void setCurrentShipGrid(Tile[][] currentShipGrid) {
         this.currentShipGrid = currentShipGrid;
     }
 
@@ -155,12 +154,9 @@ public class TUI implements View {
 
         TuiPrinter.clearConsole(out);
 
-        if (connection == 0)
-        {
+        if (connection == 0) {
             out.println("You chose Socket connection\n");
-        }
-        else
-        {
+        } else {
             out.println("You chose RMI connection\n");
         }
 
@@ -197,20 +193,19 @@ public class TUI implements View {
         do {
             out.print(">>> ");
 
-            if (in.hasNextLine())
-            {
+            if (in.hasNextLine()) {
                 address = in.nextLine();
                 return address;
                 /**
-                if (address.isEmpty())
-                {
-                    return "localhost";
-                }
-                else
-                {
-                    in.nextLine();
-                    firstError = promptInputError(firstError, "Invalid address!");
-                }
+                 if (address.isEmpty())
+                 {
+                 return "localhost";
+                 }
+                 else
+                 {
+                 in.nextLine();
+                 firstError = promptInputError(firstError, "Invalid address!");
+                 }
                  **/
             }
         } while (true);
@@ -222,8 +217,7 @@ public class TUI implements View {
      * @param connection type to set the default port
      * @return a verified port
      */
-    public int askPort(int connection)
-    {
+    public int askPort(int connection) {
 
         int defaultPort = (connection == 0 ? 2727 : 7272);
         out.println("\nEnter the server port (default " + defaultPort + "):");
@@ -301,7 +295,7 @@ public class TUI implements View {
     }
 
     //ASK_LEARNING_FLIGHT
-    public void askLearningFlight(){
+    public void askLearningFlight() {
         out.println("Do you want to practice with a Learning Flight? (y/n)");
         String input;
         do {
@@ -314,14 +308,14 @@ public class TUI implements View {
         } while (true);
         if (input.equals("y")) {
             sendMessageTUI(new LearningFlightResponse(connection.getNickname(), true));
-        }else{
+        } else {
             sendMessageTUI(new LearningFlightResponse(connection.getNickname(), false));
         }
 
     }
 
     //ASK_NICKNAME
-    public void askNicknameControl(){
+    public void askNicknameControl() {
         boolean firstError = true;
         String input = null;
         out.println("Enter your username:");
@@ -336,7 +330,6 @@ public class TUI implements View {
     }
 
 
-
     @Override
     public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
         if (!connectionEstablished) {
@@ -348,6 +341,7 @@ public class TUI implements View {
             System.out.println("Connection successful.");
         }
     }
+
 
     @Override
     public void showPlayersList(List<String> players) {
@@ -450,15 +444,15 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 1, 2, or 3.");
         } while (true);
 
-        if( choice == 1) {
+        if (choice == 1) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
         }
 
-        if( choice == 2) {
+        if (choice == 2) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN"));
         }
 
-        if( choice == 3) {
+        if (choice == 3) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE"));
         }
     }
@@ -587,7 +581,7 @@ public class TUI implements View {
 
     //ASK_KEEP_CARGO
     public void askKeepCargo(String sender, int cargo) {
-        out.println(sender + ", do you want to keep the cargo: "+cargo+"? (y/n)");
+        out.println(sender + ", do you want to keep the cargo: " + cargo + "? (y/n)");
         String input;
         do {
             out.print(">>> ");
@@ -698,7 +692,6 @@ public class TUI implements View {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
     }
-
 
 
     @Override
@@ -903,7 +896,7 @@ public class TUI implements View {
     }
 
 
-
+    /*
     //metodo per simulare i tasti
     public void simulateBuildingPhaseActions() {
         boolean buildingPhaseActive = true;
@@ -941,5 +934,8 @@ public class TUI implements View {
 
 
     }
-}
+     */
 
+
+
+}

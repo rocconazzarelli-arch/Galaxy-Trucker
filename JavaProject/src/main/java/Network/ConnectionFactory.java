@@ -43,4 +43,30 @@ public class ConnectionFactory implements Serializable {
 
         }
     }
+
+
+
+    public static int askInterfacePreference() {
+        System.out.println("Choose your interface:");
+        System.out.println("0 = Text User Interface (TUI)");
+        System.out.println("1 = Graphical User Interface (GUI)");
+
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
+        int choice = -1;
+
+        while (choice != 0 && choice != 1) {
+            System.out.print(">>> ");
+            if (scanner.hasNextInt()) {
+                choice = scanner.nextInt();
+                if (choice != 0 && choice != 1) {
+                    System.out.println("Invalid input. Please enter 0 for TUI or 1 for GUI.");
+                }
+            } else {
+                scanner.next(); // discard invalid input
+                System.out.println("Invalid input. Please enter a number.");
+            }
+        }
+
+        return choice;
+    }
 }
