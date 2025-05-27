@@ -1,7 +1,6 @@
 package View.GuiRunner.GUI;
 
 import View.GuiRunner.GUI.scene.StartScreenController;
-import View.GuiRunner.GUI.scene.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
