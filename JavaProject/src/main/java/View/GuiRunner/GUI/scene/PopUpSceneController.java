@@ -1,4 +1,4 @@
-package View.GuiRunner.View.GUI.scene;
+package View.GuiRunner.GUI.scene;
 
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -6,10 +6,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import View.GuiRunner.View.GUI.SceneController;
+import View.GuiRunner.GUI.SceneController;
 
 /**
  * This class represents the Pop-up Scene Controller.

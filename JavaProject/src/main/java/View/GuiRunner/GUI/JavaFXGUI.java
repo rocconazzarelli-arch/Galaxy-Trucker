@@ -1,6 +1,7 @@
-package View.GuiRunner.View.GUI;
+package View.GuiRunner.GUI;
 
-import View.GuiRunner.View.GUI.scene.*;
+import View.GuiRunner.GUI.scene.StartScreenController;
+import View.GuiRunner.GUI.scene.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,7 +15,7 @@ public class JavaFXGUI extends Application {
     public void start(Stage stage) throws Exception {
         // Load the Start scene
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("/View/Gui/fxml/startScreen.fxml"));
+        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
         Parent root = loader.load();
 
         // Get the controller of the Start scene

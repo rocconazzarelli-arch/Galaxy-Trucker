@@ -1,19 +1,19 @@
-package View.GuiRunner.View.GUI;
+package View.GuiRunner.GUI;
 
+import View.GuiRunner.GUI.scene.GenericSceneController;
+import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 //import network.structure.ClientSocket;
-import View.GuiRunner.View.GUI.scene.*;
+import View.GuiRunner.GUI.scene.*;
 import observer.ViewObservable;
 import observer.ViewObserver;
 
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Main controller for the GUI scenes.

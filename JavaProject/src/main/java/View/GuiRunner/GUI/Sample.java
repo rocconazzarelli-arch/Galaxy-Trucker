@@ -1,4 +1,4 @@
-package View.GuiRunner.View.GUI;
+package View.GuiRunner.GUI;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

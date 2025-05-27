@@ -1,13 +1,11 @@
-package View.GuiRunner.View.GUI.scene;
+package View.GuiRunner.GUI.scene;
 
-import View.GuiRunner.View.GUI.SceneController;
-import View.GuiRunner.View.GUI.scene.GenericSceneController;
+import View.GuiRunner.GUI.SceneController;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.application.Platform;
 import javafx.scene.layout.AnchorPane;
