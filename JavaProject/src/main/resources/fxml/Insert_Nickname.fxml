@@ -9,7 +9,7 @@
 <?import javafx.scene.control.Label?>
 
 
-<AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="325.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.View.GUI.scene.InsertNicknameSceneController">
+<AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="325.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.GUI.scene.InsertNicknameSceneController">
    <children>
       <!-- Background Image -->
       <ImageView fitHeight="338.0" fitWidth="600.0" layoutX="0.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true">
