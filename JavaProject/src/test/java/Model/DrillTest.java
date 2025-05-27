@@ -15,7 +15,7 @@ class DrillTest {
     public void testGetPowerAsync_type1_upDirection() {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)
@@ -29,7 +29,7 @@ class DrillTest {
     public void testGetPowerAsync_type1_nonUpDirection() {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
@@ -47,7 +47,7 @@ class DrillTest {
     public void testGetPowerAsync_type2_upDirection_useBattery() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
@@ -66,7 +66,7 @@ class DrillTest {
     public void testGetPowerAsync_type2_upDirection_noBatteryUse() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
@@ -84,7 +84,7 @@ class DrillTest {
     public void testGetPowerAsync_type2_nonUpDirection_useBattery() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
@@ -106,7 +106,7 @@ class DrillTest {
     public void testGetPowerAsync_type2_nonUpDirection_noBatteryUse() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);

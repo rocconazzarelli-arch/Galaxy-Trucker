@@ -14,7 +14,7 @@ class HeaterTest {
     public void testGetPowerAsync_type1() {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         // Simula un motore di tipo 1
@@ -28,7 +28,7 @@ class HeaterTest {
     public void testGetPowerAsync_type2_useBattery() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un motore di tipo 2
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
@@ -47,7 +47,7 @@ class HeaterTest {
     public void testGetPowerAsync_type2_noBatteryUse() throws Exception {
         Controller controller= new Controller(new Game(2, null, null));
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player);
+        PlayerBoard playerBoard= new PlayerBoard(player,controller);
         player.setMyBoard(playerBoard);
         // Simula un motore di tipo 2
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);

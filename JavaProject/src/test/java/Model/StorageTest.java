@@ -1,4 +1,5 @@
 package Model;
+import Controller.Controller;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,8 +8,9 @@ public class StorageTest {
     @Test
     public void testAddCargo() {
         // Set up the player and board for the storage
+        Controller controller = new Controller();
         Player player = new Player("Alice", 0.0, "RED", null, new Rocket(null));
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard, 3, true); // Capacity of 3, can hold red cargo
 
         // Add a cargo of type 4 (red)
@@ -27,8 +29,9 @@ public class StorageTest {
     @Test
     public void testCheckCapacity() {
         // Setup player and storage with a capacity of 3
+        Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard, 3, true);
 
         // Initially, storage is empty, so capacity should be 3
@@ -45,8 +48,9 @@ public class StorageTest {
     @Test
     public void testCheckRed() {
         // Setup storage that can hold red cargo
+        Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Storage storage = new Storage(new int[]{3, 3, 3, 3}, 7, 8, playerBoard, 5, true); // Can hold red cargo
 
         // Assert that storage can hold red cargo
@@ -62,8 +66,9 @@ public class StorageTest {
     @Test
     public void testCheckTotalValue() {
         // Set up the storage
+        Controller controller = new Controller();
         Player player = new Player("Alice", 0.0, "RED", null, new Rocket(null));
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard, 5, true);
 
         // Add some cargos to the storage
@@ -78,8 +83,9 @@ public class StorageTest {
     @Test
     public void testRemoveCargo() {
         // Set up the storage and add cargo
+        Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard, 3, true);
 
         storage.addCargo(4); // Red cargo

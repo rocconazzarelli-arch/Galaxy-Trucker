@@ -16,7 +16,8 @@ public class PlayerBoardTest extends TestCase {
         // Crea un giocatore e una plancia per il test
         Rocket rocket = new Rocket(null);
         Player player = new Player("TestPlayer", 0.0, "GREEN", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        Controller controller = new Controller();
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         rocket.setRocketPlayer(player);
 
@@ -60,7 +61,8 @@ public class PlayerBoardTest extends TestCase {
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        Controller controller = new Controller();
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
@@ -79,10 +81,11 @@ public class PlayerBoardTest extends TestCase {
      * Test that ...
      */
     public void testCheckBoardConnections() {
+        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player,controller);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
@@ -104,10 +107,11 @@ public class PlayerBoardTest extends TestCase {
      * Test that verifies the correct count of cabin directly connected
      */
     public void testCheckCabinConnection() {
+        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard);
@@ -142,7 +146,7 @@ public class PlayerBoardTest extends TestCase {
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Alice", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
@@ -174,10 +178,11 @@ public class PlayerBoardTest extends TestCase {
      * it deletes it form the list of cargo to add
      */
     public void testCheckStorage2(){
+        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
@@ -193,10 +198,11 @@ public class PlayerBoardTest extends TestCase {
      * cargo do get deleted in favor of the new more valuable ones
      */
     public void testCheckStorage3(){
+        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
@@ -214,10 +220,11 @@ public class PlayerBoardTest extends TestCase {
      * This test verifies that the tile hit is actually removed, unless it is protected by a shield
      */
     public void testShoot(){
+        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard board = new PlayerBoard(player);
+        PlayerBoard board = new PlayerBoard(player, controller);
         player.setMyBoard(board);
 
         //shootsMap
@@ -294,7 +301,7 @@ public class PlayerBoardTest extends TestCase {
 
 
     public void testMeteorShoot(){
-
+        Controller controller = new Controller();
         //shootsMap
         int size1= 1;
         int size2= 2;
@@ -306,7 +313,7 @@ public class PlayerBoardTest extends TestCase {
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player);
+        PlayerBoard playerBoard = new PlayerBoard(player, controller);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
         Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard);
