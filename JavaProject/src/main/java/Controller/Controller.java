@@ -944,10 +944,10 @@ public class Controller implements CardVisitor, Serializable {
 
         // GUI
         // Moving to the final scene
-//        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
+        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
 
         // Calling the EndGameScene method
-//        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
+        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 
