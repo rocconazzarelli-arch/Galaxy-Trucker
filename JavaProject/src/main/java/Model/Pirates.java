@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -97,6 +98,7 @@ public class Pirates extends Enemies implements Serializable {
                 return;
             } else if (firePowerResult < firePower) {
                 System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "You have been defeated by the pirates!"));
                 defeatedPlayers.add(player);
             }
             processRocketFirepower(rockets, index + 1, gameBoard, controller);
@@ -120,6 +122,7 @@ public class Pirates extends Enemies implements Serializable {
                             return;
                         } else if (firePowerResult < firePower) {
                             System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have been defeated by the pirates!"));
                             defeatedPlayers.add(player);
                         }
                         processRocketFirepower(rockets, index + 1, gameBoard, controller);

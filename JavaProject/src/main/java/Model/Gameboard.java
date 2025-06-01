@@ -2,6 +2,7 @@ package Model;
 
 import Controller.Controller;
 import Message.GenericConfirmationMessage;
+import Message.SimulazioneMessage;
 
 import java.io.Serializable;
 import java.util.List;
@@ -25,6 +26,8 @@ public class Gameboard implements Serializable {
     private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
     // Callback da eseguire quando la clessidra arriva al terzo flip
     private Runnable finalPhaseCallback;
+
+    private Thread hourglassThread;
     // Controller del gioco collegato alla gameboard
     private Controller controller;
 
@@ -235,8 +238,12 @@ public class Gameboard implements Serializable {
     // Permette al giocatore di girare la clessidra se le condizioni lo permettono
     //method that allows the player to flip the hourglass optionally if allowed called by the controller
     public void optionalFlipByPlayer (Rocket rocket) {
+        Player player = rocket.getRocketPlayer();
+
         if(timerRunning == true) {
             System.out.println("Timer is already running");
+            controller.update(new GenericConfirmationMessage(player.getNickname(), "Timer is already running"));
+
             return;
         }
 
@@ -244,46 +251,59 @@ public class Gameboard implements Serializable {
             System.out.println("The hourglass has been flipped too many times");
             return;
         }
-        Player player = rocket.getRocketPlayer();
 
         if (hourglassFlip == MAX_FLIPS - 1 && !player.hasCompletedAssembly()) {
-            System.out.println("Only who has finished the spacecraft can flip the final hourglass !");
+            controller.update(new GenericConfirmationMessage(player.getNickname(), "Only who has finished the spacecraft can flip the final hourglass!"));
             return;
         }
         hourglassFlip++;
         timerRunning = true;
         System.out.println("Hourglass flipped by " +player.getNickname());
+        controller.broadcast(new GenericConfirmationMessage(player.getNickname(),  player.getNickname() + " is attempting to flip the hourglass. Current flips: " + hourglassFlip));
+
         startHourglass();
     }
 
     // Fa partire il timer della clessidra (3 secondi)
     public void startHourglass() {
         timerRunning = true;
-        Runnable timerTask = new Runnable() {
-            public void run() {
-                try {
-                    for (int i = 5; i > 0; i--) {
-                        System.out.println("Second: " + i);
-                        Thread.sleep(1000); // 1 sec
+
+        Runnable timerTask = () -> {
+            try {
+                for (int i = 90; i > 0; i--) {
+                    if (i % 10 == 0 || i <= 3) {
+                        System.out.println("Seconds remaining: " + i);
+                        controller.broadcast(new GenericConfirmationMessage("all", "Seconds remaining: " + i));
                     }
-                } catch (InterruptedException e) {
-                    System.out.println("The hourglass has been interrupted");
-                    return;
+                    Thread.sleep(1000);
                 }
+            } catch (InterruptedException e) {
+                System.out.println("Hourglass interrupted early.");
+                return;
+            }
 
-                timerRunning = false;
-                if (hourglassFlip < MAX_FLIPS) {
-                    System.out.println("The hourglass can be flipped again");
+            timerRunning = false;
 
-                } else {
-                    System.out.println("Last flip done ! The game starts !");
-                    controller.startFlightPhase();
-                }
+            if (hourglassFlip < MAX_FLIPS) {
+                System.out.println("The hourglass can be flipped again");
+            } else {
+                System.out.println("Last flip done! The game starts!");
+                controller.startFlightPhase(); // CHIAMO IL CONTROLLER
             }
         };
-        Thread t = new Thread(timerTask);
-        t.start();
+
+        hourglassThread = new Thread(timerTask);
+        hourglassThread.start();
     }
+
+    // Method that stops the hourglass if it's still running and everybody has completed the building phase
+    public void stopHourglass() {
+        if (hourglassThread != null && hourglassThread.isAlive()) {
+            hourglassThread.interrupt();
+            timerRunning = false;
+        }
+    }
+
     // Ritorna true se il timer della clessidra è attualmente attivo
     public boolean isTimerRunning() {
         return timerRunning;

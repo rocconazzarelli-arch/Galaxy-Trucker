@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.List;
@@ -84,11 +85,14 @@ public class Slavers extends Enemies implements Serializable {
                 int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
                 if (playerCurrentPassengers == 0){
                     System.out.println("The player doesn't have any passengers to lose.");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You don't have any passengers to lose."));
                 } else if (playerCurrentPassengers <= passengerLoss) {
                     System.out.println("The player is going to lose all their passengers.");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You are going to lose all your passengers."));
                     player.getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
                 } else{
                     System.out.println("The player is going to lose " + passengerLoss + " passengers.");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You are going to lose " + passengerLoss + " passengers."));
                     player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
                 }
             }
@@ -106,9 +110,11 @@ public class Slavers extends Enemies implements Serializable {
                             int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
                             if (playerCurrentPassengers <= passengerLoss){
                                 System.out.println("The player is going to lose all their passengers.");
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "You are going to lose all your passengers."));
                                 player.getMyBoard().modifyPassengerPower(playerCurrentPassengers, controller);
                             }else{
                                 System.out.println("The player is going to lose " + passengerLoss + " passengers.");
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "You are going to lose " + passengerLoss + " passengers."));
                                 player.getMyBoard().modifyPassengerPower(passengerLoss, controller);
                             }
                         }

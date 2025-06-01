@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.*;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -73,6 +74,7 @@ public class OpenSpace extends Card implements Serializable {
             }
             if (steps == 0) {
                 System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
+                controller.update(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), "You have no engine power and will be eliminated."));
                 toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
             } else {
                 board.movePlayer(rocket, steps);
@@ -83,6 +85,7 @@ public class OpenSpace extends Card implements Serializable {
                 .thenAccept(steps -> {
                     if (steps == 0) {
                         System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
+                        controller.update(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), "You have no engine power and will be eliminated."));
                         toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
                     } else {
                         board.movePlayer(rocket, steps);

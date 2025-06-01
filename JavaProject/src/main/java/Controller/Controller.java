@@ -12,6 +12,7 @@ import observer.ViewObserver;
 import java.io.Serializable;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 public class Controller implements CardVisitor, Serializable {
@@ -33,6 +34,7 @@ public class Controller implements CardVisitor, Serializable {
     private final Map<String, ClientConnection> connectedClients = new HashMap<>();
     private boolean isLearningFlight = false;  // Flag per il volo di prova
 
+    private final AtomicInteger finishedPlayers = new AtomicInteger(0);
 
 
 
@@ -107,7 +109,10 @@ public class Controller implements CardVisitor, Serializable {
         //simulazione
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
-            update(new SimulazioneMessage(nickname));
+            // Avvia un thread per ogni giocatore
+            new Thread(() -> {
+                update(new SimulazioneMessage(nickname));
+            }).start();
         }
     }
 
@@ -181,13 +186,15 @@ public class Controller implements CardVisitor, Serializable {
                 broadcast(new GenericConfirmationMessage(nickname, nickname + " è il primo a finire! Fa partire subito due clessidre."));
                 game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
 
-                //Waiting
-                try{
-                    Thread.sleep(6000); //da mettere a 90 secondi
-                } catch (InterruptedException e) {
-                    System.out.println("The hourglass has been interrupted");
-                }
-                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+                // Lancia un thread separato per il terzo flip
+                new Thread(() -> {
+                    try {
+                        Thread.sleep(90000); // 90 sec = 90 * 1000 ms
+                    } catch (InterruptedException e) {
+                        System.out.println("The hourglass has been interrupted");
+                    }
+                    game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+                }).start();
 
             } else if (flips == 2) {
                 broadcast(new GenericConfirmationMessage(nickname, nickname + " ha finito e fa partire l'ultima clessidra."));
@@ -469,6 +476,14 @@ public class Controller implements CardVisitor, Serializable {
                     break;
                 }
 
+                // Check if it's near another tile (if they are all null -> can't place the tile there)
+                boolean isAdjacent = false;
+                Tile[][] board = placingPlayer.getMyBoard().getMatrixBoard();
+                if (board[row-1][col] == null && board[row+1][col] == null && board[row][col-1] == null && board[row][col+1] == null) {
+                    this.update(new GenericErrorMessage(placingPlayer.getNickname(), "Tile must be adjacent to an existing tile."));
+                    break;
+                }
+
                 // Place the tile
                 placingPlayer.getMyBoard().getMatrixBoard()[row][col] = tileToPlace;
                 placingPlayer.getMyBoard().addTile(tileToPlace, row, col);
@@ -479,14 +494,12 @@ public class Controller implements CardVisitor, Serializable {
 
                 placingPlayer.setTileInHand(null); // remove tile from hand now that it's placed
 
-                this.update(new GenericConfirmationMessage(placingPlayer.getNickname(), "Tile placed at position: " + pos));
                 break;
 
             case OPTIONAL_FLIP_HOURGLASS:
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
                 Rocket rocket = playerFlipping.getMyRocket();
 
-                this.broadcast(new GenericConfirmationMessage(playerFlipping.getNickname(),  playerFlipping.getNickname() + " is attempting to flip the hourglass. Current flips: " + game.getBoard().getHourglassFlip()));
                 game.getBoard().optionalFlipByPlayer(rocket);
                 break;
 
@@ -502,6 +515,13 @@ public class Controller implements CardVisitor, Serializable {
                     preparePlayerForGame(playerDone);
                 }else{
                     onPlayerFinished(msg.getSender());
+                    //If everyone is done, then the flight phase starts
+                    int finished = finishedPlayers.incrementAndGet();
+                    if (finished == game.getRockets().size()) {
+                        System.out.println("🚀 All players finished! Skipping remaining hourglass time.");
+                        game.getBoard().stopHourglass(); // metodo che interrompe hourglassThread
+                        startFlightPhase(); // avvia la fase di volo
+                    }
                 }
                 break;
 
@@ -785,7 +805,6 @@ public class Controller implements CardVisitor, Serializable {
 
     /**
      * getter method for lobby
-     *
      * @return List of nicknames (players who are waiting in the lobby)
      */
     public List<String> getLobby() {
@@ -854,6 +873,7 @@ public class Controller implements CardVisitor, Serializable {
     }
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");
+        broadcast (new GenericConfirmationMessage(player.getNickname(), " is eliminated from the game."));
 
         //punti: he can only sell his cargo at half the price
         Tile[][] matrixBoard = player.getMyBoard().getMatrixBoard();
@@ -872,6 +892,7 @@ public class Controller implements CardVisitor, Serializable {
         // Rimuove il suo Rocket dalla lista dei giocatori attivi
         game.getBoard().deletePlayer(player);
         System.out.println("The score is: " + player.getScore());
+        update(new GenericConfirmationMessage(player.getNickname(), " (eliminated) Your score is: " + player.getScore()));
     }
 
 
@@ -883,27 +904,32 @@ public class Controller implements CardVisitor, Serializable {
         this.calcPoints();
 
         System.out.println("=== FINAL SCORES ===");
+        broadcast(new GenericConfirmationMessage("all", "=== FINAL SCORES ==="));
 
         Player winner = null;
         double highestScore = -1;
 
-        // Print scores for all players and find the highest score
+        //new list
+        List<Player> allPlayers = new ArrayList<>();
         for (Rocket rocket : game.getRockets()) {
-            Player pl = rocket.getRocketPlayer();
-            System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
+            allPlayers.add(rocket.getRocketPlayer());
+        }
+        allPlayers.addAll(eliminatedPlayers);
+        // Ordering the list based on the score
+        allPlayers.sort((p1, p2) -> Double.compare(p2.getScore(), p1.getScore()));
+
+        // Printing scores for all the players
+        for (Player pl : allPlayers) {
+            if(eliminatedPlayers.contains(pl)){
+                broadcast(new GenericConfirmationMessage(pl.getNickname(), pl.getNickname() + " (eliminated) score is: " + pl.getScore()));
+            }else{
+                broadcast(new GenericConfirmationMessage(pl.getNickname(), pl.getNickname() + " score is: " + pl.getScore()));
+            }
 
             // Check if this player has the highest score
             if (pl.getScore() > highestScore) {
                 highestScore = pl.getScore();
                 winner = pl;
-            }
-        }
-
-        // Check if there are eliminated players and print their scores
-        if (!eliminatedPlayers.isEmpty()) {
-            System.out.println("=== ELIMINATED PLAYERS SCORES ===");
-            for (Player retired : eliminatedPlayers) {
-                System.out.println(retired.getNickname() + " (eliminated) - " + retired.getScore() + " points");
             }
         }
 
@@ -918,10 +944,10 @@ public class Controller implements CardVisitor, Serializable {
 
         // GUI
         // Moving to the final scene
-        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
+//        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
 
         // Calling the EndGameScene method
-        controller.setFinalResults(game.getPlayers(), this.eliminatedPlayers);
+//        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 

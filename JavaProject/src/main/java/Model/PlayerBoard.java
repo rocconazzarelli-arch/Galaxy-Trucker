@@ -129,12 +129,15 @@ public class PlayerBoard implements Serializable {
                 if (!posVietate.contains(pos)) {
                     matrixBoard[row][col] = tile;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
                 }
                 else {
                     System.out.println("There's no cell to insert a tile here");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "There's no cell to insert a tile here"));
                 }
             } else {
                 System.out.println("There's already a tile here");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "There's already a tile here"));
             }
         }
     }
@@ -191,6 +194,7 @@ public class PlayerBoard implements Serializable {
                 if (j > 0 && matrixBoard[i][j - 1] != null &&
                         !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
                     System.out.println("Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")"));
                     if (!(i == 7 && j - 1 == 7)) deleteTile(i, j - 1);
                     if (!(i == 7 && j == 7)) deleteTile(i, j);
                     return checkBoardConnections();
@@ -200,6 +204,7 @@ public class PlayerBoard implements Serializable {
                 if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
                         !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
                     System.out.println("Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")"));
                     if (!(i == 7 && j == 7)) deleteTile(i, j);
                     if (!(i == 7 && j + 1 == 7)) deleteTile(i, j + 1);
                     return checkBoardConnections();
@@ -209,6 +214,7 @@ public class PlayerBoard implements Serializable {
                 if (i > 0 && matrixBoard[i - 1][j] != null &&
                         !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
                     System.out.println("Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")"));
                     if (!(i == 7 && j == 7)) deleteTile(i, j);
                     if (!(i - 1 == 7 && j == 7)) deleteTile(i - 1, j);
                     return checkBoardConnections();
@@ -218,6 +224,7 @@ public class PlayerBoard implements Serializable {
                 if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
                         !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
                     System.out.println("Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")"));
                     if (!(i + 1 == 7 && j == 7)) deleteTile(i + 1, j);
                     if (!(i == 7 && j == 7)) deleteTile(i, j);
                     return checkBoardConnections();
@@ -231,6 +238,7 @@ public class PlayerBoard implements Serializable {
                             (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
                             (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
                         System.out.println("Tile davanti a un drill in (" + i + ", " + j + ")");
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un drill in (" + i + ", " + j + ")"));
                         if (!(i == 7 && j == 7)) deleteTile(i, j);
                         return checkBoardConnections();
                     }
@@ -241,6 +249,7 @@ public class PlayerBoard implements Serializable {
                     int[] dir = ((Heater) currentTile).getDirections();
                     if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
                         System.out.println("Errore heater in (" + i + ", " + j + ")");
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un heater in (" + i + ", " + j + ")"));
                         if (!(i == 7 && j == 7)) deleteTile(i, j);
                         return checkBoardConnections();
                     }
@@ -258,12 +267,12 @@ public class PlayerBoard implements Serializable {
                 if (matrixBoard[i][j] != null && !connected[i][j]) {
                     if (i == 7 && j == 7) continue; // non rimuovere la centrale
                     System.out.println("Tile scollegata in (" + i + ", " + j + "), rimossa");
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile scollegata in (" + i + ", " + j + "), rimossa"));
                     deleteTile(i, j);
                     return checkBoardConnections();
                 }
             }
         }
-        System.out.println("Ship checked");
         return true;
     }
 
@@ -360,6 +369,7 @@ public class PlayerBoard implements Serializable {
         matrixBoard[row][col] = null;
         controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile eliminated in (" + row + ", " + col + ")"));
         System.out.println("Tile eliminated in (" + row + ", " + col + ")");
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile eliminated in (" + row + ", " + col + ")"));
 
         if(!(controller.isLearningFlight() && controller.getGame().getGameState()==GameState.BUILDING)){
             this.player.addScore(-1);
@@ -475,6 +485,7 @@ public class PlayerBoard implements Serializable {
         deletePassenger(passengerLoss, controller);
         resetPassengers();
         System.out.println("Passengers power of "+ getPlayer().getNickname() +": " + passengersPower);
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Passengers power of "+ getPlayer().getNickname() +": " + passengersPower));
     }
     public void deletePassenger(int remaining,Controller controller){
         if (remaining <= 0) return;
@@ -497,9 +508,11 @@ public class PlayerBoard implements Serializable {
             int removed = tryRemovePassengerAt(row, col);
             if (removed > 0) {
                 System.out.println("Passenger removed from " + row + "," + col);
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "Passenger removed from " + row + "," + col));
                 deletePassenger(remaining - removed, controller);  // continua ricorsivamente
             } else {
                 System.out.println("Invalid or empty tile. Asking again...");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "Invalid or empty tile. Asking again..."));
                 deletePassenger(remaining, controller); // riprova
             }
         }
@@ -511,9 +524,11 @@ public class PlayerBoard implements Serializable {
                     int removed = tryRemovePassengerAt(row, col);
                     if (removed > 0) {
                         System.out.println("Passenger removed from " + row + "," + col);
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Passenger removed from " + row + "," + col));
                         deletePassenger(remaining - removed, controller);  // continua ricorsivamente
                     } else {
                         System.out.println("Invalid or empty tile. Asking again...");
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Invalid or empty tile. Asking again..."));
                         deletePassenger(remaining, controller); // riprova
                     }
                 });
@@ -529,7 +544,6 @@ public class PlayerBoard implements Serializable {
         } else if (tile instanceof CentralHousingUnit) {
             if (((CentralHousingUnit) tile).removeAstronauts()) return 1;
         }
-
         return 0;
     }
 
@@ -628,6 +642,7 @@ public class PlayerBoard implements Serializable {
                                 }
                             }
                             System.out.println("This storage is full, testing if it's possible to switch with a less valuable cargo...");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "This storage is full, testing if it's possible to switch with a less valuable cargo..."));
                             // Se pieno: valutiamo la sostituzione
                             List<Integer> values = new ArrayList<>(storage.getCargoValues());
                             values.sort(Integer::compareTo);  // ordina valori crescenti
@@ -636,6 +651,7 @@ public class PlayerBoard implements Serializable {
                                 storage.removeCargo(values.get(0));
                                 if (storage.addCargo(cargo)) {
                                     System.out.println("Replaced cargo in " + row + "," + col);
+                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Replaced cargo in " + row + "," + col));
                                     load.remove(0);
                                     addStorage(load, controller);
                                     return;
@@ -643,6 +659,7 @@ public class PlayerBoard implements Serializable {
                             }
                             // Se arrivo qui, qualcosa è andato storto, si riprova
                             System.out.println("Couldn't place cargo. Asking again...");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Couldn't place cargo. Asking again..."));
                             addStorage(load, controller);
                         }else{
                             controller.askTilePlacementAsync(playerName, "CARGO", new AskCargoPlacementMessage(playerName, cargo, controller))
@@ -653,6 +670,7 @@ public class PlayerBoard implements Serializable {
 
                                         if (!(tile instanceof Storage)) {
                                             System.out.println("Invalid tile selected. Asking again...");
+                                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Invalid tile selected. Asking again..."));
                                             addStorage(load, controller);  // Riproponi
                                             return;
                                         }
@@ -669,6 +687,7 @@ public class PlayerBoard implements Serializable {
                                             }
                                         }
                                         System.out.println("This storage is full, testing if it's possible to switch with a less valuable cargo...");
+                                        controller.update(new GenericConfirmationMessage(player.getNickname(), "This storage is full, testing if it's possible to switch with a less valuable cargo..."));
                                         // Se pieno: valutiamo la sostituzione
                                         List<Integer> values = new ArrayList<>(storage.getCargoValues());
                                         values.sort(Integer::compareTo);  // ordina valori crescenti
@@ -677,6 +696,7 @@ public class PlayerBoard implements Serializable {
                                             storage.removeCargo(values.get(0));
                                             if (storage.addCargo(cargo)) {
                                                 System.out.println("Replaced cargo in " + row + "," + col);
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Replaced cargo in " + row + "," + col));
                                                 load.remove(0);
                                                 addStorage(load, controller);
                                                 return;
@@ -684,6 +704,7 @@ public class PlayerBoard implements Serializable {
                                         }
                                         // Se arrivo qui, qualcosa è andato storto, si riprova
                                         System.out.println("Couldn't place cargo. Asking again...");
+                                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Couldn't place cargo. Asking again..."));
                                         addStorage(load, controller);
                                     });
                         }
@@ -749,6 +770,7 @@ public class PlayerBoard implements Serializable {
         int size = pair.first;
         int direction = pair.second;
         System.out.println("Dice: " + dice + ", Pair: size " + size + ", direction " + direction);
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Dice: " + dice + ", Pair: size " + size + ", direction " + direction));
 
         int row, col;
         // Iniziamo la logica di sparo in base alla direzione
@@ -763,9 +785,11 @@ public class PlayerBoard implements Serializable {
                         final int finalCol = col;
                         if (size == 1 && hasShield(direction)) {
                             System.out.println("You have a shield in that direction");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have a shield in that direction"));
                             if (numberBatteries > 0) {
                                 if(controller.getOfflinePlayers().contains(player)){
                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                     deleteTile(finalRow, finalCol);
                                     checkBoardConnections();
                                     return;
@@ -775,9 +799,11 @@ public class PlayerBoard implements Serializable {
                                                 if (response) {
                                                     removeBatteries(controller);
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
                                                 } else {
                                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                                     deleteTile(finalRow, finalCol);
                                                     checkBoardConnections();
                                                     return;
@@ -786,6 +812,7 @@ public class PlayerBoard implements Serializable {
                                 }
                             } else {
                                 System.out.println("No batteries available, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "No batteries available, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 checkBoardConnections();
                                 return;
@@ -808,9 +835,11 @@ public class PlayerBoard implements Serializable {
                         final int finalCol = col;
                         if (size == 1 && hasShield(direction)) {
                             System.out.println("You have a shield in that direction");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have a shield in that direction"));
                             if (numberBatteries > 0) {
                                 if(controller.getOfflinePlayers().contains(player)){
                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                     deleteTile(finalRow, finalCol);
                                     checkBoardConnections();
                                     return;
@@ -820,9 +849,11 @@ public class PlayerBoard implements Serializable {
                                                 if (response) {
                                                     removeBatteries(controller);
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
                                                 } else {
                                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                                     deleteTile(finalRow, finalCol);
                                                     checkBoardConnections();
                                                     return;
@@ -831,6 +862,7 @@ public class PlayerBoard implements Serializable {
                                 }
                             } else {
                                 System.out.println("No batteries available, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "No batteries available, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 checkBoardConnections();
                                 return;
@@ -853,9 +885,11 @@ public class PlayerBoard implements Serializable {
                         final int finalCol = col;
                         if (size == 1 && hasShield(direction)) {
                             System.out.println("You have a shield in that direction");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have a shield in that direction"));
                             if (numberBatteries > 0) {
                                 if(controller.getOfflinePlayers().contains(player)){
                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                     deleteTile(finalRow, finalCol);
                                     checkBoardConnections();
                                     return;
@@ -865,9 +899,11 @@ public class PlayerBoard implements Serializable {
                                                 if (response) {
                                                     removeBatteries(controller);
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
                                                 } else {
                                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                                     deleteTile(finalRow, finalCol);
                                                     checkBoardConnections();
                                                     return;
@@ -876,6 +912,7 @@ public class PlayerBoard implements Serializable {
                                 }
                             } else {
                                 System.out.println("No batteries available, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "No batteries available, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 checkBoardConnections();
                                 return;
@@ -899,9 +936,11 @@ public class PlayerBoard implements Serializable {
                         final int finalCol = col;
                         if (size == 1 && hasShield(direction)) {
                             System.out.println("You have a shield in that direction");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have a shield in that direction"));
                             if (numberBatteries > 0) {
                                 if(controller.getOfflinePlayers().contains(player)){
                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                     deleteTile(finalRow, finalCol);
                                     checkBoardConnections();
                                     return;
@@ -911,9 +950,11 @@ public class PlayerBoard implements Serializable {
                                                 if (response) {
                                                     removeBatteries(controller);
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
                                                 } else {
                                                     System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                                    controller.update(new GenericConfirmationMessage(player.getNickname(), "You didn't use a battery, tile will be hit at " + finalRow + "," + finalCol));
                                                     deleteTile(finalRow, finalCol);
                                                     checkBoardConnections();
                                                     return;
@@ -922,6 +963,7 @@ public class PlayerBoard implements Serializable {
                                 }
                             } else {
                                 System.out.println("No batteries available, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "No batteries available, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 checkBoardConnections();
                                 return;
@@ -938,6 +980,7 @@ public class PlayerBoard implements Serializable {
         }
 
         System.out.println("No tiles shot.");
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "No tiles shot."));
         return;
     }
 
@@ -955,6 +998,7 @@ public class PlayerBoard implements Serializable {
         if (direction == 1 || direction == 3) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 4 || dice == 10 || dice == 11 || dice == 12) {
                 System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ").");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ")."));
                 return;  // esce subito
             }
         }
@@ -963,6 +1007,7 @@ public class PlayerBoard implements Serializable {
         if (direction == 2 || direction == 4) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 11 || dice == 12) {
                 System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (col " + dice + ").");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ")."));
                 return;  // esce subito
             }
         }
@@ -995,6 +1040,7 @@ public class PlayerBoard implements Serializable {
                     if (size == 1) {
                         if (tile.getConnectors()[0] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor bounces off."));
                             return; // rimbalza
                         }
                         if (hasShield(0) && numberBatteries > 0) {
@@ -1002,6 +1048,7 @@ public class PlayerBoard implements Serializable {
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
                                 System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 return;
                             }else{
@@ -1010,9 +1057,11 @@ public class PlayerBoard implements Serializable {
                                             if (response) {
                                                 removeBatteries(controller);
                                                 System.out.println("Shield used to block the meteor.");
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
                                                 deleteTile(finalRow, finalCol);
                                                 System.out.println("Tile hit at " + finalRow + "," + finalCol);
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + finalRow + "," + finalCol));
                                             }
                                         });
                             }
@@ -1021,16 +1070,19 @@ public class PlayerBoard implements Serializable {
                     } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[0] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[0] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[0] == 1)) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[0] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + row + "," + col));
                     break;
                 }
             }
@@ -1042,6 +1094,7 @@ public class PlayerBoard implements Serializable {
                     if (size == 1) {
                         if (tile.getConnectors()[1] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
                         if (hasShield(1) && numberBatteries > 0) {
@@ -1049,6 +1102,7 @@ public class PlayerBoard implements Serializable {
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
                                 System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 return;
                             }else{
@@ -1057,9 +1111,11 @@ public class PlayerBoard implements Serializable {
                                             if (response) {
                                                 removeBatteries(controller);
                                                 System.out.println("Shield used to block the meteor.");
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
                                                 deleteTile(finalRow, finalCol);
                                                 System.out.println("Tile hit at " + finalRow + "," + finalCol);
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + finalRow + "," + finalCol));
                                             }
                                         });
                             }
@@ -1068,11 +1124,13 @@ public class PlayerBoard implements Serializable {
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[1] == 1) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + row + "," + col));
                     break;
                 }
             }
@@ -1103,6 +1161,7 @@ public class PlayerBoard implements Serializable {
                     if (size == 1) {
                         if (tile.getConnectors()[2] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
                         if (hasShield(2) && numberBatteries > 0) {
@@ -1110,6 +1169,7 @@ public class PlayerBoard implements Serializable {
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
                                 System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 return;
                             }else{
@@ -1118,9 +1178,11 @@ public class PlayerBoard implements Serializable {
                                             if (response) {
                                                 removeBatteries(controller);
                                                 System.out.println("Shield used to block the meteor.");
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
                                                 deleteTile(finalRow, finalCol);
                                                 System.out.println("Tile hit at " + finalRow + "," + finalCol);
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + finalRow + "," + finalCol));
                                             }
                                         });
                             }
@@ -1129,16 +1191,19 @@ public class PlayerBoard implements Serializable {
                     } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[2] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[2] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[2] == 1)) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[2] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + row + "," + col));
                     break;
                 }
             }
@@ -1168,6 +1233,7 @@ public class PlayerBoard implements Serializable {
                     if (size == 1) {
                         if (tile.getConnectors()[3] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
                         if (hasShield(3) && numberBatteries > 0) {
@@ -1175,6 +1241,7 @@ public class PlayerBoard implements Serializable {
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
                                 System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 return;
                             }else{
@@ -1183,9 +1250,11 @@ public class PlayerBoard implements Serializable {
                                             if (response) {
                                                 removeBatteries(controller);
                                                 System.out.println("Shield used to block the meteor.");
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
                                                 deleteTile(finalRow, finalCol);
                                                 System.out.println("Tile hit at " + finalRow + "," + finalCol);
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + finalRow + "," + finalCol));
                                             }
                                         });
                             }
@@ -1194,16 +1263,19 @@ public class PlayerBoard implements Serializable {
                     } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[3] == 1|| (tileUp != null && ((Drill) tileUp).getDirections()[3] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[3] == 1)) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[3] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + row + "," + col));
                     break;
                 }
             }
@@ -1222,6 +1294,7 @@ public class PlayerBoard implements Serializable {
             return true;
         } else{
             System.out.println("Stock is full");
+            controller.update(new GenericConfirmationMessage(player.getNickname(), "Stock is full"));
             return false;
         }
     }
@@ -1271,6 +1344,7 @@ public class PlayerBoard implements Serializable {
                 if (((PowerCenter) matrixBoard[row][col]).removeBattery()) {
                     this.numberBatteries--;
                     System.out.println("Battery removed from tile at " + row + "," + col);
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Battery removed from tile at " + row + "," + col));
                     return;
                 } else {
                     removeBatteries(controller); // Ask again
@@ -1284,6 +1358,7 @@ public class PlayerBoard implements Serializable {
 
                         if (matrixBoard[row][col] == null) {
                             System.out.println("There is no tile in that position. Try an other position!");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "There is no tile in that position. Try an other position!"));
                             removeBatteries(controller); // Ask again
                             return;
                         }
@@ -1292,12 +1367,14 @@ public class PlayerBoard implements Serializable {
                             if (((PowerCenter) matrixBoard[row][col]).removeBattery()) {
                                 this.numberBatteries--;
                                 System.out.println("Battery removed from tile at " + row + "," + col);
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Battery removed from tile at " + row + "," + col));
                                 return;
                             } else {
                                 removeBatteries(controller); // Ask again
                             }
                         } else {
                             System.out.println("Tile requested isn't a power center");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile requested isn't a power center"));
                             removeBatteries(controller); // Ask again
                         }
                     });

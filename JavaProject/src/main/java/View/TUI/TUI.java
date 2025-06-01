@@ -6,6 +6,7 @@ import Controller.*;
 import Network.*;
 import View.View;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -365,7 +366,7 @@ public class TUI implements View {
     @Override
     public void askTileDecision(String sender, Tile tile) {
 
-        out.println(sender + ", you drew the tile: " + tile);
+        out.println(sender + ", you drew the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
 
         out.println("What do you want to do?");
         out.println("1. PLACE");
@@ -400,7 +401,7 @@ public class TUI implements View {
     //ASK_TILE_PLACEMENT
     @Override
     public void askTilePlacement(String sender, Tile tile) {
-        out.println(sender + ", where do you want to place the tile: " + tile);
+        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
 
         // Show the current ship grid to the player
         //printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
