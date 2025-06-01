@@ -5,9 +5,7 @@ import View.View;
 import java.util.ArrayList;
 import java.util.Map;
 
-/**
- * Observer interface used only for the {@link view.View view}.
- */
+
 public interface ViewObserver {
     /**
      * This method will send the necessary info to open a socket with the server.
@@ -40,22 +38,22 @@ public interface ViewObserver {
      */
     void onUpdateLibraryMove(ArrayList<Integer> orderAndColumnToSend);
 
-    /**
-     * This method will be used by the {@link View} to show the common objectives on screen.
-     * This method is particularly useful in the {@link view.cli.Cli CLI}.
-     */
+//    /**
+//     * This method will be used by the {@link View} to show the common objectives on screen.
+//     * This method is particularly useful in the {@link view.cli.Cli CLI}.
+//     */
     void onRequestCommonObjectives();
 
-    /**
-     * This method will be used by the {@link View} to show the personal objective on screen.
-     * This method is particularly useful in the {@link view.cli.Cli CLI}.
-     */
+//    /**
+//     * This method will be used by the {@link View} to show the personal objective on screen.
+//     * This method is particularly useful in the {@link view.cli.Cli CLI}.
+//     */
     void onRequestPersonalObjective();
 
-    /**
-     * This method will be used by the {@link View} to show the other players' library on screen.
-     * This method is particularly useful in the {@link view.cli.Cli CLI}.
-     */
+//    /**
+//     * This method will be used by the {@link View} to show the other players' library on screen.
+//     * This method is particularly useful in the {@link view.cli.Cli CLI}.
+//     */
     void onRequestOthersLibrary();
 
     /**

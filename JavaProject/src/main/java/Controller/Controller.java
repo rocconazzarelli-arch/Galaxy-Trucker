@@ -4,6 +4,10 @@ import Message.*;
 import Model.*;
 import Network.ClientConnection;
 import Network.Socket.*;
+import View.GuiRunner.GUI.SceneController;
+import View.GuiRunner.GUI.scene.EndGameSceneController;
+import observer.ViewObservable;
+import observer.ViewObserver;
 
 import java.io.Serializable;
 import java.util.*;
@@ -69,6 +73,7 @@ public class Controller implements CardVisitor, Serializable {
     public boolean isLearningFlight() {
         return this.isLearningFlight;
     }
+
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
@@ -910,6 +915,13 @@ public class Controller implements CardVisitor, Serializable {
             //invio messaggio a tutti i client
             broadcast(new WinnerMessage("all", winner.getNickname(), highestScore));
         }
+
+        // GUI
+        // Moving to the final scene
+        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
+
+        // Calling the EndGameScene method
+        controller.setFinalResults(game.getPlayers(), this.eliminatedPlayers);
     }
 
 
