@@ -365,37 +365,48 @@ public class TUI implements View {
     //ASK_TILE_DECISION
     @Override
     public void askTileDecision(String sender, Tile tile) {
+        boolean decisionMade = false;
 
-        out.println(sender + ", you drew the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+        while (!decisionMade) {
+            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+            out.println("What do you want to do?");
+            out.println("1. PLACE");
+            out.println("2. DISCARD");
+            out.println("3. RESERVE");
+            out.println("4. ROTATE");
 
-        out.println("What do you want to do?");
-        out.println("1. PLACE");
-        out.println("2. DISCARD");
-        out.println("3. RESERVE");
+            int choice = -1;
+            do {
+                out.print(">>> ");
+                if (in.hasNextInt()) {
+                    choice = in.nextInt();
+                    in.nextLine(); // Consume newline
+                } else {
+                    in.nextLine(); // Consume invalid input
+                    out.println("Invalid input. Please enter 1, 2, 3, or 4.");
+                }
+            } while (choice < 1 || choice > 4);
 
-        // Ensure the input is an integer and within the expected range (1-3)
-        int choice = -1;
-        do {
-            out.print(">>> ");
-            if (in.hasNextInt()) {
-                choice = in.nextInt();
-                in.nextLine(); // Consume the newline character
-            } else {
-                in.nextLine(); // Consume the invalid input
-                out.println("Invalid input. Please enter 1, 2, or 3.");
+            switch (choice) {
+                case 1 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.PLACE, tile));
+                    decisionMade = true;
+                }
+                case 2 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.DISCARD, tile));
+                    decisionMade = true;
+                }
+                case 3 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.RESERVE, tile));
+                    decisionMade = true;
+                }
+                case 4 -> {
+                    sendMessageTUI(new RotateTileMessage(connection.getNickname()));
+                }
             }
-        } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
-
-        // Handle the decision based on user input
-        TileDecisionType decision = switch (choice) {
-            case 1 -> TileDecisionType.PLACE;
-            case 2 -> TileDecisionType.DISCARD;
-            case 3 -> TileDecisionType.RESERVE;
-            default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
-        };
-
-        sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), decision, tile));
+        }
     }
+
 
 
     //ASK_TILE_PLACEMENT
@@ -922,8 +933,31 @@ public class TUI implements View {
 
             switch (choice) {
                 case 1:
-                    sendMessageTUI(new PickTileMessage(this.connection.getNickname(), false, -1, false, -1));
+                    out.println("From where do you want to pick a tile?");
+                    out.println("1. Face-down pile");
+                    out.println("2. Face-up tiles");
+                    out.println("3. Your stock");
+                    int subChoice = readIntegerNumber();
+                    switch (subChoice) {
+                        case 1:
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));
+                            break;
+                        case 2:
+                            out.println("Enter index of the face-up tile you want to pick:");
+                            int faceUpIndex = readIntegerNumber();
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), true, faceUpIndex, false, -1));
+                            break;
+                        case 3:
+                            out.println("Enter index of the tile in your stock:");
+                            int stockIndex = readIntegerNumber();
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
+                            break;
+                        default:
+                            out.println("Invalid choice. Returning to main menu.");
+                            break;
+                    }
                     break;
+
                 case 2:
                     sendMessageTUI(new PickCardMessage(this.connection.getNickname(), 1));
                     break;

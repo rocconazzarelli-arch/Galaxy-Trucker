@@ -485,7 +485,6 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 // Place the tile
-                placingPlayer.getMyBoard().getMatrixBoard()[row][col] = tileToPlace;
                 placingPlayer.getMyBoard().addTile(tileToPlace, row, col);
                 // Setting the parametres
                 tileToPlace.setRow(row);
@@ -873,7 +872,7 @@ public class Controller implements CardVisitor, Serializable {
     }
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");
-        broadcast (new GenericConfirmationMessage(player.getNickname(), " is eliminated from the game."));
+        broadcast (new GenericConfirmationMessage(player.getNickname(), player.getNickname() + " is eliminated from the game."));
 
         //punti: he can only sell his cargo at half the price
         Tile[][] matrixBoard = player.getMyBoard().getMatrixBoard();
@@ -892,7 +891,12 @@ public class Controller implements CardVisitor, Serializable {
         // Rimuove il suo Rocket dalla lista dei giocatori attivi
         game.getBoard().deletePlayer(player);
         System.out.println("The score is: " + player.getScore());
-        update(new GenericConfirmationMessage(player.getNickname(), " (eliminated) Your score is: " + player.getScore()));
+        update(new GenericConfirmationMessage(player.getNickname(), "(eliminated) Your score is: " + player.getScore()));
+
+        if(game.getRockets().size() == 0){
+            this.broadcast(new GenericConfirmationMessage("all","All players were eliminated."));
+            endGame();
+        }
     }
 
 
@@ -944,10 +948,10 @@ public class Controller implements CardVisitor, Serializable {
 
         // GUI
         // Moving to the final scene
-        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
+//        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
 
         // Calling the EndGameScene method
-        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
+//        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 

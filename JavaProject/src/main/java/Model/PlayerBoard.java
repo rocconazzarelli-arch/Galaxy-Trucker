@@ -129,7 +129,9 @@ public class PlayerBoard implements Serializable {
                 if (!posVietate.contains(pos)) {
                     matrixBoard[row][col] = tile;
                     System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
+                    if(player != null) {
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
+                    }
                 }
                 else {
                     System.out.println("There's no cell to insert a tile here");
@@ -367,7 +369,6 @@ public class PlayerBoard implements Serializable {
         }
 
         matrixBoard[row][col] = null;
-        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile eliminated in (" + row + ", " + col + ")"));
         System.out.println("Tile eliminated in (" + row + ", " + col + ")");
         controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile eliminated in (" + row + ", " + col + ")"));
 

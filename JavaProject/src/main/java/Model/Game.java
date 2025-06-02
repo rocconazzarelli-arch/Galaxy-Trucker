@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.*;
@@ -374,7 +375,7 @@ public class Game implements Serializable {
         String color = availableColors.get(random.nextInt(availableColors.size()));
 
         //Setting the parameters
-        Double score = 0.0; // or a default value
+        Double score = 0.0;
         PlayerBoard myBoard = new PlayerBoard(null, controller);
         myBoard.setPosVietate(controller.isLearningFlight());
         myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard), 7, 7);
@@ -385,6 +386,8 @@ public class Game implements Serializable {
         Player player = new Player(nickname, score, color, myBoard, myRocket);
         myRocket.setRocketPlayer(player);
         myBoard.setPlayer(player);
+
+        controller.update(new GenericConfirmationMessage(nickname, "Your color is " + color));
 
         // Add the newly created player to the players list
         players.add(player);

@@ -240,6 +240,8 @@ public class Gameboard implements Serializable {
     public void optionalFlipByPlayer (Rocket rocket) {
         Player player = rocket.getRocketPlayer();
 
+        if (controller.getGame().getGameState() != GameState.BUILDING) return;
+
         if(timerRunning == true) {
             System.out.println("Timer is already running");
             controller.update(new GenericConfirmationMessage(player.getNickname(), "Timer is already running"));
