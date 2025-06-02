@@ -3,6 +3,7 @@ package Network.Rmi;
 import Message.Message;
 import Network.GameClientHandler;
 import View.TUI.*;
+import View.View;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -13,13 +14,14 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     private String nickname;
     private Network.GameClientHandlerImpl handler;
     private TUI myTUI;
+    private View myView;
 
-    public GameClientImpl (GameClientHandler handler, String nickname, TUI myTUI) throws RemoteException {
+    public GameClientImpl (GameClientHandler handler, String nickname, View view) throws RemoteException {
 
         super();
         this.nickname = nickname;
         this.handler = (Network.GameClientHandlerImpl) handler;
-        this.myTUI = myTUI;
+        this.myView = view; //modifica per GUI
 
     }
 
