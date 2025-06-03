@@ -108,6 +108,7 @@ public class TUI implements View {
     }
 
 
+    @Override
     public void firstPlayerCommunication(String firstPlayer) {
 
         if (getUsername().equals(firstPlayer)) {
@@ -277,6 +278,7 @@ public class TUI implements View {
 
     }
 
+    @Override
     public void playersLobbyUpdate(List<String> users) {
 
         out.println("Players in lobby: " + String.join(", ", users));
@@ -302,6 +304,7 @@ public class TUI implements View {
     }
 
     //ASK_LEARNING_FLIGHT
+    @Override
     public void askLearningFlight(){
         out.println("Do you want to practice with a Learning Flight? (y/n)");
         String input;
@@ -322,6 +325,7 @@ public class TUI implements View {
     }
 
     //ASK_NICKNAME
+    @Override
     public void askNicknameControl(){
         boolean firstError = true;
         String input = null;
@@ -424,11 +428,13 @@ public class TUI implements View {
         sendMessageTUI(new TilePlacementResponseMessage(this.connection.getNickname(), row, col));
     }
 
+    @Override
     public void updateShip(UpdateShipMessage msg) {
         this.currentShipGrid = msg.getShipGrid();
         showModelUpdate();
     }
 
+    @Override
     public void printShipRepresentation(String shipRepresentation) {
         out.println(shipRepresentation);
     }
@@ -502,6 +508,7 @@ public class TUI implements View {
 
 
     //ASK_RETIRE
+    @Override
     public void askRetire(String sender) {
         out.println(sender + ", do you want to retire? (y/n)");
         String input;
@@ -565,6 +572,7 @@ public class TUI implements View {
 
 
     //ASK_BATTERY_TILE
+    @Override
     public void askBatteryTile(String sender, Controller controller) {
 
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
@@ -582,6 +590,7 @@ public class TUI implements View {
 
 
     //ASK_PASSENGER_TILE
+    @Override
     public void askPassengerTile(String sender, Controller controller) {
 
         out.println(sender + ", choose a tile to remove a passenger from:");
@@ -598,6 +607,7 @@ public class TUI implements View {
 
 
     //ASK_KEEP_CARGO
+    @Override
     public void askKeepCargo(String sender, int cargo) {
         out.println(sender + ", do you want to keep the cargo: "+cargo+"? (y/n)");
         String input;
@@ -917,6 +927,7 @@ public class TUI implements View {
 
 
     //metodo per simulare i tasti
+    @Override
     public void simulateBuildingPhaseActions() {
         boolean buildingPhaseActive = true;
 
