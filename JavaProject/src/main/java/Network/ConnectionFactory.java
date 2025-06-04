@@ -16,7 +16,7 @@ public class ConnectionFactory implements Serializable {
 
     public static ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view) throws Exception {
         // handler comune per entrambe le connessioni
-        GameClientHandlerImpl handler = new GameClientHandlerImpl((TUI) view);
+        GameClientHandlerImpl handler = new GameClientHandlerImpl(view);
 
         if (connectionType == 0) {
 

@@ -1,17 +1,186 @@
 package View.GuiRunner.GUI;
 
+import Controller.Controller;
+import Message.UpdateShipMessage;
+import Model.Tile;
+import View.View;
 import javafx.application.Platform;
 import observer.ViewObservable;
 
-public class Gui extends ViewObservable{
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class Gui extends ViewObservable implements View {
     private boolean is_my_turn = true;
     private boolean board_used;
 
     /**
      * Message to open insert nickname page.
      */
-    public void askNickname() {
+    public String askNickname() {
         Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname.fxml" ));
+
+        return "";
+    }
+
+    @Override
+    public void askPlayersNumber() {
+
+    }
+
+    @Override
+    public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
+
+    }
+
+    @Override
+    public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
+
+    }
+
+    @Override
+    public void askCargoPlacement(String sender, int cargo, Controller controller) {
+
+    }
+
+    @Override
+    public void showGenericMessage(String genericMessage) {
+
+    }
+
+    @Override
+    public void showPlayersList(List<String> players) {
+
+    }
+
+    @Override
+    public void showScoreBoard(Map<String, Integer> scoreBoardMap) {
+
+    }
+
+    @Override
+    public void askTileDecision(String sender, Tile tile) {
+
+    }
+
+    @Override
+    public void askTilePlacement(String sender, Tile tile) {
+
+    }
+
+    @Override
+    public void askDrawCard(String sender) {
+
+    }
+
+    @Override
+    public void askExplore(String sender) {
+
+    }
+
+    @Override
+    public void askUseBatteryShield(String sender, int direction) {
+
+    }
+
+    @Override
+    public void askUseBatteryDrill(String sender) {
+
+    }
+
+    @Override
+    public void askUseBatteryHeater(String sender) {
+
+    }
+
+    @Override
+    public void askPassengerType(String sender, int row, int col) {
+
+    }
+
+    @Override
+    public void startBuildPhase(int hourglassTime, int maxFlips) {
+
+    }
+
+    @Override
+    public void startFlightPhase() {
+
+    }
+
+    @Override
+    public void showModelUpdate() {
+
+    }
+
+    @Override
+    public void askReEnterGame(String nickname) {
+
+    }
+
+    @Override
+    public void showFirstPlayerMessage(String message) {
+
+    }
+
+    @Override
+    public void showWinner(String winnerName, double score) {
+
+    }
+
+    @Override
+    public void askLearningFlight() {
+
+    }
+
+    @Override
+    public void askNicknameControl() {
+
+    }
+
+    @Override
+    public void askKeepCargo(String sender, int cargoType) {
+
+    }
+
+    @Override
+    public void askRetire(String sender) {
+
+    }
+
+    @Override
+    public void firstPlayerCommunication(String sender) {
+
+    }
+
+    @Override
+    public void playersLobbyUpdate(ArrayList<String> lobby) {
+
+    }
+
+    @Override
+    public void updateShip(UpdateShipMessage updateShipmsg) {
+
+    }
+
+    @Override
+    public void printShipRepresentation(String shipRepresentation) {
+
+    }
+
+    @Override
+    public void simulateBuildingPhaseActions() {
+
+    }
+
+    @Override
+    public void askPassengerTile(String sender, Controller controller) {
+
+    }
+
+    @Override
+    public void askBatteryTile(String sender, Controller controller) {
 
     }
 

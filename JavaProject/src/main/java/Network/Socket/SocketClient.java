@@ -57,7 +57,9 @@ public class SocketClient implements ClientConnection, Runnable {
      */
     @Override
     public void notifyClient(Message message) {
+
         handler.handleMessage(message);
+
     }
 
     /**

@@ -6,10 +6,7 @@ import Controller.*;
 import Network.*;
 import View.View;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import static View.TUI.TuiPrinter.printShipWithSymbols;
 
@@ -116,6 +113,11 @@ public class TUI implements View {
         } else {
             out.println("The first player is: " + firstPlayer + "\n");
         }
+    }
+
+    @Override
+    public void playersLobbyUpdate(ArrayList<String> lobby) {
+
     }
 
     /*
