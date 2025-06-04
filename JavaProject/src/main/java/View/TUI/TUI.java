@@ -115,10 +115,6 @@ public class TUI implements View {
         }
     }
 
-    @Override
-    public void playersLobbyUpdate(ArrayList<String> lobby) {
-
-    }
 
     /*
     Create connection!!
@@ -508,6 +504,12 @@ public class TUI implements View {
         }
     }
 
+    //ASK_SHOW_CARD
+    @Override
+    public void askShowCard(String sender, Card card){
+        out.println("Card drowned: " + card);
+    }
+
 
     //ASK_RETIRE
     @Override
@@ -787,9 +789,9 @@ public class TUI implements View {
     }
 
     @Override
-    public void startFlightPhase() {
+    public void startFlightPhase(String [] pathArray) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!    ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
         out.println("🛰️ Buckle up! Your ship is about to face the galaxy’s challenges!");
         out.println();

@@ -7,8 +7,8 @@ import java.util.List;
 
 public class Epidemic extends Card implements Serializable {
     // Costruttore che chiama il costruttore di Card
-    public Epidemic(Deck deck, int credit, int steps, int cardLevel) {
-        super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
+    public Epidemic(Deck deck, int credit, int steps, int cardLevel, int cardId) {
+        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
     }
 
 

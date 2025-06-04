@@ -2,9 +2,12 @@ package View.GuiRunner.GUI;
 
 import Controller.Controller;
 import Message.UpdateShipMessage;
+import Model.Card;
 import Model.Tile;
 import View.View;
+import View.GuiRunner.GUI.scene.*;
 import javafx.application.Platform;
+import javafx.scene.Scene;
 import observer.ViewObservable;
 
 import java.util.ArrayList;
@@ -26,6 +29,12 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askPlayersNumber() {
+
+    }
+
+    @Override
+    public void playersLobbyUpdate(List<String> users) {
+
 
     }
 
@@ -75,6 +84,18 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
+    public void askShowCard(String sender, Card card){
+        Platform.runLater(() -> {
+            GenericSceneController generic = SceneController.getActiveController();
+            if (generic instanceof FlightSceneController flightController) {
+                flightController.showCard(card);
+            } else {
+                System.err.println("❌ La scena attiva non è FlightSceneController");
+            }
+        });
+    }
+
+    @Override
     public void askExplore(String sender) {
 
     }
@@ -105,8 +126,13 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startFlightPhase() {
+    public void startFlightPhase(String [] pathArray) {
+        Platform.runLater(() -> {
+            Scene scene = SceneController.getActiveScene();
+            FlightSceneController flightController = SceneController.changeRootPane(observers,"FlightScene.fxml");
 
+            flightController.updateRocketPositions(pathArray);
+        });
     }
 
     @Override
@@ -151,11 +177,6 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void firstPlayerCommunication(String sender) {
-
-    }
-
-    @Override
-    public void playersLobbyUpdate(ArrayList<String> lobby) {
 
     }
 

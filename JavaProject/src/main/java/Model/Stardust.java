@@ -16,8 +16,8 @@ public class Stardust extends Card implements Serializable {
      * @param steps Passi base (non utilizzati direttamente)
      * @param cardLevel Livello della carta
      */
-    public Stardust(Deck deck, int credit, int steps, int cardLevel) {
-        super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
+    public Stardust(Deck deck, int credit, int steps, int cardLevel, int cardId) {
+        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
     }
 
     /**

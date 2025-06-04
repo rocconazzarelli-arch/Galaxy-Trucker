@@ -10,16 +10,11 @@ import java.util.ArrayList;
 
 
 public class GameClientHandlerImpl implements GameClientHandler, Serializable {
-//
     private final View myView;
 
 
-
-
-    public GameClientHandlerImpl (View view)
-    {
+    public GameClientHandlerImpl (View view) {
         this.myView = view;
-
     }
 
 
@@ -127,10 +122,14 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.askDrawCard(drawMsg.getSender());
                 break;
 
+            case ASK_SHOW_CARD:
+                AskShowCardMessage cardMsg = (AskShowCardMessage) message;
+                myView.askShowCard(cardMsg.getSender(), cardMsg.getCard());
+                break;
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                System.out.println("🚀 Flight Phase has started!!");
+                myView.startFlightPhase(flightMsg.getPath());
                 break;
 
 
@@ -205,9 +204,9 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
 
 
-        }
-
-
-
     }
+
+
+
+}
 

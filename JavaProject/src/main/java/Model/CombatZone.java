@@ -18,8 +18,8 @@ public class CombatZone extends Card implements Serializable {
     // Lista di azioni da eseguire nella zona di combattimento, ciascuna associata a una condizione e a una penalità
     public List<Action> actions;
 
-    public CombatZone(Deck deck, int credit, int steps, int cardLevel, List<Action>  actions ) { //aggiungere le map
-        super(deck, credit, steps, cardLevel);
+    public CombatZone(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Action>  actions ) { //aggiungere le map
+        super(deck, credit, steps, cardLevel, cardId);
         this.actions = actions;
     }
 

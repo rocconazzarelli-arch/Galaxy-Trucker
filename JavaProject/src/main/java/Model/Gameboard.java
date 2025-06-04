@@ -120,7 +120,6 @@ public class Gameboard implements Serializable {
 
         System.out.println(sb.toString());
         controller.broadcast(new GenericConfirmationMessage(null,sb.toString()));
-
     }
 
 

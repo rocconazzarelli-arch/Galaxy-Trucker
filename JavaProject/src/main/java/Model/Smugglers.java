@@ -26,8 +26,8 @@ public class Smugglers extends Enemies implements Serializable {
      * @param rewardLoad Carico ottenibile se si vince il confronto
      * @param loadLoss Carico perso se si perde il confronto
      */
-    public Smugglers(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Integer> rewardLoad, int loadLoss) {
-        super(deck, credit, steps, cardLevel, firePower);
+    public Smugglers(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Integer> rewardLoad, int loadLoss) {
+        super(deck, credit, steps, cardLevel, cardId, firePower);
         this.rewardLoad = rewardLoad;
         this.loadLoss = loadLoss;
     }

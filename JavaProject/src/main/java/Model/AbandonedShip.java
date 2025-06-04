@@ -22,8 +22,8 @@ public class AbandonedShip extends Card implements Serializable {
      * @param cardLevel Livello della carta
      * @param passengerLoss Numero di passeggeri che il giocatore deve sacrificare per esplorare
      */
-    public AbandonedShip(Deck deck, int credit, int steps, int cardLevel, int passengerLoss) {
-        super(deck, credit, steps, cardLevel);
+    public AbandonedShip(Deck deck, int credit, int steps, int cardLevel, int cardId, int passengerLoss) {
+        super(deck, credit, steps, cardLevel, cardId);
         this.passengerLoss = passengerLoss;
     }
 

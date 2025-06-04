@@ -29,6 +29,7 @@ public interface View {
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
+    void askShowCard(String sender, Card card);
     void askRetire(String sender);
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<Integer> availablePlanets);
@@ -47,7 +48,7 @@ public interface View {
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips);
-    void startFlightPhase();
+    void startFlightPhase(String [] pathArray);
 
     void simulateBuildingPhaseActions();
 }

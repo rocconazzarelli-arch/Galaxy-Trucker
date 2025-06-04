@@ -14,6 +14,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
+import observer.ViewObservable;
 
 public class Controller implements CardVisitor, Serializable {
     private Game game;
@@ -139,8 +140,6 @@ public class Controller implements CardVisitor, Serializable {
             } else {
                 incompletes.add(player);
             }
-
-            update(new StartFlightPhaseMessage(player.getNickname()));
         }
 
         // Mischio i giocatori incompleti
@@ -154,6 +153,7 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("You can play the first card!");
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -165,10 +165,10 @@ public class Controller implements CardVisitor, Serializable {
         // Prepara i giocatori che hanno finito la nave (dalla GUI)
         for (Rocket rocket : game.getRockets()) {
             Player player = rocket.getRocketPlayer();
-            update(new StartFlightPhaseMessage(player.getNickname()));
         }
 
         System.out.println("You can play the first card!");
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray())); //da mettere a posto
         startNextAdventureCard();
     }
 
@@ -542,7 +542,6 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 Card drawnCard = game.getDeck().drawCard();
-//
 
                 if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
@@ -556,11 +555,10 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 // Showing the card to everyone (con grafica)
-                this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"Card drawn: " + drawnCard));
+                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard));
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
-                // drawnCard.accept(new CardEffectVisitor(), game.getBoard(), this);
 
                 break;
 
@@ -948,10 +946,10 @@ public class Controller implements CardVisitor, Serializable {
 
         // GUI
         // Moving to the final scene
-//        EndGameSceneController controller = SceneController.changeRootPane(observerList, "EndGameScene.fxml");
+//        EndGameSceneController EndGamecontroller = SceneController.changeRootPane(observers, "EndGameScene.fxml");
 
         // Calling the EndGameScene method
-//        controller.setFinalResults(allPlayers, this.eliminatedPlayers);
+//        EndGamecontroller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 
