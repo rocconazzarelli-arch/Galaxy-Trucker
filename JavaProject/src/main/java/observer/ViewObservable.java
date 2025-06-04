@@ -6,7 +6,7 @@ import java.util.ListIterator;
 import java.util.function.Consumer;
 
 /**
- * Observable class used only for the {@link view.View view}.
+ * Observable class used only for the {@link View.View view}.
  */
 public abstract class ViewObservable {
     protected List<ViewObserver> observers = new ArrayList<>();

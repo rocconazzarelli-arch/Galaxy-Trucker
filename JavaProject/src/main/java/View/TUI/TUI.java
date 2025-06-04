@@ -6,10 +6,7 @@ import Controller.*;
 import Network.*;
 import View.View;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import static View.TUI.TuiPrinter.printShipWithSymbols;
 
@@ -115,6 +112,11 @@ public class TUI implements View {
         } else {
             out.println("The first player is: " + firstPlayer + "\n");
         }
+    }
+
+    @Override
+    public void playersLobbyUpdate(ArrayList<String> lobby) {
+
     }
 
     /*
@@ -565,6 +567,7 @@ public class TUI implements View {
 
 
     //ASK_BATTERY_TILE
+
     public void askBatteryTile(String sender, Controller controller) {
 
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");

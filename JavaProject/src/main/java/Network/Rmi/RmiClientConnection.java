@@ -12,7 +12,7 @@ import View.TUI.TUI;
 /**
  * Tiene riferimento allo stub RMI del client e tiene il nickname del client
  * implementa e chiama clientStub.notify(message) per inviare messaggio remoto
- * implementa geetNickname() per recuperare il nome del client
+ * implementa getNickname() per recuperare il nome del client
  */
 public class RmiClientConnection implements ClientConnection, Serializable {
     private GameServerInterface myserver;

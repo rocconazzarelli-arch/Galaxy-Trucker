@@ -1,5 +1,9 @@
 package View.GuiRunner.GUI.scene;
 
+import Network.ClientConnection;
+import Network.ConnectionFactory;
+import View.GuiRunner.GUI.Gui;
+import View.View;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -10,18 +14,23 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class ServerInformationSceneController extends ViewObservable implements GenericSceneController, Initializable {
-    @FXML
-    private Label ConnectionTypeLabel;
+
     @FXML
     private ChoiceBox<String> ConnectionTypeChoiceBox;
+
     @FXML
     private TextField ipField;
 
     @FXML
     private TextField portField;
 
-    private String selectedIp;
-    private int selectedPort;
+    @FXML
+    private Button ConfirmConnectionButton;
+
+    private ClientConnection connection;
+
+    private String nickname; //dovrei riceverlo dalla scena precedente
+    private Gui myGui;
 
 
 
@@ -30,49 +39,59 @@ public class ServerInformationSceneController extends ViewObservable implements 
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("✅ ServerInformationSceneController loaded correttamente");
         ConnectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
-
         ConnectionTypeChoiceBox.setValue("RMI");
 
-        // Listener per cambiamento selezione
-        ConnectionTypeChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            System.out.println("Selected: " + newVal);
-
-        });
-
     }
 
-
-    public void onConfirmIpButton(ActionEvent actionEvent) {
-        String ip = ipField.getText();
-
-        if (ip == null || ip.isBlank()) {
-            System.out.println("Errore: IP vuoto");
-            return;
-        }
-
-        selectedIp = ip;
-        System.out.println("IP confermato: " + selectedIp);
-    }
 
 
         @FXML
         public void onConfirmConnection(ActionEvent actionEvent) {
-            try {
-                selectedPort = Integer.parseInt(portField.getText());
-                System.out.println("Porta confermata: " + selectedPort);
 
-                // Esempio di uso combinato con protocollo:
+                String ip = ipField.getText().trim();
+                String portText = portField.getText().trim();
                 String protocol = ConnectionTypeChoiceBox.getValue();
-                System.out.println("Connessione pronta: " + protocol + " - " + selectedIp + ":" + selectedPort);
 
-                // Qui potresti già chiamare ConnectionFactory o abilitare il passo successivo
+                if (ip.isEmpty()) {
+                    showAlert("IP address is empty");
+                    return;
+                }
 
-            } catch (NumberFormatException e) {
-                System.out.println("Errore: Porta non valida");
-            }
+                int port;
+                try{
+                    port = Integer.parseInt(portText);
+
+                } catch (NumberFormatException e){
+                    showAlert("Port must be a valid number");
+                    return;
+                }
+
+            int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
+                try{
+                    connection = ConnectionFactory.createConnection(connectionType, "Temporaneo", ip, port, myGui );
+                    System.out.println("✅ Connessione stabilita: " + protocol + " → " + ip + ":" + port);
+
+                    // Passa la connessione al SceneController o alla prossima scena
+
+                } catch (Exception e) {
+                    showAlert("Connection failed: " + e.getMessage());
+                    e.printStackTrace();
+                }
         }
 
+
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Connection Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
+
+}
+
+
 
 
 

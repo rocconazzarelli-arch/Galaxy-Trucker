@@ -1,10 +1,12 @@
 package View;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import Controller.Controller;
+import Message.UpdateShipMessage;
 import Model.*;
 
 
@@ -35,6 +37,28 @@ public interface View {
     void askReEnterGame(String nickname);
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, double score);
+
+    void askBatteryTile(String sender, Controller controller);
+
+    void askPassengerTile(String sender, Controller controller);
+
+    void askLearningFlight();
+
+    void askNicknameControl();
+
+    void askKeepCargo(String sender, int cargoType);
+
+    void askRetire(String sender);
+
+    void firstPlayerCommunication(String sender);
+
+    void playersLobbyUpdate(ArrayList<String> lobby);
+
+    void updateShip(UpdateShipMessage updateShipmsg);
+
+    void printShipRepresentation(String shipRepresentation);
+
+    void simulateBuildingPhaseActions();
 }
 
 
