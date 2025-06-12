@@ -41,6 +41,7 @@ public interface View {
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
     void askReEnterGame(String nickname);
+    void updatePosition(String[] pathArray);
 
     void showModelUpdate();
     void showFirstPlayerMessage(String message);

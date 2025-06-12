@@ -1,11 +1,14 @@
 package View.GuiRunner.GUI.scene;
 
 import Model.Card;
+import View.GuiRunner.GUI.PopUpManager;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.function.Consumer;
 
 public class FlightSceneController {
 
@@ -42,6 +45,10 @@ public class FlightSceneController {
         } catch (Exception e) {
             System.err.println("Error while loading the card: " + e.getMessage());
         }
+    }
+
+    public void askYesNoQuestion(String question, Consumer<Boolean> callback) {
+        PopUpManager.showYesNo(question, callback);
     }
 }
 

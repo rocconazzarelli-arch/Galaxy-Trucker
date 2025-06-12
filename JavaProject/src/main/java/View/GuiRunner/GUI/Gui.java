@@ -1,9 +1,10 @@
 package View.GuiRunner.GUI;
 
 import Controller.Controller;
-import Message.UpdateShipMessage;
-import Model.Card;
-import Model.Tile;
+import Message.*;
+import Model.*;
+import Network.ClientConnection;
+import View.TUI.GalaxyTruckersPrintStream;
 import View.View;
 import View.GuiRunner.GUI.scene.*;
 import javafx.application.Platform;
@@ -13,10 +14,19 @@ import observer.ViewObservable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 
 public class Gui extends ViewObservable implements View {
-    private boolean is_my_turn = true;
-    private boolean board_used;
+    private ClientConnection connection;
+
+    public Gui( ClientConnection connection) {
+        this.connection = connection;
+    }
+
+    public void sendMessageGUI(Message message) {
+        this.connection.sendMessageToServer(message);
+    }
+
 
     /**
      * Message to open insert nickname page.
@@ -45,12 +55,21 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
-
+        Platform.runLater(() ->
+                PopUpManager.showPlanetChoice("Choose a Planet",
+                        sender + ", choose a planet from the list:",
+                        availablePlanets,
+                        chosenPlanet -> sendMessageGUI(new WhichPlanetResponseMessage(sender, chosenPlanet)))
+        );
     }
 
     @Override
     public void askCargoPlacement(String sender, int cargo, Controller controller) {
-
+        Platform.runLater(() ->
+                PopUpManager.showRowColPopup("Place Cargo",
+                        sender + ", you received cargo with value: " + cargo + ". Choose a storage tile:",
+                        (row, col) -> sendMessageGUI(new TileToDeleteFromResponse(sender, row, col)))
+        );
     }
 
     @Override
@@ -80,7 +99,9 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askDrawCard(String sender) {
-
+        Platform.runLater(() -> PopUpManager.showDrawCardPopup(sender, (nickname) ->
+                sendMessageGUI(new DrawCardMessage(nickname))
+        ));
     }
 
     @Override
@@ -97,22 +118,54 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askExplore(String sender) {
-
+        Platform.runLater(() -> {
+            String question = sender + ", do you want to explore?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(sender, response));
+                    });
+        });
     }
 
     @Override
     public void askUseBatteryShield(String sender, int direction) {
+        Platform.runLater(() -> {
+            String dirText = switch (direction) {
+                case 0 -> "up";
+                case 1 -> "right";
+                case 2 -> "down";
+                case 3 -> "left";
+                default -> "unknown";
+            };
 
+            String question = sender + ", a meteor is coming from " + dirText + ". Use a battery to activate shield?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(this.connection.getNickname(), response));
+                    });
+        });
     }
 
     @Override
     public void askUseBatteryDrill(String sender) {
-
+        Platform.runLater(() -> {
+            String question = sender + ", do you want to use a battery to power the drill?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(this.connection.getNickname(), response));
+                    });
+        });
     }
 
     @Override
     public void askUseBatteryHeater(String sender) {
-
+        Platform.runLater(() -> {
+            String question = sender + ", do you want to use a battery to power the heater?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(this.connection.getNickname(), response));
+                    });
+        });
     }
 
     @Override
@@ -146,6 +199,11 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
+    public void updatePosition(String[] pathArray){
+        ((FlightSceneController) SceneController.getActiveController()).updateRocketPositions(pathArray);
+    }
+
+    @Override
     public void showFirstPlayerMessage(String message) {
 
     }
@@ -167,12 +225,24 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askKeepCargo(String sender, int cargoType) {
-
+        Platform.runLater(() -> {
+            String question = sender + ", do you want to keep the cargo: " + cargoType + "?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(this.connection.getNickname(), response));
+                    });
+        });
     }
 
     @Override
     public void askRetire(String sender) {
-
+        Platform.runLater(() -> {
+            String question = sender + ", do you want to retire?";
+            ((FlightSceneController) SceneController.getActiveController())
+                    .askYesNoQuestion(question, response -> {
+                        sendMessageGUI(new BooleanResponseMessage(this.connection.getNickname(), response));
+                    });
+        });
     }
 
     @Override
@@ -197,12 +267,21 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askPassengerTile(String sender, Controller controller) {
-
+        Platform.runLater(() ->
+                PopUpManager.showRowColPopup("Remove Passenger",
+                        sender + ", choose a tile to remove a passenger from:",
+                        (row, col) -> sendMessageGUI(new TileToDeleteFromResponse(sender, row, col)))
+        );
     }
 
     @Override
     public void askBatteryTile(String sender, Controller controller) {
-
+        Platform.runLater(() ->
+                PopUpManager.showRowColPopup("Remove Battery",
+                        sender + ", choose a tile to remove a battery from:",
+                        (row, col) -> sendMessageGUI(new TileToDeleteFromResponse(sender, row, col)))
+        );
     }
+
 
 }

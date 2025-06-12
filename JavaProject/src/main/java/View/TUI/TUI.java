@@ -747,6 +747,26 @@ public class TUI implements View {
         }
     }
 
+    @Override
+    public void updatePosition(String[] pathArray){
+        StringBuilder sb = new StringBuilder("Gameboard: [");
+
+        for (int i = 0; i < pathArray.length; i++) {
+            if (pathArray[i] != null) {
+                sb.append(pathArray[i]);
+            } else {
+                sb.append(" ");
+            }
+
+            if (i < pathArray.length - 1) {
+                sb.append("|");
+            }
+        }
+
+        sb.append("]");
+        out.println(sb.toString());
+    }
+
 
     @Override
     public void showFirstPlayerMessage(String message) {

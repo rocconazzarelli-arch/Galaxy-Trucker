@@ -178,6 +178,11 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.printShipRepresentation(shipMessage.getShipRepresentation());
                 break;
 
+            case UPDATE_POSITION:
+                UpdateRocketPositionsMessage UpdatePosMsg = (UpdateRocketPositionsMessage) message;
+                myView.updatePosition(UpdatePosMsg.getPath());
+                break;
+
                 //Messaggi in forse
 
             case ASK_RE_ENTER_GAME :
