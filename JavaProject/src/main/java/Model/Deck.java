@@ -40,53 +40,53 @@ public class Deck  implements Serializable {
 
 
     private void initializeDeck() {
-        mainDeck.add(new Slavers(this, 5, 1,1, 6, 3)); //GT-cards_I_IT_01.jpg
-        mainDeck.add(new Slavers(this, 8, 2,2, 7, 4)); //GT-cards_II_IT_01.jpg
-        mainDeck.add(new Smugglers(this, 0, 1,1, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg
-        mainDeck.add(new Smugglers(this, 0, 1,2, 8, new ArrayList<>(List.of(4,4,3)) , 3));// GT-cards_II_IT_012.jpg
-        mainDeck.add(new Pirates(this, 4, 1,1, 5, new ArrayList<>(List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) )));// GT-cards_I_IT_013.jpg
-        mainDeck.add(new Pirates(this, 7, 2,2, 6, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)) )));// GT-cards_II_IT_013.jpg
+        mainDeck.add(new Slavers(this, 5, 1,1, 1, 6, 3)); //GT-cards_I_IT_01.jpg
+        mainDeck.add(new Slavers(this, 8, 2,2, 2, 7, 4)); //GT-cards_II_IT_01.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,1, 3, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg
+        mainDeck.add(new Smugglers(this, 0, 1,2, 4, 8, new ArrayList<>(List.of(4,4,3)) , 3));// GT-cards_II_IT_012.jpg
+        mainDeck.add(new Pirates(this, 4, 1,1, 5,5, new ArrayList<>(List.of(new Pair(1, 2), new Pair(2, 2), new Pair(1, 2)) )));// GT-cards_I_IT_013.jpg
+        mainDeck.add(new Pirates(this, 7, 2,2, 6,6, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)) )));// GT-cards_II_IT_013.jpg
 
-        mainDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg
-        mainDeck.add(new Stardust(this, 0, 0,2));// GT-cards_II_IT_014.jpg
-        mainDeck.add(new Epidemic(this, 0, 0,2));// GT-cards_II_IT_014.jpg
+        mainDeck.add(new Stardust(this, 0, 0,1, 7));// GT-cards_I_IT_014.jpg
+        mainDeck.add(new Stardust(this, 0, 0,2, 8));// GT-cards_II_IT_014.jpg
+        mainDeck.add(new Epidemic(this, 0, 0,2, 9));// GT-cards_II_IT_015.jpg
 
-        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_015.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_016.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_017.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_018.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_016.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_017.jpg
-        mainDeck.add(new OpenSpace(this, 0, 0,2, null));//GT-cards_II_IT_018.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1,10, null));//GT-cards_I_IT_015.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1,11, null));//GT-cards_I_IT_016.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1, 12,null));//GT-cards_I_IT_017.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,1,13, null));//GT-cards_I_IT_018.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2,14, null));//GT-cards_II_IT_016.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2,15, null));//GT-cards_II_IT_017.jpg
+        mainDeck.add(new OpenSpace(this, 0, 0,2,16, null));//GT-cards_II_IT_018.jpg
 
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(1, 2), new Pair(1, 3), new Pair(1, 4)))));//GT-cards_I_IT_0110.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)))));//GT-cards_I_IT_0111.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 1), new Pair(1, 1), new Pair(1, 1)))));//GT-cards_II_IT_019.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(2, 2), new Pair(2, 2), new Pair(1, 4), new Pair(1, 4)))));//GT-cards_II_IT_0110.jpg
-        mainDeck.add(new MeteorSwarm(this, 0, 0,2, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 3), new Pair(1, 3), new Pair(1, 3)))));//GT-cards_II_IT_0111.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, 17,new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1, 18,new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(1, 2), new Pair(1, 3), new Pair(1, 4)))));//GT-cards_I_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,1,19, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 2), new Pair(2, 2)))));//GT-cards_I_IT_0111.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2,20, new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 1), new Pair(1, 1), new Pair(1, 1)))));//GT-cards_II_IT_019.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, 21,new ArrayList<>(List.of(new Pair(2, 2), new Pair(2, 2), new Pair(1, 4), new Pair(1, 4)))));//GT-cards_II_IT_0110.jpg
+        mainDeck.add(new MeteorSwarm(this, 0, 0,2, 22,new ArrayList<>(List.of(new Pair(1, 2), new Pair(1, 2), new Pair(2, 3), new Pair(1, 3), new Pair(1, 3)))));//GT-cards_II_IT_0111.jpg
 
-        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,2,1,1,1)), 2, new ArrayList<>(List.of(4,3,1)), 3, new ArrayList<>(List.of(4, 1,1,1)),4, new ArrayList<>(List.of(4, 2))))));//GT-cards_I_IT_0112.jpg
-        mainDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg
-        mainDeck.add(new Planets(this, 0, 3,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(3,2,1,1)), 2, new ArrayList<>(List.of(3,3))))));//GT-cards_I_IT_0114.jpg
-        mainDeck.add(new Planets(this, 0, 1,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2)), 2, new ArrayList<>(List.of(3)), 3, new ArrayList<>(List.of(1,1,1))))));//GT-cards_I_IT_0115.jpg
-        mainDeck.add(new Planets(this, 0, 4,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4,4,3)), 2, new ArrayList<>(List.of(4,4,2,2)), 3, new ArrayList<>(List.of(4,1,1,1,1))))));//GT-cards_II_IT_0112.jpg
-        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(2,2,2,2))))));//GT-cards_II_IT_0113.jpg
-        mainDeck.add(new Planets(this, 0, 2,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,3)), 2, new ArrayList<>(List.of(3,2,1)),3, new ArrayList<>(List.of(2,2)), 4, new ArrayList<>(List.of(3))))));//GT-cards_II_IT_0114.jpg
-        mainDeck.add(new Planets(this, 0, 3,2, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2,2,2)), 2, new ArrayList<>(List.of(3,3)),3, new ArrayList<>(List.of(1,1,1,1))))));//GT-cards_II_IT_0115.jpg
+        mainDeck.add(new Planets(this, 0, 2,1, 23, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,2,1,1,1)), 2, new ArrayList<>(List.of(4,3,1)), 3, new ArrayList<>(List.of(4, 1,1,1)),4, new ArrayList<>(List.of(4, 2))))));//GT-cards_I_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 2,1, 24, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 3,1,25, new HashMap<>(Map.of(1, new ArrayList<>(List.of(3,2,1,1)), 2, new ArrayList<>(List.of(3,3))))));//GT-cards_I_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 1,1,26, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2)), 2, new ArrayList<>(List.of(3)), 3, new ArrayList<>(List.of(1,1,1))))));//GT-cards_I_IT_0115.jpg
+        mainDeck.add(new Planets(this, 0, 4,2, 27, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4,4,3)), 2, new ArrayList<>(List.of(4,4,2,2)), 3, new ArrayList<>(List.of(4,1,1,1,1))))));//GT-cards_II_IT_0112.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, 28, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(2,2,2,2))))));//GT-cards_II_IT_0113.jpg
+        mainDeck.add(new Planets(this, 0, 2,2, 29, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,3)), 2, new ArrayList<>(List.of(3,2,1)),3, new ArrayList<>(List.of(2,2)), 4, new ArrayList<>(List.of(3))))));//GT-cards_II_IT_0114.jpg
+        mainDeck.add(new Planets(this, 0, 3,2, 30, new HashMap<>(Map.of(1, new ArrayList<>(List.of(2,2,2,2)), 2, new ArrayList<>(List.of(3,3)),3, new ArrayList<>(List.of(1,1,1,1))))));//GT-cards_II_IT_0115.jpg
 
-        mainDeck.add(new CombatZone(this, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg
-        mainDeck.add(new CombatZone(this, 0, 0,2, new ArrayList<>(List.of(new Action("drill","days", 4,null), new Action("heater","cargo", 3, null), new Action("passenger", null,0,List.of(new Pair(1,2),new Pair(1,1),new Pair(1,3), new Pair(2, 4)))))));//GT-cards_II_IT_0116.jpg
+        mainDeck.add(new CombatZone(this, 0, 0,1, 31, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg
+        mainDeck.add(new CombatZone(this, 0, 0,2, 32,new ArrayList<>(List.of(new Action("drill","days", 4,null), new Action("heater","cargo", 3, null), new Action("passenger", null,0,List.of(new Pair(1,2),new Pair(1,1),new Pair(1,3), new Pair(2, 4)))))));//GT-cards_II_IT_0116.jpg
 
-        mainDeck.add(new AbandonedShip(this, 3, 1,1, 2));//GT-cards_I_IT_0117.jpg
-        mainDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg
-        mainDeck.add(new AbandonedShip(this, 6, 1,2, 4));//GT-cards_II_IT_0117.jpg
-        mainDeck.add(new AbandonedShip(this, 8, 2,2, 5));//GT-cards_II_IT_0118.jpg
+        mainDeck.add(new AbandonedShip(this, 3, 1,1, 33, 2));//GT-cards_I_IT_0117.jpg
+        mainDeck.add(new AbandonedShip(this, 4, 1,1, 34,3));//GT-cards_I_IT_0118.jpg
+        mainDeck.add(new AbandonedShip(this, 6, 1,2, 35,4));//GT-cards_II_IT_0117.jpg
+        mainDeck.add(new AbandonedShip(this, 8, 2,2, 36,5));//GT-cards_II_IT_0118.jpg
 
-        mainDeck.add(new AbandonedStation(this, 0, 1,1, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 1,1, 6, new ArrayList<>(List.of(4,4))));//GT-cards_I_IT_0120.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 1,2, 7, new ArrayList<>(List.of(4,3))));//GT-cards_II_IT_0119.jpg
-        mainDeck.add(new AbandonedStation(this, 0, 2,2, 8, new ArrayList<>(List.of(3,3,2))));//GT-cards_II_IT_0120.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,1, 37, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,1,38, 6, new ArrayList<>(List.of(4,4))));//GT-cards_I_IT_0120.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 1,2,39, 7, new ArrayList<>(List.of(4,3))));//GT-cards_II_IT_0119.jpg
+        mainDeck.add(new AbandonedStation(this, 0, 2,2, 40,8, new ArrayList<>(List.of(3,3,2))));//GT-cards_II_IT_0120.jpg
 
 
         shuffleMainDeck();
@@ -204,20 +204,20 @@ public class Deck  implements Serializable {
 
     //VOLO DI PROVA
     private void initializeLearningDeck() {
-        gameDeck.add(new Smugglers(this, 0, 1,1, 1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg //
+        gameDeck.add(new Smugglers(this, 0, 1,1, 3,1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg //
 
-        gameDeck.add(new Stardust(this, 0, 0,1));// GT-cards_I_IT_014.jpg //
+        gameDeck.add(new Stardust(this, 0, 0,1, 7));// GT-cards_I_IT_014.jpg //
 
-        gameDeck.add(new OpenSpace(this, 0, 0,1, null));//GT-cards_I_IT_015.jpg//
+        gameDeck.add(new OpenSpace(this, 0, 0,1, 10,null));//GT-cards_I_IT_015.jpg//
 
-        gameDeck.add(new MeteorSwarm(this, 0, 0,1, new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg//
+        gameDeck.add(new MeteorSwarm(this, 0, 0,1, 17,new ArrayList<>(List.of(new Pair(2, 2), new Pair(1, 1), new Pair(1, 3)))));//GT-cards_I_IT_019.jpg//
 
-        gameDeck.add(new Planets(this, 0, 2,1, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg//
+        gameDeck.add(new Planets(this, 0, 2,1, 24, new HashMap<>(Map.of(1, new ArrayList<>(List.of(4,4)), 2, new ArrayList<>(List.of(4,1,1)), 3, new ArrayList<>(List.of(3))))));//GT-cards_I_IT_0113.jpg//
 
-        gameDeck.add(new CombatZone(this, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg //
+        gameDeck.add(new CombatZone(this, 0, 0,1, 31, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4)))))));//GT-cards_I_IT_0116.jpg //
 
-        gameDeck.add(new AbandonedShip(this, 4, 1,1, 3));//GT-cards_I_IT_0118.jpg//
+        gameDeck.add(new AbandonedShip(this, 4, 1,1, 34, 3));//GT-cards_I_IT_0118.jpg//
 
-        gameDeck.add(new AbandonedStation(this, 0, 1,1, 5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg//
+        gameDeck.add(new AbandonedStation(this, 0, 1,1, 37,5, new ArrayList<>(List.of(3,2))));//GT-cards_I_IT_0119.jpg//
     }
 }

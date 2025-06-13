@@ -21,8 +21,8 @@ public class OpenSpace extends Card implements Serializable {
      * @param cardLevel Livello della carta
      * @param toEliminate Lista che sarà usata per raccogliere i giocatori da eliminare
      */
-    public OpenSpace(Deck deck, int credit, int steps, int cardLevel, List<Player> toEliminate) {
-        super(deck, credit, steps, cardLevel); // Chiamata esplicita al costruttore di Card
+    public OpenSpace(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Player> toEliminate) {
+        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
         this.toEliminate = new ArrayList<>(); //inizialmente vuota
     }
 

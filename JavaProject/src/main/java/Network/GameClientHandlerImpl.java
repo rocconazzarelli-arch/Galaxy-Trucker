@@ -1,21 +1,20 @@
 package Network;
 
 import Message.*;
+import View.GuiRunner.GUI.Gui;
 import View.TUI.*;
-import View.*;
+import View.View;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 
 
 public class GameClientHandlerImpl implements GameClientHandler, Serializable {
-//
-    private final TUI myTUI;
+    private final View myView;
 
 
-    public GameClientHandlerImpl (TUI myTUI)
-    {
-        this.myTUI = myTUI;
+    public GameClientHandlerImpl (View view) {
+        this.myView = view;
     }
 
 
@@ -30,51 +29,53 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             //Messages with an answer
             case ASK_BATTERY_TILE:
                 AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                myTUI.askBatteryTile(batteryMsg.getSender(), batteryMsg.getController());
+                myView.askBatteryTile(batteryMsg.getSender(), batteryMsg.getController());
+                break;
+
 
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                myTUI.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType(), cargoMsg.getController());
+                myView.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType(), cargoMsg.getController());
                 break;
 
             case ASK_PASSENGER_TILE:
                 AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                myTUI.askPassengerTile(passMsg.getSender(), passMsg.getController());
+                myView.askPassengerTile(passMsg.getSender(), passMsg.getController());
                 break;
 
             case ASK_MAX_PLAYER :
                 AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
-                myTUI.askPlayersNumber();
+                myView.askPlayersNumber();
                 break;
             case ASK_LEARNING_FLIGHT:
                 AskLearningFlightMessage learningFlightMsg = (AskLearningFlightMessage) message;
-                myTUI.askLearningFlight();
+                myView.askLearningFlight();
                 break;
 
             case ASK_PASSENGER_TYPE:
                 AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;
-                myTUI.askPassengerType(askMsg.getSender(), askMsg.getRow(), askMsg.getColumn());
+                myView.askPassengerType(askMsg.getSender(), askMsg.getRow(), askMsg.getColumn());
                 break;
 
             case ASK_TILE_DECISION:
                 AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
-                myTUI.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile());
+                myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile());
                 break;
 
             case ASK_TILE_PLACEMENT:
                 AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
-                myTUI.askTilePlacement(placementMsg.getSender(), placementMsg.getTile());
+                myView.askTilePlacement(placementMsg.getSender(), placementMsg.getTile());
                 break;
 
 
             case ASK_WHICH_PLANET:
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
-                myTUI.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+                myView.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
                 break;
 
             case ASK_NICKNAME:
                 AskNicknameMessage nicknameMsg = (AskNicknameMessage) message;
-                myTUI.askNicknameControl();
+                myView.askNicknameControl();
                 break;
 
 
@@ -83,48 +84,52 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case ASK_EXPLORE:
 
                 AskExploreMessage exploreMsg = (AskExploreMessage) message;
-                myTUI.askExplore(exploreMsg.getSender());
+                myView.askExplore(exploreMsg.getSender());
                 break;
 
             case ASK_KEEP_CARGO:
                 AskKeepCargoMessage keepCargoMsg = (AskKeepCargoMessage) message;
-                myTUI.askKeepCargo(keepCargoMsg.getSender(), keepCargoMsg.getCargoType());
+                myView.askKeepCargo(keepCargoMsg.getSender(), keepCargoMsg.getCargoType());
                 break;
 
             case ASK_RETIRE:
                 AskRetireMessage retireMsg = (AskRetireMessage) message;
-                myTUI.askRetire(retireMsg.getSender());
+                myView.askRetire(retireMsg.getSender());
                 break;
 
             case ASK_USE_BATTERY_SHIELD:
 
                 AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;
-                myTUI.askUseBatteryShield(shieldMsg.getSender(), shieldMsg.getDirection());
+                myView.askUseBatteryShield(shieldMsg.getSender(), shieldMsg.getDirection());
                 break;
 
             case ASK_USE_BATTERY_DRILL:
 
                 AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;
-                myTUI.askUseBatteryDrill(drillMsg.getSender());
+                myView.askUseBatteryDrill(drillMsg.getSender());
                 break;
 
             case ASK_USE_BATTERY_HEATER:
 
                 AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;
-                myTUI.askUseBatteryHeater(heaterMsg.getSender());
+                myView.askUseBatteryHeater(heaterMsg.getSender());
                 break;
 
                 //UPDATE Messages
             case ASK_DRAW_CARD:
 
                 AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
-                myTUI.askDrawCard(drawMsg.getSender());
+                myView.askDrawCard(drawMsg.getSender());
                 break;
 
+            case ASK_SHOW_CARD:
+                AskShowCardMessage cardMsg = (AskShowCardMessage) message;
+                myView.askShowCard(cardMsg.getSender(), cardMsg.getCard());
+                break;
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                System.out.println("🚀 Flight Phase has started!!");
+                myView.startFlightPhase(flightMsg.getPath());
                 break;
 
 
@@ -149,35 +154,40 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case FIRST_PLAYER_MESSAGE :
                 FirstPlayerMessage Firstmsg = (FirstPlayerMessage) message;
-                myTUI.firstPlayerCommunication(Firstmsg.getSender());
+                myView.firstPlayerCommunication(Firstmsg.getSender());
                 break;
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                myTUI.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore());
+                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore());
                 break;
 
             case SHOW_LOBBY :
                 ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
                 ArrayList<String> lobby= Lobbymsg.getLobbyPlayers();
-                myTUI.playersLobbyUpdate(lobby);
+                myView.playersLobbyUpdate(lobby);
                 break;
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                myTUI.updateShip(UpdateShipmsg);
+                myView.updateShip(UpdateShipmsg);
                 break;
 
             case PRINT_SHIP:
                 PrintShipMessage shipMessage = (PrintShipMessage) message;
-                myTUI.printShipRepresentation(shipMessage.getShipRepresentation());
+                myView.printShipRepresentation(shipMessage.getShipRepresentation());
+                break;
+
+            case UPDATE_POSITION:
+                UpdateRocketPositionsMessage UpdatePosMsg = (UpdateRocketPositionsMessage) message;
+                myView.updatePosition(UpdatePosMsg.getPath());
                 break;
 
                 //Messaggi in forse
 
             case ASK_RE_ENTER_GAME :
                 AskReEnterGameMessage ReEntermsg = (AskReEnterGameMessage) message;
-                myTUI.askReEnterGame(ReEntermsg.getSender());
+                myView.askReEnterGame(ReEntermsg.getSender());
                 break;
 
             case GENERIC_CONFIRMATION :
@@ -192,16 +202,16 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 //Messaggi per simulazione
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
-                myTUI.simulateBuildingPhaseActions();
+                myView.simulateBuildingPhaseActions();
                 break;
         }
 
 
 
 
-        }
-
-
-
     }
+
+
+
+}
 

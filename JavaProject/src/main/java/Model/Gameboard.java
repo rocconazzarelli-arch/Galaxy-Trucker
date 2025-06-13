@@ -1,8 +1,7 @@
 package Model;
 
 import Controller.Controller;
-import Message.GenericConfirmationMessage;
-import Message.SimulazioneMessage;
+import Message.*;
 
 import java.io.Serializable;
 import java.util.List;
@@ -99,28 +98,7 @@ public class Gameboard implements Serializable {
 
         controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), "Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
 
-        StringBuilder sb = new StringBuilder("Gameboard: [");
-        System.out.print("Gameboard: [");
-        for (int i = 0; i < pathArray.length; i++) {
-            if (pathArray[i] != null) {
-                sb.append(pathArray[i]);
-                System.out.print(pathArray[i]);
-            } else {
-                sb.append(" ");
-                System.out.print(" ");
-            }
-
-            if (i < pathArray.length - 1) {
-                sb.append("|");
-                System.out.print("|");
-            }
-        }
-        sb.append("]");
-        System.out.println("]");
-
-        System.out.println(sb.toString());
-        controller.broadcast(new GenericConfirmationMessage(null,sb.toString()));
-
+        controller.broadcast(new UpdateRocketPositionsMessage(rocket.getRocketPlayer().getNickname(), pathArray));
     }
 
 

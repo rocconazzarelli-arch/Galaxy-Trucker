@@ -22,8 +22,8 @@ public class AbandonedStation extends Card implements Serializable {
      * @param requiredPassengers Numero minimo di passeggeri richiesti per esplorare
      * @param rewardLoad Lista dei carichi ottenuti in ricompensa per l'esplorazione
      */
-    public AbandonedStation(Deck deck, int credit, int steps, int cardLevel, int requiredPassengers, List<Integer> rewardLoad) {
-    super(deck, credit, steps, cardLevel);
+    public AbandonedStation(Deck deck, int credit, int steps, int cardLevel, int cardId, int requiredPassengers, List<Integer> rewardLoad) {
+    super(deck, credit, steps, cardLevel, cardId);
         this.requiredPassengers = requiredPassengers;
         this.rewardLoad =rewardLoad;
     }

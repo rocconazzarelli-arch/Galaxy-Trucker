@@ -25,8 +25,8 @@ public class Pirates extends Enemies implements Serializable {
      * @param shootsMap Lista dei colpi sparati dai pirati (usata in caso di sconfitta)
      */
     //costruttore
-    public Pirates(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Pair>  shootsMap){
-        super(deck, credit, steps, cardLevel, firePower);
+    public Pirates(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Pair>  shootsMap){
+        super(deck, credit, steps, cardLevel, firePower, cardId);
         this.shootsMap = shootsMap;
     }
 

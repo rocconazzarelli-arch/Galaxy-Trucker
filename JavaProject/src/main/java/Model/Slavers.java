@@ -25,8 +25,8 @@ public class Slavers extends Enemies implements Serializable {
      * @param passengerLoss Quantità di potenza passeggeri persa se si perde il confronto
      */
     //costruttore
-    public Slavers(Deck deck, int credit, int steps, int cardLevel, int firePower, int passengerLoss){
-        super(deck, credit, steps, cardLevel, firePower);
+    public Slavers(Deck deck, int credit, int steps, int cardLevel, int cardId,int firePower, int passengerLoss){
+        super(deck, credit, steps, cardLevel, cardId, firePower);
         this.passengerLoss = passengerLoss;
     }
 

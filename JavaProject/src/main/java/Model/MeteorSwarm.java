@@ -22,8 +22,8 @@ public class MeteorSwarm extends Card implements Serializable {
      * @param meteoriteMap Lista di coppie (dimensione, direzione) dei meteoriti
      */
     // Costruttore vuoto (aggiungilo solo se necessario)
-    public MeteorSwarm(Deck deck, int credit, int steps, int cardLevel, List<Pair> meteoriteMap ) {
-        super(deck, credit, steps, cardLevel);
+    public MeteorSwarm(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Pair> meteoriteMap ) {
+        super(deck, credit, steps, cardLevel, cardId);
         this.meteoriteMap = meteoriteMap;
     }
 
