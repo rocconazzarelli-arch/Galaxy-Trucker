@@ -8,10 +8,15 @@ import java.util.List;
 public class CustomGridSnapper {
     private final Pane parentPane;
     private final List<CellPosition> validCells;
+    private final int cellSize;
 
-    public CustomGridSnapper(Pane parentPane, List<CellPosition> validCells) {
+
+    public CustomGridSnapper(Pane parentPane, List<CellPosition> validCells, int cellSize) {
         this.parentPane = parentPane;
         this.validCells = validCells;
+        this.cellSize = cellSize;
+
+
     }
 
     public void makeDraggable(Node node) {
@@ -74,20 +79,27 @@ public class CustomGridSnapper {
         });
     }
 
-    public CellPosition getNearestCell(double x, double y) {
-        CellPosition nearest = null;
-        double minDistance = Double.MAX_VALUE;
+    private final int CELL_SIZE = 108; // adjust this if you’re using a shared constant
+
+    public CellPosition getNearestCell(double tileX, double tileY) {
+        double tileWidth = cellSize;
+        double tileHeight = cellSize;
 
         for (CellPosition cell : validCells) {
-            double dist = Math.hypot(cell.x - x, cell.y - y);
-            if (dist < minDistance && dist < 50) {
-                minDistance = dist;
-                nearest = cell;
+            double overlapX = Math.max(0, Math.min(tileX + tileWidth, cell.x + cellSize) - Math.max(tileX, cell.x));
+            double overlapY = Math.max(0, Math.min(tileY + tileHeight, cell.y + cellSize) - Math.max(tileY, cell.y));
+            double overlapArea = overlapX * overlapY;
+
+            double tileArea = tileWidth * tileHeight;
+
+            if (overlapArea >= 0.9 * tileArea) {
+                return cell;
             }
         }
 
-        return nearest;
+        return null;
     }
+
 
     private static class Delta {
         double x, y;

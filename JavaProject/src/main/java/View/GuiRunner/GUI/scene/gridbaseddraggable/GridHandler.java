@@ -4,19 +4,22 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+import java.util.List;
+
 public class GridHandler {
     private final GridPane gridPane;
 
-    public GridHandler(int rows, int cols, int cellSize) {
+    public GridHandler(List<CellPosition> shipCells, int cellSize) {
         gridPane = new GridPane();
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                Rectangle cell = new Rectangle(cellSize, cellSize);
-                cell.setFill(Color.TRANSPARENT);
-                cell.setStroke(Color.LIGHTGRAY);
-                gridPane.add(cell, j, i);
-            }
+
+        for (CellPosition cell : shipCells) {
+            Rectangle rect = new Rectangle(cellSize, cellSize);
+            rect.setFill(Color.TRANSPARENT);
+            rect.setStroke(Color.LIGHTGRAY);
+            gridPane.add(rect, cell.getCol(), cell.getRow());
         }
+
+        gridPane.setGridLinesVisible(false); // true for debugging
         gridPane.setLayoutX(0);
         gridPane.setLayoutY(0);
     }

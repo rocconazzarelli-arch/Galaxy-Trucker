@@ -28,43 +28,79 @@ public class Controller {
         rootPane.getChildren().add(board);
 
         // 2. Celle valide
-        List<CellPosition> shipCells = List.of(
-                new CellPosition(0, 2, 487, 81),
-                new CellPosition(1, 1, 397, 171),
-                new CellPosition(1, 2, 487, 171),
-                new CellPosition(1, 3, 577, 171),
-                new CellPosition(2, 0, 307, 261),
-                new CellPosition(2, 1, 397, 261),
-                new CellPosition(2, 2, 487, 261),
-                new CellPosition(2, 3, 577, 261),
-                new CellPosition(2, 4, 667, 261),
-                new CellPosition(3, 1, 397, 351),
-                new CellPosition(3, 2, 487, 351),
-                new CellPosition(3, 3, 577, 351),
-                new CellPosition(4, 2, 487, 441)
+        int CELL_SIZE = 125;
+        int[] xs = new int[7];
+        int[] ys = new int[5];
+
+        for (int i = 0; i < 7; i++) {
+            xs[i] = 33 + i * CELL_SIZE;
+        }
+        for (int j = 0; j < 5; j++) {
+            ys[j] = 28 + j * CELL_SIZE;
+        }
+        // -20 on each
+
+        Set<String> blocked = Set.of(
+                "0,0",
+                "0,1",
+                "1,0",
+                "0,3",
+                "1,6",
+                "4,3"
         );
+
+        List<CellPosition> shipCells = new ArrayList<>();
+
+        for (int row = 0; row < ys.length; row++) {
+            for (int col = 0; col < xs.length; col++) {
+                String key = row + "," + col;
+
+                Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+                rect.setLayoutX(xs[col]);
+                rect.setLayoutY(ys[row]);
+
+                if (blocked.contains(key)) {
+                    rect.setFill(Color.color(1, 0, 0, 0.2)); // 🔴 red = unavailable
+                } else {
+                    rect.setFill(Color.TRANSPARENT);
+                    shipCells.add(new CellPosition(row, col, xs[col], ys[row]));
+                }
+
+                rect.setStroke(Color.TRANSPARENT);
+                rootPane.getChildren().add(rect);
+            }
+        }
+
+
 
         // 3. Griglia visiva
         for (CellPosition cell : shipCells) {
-            Rectangle rect = new Rectangle(90, 90);
+            Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
             rect.setLayoutX(cell.x);
             rect.setLayoutY(cell.y);
-            rect.setStroke(Color.WHITE);
-            rect.setFill(Color.color(1, 1, 1, 0.15));
+            rect.setStroke(Color.TRANSPARENT);
+            rect.setFill(Color.TRANSPARENT);
             rootPane.getChildren().add(rect);
         }
 
         // 4. Snapper
-        CustomGridSnapper snapper = new CustomGridSnapper(rootPane, shipCells);
+        CustomGridSnapper snapper = new CustomGridSnapper(rootPane, shipCells, CELL_SIZE);
 
-        // --- Aggiunta tile centrale subito posizionata ---
 
-        CellPosition centerCell = shipCells.get(shipCells.size() / 2);
+        CellPosition centerCell = null;
+        for (CellPosition cell : shipCells) {
+            if (cell.row == 2 && cell.col == 3) {
+                centerCell = cell;
+                break;
+            }
+        }
         String centerTilePath = "/Images/Polytechnic/tiles/GT-new_tiles_16_for web33.jpg";
         Tile centerTile = new Tile(centerTilePath);
         centerTile.reveal();
         centerTile.setLayoutX(centerCell.x);
         centerTile.setLayoutY(centerCell.y);
+        centerTile.setFitWidth(CELL_SIZE);
+        centerTile.setFitHeight(CELL_SIZE);
         centerTile.freeze();
         centerTile.setDisable(true);
         rootPane.getChildren().add(centerTile);
@@ -110,6 +146,8 @@ public class Controller {
 
             String path = "/Images/Polytechnic/tiles/" + filename;
             Tile previewTile = new Tile(path);
+            previewTile.setFitWidth(CELL_SIZE);
+            previewTile.setFitHeight(CELL_SIZE);
 
             previewTile.setOnMouseClicked(event -> {
                 if (tileSelected[0]) {
@@ -138,6 +176,8 @@ public class Controller {
                         draggedTile.reveal();
                         draggedTile.setLayoutX(100);
                         draggedTile.setLayoutY(100 + Math.random() * 300);
+                        draggedTile.setFitWidth(CELL_SIZE);
+                        draggedTile.setFitHeight(CELL_SIZE);
                         snapper.makeDraggable(draggedTile);
                         rootPane.getChildren().add(draggedTile);
                         tileSelected[0] = true;
