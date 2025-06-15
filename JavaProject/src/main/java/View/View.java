@@ -51,6 +51,8 @@ public interface View {
     void startBuildPhase(int hourglassTime, int maxFlips);
     void startFlightPhase(String [] pathArray);
 
+    void askStockIndex();
+    void askFaceUpIndex();
     void simulateBuildingPhaseActions();
 }
 

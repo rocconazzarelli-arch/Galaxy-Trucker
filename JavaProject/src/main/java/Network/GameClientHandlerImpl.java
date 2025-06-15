@@ -78,6 +78,14 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.askNicknameControl();
                 break;
 
+            case ASK_STOCKINDEX:
+                myView.askStockIndex();
+                break;
+
+            case ASK_FACEUPINDEX:
+                myView.askFaceUpIndex();
+                break;
+
 
                 //Yes/NO messages
 
@@ -204,6 +212,8 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
                 myView.simulateBuildingPhaseActions();
                 break;
+
+
         }
 
 

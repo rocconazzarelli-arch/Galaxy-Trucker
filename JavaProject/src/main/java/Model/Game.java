@@ -74,6 +74,9 @@ public class Game implements Serializable {
     public void setController(Controller controller){
         this.controller = controller;
     }
+    public Controller getController(){
+        return this.controller;
+    }
 
     // Restituisce il mazzo corrente
     public Deck getDeck() {

@@ -345,19 +345,34 @@ public class Controller implements CardVisitor, Serializable {
 
                 Tile drawnTile;
 
-                // If the player wants to pick from their personal stock
+                // If the player wants to pick from their personal STOCK
                 if (pickTileMessage.isFromStock()) {
                     int stockIndex = pickTileMessage.getStockIndex();
-
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
-                    if (stockIndex < 0 || stockIndex >= stock.length || stock[stockIndex] == null) {
+
+                    if (stock[0]== null && stock[1] == null){
+                        this.update(new GenericErrorMessage(player.getNickname(), "No stock tiles available."));
+                        break;
+                    }
+
+                    if (stockIndex == -1){
+                        //Printing the current stock
+                        for (int i = 0; i < stock.length; i++) {
+                            if (stock[i] != null) {
+                                Tile tile = stock[i];
+                                this.update(new GenericConfirmationMessage(player.getNickname(), i + ". " + tile + " [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors())));
+                            }
+                        }
+                        //Asking to pick a tile
+                        this.update(new AskStockIndexMessage(player.getNickname()));
+                        return;
+                    }else if (stockIndex < 0 || stockIndex >= stock.length || stock[stockIndex] == null) {
                         this.update(new GenericErrorMessage(player.getNickname(), "Invalid index or empty stock slot."));
                         break;
                     }
 
                     drawnTile = stock[stockIndex];
                     stock[stockIndex] = null;  // remove the tile from stock
-                    System.out.println("Tile picked from personal stock.");
                 }
 
                 // If the player wants to pick from face-up tiles
@@ -367,7 +382,16 @@ public class Controller implements CardVisitor, Serializable {
                         break;
                     }
                     int index = pickTileMessage.getFaceUpIndex();
-                    if (index < 0 || index >= game.getFaceUpTiles().size()) {
+                    if(index == -1){
+                        //Printing the current pile
+                        for (int i = 0; i < game.getFaceUpTiles().size(); i++) {
+                            Tile tile = game.getFaceUpTiles().get(i);
+                            this.update(new GenericConfirmationMessage(player.getNickname(), i + ". " + tile + " [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors())));
+                        }
+                        //Asking to pick a tile
+                        this.update(new AskFaceUpIndexMessage(player.getNickname()));
+                        return;
+                    }else if (index < 0 || index >= game.getFaceUpTiles().size()) {
                         this.update(new GenericErrorMessage(player.getNickname(), "Invalid index for face-up tiles."));
                         break;
                     }
@@ -406,8 +430,11 @@ public class Controller implements CardVisitor, Serializable {
 
                 // Shift right
                 tileToRotate.rotate();
-
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
+
+                this.update(new GenericErrorMessage(rotatingPlayer.getNickname(), "New connectors [sx, up, dx, down] = " + Arrays.toString(tileToRotate.getConnectors())));
+
+                this.update(new AskTileDecisionMessage(rotatingPlayer.getNickname(), tileToRotate));
                 break;
 
 
@@ -441,6 +468,16 @@ public class Controller implements CardVisitor, Serializable {
                         break;
 
                     case PLACE:
+                        currentPlayer.getMyBoard().printPlayerBoard2(this);
+                        this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
+                        for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
+                            for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
+                                if (currentPlayer.getMyBoard().getMatrixTile(i, j) != null) {
+                                    Tile currentTile = currentPlayer.getMyBoard().getMatrixTile(i, j);
+                                    this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), i + ". " + currentTile + " [sx, up, dx, down] = " + Arrays.toString(currentTile.getConnectors())));
+                                }
+                            }
+                        }
                         this.update(new AskTilePlacementMessage(currentPlayer.getNickname(), tile));
                         break;
                 }

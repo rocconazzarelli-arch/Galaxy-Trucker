@@ -61,6 +61,17 @@ public class PlayerBoard implements Serializable {
         this.controller = controller;
     }
 
+    public int getNumRows() {
+        return numRows;
+    }
+    public int getNumColumns() {
+        return numColumns;
+    }
+
+    public Tile getMatrixTile(int row, int column) {
+        return matrixBoard[row][column];
+    }
+
     public void setPosVietate(boolean isLearningFlight){
         if(isLearningFlight){
             posVietate = new HashSet<>(List.of(

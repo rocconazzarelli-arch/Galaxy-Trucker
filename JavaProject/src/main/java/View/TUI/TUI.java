@@ -416,8 +416,6 @@ public class TUI implements View {
     public void askTilePlacement(String sender, Tile tile) {
         out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
 
-        // Show the current ship grid to the player
-        //printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
 
         // Ask the user to select a tile (row and column)
         int row = askRow();
@@ -948,12 +946,26 @@ public class TUI implements View {
         System.out.println(message);
     }
 
+    @Override
+    public void askStockIndex(){
+        out.println("Enter index of the tile in your stock:");
+        int stockIndex = readIntegerNumber();
+        sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
+    }
+    @Override
+    public void askFaceUpIndex(){
+        out.println("Enter index of the face-up tile you want to pick:");
+        int faceUpIndex = readIntegerNumber();
+        sendMessageTUI(new PickTileMessage(connection.getNickname(), true, faceUpIndex, false, -1));
+    }
+
 
 
     //metodo per simulare i tasti
     @Override
     public void simulateBuildingPhaseActions() {
         boolean buildingPhaseActive = true;
+
 
         while (buildingPhaseActive) {
             // Stampa le opzioni che il giocatore può scegliere
@@ -972,20 +984,17 @@ public class TUI implements View {
                     out.println("1. Face-down pile");
                     out.println("2. Face-up tiles");
                     out.println("3. Your stock");
+
                     int subChoice = readIntegerNumber();
                     switch (subChoice) {
                         case 1:
                             sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));
                             break;
                         case 2:
-                            out.println("Enter index of the face-up tile you want to pick:");
-                            int faceUpIndex = readIntegerNumber();
-                            sendMessageTUI(new PickTileMessage(connection.getNickname(), true, faceUpIndex, false, -1));
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), true, -1, false, -1));
                             break;
                         case 3:
-                            out.println("Enter index of the tile in your stock:");
-                            int stockIndex = readIntegerNumber();
-                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, -1));
                             break;
                         default:
                             out.println("Invalid choice. Returning to main menu.");

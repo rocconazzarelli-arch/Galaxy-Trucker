@@ -24,9 +24,6 @@ public class Player implements Serializable {
     // Tile attualmente tenuta in mano dal giocatore durante la costruzione
     private Tile tileInHand;
 
-    // Carta pescata dal mazzo eventi
-    //private Card pickedCard;
-
     // Indica se il giocatore ha completato la fase di costruzione
     private boolean hasCompletedAssembly;
 
@@ -39,7 +36,6 @@ public class Player implements Serializable {
         this.myBoard = myBoard;
         this.myRocket = myRocket;
         this.hasCompletedAssembly = false;
-        //this.pickedCard = null;
     }
 
     public void setMyRocket(Rocket rocket)
