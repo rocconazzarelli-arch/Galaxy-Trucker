@@ -12,5 +12,13 @@ public class CellPosition {
         this.x = x;
         this.y = y;
     }
+
+    public int getRow() {
+        return row;
+    }
+
+    public int getCol() {
+        return col;
+    }
 }
 
