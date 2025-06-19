@@ -95,7 +95,7 @@ public class Controller {
             }
         }
         String centerTilePath = "/Images/Polytechnic/tiles/GT-new_tiles_16_for web33.jpg";
-        Tile centerTile = new Tile(centerTilePath);
+        GuiTile centerTile = new GuiTile(centerTilePath);
         centerTile.reveal();
         centerTile.setLayoutX(centerCell.x);
         centerTile.setLayoutY(centerCell.y);
@@ -145,7 +145,7 @@ public class Controller {
             }
 
             String path = "/Images/Polytechnic/tiles/" + filename;
-            Tile previewTile = new Tile(path);
+            GuiTile previewTile = new GuiTile(path);
             previewTile.setFitWidth(CELL_SIZE);
             previewTile.setFitHeight(CELL_SIZE);
 
@@ -172,7 +172,7 @@ public class Controller {
 
                     if (result.isPresent() && result.get() == place) {
                         tileFlow.getChildren().remove(previewTile);
-                        Tile draggedTile = new Tile(path);
+                        GuiTile draggedTile = new GuiTile(path);
                         draggedTile.reveal();
                         draggedTile.setLayoutX(100);
                         draggedTile.setLayoutY(100 + Math.random() * 300);
