@@ -1,0 +1,519 @@
+package View.GuiRunner.GUI.scene.gridbaseddraggable;
+
+import Model.PlayerBoard;
+import Model.Player;
+import Model.Tile;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
+import javafx.scene.shape.Rectangle;
+
+import java.util.*;
+import Model.TileFactory;
+
+public class GameSceneBuilder {
+
+    public static FlowPane tilePoolPane = new FlowPane(5, 5);
+    private static final int CELL_SIZE = 37;
+    private static final Set<ImageTile> lockedTiles = new HashSet<>();
+    private static final Set<ImageTile> reserveTiles = new HashSet<>();
+    private static final List<FlowPane> playerReserves = new ArrayList<>();
+    private static final List<AnchorPane> playerBoards = new ArrayList<>();
+    private static final List<Player> players = new ArrayList<>();
+    private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
+    private static ImageTile activeTile = null;
+    private static int tilesPlaced = 0;
+    private static final Set<String> forbiddenCells = Set.of(
+            "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
+    );
+
+
+    private static final Set<String> placedCells = new HashSet<>();
+
+    public static Scene createMultiplayerScene(Stage stage) {
+        VBox root = new VBox(10);
+        root.setStyle("-fx-padding: 10;");
+
+        BackgroundImage backgroundImage = new BackgroundImage(
+                new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1500, 1500, false, true),
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                BackgroundSize.DEFAULT);
+        root.setBackground(new Background(backgroundImage));
+
+        tilePoolPane.setPrefWrapLength(1000);
+        tilePoolPane.setPrefHeight(280);
+        tilePoolPane.setStyle("-fx-background-color: rgba(46,46,46,0.8); -fx-border-color: white;");
+
+        List<String> tileFilenames = new ArrayList<>();
+        for (int i = 0; i < 150; i++) {
+            String filename = (i == 0) ? "GT-new_tiles_16_for web.jpg" : "GT-new_tiles_16_for web" + (i + 1) + ".jpg";
+            if (!filename.equals("GT-new_tiles_16_for web33.jpg") && !filename.equals("GT-new_tiles_16_for web34.jpg")
+                    && !filename.equals("GT-new_tiles_16_for web52.jpg") && !filename.equals("GT-new_tiles_16_for web61.jpg")) {
+                tileFilenames.add(filename);
+            }
+        }
+        Collections.shuffle(tileFilenames);
+
+        List<CellPosition> player1ShipCells = new ArrayList<>();
+        int gridOffsetX = 14;
+        int gridOffsetY = 10;
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 7; col++) {
+                String key = row + "," + col;
+                if (!forbiddenCells.contains(key)) {
+                    int x = gridOffsetX + col * CELL_SIZE;
+                    int y = gridOffsetY + row * CELL_SIZE;
+                    player1ShipCells.add(new CellPosition(row, col, x, y));
+                }
+            }
+        }
+
+        for (String filename : tileFilenames) {
+            String imagePath = "/Images/Polytechnic/tiles/" + filename;
+            Model.Tile logicTile = TileFactory.createTile(filename, -1, -1, null);
+            if (logicTile == null) continue;
+            ImageTile tile = new ImageTile(logicTile, imagePath);
+            tile.setFitWidth(CELL_SIZE);
+            tile.setFitHeight(CELL_SIZE);
+
+
+            tile.setOnMouseClicked(event -> {
+                // Only rotate if it's already placed and locked
+                if (lockedTiles.contains(tile)) {
+                    tile.rotateTile();
+                    return;
+                }
+
+                if (activeTile != null) {
+                    boolean isLocked = lockedTiles.contains(activeTile);
+                    boolean isInReserve = reserveTiles.contains(activeTile);
+
+                    if (!isLocked) {
+                        Alert warn = new Alert(Alert.AlertType.WARNING);
+                        warn.setTitle("Place current tile first");
+                        warn.setHeaderText("You already selected a tile.");
+                        warn.setContentText("Please place or return the current tile before selecting a new one.");
+                        warn.showAndWait();
+                        return;
+                    }
+                    // If it *was* already snapped into a cell but not fully locked, lock it now
+                    activeTile.setOnMousePressed(null);
+                    activeTile.setOnMouseDragged(null);
+                    activeTile.setOnMouseReleased(null);
+                    activeTile.setOnScroll(null);
+                    activeTile.setOnMouseClicked(null); // disables rotation too
+                    activeTile.setDisable(true);
+
+                    lockedTiles.add(activeTile);
+                    activeTile = null;
+                }
+
+                tilePoolPane.getChildren().remove(tile);
+                tile.reveal();
+                ImageTile placedTile = new ImageTile(logicTile,imagePath);
+                placedTile.reveal();
+                placedTile.setFitWidth(CELL_SIZE);
+                placedTile.setFitHeight(CELL_SIZE);
+                activeTile = placedTile;
+                placedTile.setLayoutX(300); // o dove vuoi che appaia temporaneamente
+                placedTile.setLayoutY(200);
+                AnchorPane targetBoard = playerBoards.get(0);
+                targetBoard.getChildren().add(placedTile);
+
+                // Permetti rotazione della tile attiva (prima di essere piazzata)
+                placedTile.setOnMouseClicked(ev -> {
+                    if (placedTile.equals(activeTile)) {
+                        placedTile.rotateTile();
+                    }
+                });
+
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Tile Placement");
+                alert.setHeaderText("What do you want to do with this tile?");
+                alert.setContentText("Choose an option:");
+
+                ButtonType place = new ButtonType("Place on board");
+                ButtonType reserve = new ButtonType("Put in reserve");
+                ButtonType cancel = new ButtonType("Return to tile pool");
+
+                alert.getButtonTypes().setAll(place, reserve, cancel);
+
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent()) {
+                    if (result.get() == reserve) {
+                        FlowPane playerReserve = playerReserves.get(0); // oppure usa l'indice del giocatore attivo
+                        if (playerReserve.getChildren().size() < 2) {
+                            //activeTile = null;
+                            //placedTile.setDisable(true);
+                            reserveTiles.add(placedTile);
+                            playerReserve.getChildren().add(placedTile);
+                            setupReserveTileInteraction(placedTile, playerReserve, player1ShipCells);
+                            activeTile = null;
+
+                        } else {
+                            Alert full = new Alert(Alert.AlertType.WARNING);
+                            full.setTitle("Reserve full");
+                            full.setHeaderText("No more reserve space");
+                            full.setContentText("Maximum 2 tiles allowed in reserve.");
+                            full.showAndWait();
+
+                            targetBoard.getChildren().remove(placedTile);
+                            placedTile.setDisable(true);
+                            tilePoolPane.getChildren().add(tile);
+                            activeTile = null;
+                        }
+
+                    } else if (result.get() == cancel) {
+                        // Torna alla tile pool
+                        targetBoard.getChildren().remove(placedTile);
+                        tilePoolPane.getChildren().add(tile);
+                        activeTile = null;
+                    } else if (result.get() == place) {
+                        final double[] mouseOffsetX = new double[1];
+                        final double[] mouseOffsetY = new double[1];
+                        final boolean[] isDragging = {false};
+
+                        placedTile.setOnMousePressed(e -> {
+                            if (placedTile.isDisabled()) return;
+                            mouseOffsetX[0] = e.getSceneX() - placedTile.getLayoutX();
+                            mouseOffsetY[0] = e.getSceneY() - placedTile.getLayoutY();
+                            isDragging[0] = false;
+                        });
+
+                        placedTile.setOnMouseDragged(e -> {
+                            if (placedTile.isDisabled()) return;
+                            placedTile.setLayoutX(e.getSceneX() - mouseOffsetX[0]);
+                            placedTile.setLayoutY(e.getSceneY() - mouseOffsetY[0]);
+                            isDragging[0] = true;
+                        });
+
+                        placedTile.setOnMouseReleased(e -> {
+                            if (placedTile.isDisabled() || !isDragging[0]) return;
+                            CellPosition nearest = null;
+                            double minDist = Double.MAX_VALUE;
+                            for (CellPosition cell : player1ShipCells) {
+                                String key = cell.row + "," + cell.col;
+                                if (placedCells.contains(key)) continue;
+
+
+                                boolean adjacent = placedCells.contains((cell.row - 1) + "," + cell.col) ||
+                                        placedCells.contains((cell.row + 1) + "," + cell.col) ||
+                                        placedCells.contains(cell.row + "," + (cell.col - 1)) ||
+                                        placedCells.contains(cell.row + "," + (cell.col + 1));
+                                if (!placedCells.isEmpty() && !adjacent) continue;
+
+                                double dx = placedTile.getLayoutX() - cell.x;
+                                double dy = placedTile.getLayoutY() - cell.y;
+                                double dist = dx * dx + dy * dy;
+                                if (dist < minDist) {
+                                    minDist = dist;
+                                    nearest = cell;
+                                }
+                            }
+
+                            if (nearest != null) {
+                                String key = nearest.row + "," + nearest.col;
+                                double dx = placedTile.getLayoutX() - nearest.x;
+                                double dy = placedTile.getLayoutY() - nearest.y;
+                                double snapThreshold = CELL_SIZE / 2.0;
+
+                                boolean closeEnough = Math.sqrt(dx * dx + dy * dy) < snapThreshold;
+
+                                if (closeEnough && !placedCells.contains(key)) {
+                                    placedTile.setLayoutX(nearest.x);
+                                    placedTile.setLayoutY(nearest.y);
+                                    placedCells.add(key);
+                                    PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
+                                    view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
+                                    Tile logic = placedTile.getLogicTile();
+                                    int[] connectors = logic.getConnectors();
+                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
+                                    System.out.println("Position on matrix: row=" + (nearest.row + 5) + ", col=" + (nearest.col + 4));
+                                    System.out.println("Connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
+
+                                    placedTile.setOnMousePressed(null);
+                                    placedTile.setOnMouseDragged(null);
+                                    placedTile.setOnMouseReleased(null);
+                                    placedTile.setOnScroll(null);
+                                    placedTile.setDisable(true);
+                                    lockedTiles.add(placedTile);
+
+                                }
+                                activeTile = null;
+                            }
+
+                        });
+                    }
+                }
+            });
+
+            tilePoolPane.getChildren().add(tile);
+        }
+
+                HBox playerBoardsPane = new HBox(10);
+                playerBoardsPane.setStyle("-fx-alignment: center;");
+
+                String[] fixedTilePaths = {
+                        "GT-new_tiles_16_for web33.jpg",
+                        "GT-new_tiles_16_for web34.jpg",
+                        "GT-new_tiles_16_for web52.jpg",
+                        "GT-new_tiles_16_for web61.jpg"
+                };
+
+        for (int i = 0; i < 4; i++) {
+            VBox playerColumn = new VBox(5); // riserva sopra, board sotto
+            playerColumn.setStyle("-fx-alignment: center;");
+
+            // 🔸 Riserva personale del giocatore i
+            FlowPane playerReserve = new FlowPane(5, 5);
+            playerReserve.setPrefWrapLength(80);
+            playerReserve.setPrefHeight(60);
+            playerReserve.setStyle("-fx-background-color: rgba(128,0,128,0.3); -fx-border-color: purple; -fx-border-width: 2;");
+            playerReserves.add(playerReserve); // salva nella lista globale
+
+            // 🔸 Board personale
+            AnchorPane boardPane = new AnchorPane();
+            boardPane.setPrefSize(220, 160);
+            boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
+
+            Text label = new Text("Player " + (i + 1));
+            label.setFill(Color.WHITE);
+            label.setStyle("-fx-font-size: 14;");
+            AnchorPane.setTopAnchor(label, 3.0);
+            AnchorPane.setLeftAnchor(label, 3.0);
+            boardPane.getChildren().add(label);
+
+            ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()));
+            boardImage.setFitWidth(285);
+            boardImage.setFitHeight(205);
+            AnchorPane.setTopAnchor(boardImage, 0.0);
+            AnchorPane.setLeftAnchor(boardImage, 0.0);
+            AnchorPane.setBottomAnchor(boardImage, 0.0);
+            AnchorPane.setRightAnchor(boardImage, 0.0);
+            boardPane.getChildren().add(boardImage);
+
+            for (CellPosition cell : player1ShipCells) {
+                Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+                rect.setLayoutX(cell.x);
+                rect.setLayoutY(cell.y);
+                rect.setFill(Color.TRANSPARENT);
+                rect.setStroke(Color.WHITE);
+                boardPane.getChildren().add(rect);
+            }
+
+            int centerX = gridOffsetX + 3 * CELL_SIZE;
+            int centerY = gridOffsetY + 2 * CELL_SIZE;
+            Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
+            ImageTile fixedTile = new ImageTile(logicFixedTile, "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+            fixedTile.reveal();
+            fixedTile.setFitWidth(CELL_SIZE);
+            fixedTile.setFitHeight(CELL_SIZE);
+            fixedTile.setLayoutX(centerX);
+            fixedTile.setLayoutY(centerY);
+            fixedTile.setDisable(true);
+            boardPane.getChildren().add(fixedTile);
+            placedCells.add("2,3");
+
+            // 🔹 Colonna finale (riserva + board)
+            playerColumn.getChildren().addAll(playerReserve, boardPane);
+            playerBoardsPane.getChildren().add(playerColumn);
+            playerBoards.add(boardPane);
+            Player player = new Player("Player " + (i + 1), 0.0, "red", null, null);  // esempio colore e punteggio
+            Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
+            PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+
+            player.setMyBoard(playerBoardLogic);  // collega la board al player
+            players.add(player);  // salva il player per usarlo dopo
+
+            playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+
+            playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+
+        }
+
+
+        Button checkBoardButton = new Button("Check Board");
+                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
+
+        checkBoardButton.setOnAction(e -> {
+            System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
+
+            // Crea mappa da coordinate (row,col) alla tile
+            Map<String, Tile> positionMap = new HashMap<>();
+            for (ImageTile tile : lockedTiles) {
+                Tile logic = tile.getLogicTile();
+                positionMap.put(logic.getRow() + "," + logic.getCol(), logic);
+            }
+
+            for (ImageTile tile : lockedTiles) {
+                Tile current = tile.getLogicTile();
+                int row = current.getRow();
+                int col = current.getCol();
+                int[] connectors = current.getConnectors();
+                boolean error = false;
+
+                Tile left = positionMap.get((row) + "," + (col - 1));
+                Tile right = positionMap.get((row) + "," + (col + 1));
+                Tile up = positionMap.get((row - 1) + "," + col);
+                Tile down = positionMap.get((row + 1) + "," + col);
+
+                if (left != null && connectors[0] != left.getConnectors()[2]) {
+                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col - 1) + ")");
+                    error = true;
+                }
+                if (right != null && connectors[2] != right.getConnectors()[0]) {
+                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col + 1) + ")");
+                    error = true;
+                }
+                if (up != null && connectors[1] != up.getConnectors()[3]) {
+                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↑↓ (" + (row - 1) + "," + col + ")");
+                    error = true;
+                }
+                if (down != null && connectors[3] != down.getConnectors()[1]) {
+                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↓↑ (" + (row + 1) + "," + col + ")");
+                    error = true;
+                }
+
+                if (!error) {
+                    System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
+                }
+            }
+        });
+
+        root.getChildren().addAll(tilePoolPane, playerBoardsPane, checkBoardButton);
+
+
+        Scene scene = new Scene(root, 1300, 700);
+        stage.setScene(scene);
+        stage.show();
+        return scene;
+    }
+
+    private static void setupReserveTileInteraction(ImageTile t, FlowPane reserve, List<CellPosition> shipCells) {
+        t.setOnMouseClicked(e -> {
+            if (activeTile != null) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Tile già selezionata");
+                alert.setHeaderText("Devi prima piazzare la tile selezionata");
+                alert.setContentText("Posiziona prima la tile attiva sulla nave.");
+                alert.showAndWait();
+                return;
+            }
+
+            reserve.getChildren().remove(t);
+            playerBoards.get(0).getChildren().add(t);
+            t.setDisable(false);
+            activeTile = t;
+
+            // Abilita rotazione solo mentre è attiva
+            t.setOnMouseClicked(ev -> {
+                if (t.equals(activeTile)) {
+                    t.rotateTile();
+                }
+            });
+
+            final double[] mouseOffsetX = new double[1];
+            final double[] mouseOffsetY = new double[1];
+            final boolean[] isDragging = {false};
+
+            t.setOnMousePressed(e2 -> {
+                if (t.isDisabled()) return;
+                mouseOffsetX[0] = e2.getSceneX() - t.getLayoutX();
+                mouseOffsetY[0] = e2.getSceneY() - t.getLayoutY();
+                isDragging[0] = false;
+            });
+
+            t.setOnMouseDragged(e2 -> {
+                if (t.isDisabled()) return;
+                t.setLayoutX(e2.getSceneX() - mouseOffsetX[0]);
+                t.setLayoutY(e2.getSceneY() - mouseOffsetY[0]);
+                isDragging[0] = true;
+            });
+
+            t.setOnMouseReleased(e2 -> {
+                if (t.isDisabled() || !isDragging[0]) return;
+
+                CellPosition nearest = null;
+                double minDist = Double.MAX_VALUE;
+                for (CellPosition cell : shipCells) {
+                    String key = cell.row + "," + cell.col;
+                    if (placedCells.contains(key)) continue;
+
+                    boolean adjacent = placedCells.contains((cell.row - 1) + "," + cell.col) ||
+                            placedCells.contains((cell.row + 1) + "," + cell.col) ||
+                            placedCells.contains(cell.row + "," + (cell.col - 1)) ||
+                            placedCells.contains(cell.row + "," + (cell.col + 1));
+                    if (!placedCells.isEmpty() && !adjacent) continue;
+
+                    double dx = t.getLayoutX() - cell.x;
+                    double dy = t.getLayoutY() - cell.y;
+                    double dist = dx * dx + dy * dy;
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearest = cell;
+                    }
+                }
+
+                if (nearest != null) {
+                    String key = nearest.row + "," + nearest.col;
+                    double dx = t.getLayoutX() - nearest.x;
+                    double dy = t.getLayoutY() - nearest.y;
+                    double snapThreshold = CELL_SIZE / 2.0;
+
+                    boolean closeEnough = Math.sqrt(dx * dx + dy * dy) < snapThreshold;
+
+                    if (closeEnough && !placedCells.contains(key)) {
+                        t.setLayoutX(nearest.x);
+                        t.setLayoutY(nearest.y);
+                        placedCells.add(key);
+
+                        // Blocca la tile: niente più drag, click o scroll
+                        t.setOnMousePressed(null);
+                        t.setOnMouseDragged(null);
+                        t.setOnMouseReleased(null);
+                        t.setOnScroll(null);
+                        t.setOnMouseClicked(null); // 🔒 disattiva rotazione
+                        t.setDisable(true);
+                        lockedTiles.add(t);
+                        reserveTiles.remove(t);
+                        activeTile = null;
+
+                    }
+                }
+            });
+        });
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

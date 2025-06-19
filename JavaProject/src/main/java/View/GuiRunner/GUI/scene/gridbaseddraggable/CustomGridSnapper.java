@@ -25,7 +25,7 @@ public class CustomGridSnapper {
         final double[] startY = new double[1];
 
         node.setOnMousePressed(event -> {
-            if (node instanceof Tile tile && tile.isFrozen()) {
+            if (node instanceof GuiTile tile && tile.isFrozen()) {
                 event.consume();
                 System.out.println("Drag blocked: tile frozen");
                 return;
@@ -37,7 +37,7 @@ public class CustomGridSnapper {
         });
 
         node.setOnMouseDragged(event -> {
-            if (node instanceof Tile tile && tile.isFrozen()) {
+            if (node instanceof GuiTile tile && tile.isFrozen()) {
                 event.consume();
                 System.out.println("Drag blocked: tile frozen");
                 return;
@@ -47,7 +47,7 @@ public class CustomGridSnapper {
         });
 
         node.setOnMouseReleased(event -> {
-            if (node instanceof Tile tile && tile.isFrozen()) {
+            if (node instanceof GuiTile tile && tile.isFrozen()) {
                 event.consume();
                 System.out.println("Release blocked: tile frozen");
                 return;
@@ -65,7 +65,7 @@ public class CustomGridSnapper {
             node.setLayoutX(nearest.x);
             node.setLayoutY(nearest.y);
 
-            if (node instanceof Tile tile2) {
+            if (node instanceof GuiTile tile2) {
                 tile2.freeze();
                 System.out.println("Tile frozen after snap");
             }
