@@ -1,5 +1,6 @@
 package Message;
 
+import Controller.Controller;
 import Model.Tile;
 
 public class AskTilePlacementMessage extends Message {
@@ -20,4 +21,5 @@ public class AskTilePlacementMessage extends Message {
     public Tile getTile() {
         return tile;
     }
+
 }

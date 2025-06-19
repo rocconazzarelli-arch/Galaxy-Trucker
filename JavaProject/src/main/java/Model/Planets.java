@@ -23,8 +23,8 @@ public class Planets extends Card implements Serializable {
      * @param cardLevel Livello della carta
      * @param planetCargo Mappa dei pianeti con i rispettivi cargo disponibili
      */
-    public Planets(Deck deck, int credit, int steps, int cardLevel, Map<Integer, List<Integer>> planetCargo){
-        super(deck, credit, steps, cardLevel);
+    public Planets(Deck deck, int credit, int steps, int cardLevel, int cardId, Map<Integer, List<Integer>> planetCargo){
+        super(deck, credit, steps, cardLevel, cardId);
         this.planetCargo = planetCargo;
     }
 

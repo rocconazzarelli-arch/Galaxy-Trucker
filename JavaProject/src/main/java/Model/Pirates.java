@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -24,8 +25,8 @@ public class Pirates extends Enemies implements Serializable {
      * @param shootsMap Lista dei colpi sparati dai pirati (usata in caso di sconfitta)
      */
     //costruttore
-    public Pirates(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Pair>  shootsMap){
-        super(deck, credit, steps, cardLevel, firePower);
+    public Pirates(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Pair>  shootsMap){
+        super(deck, credit, steps, cardLevel, firePower, cardId);
         this.shootsMap = shootsMap;
     }
 
@@ -97,6 +98,7 @@ public class Pirates extends Enemies implements Serializable {
                 return;
             } else if (firePowerResult < firePower) {
                 System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "You have been defeated by the pirates!"));
                 defeatedPlayers.add(player);
             }
             processRocketFirepower(rockets, index + 1, gameBoard, controller);
@@ -120,6 +122,7 @@ public class Pirates extends Enemies implements Serializable {
                             return;
                         } else if (firePowerResult < firePower) {
                             System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "You have been defeated by the pirates!"));
                             defeatedPlayers.add(player);
                         }
                         processRocketFirepower(rockets, index + 1, gameBoard, controller);

@@ -1,6 +1,7 @@
 package Model;
 
 import Controller.Controller;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -25,8 +26,8 @@ public class Smugglers extends Enemies implements Serializable {
      * @param rewardLoad Carico ottenibile se si vince il confronto
      * @param loadLoss Carico perso se si perde il confronto
      */
-    public Smugglers(Deck deck, int credit, int steps, int cardLevel, int firePower, List<Integer> rewardLoad, int loadLoss) {
-        super(deck, credit, steps, cardLevel, firePower);
+    public Smugglers(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Integer> rewardLoad, int loadLoss) {
+        super(deck, credit, steps, cardLevel, cardId, firePower);
         this.rewardLoad = rewardLoad;
         this.loadLoss = loadLoss;
     }
@@ -75,6 +76,7 @@ public class Smugglers extends Enemies implements Serializable {
             }
             if (firePowerResult >= firePower) {
                 System.out.println("Player " + player.getNickname() + " has won the battle!");
+                controller.broadcast(new GenericConfirmationMessage(player.getNickname(), "Player:"+player.getNickname()+" won the battle!"));
                 player.getMyBoard().addStorage(rewardLoad, controller);
                 gameBoard.movePlayer(rocket, -steps);
                 controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
@@ -92,6 +94,7 @@ public class Smugglers extends Enemies implements Serializable {
                     .thenAccept(firePowerResult -> {
                         if (firePowerResult >= firePower) {
                             System.out.println("Player " + player.getNickname() + " has won the battle!");
+                            controller.broadcast(new GenericConfirmationMessage(player.getNickname(), "Player:"+player.getNickname()+" won the battle!"));
                             player.getMyBoard().addStorage(rewardLoad, controller);
                             gameBoard.movePlayer(rocket, -steps);
                             controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta

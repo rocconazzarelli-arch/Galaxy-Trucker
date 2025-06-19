@@ -6,9 +6,7 @@ import Controller.*;
 import Network.*;
 import View.View;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import static View.TUI.TuiPrinter.printShipWithSymbols;
 
@@ -23,8 +21,7 @@ public class TUI implements View {
     private String clientToken;
     private ClientConnection connection;
 
-
-    public TUI(ClientConnection connection, Tile[][] currentShipGrid) {
+    public TUI( ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
@@ -74,11 +71,13 @@ public class TUI implements View {
     }
 
 
-    public void setConnection(ClientConnection connection) {
+    public void setConnection(ClientConnection connection)
+    {
         this.connection = connection;
     }
 
-    public void setCurrentShipGrid(Tile[][] currentShipGrid) {
+    public void setCurrentShipGrid(Tile[][] currentShipGrid)
+    {
         this.currentShipGrid = currentShipGrid;
     }
 
@@ -106,6 +105,7 @@ public class TUI implements View {
     }
 
 
+    @Override
     public void firstPlayerCommunication(String firstPlayer) {
 
         if (getUsername().equals(firstPlayer)) {
@@ -114,6 +114,7 @@ public class TUI implements View {
             out.println("The first player is: " + firstPlayer + "\n");
         }
     }
+
 
     /*
     Create connection!!
@@ -154,9 +155,12 @@ public class TUI implements View {
 
         TuiPrinter.clearConsole(out);
 
-        if (connection == 0) {
+        if (connection == 0)
+        {
             out.println("You chose Socket connection\n");
-        } else {
+        }
+        else
+        {
             out.println("You chose RMI connection\n");
         }
 
@@ -193,19 +197,20 @@ public class TUI implements View {
         do {
             out.print(">>> ");
 
-            if (in.hasNextLine()) {
+            if (in.hasNextLine())
+            {
                 address = in.nextLine();
                 return address;
                 /**
-                 if (address.isEmpty())
-                 {
-                 return "localhost";
-                 }
-                 else
-                 {
-                 in.nextLine();
-                 firstError = promptInputError(firstError, "Invalid address!");
-                 }
+                if (address.isEmpty())
+                {
+                    return "localhost";
+                }
+                else
+                {
+                    in.nextLine();
+                    firstError = promptInputError(firstError, "Invalid address!");
+                }
                  **/
             }
         } while (true);
@@ -217,7 +222,8 @@ public class TUI implements View {
      * @param connection type to set the default port
      * @return a verified port
      */
-    public int askPort(int connection) {
+    public int askPort(int connection)
+    {
 
         int defaultPort = (connection == 0 ? 2727 : 7272);
         out.println("\nEnter the server port (default " + defaultPort + "):");
@@ -270,6 +276,7 @@ public class TUI implements View {
 
     }
 
+    @Override
     public void playersLobbyUpdate(List<String> users) {
 
         out.println("Players in lobby: " + String.join(", ", users));
@@ -295,7 +302,8 @@ public class TUI implements View {
     }
 
     //ASK_LEARNING_FLIGHT
-    public void askLearningFlight() {
+    @Override
+    public void askLearningFlight(){
         out.println("Do you want to practice with a Learning Flight? (y/n)");
         String input;
         do {
@@ -308,14 +316,15 @@ public class TUI implements View {
         } while (true);
         if (input.equals("y")) {
             sendMessageTUI(new LearningFlightResponse(connection.getNickname(), true));
-        } else {
+        }else{
             sendMessageTUI(new LearningFlightResponse(connection.getNickname(), false));
         }
 
     }
 
     //ASK_NICKNAME
-    public void askNicknameControl() {
+    @Override
+    public void askNicknameControl(){
         boolean firstError = true;
         String input = null;
         out.println("Enter your username:");
@@ -330,6 +339,7 @@ public class TUI implements View {
     }
 
 
+
     @Override
     public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
         if (!connectionEstablished) {
@@ -341,7 +351,6 @@ public class TUI implements View {
             System.out.println("Connection successful.");
         }
     }
-
 
     @Override
     public void showPlayersList(List<String> players) {
@@ -358,46 +367,55 @@ public class TUI implements View {
     //ASK_TILE_DECISION
     @Override
     public void askTileDecision(String sender, Tile tile) {
+        boolean decisionMade = false;
 
-        out.println(sender + ", you drew the tile: " + tile);
+        while (!decisionMade) {
+            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+            out.println("What do you want to do?");
+            out.println("1. PLACE");
+            out.println("2. DISCARD");
+            out.println("3. RESERVE");
+            out.println("4. ROTATE");
 
-        out.println("What do you want to do?");
-        out.println("1. PLACE");
-        out.println("2. DISCARD");
-        out.println("3. RESERVE");
+            int choice = -1;
+            do {
+                out.print(">>> ");
+                if (in.hasNextInt()) {
+                    choice = in.nextInt();
+                    in.nextLine(); // Consume newline
+                } else {
+                    in.nextLine(); // Consume invalid input
+                    out.println("Invalid input. Please enter 1, 2, 3, or 4.");
+                }
+            } while (choice < 1 || choice > 4);
 
-        // Ensure the input is an integer and within the expected range (1-3)
-        int choice = -1;
-        do {
-            out.print(">>> ");
-            if (in.hasNextInt()) {
-                choice = in.nextInt();
-                in.nextLine(); // Consume the newline character
-            } else {
-                in.nextLine(); // Consume the invalid input
-                out.println("Invalid input. Please enter 1, 2, or 3.");
+            switch (choice) {
+                case 1 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.PLACE, tile));
+                    decisionMade = true;
+                }
+                case 2 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.DISCARD, tile));
+                    decisionMade = true;
+                }
+                case 3 -> {
+                    sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), TileDecisionType.RESERVE, tile));
+                    decisionMade = true;
+                }
+                case 4 -> {
+                    sendMessageTUI(new RotateTileMessage(connection.getNickname()));
+                }
             }
-        } while (choice < 1 || choice > 3); // Repeats until a valid choice is made
-
-        // Handle the decision based on user input
-        TileDecisionType decision = switch (choice) {
-            case 1 -> TileDecisionType.PLACE;
-            case 2 -> TileDecisionType.DISCARD;
-            case 3 -> TileDecisionType.RESERVE;
-            default -> throw new IllegalStateException("Unexpected value: " + choice); // Should never happen
-        };
-
-        sendMessageTUI(new TileDecisionResponseMessage(connection.getNickname(), decision, tile));
+        }
     }
+
 
 
     //ASK_TILE_PLACEMENT
     @Override
     public void askTilePlacement(String sender, Tile tile) {
-        out.println(sender + ", where do you want to place the tile: " + tile);
+        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
 
-        // Show the current ship grid to the player
-        //printShipWithSymbols(out, currentShipGrid, validPositions); // Assuming you have this function
 
         // Ask the user to select a tile (row and column)
         int row = askRow();
@@ -406,11 +424,13 @@ public class TUI implements View {
         sendMessageTUI(new TilePlacementResponseMessage(this.connection.getNickname(), row, col));
     }
 
+    @Override
     public void updateShip(UpdateShipMessage msg) {
         this.currentShipGrid = msg.getShipGrid();
         showModelUpdate();
     }
 
+    @Override
     public void printShipRepresentation(String shipRepresentation) {
         out.println(shipRepresentation);
     }
@@ -444,15 +464,15 @@ public class TUI implements View {
             out.println("Invalid input. Please enter 1, 2, or 3.");
         } while (true);
 
-        if (choice == 1) {
+        if( choice == 1) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
         }
 
-        if (choice == 2) {
+        if( choice == 2) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN"));
         }
 
-        if (choice == 3) {
+        if( choice == 3) {
             sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE"));
         }
     }
@@ -482,8 +502,15 @@ public class TUI implements View {
         }
     }
 
+    //ASK_SHOW_CARD
+    @Override
+    public void askShowCard(String sender, Card card){
+        out.println("Card drowned: " + card);
+    }
+
 
     //ASK_RETIRE
+    @Override
     public void askRetire(String sender) {
         out.println(sender + ", do you want to retire? (y/n)");
         String input;
@@ -547,6 +574,7 @@ public class TUI implements View {
 
 
     //ASK_BATTERY_TILE
+    @Override
     public void askBatteryTile(String sender, Controller controller) {
 
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
@@ -564,6 +592,7 @@ public class TUI implements View {
 
 
     //ASK_PASSENGER_TILE
+    @Override
     public void askPassengerTile(String sender, Controller controller) {
 
         out.println(sender + ", choose a tile to remove a passenger from:");
@@ -580,8 +609,9 @@ public class TUI implements View {
 
 
     //ASK_KEEP_CARGO
+    @Override
     public void askKeepCargo(String sender, int cargo) {
-        out.println(sender + ", do you want to keep the cargo: " + cargo + "? (y/n)");
+        out.println(sender + ", do you want to keep the cargo: "+cargo+"? (y/n)");
         String input;
         do {
             out.print(">>> ");
@@ -694,6 +724,7 @@ public class TUI implements View {
     }
 
 
+
     @Override
     public void askReEnterGame(String nickname) {
         out.println(nickname + ", do you want to re-enter the game? (y/n)");
@@ -712,6 +743,26 @@ public class TUI implements View {
         } else {
             sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), false));
         }
+    }
+
+    @Override
+    public void updatePosition(String[] pathArray){
+        StringBuilder sb = new StringBuilder("Gameboard: [");
+
+        for (int i = 0; i < pathArray.length; i++) {
+            if (pathArray[i] != null) {
+                sb.append(pathArray[i]);
+            } else {
+                sb.append(" ");
+            }
+
+            if (i < pathArray.length - 1) {
+                sb.append("|");
+            }
+        }
+
+        sb.append("]");
+        out.println(sb.toString());
     }
 
 
@@ -756,9 +807,9 @@ public class TUI implements View {
     }
 
     @Override
-    public void startFlightPhase() {
+    public void startFlightPhase(String [] pathArray) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!    ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
         out.println("🛰️ Buckle up! Your ship is about to face the galaxy’s challenges!");
         out.println();
@@ -895,11 +946,26 @@ public class TUI implements View {
         System.out.println(message);
     }
 
+    @Override
+    public void askStockIndex(){
+        out.println("Enter index of the tile in your stock:");
+        int stockIndex = readIntegerNumber();
+        sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
+    }
+    @Override
+    public void askFaceUpIndex(){
+        out.println("Enter index of the face-up tile you want to pick:");
+        int faceUpIndex = readIntegerNumber();
+        sendMessageTUI(new PickTileMessage(connection.getNickname(), true, faceUpIndex, false, -1));
+    }
 
-    /*
+
+
     //metodo per simulare i tasti
+    @Override
     public void simulateBuildingPhaseActions() {
         boolean buildingPhaseActive = true;
+
 
         while (buildingPhaseActive) {
             // Stampa le opzioni che il giocatore può scegliere
@@ -914,8 +980,28 @@ public class TUI implements View {
 
             switch (choice) {
                 case 1:
-                    sendMessageTUI(new PickTileMessage(this.connection.getNickname(), false, -1, false, -1));
+                    out.println("From where do you want to pick a tile?");
+                    out.println("1. Face-down pile");
+                    out.println("2. Face-up tiles");
+                    out.println("3. Your stock");
+
+                    int subChoice = readIntegerNumber();
+                    switch (subChoice) {
+                        case 1:
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));
+                            break;
+                        case 2:
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), true, -1, false, -1));
+                            break;
+                        case 3:
+                            sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, -1));
+                            break;
+                        default:
+                            out.println("Invalid choice. Returning to main menu.");
+                            break;
+                    }
                     break;
+
                 case 2:
                     sendMessageTUI(new PickCardMessage(this.connection.getNickname(), 1));
                     break;
@@ -934,8 +1020,5 @@ public class TUI implements View {
 
 
     }
-     */
-
-
-
 }
+

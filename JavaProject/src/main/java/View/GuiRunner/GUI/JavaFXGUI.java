@@ -14,7 +14,7 @@ public class JavaFXGUI extends Application {
     public void start(Stage stage) throws Exception {
         // Load the Start scene
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
+        loader.setLocation(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
 
         // Get the controller of the Start scene

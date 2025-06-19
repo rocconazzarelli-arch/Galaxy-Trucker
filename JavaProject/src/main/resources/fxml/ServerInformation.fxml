@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ScrollBar?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.GUI.scene.ServerInformationSceneController">
    <children>
@@ -14,11 +16,26 @@
             <Image url="@../Images/hq720.jpg" />
          </image>
       </ImageView>
-      <TextField layoutX="61.0" layoutY="451.0" prefHeight="32.0" prefWidth="149.0" />
-      <TextField layoutX="61.0" layoutY="540.0" prefHeight="32.0" prefWidth="149.0" />
-      <ScrollBar layoutX="61.0" layoutY="375.0" prefHeight="32.0" prefWidth="149.0" />
-      <Button layoutX="110.0" layoutY="414.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="110.0" layoutY="490.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="110.0" layoutY="582.0" mnemonicParsing="false" text="Button" />
+      <TextField fx:id="ipAddress" layoutX="61.0" layoutY="451.0" prefHeight="32.0" prefWidth="149.0" />
+      <TextField layoutX="61.0" layoutY="565.0" prefHeight="32.0" prefWidth="149.0" />
+      <Button fx:id="ConfirmIpButton" layoutX="110.0" layoutY="483.0" mnemonicParsing="false" onAction="#onConfirmIpButton" text="Confirm" />
+      <Button layoutX="109.0" layoutY="597.0" mnemonicParsing="false" text="Confirm" />
+      <Label fx:id="ConnectionTypeLabel" alignment="CENTER" layoutX="61.0" layoutY="319.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Select Connection Type" textAlignment="CENTER" textFill="#d9c46c">
+         <font>
+            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+         </font>
+      </Label>
+      <ChoiceBox fx:id="ConnectionTypeChoiceBox" layoutX="60.0" layoutY="347.0" prefWidth="150.0" />
+      <Button fx:id="ConfirmConnectionButton" layoutX="106.0" layoutY="373.0" mnemonicParsing="false" onAction="#onConfirmConnection" text="Confirm" />
+      <Label fx:id="IpAddressLabel" alignment="CENTER" layoutX="61.0" layoutY="419.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Insert IP-Address" textAlignment="CENTER" textFill="#d9c46c">
+         <font>
+            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="PortTypeLabel" alignment="CENTER" layoutX="61.0" layoutY="533.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Select Port" textAlignment="CENTER" textFill="#d9c46c">
+         <font>
+            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

@@ -1,0 +1,131 @@
+package View.GuiRunner.GUI;
+
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
+public class PopUpManager {
+    /**
+     * Mostra un pop-up con domanda Sì/No e restituisce il risultato tramite callback.
+     * @param question la domanda da mostrare
+     * @param callback funzione da eseguire con true (Yes) o false (No)
+     */
+    public static void showYesNo(String question, Consumer<Boolean> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Decision");
+
+        Label label = new Label(question);
+        Button yesButton = new Button("Yes");
+        Button noButton = new Button("No");
+
+        yesButton.setOnAction(e -> {
+            callback.accept(true);
+            popup.close();
+        });
+
+        noButton.setOnAction(e -> {
+            callback.accept(false);
+            popup.close();
+        });
+
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(label, yesButton, noButton);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
+    public static void showDrawCardPopup(String nickname, Consumer<String> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Draw a Card");
+
+        Label label = new Label(nickname + ", press the button to draw a card.");
+        Button drawButton = new Button("Draw Card");
+
+        drawButton.setOnAction(e -> {
+            callback.accept(nickname); // ritorna il nickname per creare il messaggio
+            popup.close();
+        });
+
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(label, drawButton);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
+    public static void showRowColPopup(String title, String message, BiConsumer<Integer, Integer> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle(title);
+
+        Label label = new Label(message);
+        TextField rowField = new TextField();
+        rowField.setPromptText("Row (5–9)");
+        TextField colField = new TextField();
+        colField.setPromptText("Col (4–10)");
+
+        Button confirm = new Button("Confirm");
+        confirm.setOnAction(e -> {
+            try {
+                int row = Integer.parseInt(rowField.getText());
+                int col = Integer.parseInt(colField.getText());
+                if (row >= 5 && row <= 9 && col >= 4 && col <= 10) {
+                    callback.accept(row, col);
+                    popup.close();
+                } else {
+                    label.setText("⚠️ Row must be 5–9 and Column must be 4–10.");
+                }
+            } catch (NumberFormatException ex) {
+                label.setText("⚠️ Invalid input. Please enter numbers.");
+            }
+        });
+
+        VBox layout = new VBox(10, label, rowField, colField, confirm);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
+    public static void showPlanetChoice(String title, String message, List<Integer> planetIds, Consumer<Integer> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle(title);
+
+        Label label = new Label(message);
+        ComboBox<Integer> planetComboBox = new ComboBox<>();
+        planetComboBox.getItems().addAll(planetIds);
+        planetComboBox.setPromptText("Select a planet");
+
+        Button confirm = new Button("Confirm");
+        confirm.setOnAction(e -> {
+            Integer selected = planetComboBox.getValue();
+            if (selected != null) {
+                callback.accept(selected);
+                popup.close();
+            } else {
+                label.setText("⚠️ Please select a planet.");
+            }
+        });
+
+        VBox layout = new VBox(10, label, planetComboBox, confirm);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
+
+}

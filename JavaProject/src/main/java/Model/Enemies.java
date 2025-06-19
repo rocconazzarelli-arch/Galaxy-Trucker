@@ -17,8 +17,8 @@ public class Enemies extends Card implements Serializable {
      * @param cardLevel Livello della carta nemica
      * @param firePower Potenza di fuoco del nemico
      */
-    public Enemies(Deck deck, int credit, int steps, int cardLevel, int firePower){
-        super(deck, credit, steps, cardLevel);
+    public Enemies(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower){
+        super(deck, credit, steps, cardLevel, cardId);
         this.firePower = firePower;
     }
 }

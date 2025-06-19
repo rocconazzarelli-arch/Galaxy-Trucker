@@ -1,5 +1,6 @@
 package Model;
 import Controller.*;
+import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 import java.util.List;
@@ -21,8 +22,8 @@ public class MeteorSwarm extends Card implements Serializable {
      * @param meteoriteMap Lista di coppie (dimensione, direzione) dei meteoriti
      */
     // Costruttore vuoto (aggiungilo solo se necessario)
-    public MeteorSwarm(Deck deck, int credit, int steps, int cardLevel, List<Pair> meteoriteMap ) {
-        super(deck, credit, steps, cardLevel);
+    public MeteorSwarm(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Pair> meteoriteMap ) {
+        super(deck, credit, steps, cardLevel, cardId);
         this.meteoriteMap = meteoriteMap;
     }
 
@@ -41,10 +42,12 @@ public class MeteorSwarm extends Card implements Serializable {
             int size = pair.first;
             int direction = pair.second;
             System.out.println("The meteorite has size: "+ size + " and direction: "+ direction);
+            controller.broadcast(new GenericConfirmationMessage("all", "The meteorite has size: "+ size + " and direction: "+ direction));
             int dice1 = new Random().nextInt(6) + 1;
             int dice2 = new Random().nextInt(6) + 1;
             int dice = dice1 + dice2;
             System.out.println("The number rolled is: "+ dice);
+            controller.broadcast(new GenericConfirmationMessage("all", "The number rolled is: "+ dice));
 
             for (Rocket rocket : rocketsArray) {
                 rocket.getRocketPlayer().getMyBoard().meteorShoot(size, direction, dice, controller);

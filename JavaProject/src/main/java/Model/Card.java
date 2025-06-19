@@ -8,6 +8,8 @@ import java.util.List;
 // Classe astratta che rappresenta una carta evento del gioco.
 // Ogni carta ha un mazzo di provenienza, un valore in crediti, un numero di passi, un livello e uno stato di accessibilità.
 public class Card implements Serializable {
+    // COdice identificativo della carta
+    protected int cardId;
     // Mazzo da cui la carta proviene
     private Deck deck;
     // Crediti assegnati al giocatore che supera o esplora questa carta
@@ -28,12 +30,13 @@ public class Card implements Serializable {
      * @param cardLevel Livello della carta
      */
     // costruttore completo con parametri
-    public Card(Deck deck, int credit, int steps, int cardLevel) {
+    public Card(Deck deck, int credit, int steps, int cardLevel, int cardId) {
         this.deck = deck;
         this.credit = credit;
         this.steps = steps;
         this.cardLevel = cardLevel;
         this.isAccessible = true;
+        this.cardId = cardId;
     }
 
     public Card(List<Card> gameDeck) {
@@ -48,6 +51,9 @@ public class Card implements Serializable {
         return this.cardLevel;
     }
 
+    public int getCardId() {
+        return this.cardId;
+    }
 
     public Deck getDeck() {
         return deck;
@@ -81,6 +87,9 @@ public class Card implements Serializable {
         this.isAccessible = accessible;
     }
 
+    public String getImagePath() {
+        return "/images/cards/card_" + cardId + ".jpg";
+    }
 
 
     /**
