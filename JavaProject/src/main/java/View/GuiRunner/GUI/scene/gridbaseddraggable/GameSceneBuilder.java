@@ -3,6 +3,7 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 import Model.PlayerBoard;
 import Model.Player;
 import Model.Tile;
+import Controller.Controller;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;

@@ -12,13 +12,12 @@ import java.rmi.registry.LocateRegistry;
  * Server che supporta sia client RMI che Socket.
  * Deve essere eseguito sul computer che funge da host della partita.
  */
-//
 public class ServerMainTest {
 
     public static void main(String[] args) {
         try {
             // Configura l'indirizzo IP del server
-            String serverIp = "localhost";
+            String serverIp = "172.20.10.2";
             String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
 

@@ -14,7 +14,7 @@ import javafx.scene.shape.Rectangle;
 
 import java.util.*;
 
-public class Controller {
+public class Controller1 {
 
     @FXML
     private AnchorPane rootPane;

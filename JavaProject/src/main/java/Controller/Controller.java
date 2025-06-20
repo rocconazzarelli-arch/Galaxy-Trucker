@@ -518,6 +518,9 @@ public class Controller implements CardVisitor, Serializable {
                 Tile[][] board = placingPlayer.getMyBoard().getMatrixBoard();
                 if (board[row-1][col] == null && board[row+1][col] == null && board[row][col-1] == null && board[row][col+1] == null) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), "Tile must be adjacent to an existing tile."));
+                    Tile tile1 = placingPlayer.getTileInHand();
+                    game.addToFaceUp(tile1);
+                    placingPlayer.setTileInHand(null); // remove tile from hand
                     break;
                 }
 
