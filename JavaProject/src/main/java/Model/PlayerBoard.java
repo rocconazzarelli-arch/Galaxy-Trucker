@@ -386,7 +386,7 @@ public class PlayerBoard implements Serializable {
         if(!(controller.isLearningFlight() && controller.getGame().getGameState()==GameState.BUILDING)){
             this.player.addScore(-1);
         }
-        player.getMyBoard().printPlayerBoard2(controller);
+        player.getMyBoard().printPlayerBoard2(controller, player.getNickname());
         checkBoardConnections();
     }
 
