@@ -4,6 +4,7 @@ import Model.PlayerBoard;
 import Model.Player;
 import Model.Tile;
 import Controller.Controller;
+import View.GuiRunner.GUI.Gui;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -38,7 +39,7 @@ public class GameSceneBuilder {
 
     private static final Set<String> placedCells = new HashSet<>();
 
-    public static Scene createMultiplayerScene(Stage stage) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui) {
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
 
@@ -54,6 +55,7 @@ public class GameSceneBuilder {
         tilePoolPane.setPrefHeight(280);
         tilePoolPane.setStyle("-fx-background-color: rgba(46,46,46,0.8); -fx-border-color: white;");
 
+        //cambiare e prenderle da model
         List<String> tileFilenames = new ArrayList<>();
         for (int i = 0; i < 150; i++) {
             String filename = (i == 0) ? "GT-new_tiles_16_for web.jpg" : "GT-new_tiles_16_for web" + (i + 1) + ".jpg";
@@ -233,6 +235,7 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutX(nearest.x);
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
+                                    //Cambiare questo e inviare messaggi al model
                                     PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
                                     Tile logic = placedTile.getLogicTile();
@@ -331,6 +334,7 @@ public class GameSceneBuilder {
             Player player = new Player("Player " + (i + 1), 0.0, "red", null, null);  // esempio colore e punteggio
             Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
             PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+            playerBoardLogic.setPosVietate(false);
 
             player.setMyBoard(playerBoardLogic);  // collega la board al player
             players.add(player);  // salva il player per usarlo dopo

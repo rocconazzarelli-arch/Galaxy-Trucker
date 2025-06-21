@@ -21,6 +21,16 @@ public class SceneController extends ViewObservable {
 
     private static Scene activeScene;
     private static GenericSceneController activeController;
+    private static javafx.stage.Stage mainStage;
+
+
+    public static void setMainStage(javafx.stage.Stage stage) {
+        mainStage = stage;
+    }
+    public static void switchToBuildScene(Gui gui) {
+        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui);
+        mainStage.setScene(buildScene);
+    }
 
     /**
      * @return the current scene
@@ -125,7 +135,7 @@ public class SceneController extends ViewObservable {
 
     /**
      * when called gives out a popup window
-     * @param scene is the scene that is showed by the popup window
+     * @param scene is the scene that is shown by the popup window
      */
 
     public static void showPopUP(String scene) {

@@ -175,7 +175,7 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips) {
-
+        Platform.runLater(() -> SceneController.switchToBuildScene(this));
     }
 
     @Override
