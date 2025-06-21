@@ -17,8 +17,8 @@ public class Shield extends Tile implements Serializable {
      * @param column Colonna sulla plancia
      * @param playerBoard Plancia del giocatore*/
     // Costruttore
-    public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard) {
-        super(connectors, row, column, playerBoard);
+    public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
+        super(connectors, row, column, playerBoard, id);
         this.defence = new int[]{0, 1, 1, 0};
     }
 

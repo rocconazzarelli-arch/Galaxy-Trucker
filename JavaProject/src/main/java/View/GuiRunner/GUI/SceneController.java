@@ -1,5 +1,6 @@
 package View.GuiRunner.GUI;
 
+import Model.Tile;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
@@ -27,8 +28,8 @@ public class SceneController extends ViewObservable {
     public static void setMainStage(javafx.stage.Stage stage) {
         mainStage = stage;
     }
-    public static void switchToBuildScene(Gui gui) {
-        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui);
+    public static void switchToBuildScene(Gui gui, List<Tile> faceDownTiles) {
+        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles);
         mainStage.setScene(buildScene);
     }
 

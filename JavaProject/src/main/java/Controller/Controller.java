@@ -102,7 +102,7 @@ public class Controller implements CardVisitor, Serializable {
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips));
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles()));
         }
 
         System.out.println("Building Phase Started !");

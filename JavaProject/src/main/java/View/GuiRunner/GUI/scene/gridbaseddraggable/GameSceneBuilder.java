@@ -39,7 +39,7 @@ public class GameSceneBuilder {
 
     private static final Set<String> placedCells = new HashSet<>();
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles) {
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
 
@@ -55,16 +55,6 @@ public class GameSceneBuilder {
         tilePoolPane.setPrefHeight(280);
         tilePoolPane.setStyle("-fx-background-color: rgba(46,46,46,0.8); -fx-border-color: white;");
 
-        //cambiare e prenderle da model
-        List<String> tileFilenames = new ArrayList<>();
-        for (int i = 0; i < 150; i++) {
-            String filename = (i == 0) ? "GT-new_tiles_16_for web.jpg" : "GT-new_tiles_16_for web" + (i + 1) + ".jpg";
-            if (!filename.equals("GT-new_tiles_16_for web33.jpg") && !filename.equals("GT-new_tiles_16_for web34.jpg")
-                    && !filename.equals("GT-new_tiles_16_for web52.jpg") && !filename.equals("GT-new_tiles_16_for web61.jpg")) {
-                tileFilenames.add(filename);
-            }
-        }
-        Collections.shuffle(tileFilenames);
 
         List<CellPosition> player1ShipCells = new ArrayList<>();
         int gridOffsetX = 14;
@@ -80,11 +70,12 @@ public class GameSceneBuilder {
             }
         }
 
-        for (String filename : tileFilenames) {
+        for (Tile imgtile : faceDownTiles) {
+            String filename = imgtile.getImageId();
             String imagePath = "/Images/Polytechnic/tiles/" + filename;
             Model.Tile logicTile = TileFactory.createTile(filename, -1, -1, null);
             if (logicTile == null) continue;
-            ImageTile tile = new ImageTile(logicTile, imagePath);
+            ImageTile tile = new ImageTile(imgtile, imagePath);
             tile.setFitWidth(CELL_SIZE);
             tile.setFitHeight(CELL_SIZE);
 

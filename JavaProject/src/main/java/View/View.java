@@ -48,7 +48,7 @@ public interface View {
     void showWinner(String winnerName, double score);
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
-    void startBuildPhase(int hourglassTime, int maxFlips);
+    void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles);
     void startFlightPhase(String [] pathArray);
 
     void askStockIndex();

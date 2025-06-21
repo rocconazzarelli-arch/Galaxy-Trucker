@@ -797,9 +797,9 @@ public class TUI implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!       ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
         out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
         out.println("💡 Start building your ship!");
