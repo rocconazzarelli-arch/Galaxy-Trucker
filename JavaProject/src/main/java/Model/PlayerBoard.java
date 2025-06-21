@@ -101,7 +101,7 @@ public class PlayerBoard implements Serializable {
             System.out.println();
         }
     }
-    public void printPlayerBoard2(Controller controller) {
+    public void printPlayerBoard2(Controller controller, String recipientNickname) {
         StringBuilder shipRepresentation = new StringBuilder();
 
         for (int i = minRows; i < numRows; i++) {
@@ -120,7 +120,7 @@ public class PlayerBoard implements Serializable {
         }
 
         // Invia il messaggio con la rappresentazione della nave al giocatore
-        controller.update(new PrintShipMessage(this.getPlayer().getNickname(), shipRepresentation.toString()));
+        controller.update(new PrintShipMessage(recipientNickname, shipRepresentation.toString()));
     }
 
 

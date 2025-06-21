@@ -468,7 +468,7 @@ public class Controller implements CardVisitor, Serializable {
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2(this);
+                        currentPlayer.getMyBoard().printPlayerBoard2( this, currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
@@ -546,8 +546,16 @@ public class Controller implements CardVisitor, Serializable {
                 //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 Player playerDone = game.getPlayerByNickname(msg.getSender());
+
                 this.update(new GenericConfirmationMessage(msg.getSender(), "This is your PlayerBoard"));
-                playerDone.getMyBoard().printPlayerBoard2(this);
+                playerDone.getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+
+                for (Rocket other : game.getRockets()) {
+                    if (!other.getRocketPlayer().getNickname().equals(playerDone.getNickname())) {
+                        this.update(new GenericConfirmationMessage(msg.getSender(), "This is "+other.getRocketPlayer().getNickname()+" PlayerBoard"));
+                        other.getRocketPlayer().getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                    }
+                }
 
                 if(isLearningFlight){
                     playerDone.setHasCompletedAssembly(true);
