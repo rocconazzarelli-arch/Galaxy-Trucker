@@ -149,6 +149,10 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
                 break;
+            case UPDATE_TILE:
+                UpdateTileMessage updateMsg = (UpdateTileMessage) message;
+                myView.updateFaceTileLists(updateMsg.getFaceDownTiles(), updateMsg.getFaceUpTiles());
+
 
             case START_GAME:
                 StartGameMessage startGameMsg = (StartGameMessage) message;

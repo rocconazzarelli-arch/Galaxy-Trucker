@@ -4,6 +4,7 @@ import Message.*;
 import Model.*;
 import Controller.*;
 import Network.*;
+import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 
 import java.util.*;
@@ -804,6 +805,10 @@ public class TUI implements View {
         out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
         out.println("💡 Start building your ship!");
         out.println();
+    }
+
+    @Override
+    public void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
     }
 
     @Override

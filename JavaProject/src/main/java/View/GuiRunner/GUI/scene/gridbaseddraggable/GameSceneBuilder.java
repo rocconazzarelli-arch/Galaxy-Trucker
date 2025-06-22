@@ -1,10 +1,16 @@
 package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
+import Message.PlacedTileGuiMessage;
+import Message.TileDrawnMessage;
+import Message.TileUpMessage;
 import Model.PlayerBoard;
 import Model.Player;
 import Model.Tile;
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -19,6 +25,7 @@ import javafx.scene.shape.Rectangle;
 
 import java.util.*;
 import Model.TileFactory;
+import javafx.util.Duration;
 
 public class GameSceneBuilder {
 
@@ -35,11 +42,17 @@ public class GameSceneBuilder {
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
+    private static List<Tile> faceDownTilesGlobal = new ArrayList<>();
+    private static List<Tile> faceUpTilesGlobal = new ArrayList<>();
+
 
 
     private static final Set<String> placedCells = new HashSet<>();
 
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles) {
+        faceDownTilesGlobal = faceDownTiles;
+        faceUpTilesGlobal = new ArrayList<>();
+
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
 
@@ -112,13 +125,16 @@ public class GameSceneBuilder {
                 }
 
                 tilePoolPane.getChildren().remove(tile);
+                //aggiorno faceDown nel controller
+                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
                 placedTile.reveal();
                 placedTile.setFitWidth(CELL_SIZE);
                 placedTile.setFitHeight(CELL_SIZE);
                 activeTile = placedTile;
-                placedTile.setLayoutX(300); // o dove vuoi che appaia temporaneamente
+                placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
                 AnchorPane targetBoard = playerBoards.get(0);
                 targetBoard.getChildren().add(placedTile);
@@ -170,6 +186,10 @@ public class GameSceneBuilder {
                         // Torna alla tile pool
                         targetBoard.getChildren().remove(placedTile);
                         tilePoolPane.getChildren().add(tile);
+
+                        //segnalo al controller una nuova tile nelle faceUp
+                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+
                         activeTile = null;
                     } else if (result.get() == place) {
                         final double[] mouseOffsetX = new double[1];
@@ -226,7 +246,8 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutX(nearest.x);
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
-                                    //Cambiare questo e inviare messaggi al model
+                                    //inviare messaggio al model
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
                                     PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
                                     Tile logic = placedTile.getLogicTile();
@@ -390,6 +411,13 @@ public class GameSceneBuilder {
 
         Scene scene = new Scene(root, 1300, 700);
         stage.setScene(scene);
+        //per aggiornamento ogni secondo
+        Timeline tilePoolUpdater = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> refreshTilePoolDisplay())
+        );
+        tilePoolUpdater.setCycleCount(Animation.INDEFINITE);
+        tilePoolUpdater.play();
+
         stage.show();
         return scene;
     }
@@ -489,27 +517,31 @@ public class GameSceneBuilder {
         });
     }
 
+    private static void refreshTilePoolDisplay() {
+        tilePoolPane.getChildren().clear();
+
+        // Mostra facedown tiles (coperte)
+        for (Tile t : faceDownTilesGlobal) {
+            ImageTile tile = new ImageTile(t, "/Images/Polytechnic/tiles/" + t.getImageId());
+            tile.setFitWidth(CELL_SIZE);
+            tile.setFitHeight(CELL_SIZE);
+            //tile.setBackVisible(); // metodo per mostrare retro ??
+            tilePoolPane.getChildren().add(tile);
+        }
+
+        // Mostra faceup tiles (scoperte)
+        for (Tile t : faceUpTilesGlobal) {
+            ImageTile tile = new ImageTile(t, "/Images/Polytechnic/tiles/" + t.getImageId());
+            tile.setFitWidth(CELL_SIZE);
+            tile.setFitHeight(CELL_SIZE);
+            tile.reveal(); // mostra immagine reale
+            tilePoolPane.getChildren().add(tile);
+        }
+    }
+
+    public static void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
+        faceDownTilesGlobal = newFaceDown;
+        faceUpTilesGlobal = newFaceUp;
+    }
+
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -676,6 +676,64 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
+                //GUI
+            case TILE_DRAWN:
+                TileDrawnMessage mesg = (TileDrawnMessage) receivedMessage;
+                Tile drawn = mesg.getDrawnTile();
+                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
+                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
+
+                // manda messaggio gui
+                this.broadcast(new UpdateTileMessage("all", game.getFaceDownTiles(), game.getFaceUpTiles()));
+                break;
+            case TILE_UP:
+                TileUpMessage messg = (TileUpMessage) receivedMessage;
+                Tile up = messg.getUpTile();
+
+                game.getFaceUpTiles().add(up);
+
+                // manda messaggio gui
+                this.broadcast(new UpdateTileMessage("all", game.getFaceDownTiles(), game.getFaceUpTiles()));
+                break;
+            case PLACED_TILE_GUI:
+                PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
+                String imageId = tpm.getPlacedTileId();
+                int row1 = tpm.getRow();
+                int col1 = tpm.getCol();
+                Player placePlayer = game.getPlayerByNickname(tpm.getSender());
+
+                Tile placedTile = null;
+
+                for (Tile t : game.getFaceDownTiles()) {
+                    if (t.getImageId().equals(imageId)) {
+                        placedTile = t;
+                        break;
+                    }
+                }
+                if (placedTile == null) {
+                    for (Tile t : game.getFaceUpTiles()) {
+                        if (t.getImageId().equals(imageId)) {
+                            placedTile = t;
+                            break;
+                        }
+                    }
+                }
+                if (placedTile == null) {
+                    for (Tile t : placePlayer.getMyBoard().getStockInitialArray()) {
+                        if (t.getImageId().equals(imageId)) {
+                            placedTile = t;
+                            break;
+                        }
+                    }
+                }
+                placedTile.setRow(row1);
+                placedTile.setCol(col1);
+                placedTile.setPlayerBoard(placePlayer.getMyBoard());
+                placePlayer.getMyBoard().addTile(placedTile, row1, col1);
+
+                //mandare messaggio di aggiornamento alle altre gui
+                break;
+
 
             case END_GAME:
                 System.out.println("=== END OF THE GAME ===");

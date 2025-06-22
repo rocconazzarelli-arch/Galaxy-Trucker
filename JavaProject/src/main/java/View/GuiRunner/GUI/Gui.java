@@ -4,6 +4,7 @@ import Controller.Controller;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
+import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.TUI.GalaxyTruckersPrintStream;
 import View.View;
 import View.GuiRunner.GUI.scene.*;
@@ -25,6 +26,9 @@ public class Gui extends ViewObservable implements View {
 
     public void sendMessageGUI(Message message) {
         this.connection.sendMessageToServer(message);
+    }
+    public ClientConnection getConnection(){
+        return this.connection;
     }
 
 
@@ -176,6 +180,10 @@ public class Gui extends ViewObservable implements View {
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles) {
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles));
+    }
+    @Override
+    public void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
+        GameSceneBuilder.updateFaceTileLists(newFaceDown, newFaceUp);
     }
 
     @Override

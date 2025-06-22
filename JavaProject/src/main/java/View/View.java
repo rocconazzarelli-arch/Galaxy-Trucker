@@ -50,6 +50,7 @@ public interface View {
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles);
     void startFlightPhase(String [] pathArray);
+    void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp);
 
     void askStockIndex();
     void askFaceUpIndex();

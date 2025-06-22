@@ -22,6 +22,9 @@ public class ImageTile extends ImageView {
     public Tile getLogicTile() {
         return logicTile;
     }
+    public String getImagePath() {
+        return imagePath;
+    }
 
     public void rotateTile() {
         this.logicTile.rotate(); // ruota logica
