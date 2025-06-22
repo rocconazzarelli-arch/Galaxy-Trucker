@@ -703,29 +703,13 @@ public class Controller implements CardVisitor, Serializable {
                 Player placePlayer = game.getPlayerByNickname(tpm.getSender());
 
                 Tile placedTile = null;
-
-                for (Tile t : game.getFaceDownTiles()) {
+                for (Tile t : game.getAllTiles()) {
                     if (t.getImageId().equals(imageId)) {
                         placedTile = t;
                         break;
                     }
                 }
-                if (placedTile == null) {
-                    for (Tile t : game.getFaceUpTiles()) {
-                        if (t.getImageId().equals(imageId)) {
-                            placedTile = t;
-                            break;
-                        }
-                    }
-                }
-                if (placedTile == null) {
-                    for (Tile t : placePlayer.getMyBoard().getStockInitialArray()) {
-                        if (t.getImageId().equals(imageId)) {
-                            placedTile = t;
-                            break;
-                        }
-                    }
-                }
+
                 placedTile.setRow(row1);
                 placedTile.setCol(col1);
                 placedTile.setPlayerBoard(placePlayer.getMyBoard());

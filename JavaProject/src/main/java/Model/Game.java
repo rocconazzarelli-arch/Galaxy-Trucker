@@ -36,6 +36,9 @@ public class Game implements Serializable {
     // Tile visibili sul tavolo
     private List<Tile> faceUpTiles;
 
+    //Tiles
+    private List<Tile> allTiles;
+
     // Numero di giocatori attualmente impostato
     private int numPlayers ;
 
@@ -57,6 +60,7 @@ public class Game implements Serializable {
         this.gameBoard = gameBoard;
         this.faceDownTiles = new ArrayList<>();
         this.faceUpTiles = new ArrayList<>();
+        this.allTiles = new ArrayList<>();
         this.lobby = new ArrayList<>();
         this.random = new Random();
         initializeFaceDownTiles(); //come gestiamo le CentralHousingUnit?
@@ -257,6 +261,7 @@ public class Game implements Serializable {
 
     // Aggiunge un insieme di tile al mazzo coperto
     public void addAllTilesToFaceDown(List<Tile> tiles) {
+        allTiles.addAll(tiles);
         faceDownTiles.addAll(tiles);
     }
 
@@ -283,6 +288,7 @@ public class Game implements Serializable {
     }
 
     // Restituisce la lista di tile visibili
+    public List<Tile> getAllTiles(){ return this.allTiles; }
     public List<Tile> getFaceUpTiles() {
         return this.faceUpTiles;
     }
