@@ -3,10 +3,12 @@ package View.GuiRunner.GUI.scene;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.SceneController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import observer.ViewObservable;
 
 import java.net.URL;
@@ -18,7 +20,7 @@ public class ServerInformationSceneController extends ViewObservable implements 
     @FXML private TextField ipField;
     @FXML private TextField portField;
     @FXML private ChoiceBox<String> ConnectionTypeChoiceBox;
-    @FXML private Button ConfirmConnectionButton;
+    @FXML private Button proceedButton;
 
     private ClientConnection connection;
     private String nickname;
@@ -29,10 +31,20 @@ public class ServerInformationSceneController extends ViewObservable implements 
         System.out.println("✅ ServerInformationSceneController loaded correttamente");
         ConnectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
         ConnectionTypeChoiceBox.setValue("RMI");
+
+        proceedButton.addEventHandler(MouseEvent.MOUSE_CLICKED, this::onProceedClick);
     }
 
     @FXML
     public void onConfirmConnection(ActionEvent actionEvent) {
+        connectToServer(null);
+    }
+
+    private void onProceedClick(MouseEvent event) {
+        connectToServer(event);
+    }
+
+    private void connectToServer(MouseEvent event) {
         String room = roomField.getText().trim();
         String ip = ipField.getText().trim();
         String portText = portField.getText().trim();
@@ -55,15 +67,15 @@ public class ServerInformationSceneController extends ViewObservable implements 
         try {
             connection = ConnectionFactory.createConnection(connectionType, room, ip, port, myGui);
             System.out.println("✅ Connessione stabilita: " + protocol + " → " + ip + ":" + port + " (Room: " + room + ")");
+
+
+            // Passa alla scena RoomConfiguration
+            SceneController.changeRootPane(observers, event, "RoomConfigurationScene.fxml");
+
         } catch (Exception e) {
             showAlert("Connection failed: " + e.getMessage());
             e.printStackTrace();
         }
-    }
-
-    @FXML
-    private void onBackToNicknameClick(ActionEvent event) {
-        System.out.println("🔙 Back to nickname scene (implement as needed)");
     }
 
     private void showAlert(String message) {
