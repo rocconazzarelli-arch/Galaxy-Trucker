@@ -44,6 +44,10 @@ public class GameSceneBuilder {
     private static Deck internalDeck = null;
     private static boolean buildPhaseEnded = false;
     private static Label countdownLabel = new Label("⏳ 90");
+    private static boolean hourglassRunning = false;
+    private static int hourglassUsedCount = 0;
+    private static final int MAX_HOURGLASS_USES = 3;
+    private static List<boolean[]> runningFlags = new ArrayList<>();
 
 
 
@@ -521,6 +525,7 @@ public class GameSceneBuilder {
         stage.setScene(scene);
 
         stage.show();
+        startHourglassTimer(hourglassButton);
         return scene;
     }
 
@@ -670,40 +675,73 @@ public class GameSceneBuilder {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
     private static void startHourglassTimer(Button hourglassButton) {
-        hourglassButton.setDisable(true);
+        if (hourglassUsedCount >= MAX_HOURGLASS_USES)
+            return;
+
+        // Ferma eventuale countdown attivo (con flag)
+        hourglassRunning = false;
+
+        // Aspetta 100ms per sicurezza che il precedente thread esca
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            // ignora
+        }
+
+        hourglassUsedCount++;
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Clessidra (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+        });
+
+        hourglassRunning = true;
+
+        boolean[] thisTimerActive = {true}; // flag locale
+        runningFlags.forEach(flag -> flag[0] = false); // disattiva i vecchi
+        runningFlags.add(thisTimerActive);
+
 
         new Thread(() -> {
-            for (int i = 5; i >= 0; i--) {
-                final int timeLeft = i;
-                Platform.runLater(() -> countdownLabel.setText("⏳ " + timeLeft));
+            int timeLeft = 90;
+
+            while (timeLeft >= 0) {
+                if (!thisTimerActive[0] || !hourglassRunning) return;
+
+                final int displayTime = timeLeft;
+                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
 
                 try {
                     Thread.sleep(1000);
-                } catch (InterruptedException ex) {
-                    throw new RuntimeException(ex);
+                } catch (InterruptedException e) {
+                    return;
                 }
+
+                timeLeft--;
             }
 
-            Platform.runLater(() -> {
-                countdownLabel.setText("⏳ Tempo Scaduto!");
-                buildPhaseEnded = true;
+            if (thisTimerActive[0] && hourglassRunning) {
+                Platform.runLater(() -> {
+                    countdownLabel.setText("⏳ Tempo Scaduto!");
+                    buildPhaseEnded = true;
+                    hourglassRunning = false;
 
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Fine fase di costruzione");
-                alert.setHeaderText("⏳ Tempo scaduto!");
-                alert.setContentText("Non puoi più selezionare o piazzare tile.");
-                alert.showAndWait();
-                if (activeTile != null) {
-                    FlowPane playerReserve = playerReserves.get(0); // o in base al player corrente
-                    reserveTiles.add(activeTile);
-                    playerReserve.getChildren().add(activeTile);
-                    activeTile = null;
-                }
+                    if (activeTile != null) {
+                        FlowPane playerReserve = playerReserves.get(0);
+                        reserveTiles.add(activeTile);
+                        playerReserve.getChildren().add(activeTile);
+                        activeTile = null;
+                    }
 
-            });
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Fine fase di costruzione");
+                    alert.setHeaderText("⏳ Tempo scaduto!");
+                    alert.setContentText("Non puoi più selezionare o piazzare tile.");
+                    alert.showAndWait();
+                });
+            }
         }).start();
     }
-
 
 }
