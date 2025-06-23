@@ -182,8 +182,8 @@ public class Gui extends ViewObservable implements View {
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles));
     }
     @Override
-    public void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
-        GameSceneBuilder.updateFaceTileLists(newFaceDown, newFaceUp);
+    public void updateFaceTileLists(String tileToRemove) {
+        GameSceneBuilder.removeTileFromPool(tileToRemove);
     }
 
     @Override

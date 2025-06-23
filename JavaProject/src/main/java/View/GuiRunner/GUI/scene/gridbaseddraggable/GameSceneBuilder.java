@@ -11,6 +11,8 @@ import View.GuiRunner.GUI.Gui;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -42,16 +44,11 @@ public class GameSceneBuilder {
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
-    private static List<Tile> faceDownTilesGlobal = new ArrayList<>();
-    private static List<Tile> faceUpTilesGlobal = new ArrayList<>();
-
 
 
     private static final Set<String> placedCells = new HashSet<>();
 
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles) {
-        faceDownTilesGlobal = faceDownTiles;
-        faceUpTilesGlobal = new ArrayList<>();
 
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -126,6 +123,7 @@ public class GameSceneBuilder {
 
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
+                //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
                 gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                 tile.reveal();
@@ -248,6 +246,7 @@ public class GameSceneBuilder {
                                     placedCells.add(key);
                                     //inviare messaggio al model
                                     gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+
                                     PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
                                     Tile logic = placedTile.getLogicTile();
@@ -411,12 +410,6 @@ public class GameSceneBuilder {
 
         Scene scene = new Scene(root, 1300, 700);
         stage.setScene(scene);
-        //per aggiornamento ogni secondo
-        Timeline tilePoolUpdater = new Timeline(
-                new KeyFrame(Duration.seconds(1), e -> refreshTilePoolDisplay())
-        );
-        tilePoolUpdater.setCycleCount(Animation.INDEFINITE);
-        tilePoolUpdater.play();
 
         stage.show();
         return scene;
@@ -517,31 +510,19 @@ public class GameSceneBuilder {
         });
     }
 
-    private static void refreshTilePoolDisplay() {
-        tilePoolPane.getChildren().clear();
-
-        // Mostra facedown tiles (coperte)
-        for (Tile t : faceDownTilesGlobal) {
-            ImageTile tile = new ImageTile(t, "/Images/Polytechnic/tiles/" + t.getImageId());
-            tile.setFitWidth(CELL_SIZE);
-            tile.setFitHeight(CELL_SIZE);
-            //tile.setBackVisible(); // metodo per mostrare retro ??
-            tilePoolPane.getChildren().add(tile);
-        }
-
-        // Mostra faceup tiles (scoperte)
-        for (Tile t : faceUpTilesGlobal) {
-            ImageTile tile = new ImageTile(t, "/Images/Polytechnic/tiles/" + t.getImageId());
-            tile.setFitWidth(CELL_SIZE);
-            tile.setFitHeight(CELL_SIZE);
-            tile.reveal(); // mostra immagine reale
-            tilePoolPane.getChildren().add(tile);
-        }
-    }
-
-    public static void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
-        faceDownTilesGlobal = newFaceDown;
-        faceUpTilesGlobal = newFaceUp;
+    //Boolean è true se devo toglierla dalle face down, false s edalle face up
+    public static void removeTileFromPool(String imageId) {
+        Platform.runLater(() -> {
+            // Rimuovi dal pool grafico, se presente
+            for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {
+                if (node instanceof ImageTile imageTile) {
+                    if (imageTile.getImagePath().endsWith(imageId)) {
+                        tilePoolPane.getChildren().remove(imageTile);
+                        break;
+                    }
+                }
+            }
+        });
     }
 
 }

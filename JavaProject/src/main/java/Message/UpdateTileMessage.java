@@ -7,19 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateTileMessage extends Message {
-    List<Tile> faceUpTiles = new ArrayList<>();
-    List<Tile> faceDownTiles = new ArrayList<>();
+    private String tileToRemove;
 
-    public UpdateTileMessage(String sender, List<Tile> faceUpTiles, List<Tile> faceDownTiles) {
+    public UpdateTileMessage(String sender, String tileToRemove) {
         super(sender, MessageType.UPDATE_TILE);
-        this.faceUpTiles = faceUpTiles;
-        this.faceDownTiles = faceDownTiles;
+        this.tileToRemove = tileToRemove;
     }
 
-    public List<Tile> getFaceUpTiles() {
-        return faceUpTiles;
+    public String getTileToRemove() {
+        return tileToRemove;
     }
-    public List<Tile> getFaceDownTiles() {
-        return faceDownTiles;
-    }
+
 }

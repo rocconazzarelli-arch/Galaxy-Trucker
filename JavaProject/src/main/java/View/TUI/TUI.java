@@ -808,7 +808,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void updateFaceTileLists(List<Tile> newFaceDown, List<Tile> newFaceUp) {
+    public void updateFaceTileLists(String tileToRemove) {
     }
 
     @Override

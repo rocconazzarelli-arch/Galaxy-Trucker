@@ -684,7 +684,7 @@ public class Controller implements CardVisitor, Serializable {
                 game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", game.getFaceDownTiles(), game.getFaceUpTiles()));
+                this.broadcast(new UpdateTileMessage("all", drawn.getImageId()));
                 break;
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
@@ -693,7 +693,7 @@ public class Controller implements CardVisitor, Serializable {
                 game.getFaceUpTiles().add(up);
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", game.getFaceDownTiles(), game.getFaceUpTiles()));
+                this.broadcast(new UpdateTileMessage("all", up.getImageId()));
                 break;
             case PLACED_TILE_GUI:
                 PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
