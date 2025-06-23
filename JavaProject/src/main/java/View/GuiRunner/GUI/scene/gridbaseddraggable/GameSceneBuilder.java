@@ -472,6 +472,35 @@ public class GameSceneBuilder {
                 if (!error) {
                     System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
                 }
+
+                else {
+                    Platform.runLater(() -> {
+                        // Rimuovi dalla board
+                        AnchorPane board = playerBoards.get(0); // Se hai gestione per più giocatori, cambia dinamicamente
+                        board.getChildren().remove(tile);
+
+                        // Rimuovi da strutture di tracciamento
+                        String key = row + "," + col;
+                        placedCells.remove(key);
+                        lockedTiles.remove(tile);
+
+                        // Ripristina interazioni
+                        tile.setDisable(false);
+                        tile.setOnMouseClicked(ev -> {
+                            if (tile.equals(activeTile)) {
+                                tile.rotateTile();
+                            }
+                        });
+
+                        // Rimetti in riserva
+                        FlowPane reserve = playerReserves.get(0); // anche qui, usa indice giusto se multigiocatore
+                        reserve.getChildren().add(tile);
+                        reserveTiles.add(tile);
+                        setupReserveTileInteraction(tile, reserve, player1ShipCells);
+
+                    });
+                }
+
             }
         });
 
@@ -645,7 +674,7 @@ public class GameSceneBuilder {
         hourglassButton.setDisable(true);
 
         new Thread(() -> {
-            for (int i = 90; i >= 0; i--) {
+            for (int i = 5; i >= 0; i--) {
                 final int timeLeft = i;
                 Platform.runLater(() -> countdownLabel.setText("⏳ " + timeLeft));
 
@@ -665,6 +694,13 @@ public class GameSceneBuilder {
                 alert.setHeaderText("⏳ Tempo scaduto!");
                 alert.setContentText("Non puoi più selezionare o piazzare tile.");
                 alert.showAndWait();
+                if (activeTile != null) {
+                    FlowPane playerReserve = playerReserves.get(0); // o in base al player corrente
+                    reserveTiles.add(activeTile);
+                    playerReserve.getChildren().add(activeTile);
+                    activeTile = null;
+                }
+
             });
         }).start();
     }
