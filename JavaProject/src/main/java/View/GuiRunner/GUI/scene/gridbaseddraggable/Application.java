@@ -194,7 +194,6 @@ public class Application extends javafx.application.Application {
         tiles.add(new Drill(new int[]{3, 0, 0, 1}, -1, -1, null,"GT-new_tiles_16_for web136.jpg", 2)); //GT-new_tiles_16_for web136.jpg
 
         //aggiungere tutte le tile
-
         addAllTilesToFaceDown(tiles);
         shuffleTiles();
     }

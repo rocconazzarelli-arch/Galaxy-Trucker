@@ -1,41 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.GUI.scene.ServerInformationSceneController">
-   <children>
-      <ImageView fitHeight="727.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../Images/hq720.jpg" />
-         </image>
-      </ImageView>
-      <TextField fx:id="ipAddress" layoutX="61.0" layoutY="451.0" prefHeight="32.0" prefWidth="149.0" />
-      <TextField layoutX="61.0" layoutY="565.0" prefHeight="32.0" prefWidth="149.0" />
-      <Button fx:id="ConfirmIpButton" layoutX="110.0" layoutY="483.0" mnemonicParsing="false" onAction="#onConfirmIpButton" text="Confirm" />
-      <Button layoutX="109.0" layoutY="597.0" mnemonicParsing="false" text="Confirm" />
-      <Label fx:id="ConnectionTypeLabel" alignment="CENTER" layoutX="61.0" layoutY="319.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Select Connection Type" textAlignment="CENTER" textFill="#d9c46c">
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="View.GuiRunner.GUI.scene.ServerInformationSceneController">
+
+   <!-- Background Image -->
+   <ImageView fx:id="backgroundImage" preserveRatio="false" fitWidth="1280" fitHeight="900">
+      <image>
+         <Image url="@../Images/capsule_616x353.png"/>
+      </image>
+   </ImageView>
+
+   <!-- Content on top of background -->
+   <AnchorPane fx:id="contentPane" prefHeight="720.0" prefWidth="1280.0">
+
+      <TextField fx:id="ipAddress" layoutX="61.0" layoutY="451.0" prefHeight="32.0" prefWidth="149.0"/>
+      <TextField layoutX="61.0" layoutY="565.0" prefHeight="32.0" prefWidth="149.0"/>
+      <Button fx:id="ConfirmIpButton" layoutX="110.0" layoutY="483.0" mnemonicParsing="false"
+              onAction="#onConfirmIpButton" text="Confirm"/>
+      <Button layoutX="109.0" layoutY="597.0" mnemonicParsing="false" text="Confirm"/>
+      <Label fx:id="ConnectionTypeLabel" layoutX="61.0" layoutY="319.0" prefHeight="32.0" prefWidth="150.0"
+             style="-fx-background-color: #c72;" text="Select Connection Type" textFill="#d9c46c">
          <font>
-            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+            <Font name="Berlin Sans FB Demi Bold" size="14.0"/>
          </font>
       </Label>
-      <ChoiceBox fx:id="ConnectionTypeChoiceBox" layoutX="60.0" layoutY="347.0" prefWidth="150.0" />
-      <Button fx:id="ConfirmConnectionButton" layoutX="106.0" layoutY="373.0" mnemonicParsing="false" onAction="#onConfirmConnection" text="Confirm" />
-      <Label fx:id="IpAddressLabel" alignment="CENTER" layoutX="61.0" layoutY="419.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Insert IP-Address" textAlignment="CENTER" textFill="#d9c46c">
+      <ChoiceBox fx:id="ConnectionTypeChoiceBox" layoutX="60.0" layoutY="347.0" prefWidth="150.0"/>
+      <Button fx:id="ConfirmConnectionButton" layoutX="106.0" layoutY="373.0" mnemonicParsing="false"
+              onAction="#onConfirmConnection" text="Confirm"/>
+      <Label fx:id="IpAddressLabel" layoutX="61.0" layoutY="419.0" prefHeight="32.0" prefWidth="150.0"
+             style="-fx-background-color: #c72;" text="Insert IP-Address" textFill="#d9c46c">
          <font>
-            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+            <Font name="Berlin Sans FB Demi Bold" size="14.0"/>
          </font>
       </Label>
-      <Label fx:id="PortTypeLabel" alignment="CENTER" layoutX="61.0" layoutY="533.0" prefHeight="32.0" prefWidth="150.0" style="-fx-background-color: #c72;" text="Select Port" textAlignment="CENTER" textFill="#d9c46c">
+      <Label fx:id="PortTypeLabel" layoutX="61.0" layoutY="533.0" prefHeight="32.0" prefWidth="150.0"
+             style="-fx-background-color: #c72;" text="Select Port" textFill="#d9c46c">
          <font>
-            <Font name="Berlin Sans FB Demi Bold" size="14.0" />
+            <Font name="Berlin Sans FB Demi Bold" size="14.0"/>
          </font>
       </Label>
-   </children>
-</AnchorPane>
+
+      <!-- Bottone "I" in basso a destra -->
+      <Button fx:id="proceedButton"
+              layoutX="1120.0" layoutY="660.0"
+              prefWidth="120.0" prefHeight="45.0"
+              text="Proceed"
+              style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 10;"
+              onAction="#onBackToNicknameClick">
+         <tooltip>
+            <Tooltip text="Continue to next step"/>
+         </tooltip>
+      </Button>
+
+   </AnchorPane>
+</StackPane>
+
+

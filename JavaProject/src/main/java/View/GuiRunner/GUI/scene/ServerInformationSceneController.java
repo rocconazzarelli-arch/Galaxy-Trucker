@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import observer.ViewObservable;
+import View.GuiRunner.GUI.SceneController;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -78,6 +79,17 @@ public class ServerInformationSceneController extends ViewObservable implements 
                     e.printStackTrace();
                 }
         }
+
+    @FXML
+    private void onConfirmIpButton(ActionEvent event) {
+        System.out.println("🔘 Bottone IP confermato (placeholder)");
+        // Se non ti serve questo bottone, puoi lasciarlo vuoto o rimuoverlo dall'FXML
+    }
+
+    @FXML
+    private void onBackToNicknameClick(ActionEvent event) {
+        System.out.println("next scene yet to be defined");
+    }
 
 
 

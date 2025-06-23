@@ -40,7 +40,6 @@ public class GameSceneBuilder {
     private static final List<Player> players = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static ImageTile activeTile = null;
-    private static int tilesPlaced = 0;
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
@@ -124,7 +123,7 @@ public class GameSceneBuilder {
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
                 //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
-                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                //gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
@@ -186,7 +185,7 @@ public class GameSceneBuilder {
                         tilePoolPane.getChildren().add(tile);
 
                         //segnalo al controller una nuova tile nelle faceUp
-                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                        //gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                         activeTile = null;
                     } else if (result.get() == place) {
@@ -245,7 +244,7 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
                                     //inviare messaggio al model
-                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
                                     PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset

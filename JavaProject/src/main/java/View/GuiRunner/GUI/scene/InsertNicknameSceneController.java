@@ -1,54 +1,80 @@
 package View.GuiRunner.GUI.scene;
 
+import View.GuiRunner.GUI.SceneController;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import observer.ViewObservable;
+import View.GuiRunner.GUI.scene.AppState;
+import javafx.scene.control.TextFormatter;
+
 
 public class InsertNicknameSceneController extends ViewObservable implements GenericSceneController {
 
     @FXML
-    private TextField nicknameField;  // TextField for user to input their nickname.
+    private TextField nicknameField;
 
     @FXML
-    private Button submitButton;      // Button that will submit the nickname.
+    private Button submitButton;
 
     @FXML
-    private Label errorLabel;         // Label to display error messages (e.g., empty nickname).
+    private Button nextSceneButton;
 
-    /**
-     * Initializes the scene and sets up button click handler.
-     */
+    @FXML
+    private Label errorLabel;
+
+    private String nickname;
+
+    @FXML
+    private Label charCountLabel;
+
+    private static final int MAX_CHARS = 15;
+
     public void initialize() {
-        // When the button is clicked, this will invoke onSubmitButtonClick.
+        // Limita la lunghezza del nickname
+        nicknameField.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().length() <= MAX_CHARS ? change : null
+        ));
+
+        // Listener per aggiornare il contatore
+        nicknameField.textProperty().addListener((obs, oldText, newText) -> {
+            int remaining = MAX_CHARS - newText.length();
+            charCountLabel.setText("Characters left: " + remaining);
+        });
+
+        // Eventuale codice già presente
         submitButton.addEventHandler(MouseEvent.MOUSE_CLICKED, this::onSubmitButtonClick);
     }
 
-    /**
-     * This method is invoked when the submit button is clicked.
-     * It disables the button, validates the nickname, and sends it to the observer.
-     *
-     * @param event is the click event triggered by the button.
-     */
     @FXML
     private void onSubmitButtonClick(Event event) {
-        // Disable the button to prevent multiple clicks while processing.
         submitButton.setDisable(true);
+        String input = nicknameField.getText();
 
-        String nickname = nicknameField.getText();  // Get the nickname entered by the user.
-
-        // Validate if the nickname is not empty.
-        if (nickname == null || nickname.trim().isEmpty()) {
-            errorLabel.setText("Nickname cannot be empty!");  // Show an error message.
-            submitButton.setDisable(false);  // Re-enable the button.
-        } else {
-            // If the nickname is valid, notify observers (for example, to update the server or proceed).
-            errorLabel.setText("");  // Clear the error message.
-            new Thread(() -> notifyObserver(obs -> obs.onUpdateNickname(nickname))).start();
+        if (input == null || input.trim().isEmpty()) {
+            errorLabel.setText("Nickname cannot be empty!");
+            submitButton.setDisable(false);
+            return;
         }
+
+        nickname = input.trim();
+        errorLabel.setText("✅ Nickname confirmed: " + nickname);
+        errorLabel.setTextFill(javafx.scene.paint.Color.GREEN);
+        nextSceneButton.setDisable(false);
+
+        // Memorizza il nickname globalmente
+        AppState.setNickname(nickname);
+
+        // Notifica anche gli observer, se serve
+        new Thread(() -> notifyObserver(obs -> obs.onUpdateNickname(nickname))).start();
     }
+
+
+    @FXML
+    private void onNextSceneClick(Event event) {
+        SceneController.changeRootPane(observers, event, "ServerInformation.fxml");
+    }
+
 }
 
