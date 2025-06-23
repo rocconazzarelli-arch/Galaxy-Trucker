@@ -12,10 +12,7 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -45,6 +42,8 @@ public class GameSceneBuilder {
     );
     private static final Set<String> placedCells = new HashSet<>();
     private static Deck internalDeck = null;
+    private static boolean buildPhaseEnded = false;
+    private static Label countdownLabel = new Label("⏳ 90");
 
 
 
@@ -97,6 +96,16 @@ public class GameSceneBuilder {
 
 
             tile.setOnMouseClicked(event -> {
+
+                if (buildPhaseEnded) {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Fase terminata");
+                    alert.setHeaderText("Non puoi più selezionare tile.");
+                    alert.setContentText("Il tempo della fase di costruzione è scaduto.");
+                    alert.showAndWait();
+                    return;
+                }
+
                 // Only rotate if it's already placed and locked
                 if (lockedTiles.contains(tile)) {
                     tile.rotateTile();
@@ -283,6 +292,15 @@ public class GameSceneBuilder {
         Button peekCardButton = new Button("\uD83D\uDD0D Sbircia carta");
         peekCardButton.setStyle("-fx-font-size: 16; -fx-background-color: #00695C; -fx-text-fill: white;");
         peekCardButton.setOnAction(e -> {
+            if (activeTile != null) {
+                Alert warn = new Alert(Alert.AlertType.WARNING);
+                warn.setTitle("Azione non permessa");
+                warn.setHeaderText("Tile non ancora piazzata");
+                warn.setContentText("Prima di sbirciare una carta, piazza o scarta la tessera attiva.");
+                warn.showAndWait();
+                return;
+            }
+
             List<ButtonType> choices = List.of(
                     new ButtonType("Mazzo 1"),
                     new ButtonType("Mazzo 2"),
@@ -309,7 +327,12 @@ public class GameSceneBuilder {
             }
         });
 
-                Button checkBoardButton = new Button("Check Board");
+        Button hourglassButton = new Button("⏳ Clessidra");
+        hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
+
+        hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));
+
+        Button checkBoardButton = new Button("Check Board");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
 
                 HBox playerBoardsPane = new HBox(10);
@@ -395,6 +418,19 @@ public class GameSceneBuilder {
         }
 
         checkBoardButton.setOnAction(e -> {
+            if (lockedTiles.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Nessuna tile piazzata");
+                alert.setHeaderText("⚠️ Devi piazzare almeno una tile prima di controllare la board");
+                alert.setContentText("Posiziona una tessera sulla nave per verificare le connessioni.");
+                alert.showAndWait();
+                return;
+            }
+
+            if (!buildPhaseEnded) {
+                buildPhaseEnded = true; // <--- blocca subito
+                startHourglassTimer(hourglassButton);
+            }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
@@ -439,10 +475,17 @@ public class GameSceneBuilder {
             }
         });
 
-        HBox buttonRow = new HBox(20, peekCardButton, checkBoardButton);
+        HBox buttonRow = new HBox(20, peekCardButton, hourglassButton, checkBoardButton);
         buttonRow.setStyle("-fx-alignment: center;");
 
-        root.getChildren().addAll(tilePoolPane, playerBoardsPane, buttonRow);
+
+        countdownLabel.setStyle("-fx-font-size: 18; -fx-text-fill: white;");
+        HBox topRow = new HBox(20, tilePoolPane, countdownLabel);
+        topRow.setStyle("-fx-alignment: center;");
+
+
+        root.getChildren().addAll(topRow, playerBoardsPane, buttonRow);
+
 
 
         Scene scene = new Scene(root, 1300, 700);
@@ -454,6 +497,16 @@ public class GameSceneBuilder {
 
     private static void setupReserveTileInteraction(ImageTile t, FlowPane reserve, List<CellPosition> shipCells) {
         t.setOnMouseClicked(e -> {
+
+            if (buildPhaseEnded) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Fase terminata");
+                alert.setHeaderText("⏳ Non puoi più selezionare tile");
+                alert.setContentText("La fase di costruzione è terminata.");
+                alert.showAndWait();
+                return;
+            }
+
             if (activeTile != null) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
                 alert.setTitle("Tile già selezionata");
@@ -588,5 +641,33 @@ public class GameSceneBuilder {
         alert.setContentText(message);
         alert.showAndWait();
     }
+    private static void startHourglassTimer(Button hourglassButton) {
+        hourglassButton.setDisable(true);
+
+        new Thread(() -> {
+            for (int i = 90; i >= 0; i--) {
+                final int timeLeft = i;
+                Platform.runLater(() -> countdownLabel.setText("⏳ " + timeLeft));
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+
+            Platform.runLater(() -> {
+                countdownLabel.setText("⏳ Tempo Scaduto!");
+                buildPhaseEnded = true;
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Fine fase di costruzione");
+                alert.setHeaderText("⏳ Tempo scaduto!");
+                alert.setContentText("Non puoi più selezionare o piazzare tile.");
+                alert.showAndWait();
+            });
+        }).start();
+    }
+
 
 }
