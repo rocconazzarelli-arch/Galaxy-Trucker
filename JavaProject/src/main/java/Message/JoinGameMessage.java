@@ -1,14 +1,22 @@
 package Message;
 
 public class JoinGameMessage extends Message {
-    private final String nickname;
+    private final String username;
+    private final String roomName;
 
-    public JoinGameMessage(String sender, String nickname) {
-        super(sender, MessageType.JOIN_GAME); // assuming MessageType is an enum with JOIN_GAME
-        this.nickname = nickname;
+    public JoinGameMessage(String username, String roomName) {
+        super(username, MessageType.JOIN_GAME);
+        this.username = username;
+        this.roomName = roomName;
     }
 
-    public String getNickname() {
-        return nickname;
+    public String getUsername() {
+        return username;
     }
+
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public String getNickname() { return username; }
 }

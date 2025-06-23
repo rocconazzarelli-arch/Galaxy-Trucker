@@ -15,6 +15,7 @@ import Model.*;
  * virtual views on the server...) must implement this interface.
  */
 public interface View {
+
     String askNickname() throws IOException;
     void firstPlayerCommunication(String firstPlayer);
     void playersLobbyUpdate(List<String> users);
@@ -54,6 +55,7 @@ public interface View {
     void askStockIndex();
     void askFaceUpIndex();
     void simulateBuildingPhaseActions();
+
 }
 
 

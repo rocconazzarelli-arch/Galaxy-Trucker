@@ -249,57 +249,48 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case JOIN_GAME:
-
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
 
                 if (game.getGameState() != GameState.LOGIN) {
-                    String errorMessage = String.format("Cannot join. Current game state: %s", game.getGameState());
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE", errorMessage));
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE",
+                            "Cannot join. Current game state: " + game.getGameState()));
                     break;
                 }
 
-                String nickname = joinMessage.getNickname();
+                String nickname = joinMessage.getUsername();
+                boolean isTaken = game.isNicknameTaken(nickname);
+                boolean isValid = game.isValidNickname(nickname);
 
-                // Check if nickname is taken or invalid
-                if (game.isNicknameTaken(nickname) || !game.isValidNickname(nickname)) {
-                    String reason = game.isNicknameTaken(nickname) ? "already taken" : "invalid";
-                    String errorMessage = String.format("The nickname '%s' is %s.", nickname, reason);
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR", errorMessage));
+                if (isTaken || !isValid) {
+                    String reason = isTaken ? "already taken" : "invalid";
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR",
+                            String.format("The nickname '%s' is %s.", nickname, reason)));
                     this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
                 }
 
-                // Check if the lobby is already full BEFORE adding
-                //if it's the first player, "maxPlayers" =1
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", "Lobby is already full. Cannot join. game.getLobbySize() = " + game.getLobbySize() + " and game.getMaxPlayers() = " + game.getMaxPlayers()));
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL",
+                            "Lobby is already full. Cannot join."));
                     break;
                 }
 
                 try {
                     game.addToLobby(nickname);
-                    System.out.println("Player " + nickname + " added to the lobby."); //scrive anche se non è stato aggiunto
+                    System.out.println("Player " + nickname + " added to the lobby.");
 
-                    // Build player list
                     ArrayList<String> players = new ArrayList<>(game.getLobby());
-
-                    // Send lobby updated
                     this.broadcast(new ShowLobbyMessage(players));
+                    this.update(new GenericConfirmationMessage(nickname + ":ADDED_TO_LOBBY",
+                            "Added successfully. Current lobby: " + players));
 
-                    // Confirm player has been added successfully
-                    this.update(new GenericConfirmationMessage(nickname + ":ADDED_TO_LOBBY", "Added successfully. Current lobby: " + players));
-
-                    // If this is the first player
-                    if (players.size() == 1 && !firstPlayerMessagesSent.contains(nickname)) {
+                    if (players.size() == 1 && firstPlayerMessagesSent.add(nickname)) {
                         this.update(new FirstPlayerMessage(nickname, "Welcome, you are the first player to join!"));
-                        firstPlayerMessagesSent.add(nickname);
-                        this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?")); //Mettere a posto i messaggi
-                        this.update(new  AskLearningFlightMessage(nickname));
+                        this.update(new AskMaxPlayersMessage(nickname, "How many players do you want for this game?"));
+                        this.update(new AskLearningFlightMessage(nickname));
                     }
 
-
-                    // If lobby is full after adding, start game
-                    if (game.getLobbySize() == game.getMaxPlayers() && game.getLobbySize() > 1) {
+                    if (players.size() == game.getMaxPlayers()) {
                         game.addFromLobbyToGame();
                         this.startBuildPhase();
                     }
