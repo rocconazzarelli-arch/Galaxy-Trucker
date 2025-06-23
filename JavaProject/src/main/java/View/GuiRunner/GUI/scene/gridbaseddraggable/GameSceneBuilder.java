@@ -3,9 +3,7 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 import Message.PlacedTileGuiMessage;
 import Message.TileDrawnMessage;
 import Message.TileUpMessage;
-import Model.PlayerBoard;
-import Model.Player;
-import Model.Tile;
+import Model.*;
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
 import javafx.animation.Animation;
@@ -16,6 +14,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -25,8 +24,9 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.shape.Rectangle;
 
+import java.net.URL;
 import java.util.*;
-import Model.TileFactory;
+
 import javafx.util.Duration;
 
 public class GameSceneBuilder {
@@ -43,11 +43,18 @@ public class GameSceneBuilder {
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
-
-
     private static final Set<String> placedCells = new HashSet<>();
+    private static Deck internalDeck = null;
+
+
 
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles) {
+
+        // inizializzazione deck locale
+        if (internalDeck == null) {
+            internalDeck = new Deck();
+            internalDeck.create4SubDecks();
+        }
 
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -273,6 +280,38 @@ public class GameSceneBuilder {
             tilePoolPane.getChildren().add(tile);
         }
 
+        Button peekCardButton = new Button("\uD83D\uDD0D Sbircia carta");
+        peekCardButton.setStyle("-fx-font-size: 16; -fx-background-color: #00695C; -fx-text-fill: white;");
+        peekCardButton.setOnAction(e -> {
+            List<ButtonType> choices = List.of(
+                    new ButtonType("Mazzo 1"),
+                    new ButtonType("Mazzo 2"),
+                    new ButtonType("Mazzo 3"),
+                    new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE)
+            );
+
+            Alert chooser = new Alert(Alert.AlertType.CONFIRMATION);
+            chooser.setTitle("Sbircia Mazzo");
+            chooser.setHeaderText("Scegli un mazzo da sbirciare");
+            chooser.getButtonTypes().setAll(choices);
+
+            Optional<ButtonType> result = chooser.showAndWait();
+            if (result.isPresent()) {
+                int deckIndex = choices.indexOf(result.get()) + 1;
+                if (deckIndex >= 1 && deckIndex <= 3) {
+                    Card peeked = internalDeck.pickCardFrom(deckIndex);
+                    if (peeked != null) {
+                        showCardPreview(peeked);
+                    } else {
+                        showInfoPopup("Mazzo vuoto", "Non ci sono carte accessibili in questo mazzo.");
+                    }
+                }
+            }
+        });
+
+                Button checkBoardButton = new Button("Check Board");
+                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
+
                 HBox playerBoardsPane = new HBox(10);
                 playerBoardsPane.setStyle("-fx-alignment: center;");
 
@@ -355,10 +394,6 @@ public class GameSceneBuilder {
 
         }
 
-
-        Button checkBoardButton = new Button("Check Board");
-                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
-
         checkBoardButton.setOnAction(e -> {
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
@@ -404,7 +439,10 @@ public class GameSceneBuilder {
             }
         });
 
-        root.getChildren().addAll(tilePoolPane, playerBoardsPane, checkBoardButton);
+        HBox buttonRow = new HBox(20, peekCardButton, checkBoardButton);
+        buttonRow.setStyle("-fx-alignment: center;");
+
+        root.getChildren().addAll(tilePoolPane, playerBoardsPane, buttonRow);
 
 
         Scene scene = new Scene(root, 1300, 700);
@@ -522,6 +560,33 @@ public class GameSceneBuilder {
                 }
             }
         });
+    }
+
+    private static void showCardPreview(Card card) {
+        Stage popup = new Stage();
+        popup.setTitle("Carta sbirciata");
+        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
+        URL resource = GameSceneBuilder.class.getResource(imagePath);
+        if (resource == null) {
+            showInfoPopup("Errore", "Immagine non trovata: " + imagePath);
+            return;
+        }
+        ImageView imageView = new ImageView(new Image(GameSceneBuilder.class.getResource(imagePath).toExternalForm()));
+        imageView.setFitHeight(400);
+        imageView.setPreserveRatio(true);
+        VBox box = new VBox(imageView);
+        box.setStyle("-fx-background-color: black; -fx-padding: 10;");
+        Scene scene = new Scene(box);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    private static void showInfoPopup(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }

@@ -18,6 +18,7 @@ public class Application extends javafx.application.Application {
     @Override
     public void start(Stage primaryStage) {
         initializeFaceDownTiles();
+
         Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles);
         primaryStage.setTitle("Galaxy Trucker Multiplayer GUI");
         primaryStage.setScene(scene);
@@ -30,7 +31,6 @@ public class Application extends javafx.application.Application {
 
     private void initializeFaceDownTiles() {
         List<Tile> tiles= new ArrayList<>();
-
         tiles.add(new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null, "GT-new_tiles_16_for web53.jpg")); //GT-new_tiles_16_for web53.jpg
         tiles.add(new Pipe(new int[]{3, 1, 3, 0}, -1, -1, null, "GT-new_tiles_16_for web54.jpg")); //GT-new_tiles_16_for web54.jpg
         tiles.add(new Pipe(new int[]{3, 1, 3, 1}, -1, -1, null, "GT-new_tiles_16_for web55.jpg")); //GT-new_tiles_16_for web55.jpg

@@ -1,5 +1,6 @@
 package View.GuiRunner.GUI;
 
+import Model.Deck;
 import Model.Tile;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;

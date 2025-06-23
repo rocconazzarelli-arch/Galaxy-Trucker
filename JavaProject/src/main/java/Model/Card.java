@@ -88,8 +88,52 @@ public class Card implements Serializable {
     }
 
     public String getImagePath() {
-        return "/images/cards/card_" + cardId + ".jpg";
+        return switch (cardId) {
+            case 1 -> "GT-cards_I_IT_01.jpg";
+            case 2 -> "GT-cards_I_IT_012.jpg";
+            case 3 -> "GT-cards_I_IT_013.jpg";
+            case 4 -> "GT-cards_I_IT_014.jpg";
+            case 5 -> "GT-cards_I_IT_015.jpg";
+            case 6 -> "GT-cards_I_IT_016.jpg";
+            case 7 -> "GT-cards_I_IT_017.jpg";
+            case 8 -> "GT-cards_I_IT_018.jpg";
+            case 10 -> "GT-cards_I_IT_019.jpg";
+            case 11 -> "GT-cards_I_IT_0110.jpg";
+            case 12 -> "GT-cards_I_IT_0111.jpg";
+            case 13 -> "GT-cards_I_IT_0113.jpg";
+            case 14-> "GT-cards_I_IT_0114.jpg";
+            case 15 -> "GT-cards_I_IT_0115.jpg";
+            case 16 -> "GT-cards_I_IT_0116.jpg";
+            case 17 -> "GT-cards_I_IT_0117.jpg";
+            case 18 -> "GT-cards_I_IT_0118.jpg";
+            case 19 -> "GT-cards_I_IT_0119.jpg";
+            case 20 -> "GT-cards_I_IT_0120.jpg";
+            case 21 -> "GT-cards_I_IT_0121.jpg";
+            case 22 -> "GT-cards_II_IT_01.jpg";
+            case 23 -> "GT-cards_II_IT_012.jpg";
+            case 24 -> "GT-cards_II_IT_013.jpg";
+            case 25 -> "GT-cards_II_IT_014.jpg";
+            case 26 -> "GT-cards_II_IT_015.jpg";
+            case 27 -> "GT-cards_II_IT_016.jpg";
+            case 28 -> "GT-cards_II_IT_017.jpg";
+            case 29 -> "GT-cards_II_IT_018.jpg";
+            case 30 -> "GT-cards_II_IT_019.jpg";
+            case 31 -> "GT-cards_II_IT_0110.jpg";
+            case 32 -> "GT-cards_II_IT_0111.jpg";
+            case 33 -> "GT-cards_II_IT_0113.jpg";
+            case 34-> "GT-cards_II_IT_0114.jpg";
+            case 35 -> "GT-cards_II_IT_0115.jpg";
+            case 36 -> "GT-cards_II_IT_0116.jpg";
+            case 37 -> "GT-cards_II_IT_0117.jpg";
+            case 38 -> "GT-cards_II_IT_0118.jpg";
+            case 39 -> "GT-cards_II_IT_0119.jpg";
+            case 40 -> "GT-cards_II_IT_0120.jpg";
+            case 41 -> "GT-cards_II_IT_0121.jpg";
+            // aggiungi tutti gli altri
+            default -> null;
+        };
     }
+
 
 
     /**
@@ -102,5 +146,7 @@ public class Card implements Serializable {
     //VISITOR
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller){
     }
+
+
 
 }
