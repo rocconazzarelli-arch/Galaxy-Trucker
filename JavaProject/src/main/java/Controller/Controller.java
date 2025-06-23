@@ -184,21 +184,12 @@ public class Controller implements CardVisitor, Serializable {
             int flips = game.getBoard().getHourglassFlip();
             if (flips == 1) {
                 broadcast(new GenericConfirmationMessage(nickname, nickname + " è il primo a finire! Fa partire subito due clessidre."));
-                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 2° flip
-
-                // Lancia un thread separato per il terzo flip
-                new Thread(() -> {
-                    try {
-                        Thread.sleep(90000); // 90 sec = 90 * 1000 ms
-                    } catch (InterruptedException e) {
-                        System.out.println("The hourglass has been interrupted");
-                    }
-                    game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
-                }).start();
+                game.getBoard().lastPlayerFlip(player.getMyRocket()); // 2° flip
+                game.getBoard().lastPlayerFlip(player.getMyRocket()); // 3° flip
 
             } else if (flips == 2) {
                 broadcast(new GenericConfirmationMessage(nickname, nickname + " ha finito e fa partire l'ultima clessidra."));
-                game.getBoard().optionalFlipByPlayer(player.getMyRocket()); // 3° flip
+                game.getBoard().lastPlayerFlip(player.getMyRocket()); // 3° flip
             }
         }
     }

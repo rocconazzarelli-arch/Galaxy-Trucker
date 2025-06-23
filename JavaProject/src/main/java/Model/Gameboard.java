@@ -4,8 +4,10 @@ import Controller.Controller;
 import Message.*;
 
 import java.io.Serializable;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Queue;
 
 
 // Classe che rappresenta la plancia di gioco principale.
@@ -27,6 +29,9 @@ public class Gameboard implements Serializable {
     private Runnable finalPhaseCallback;
 
     private Thread hourglassThread;
+
+    private final Queue<Runnable> pendingFlips = new LinkedList<>();
+
     // Controller del gioco collegato alla gameboard
     private Controller controller;
 
@@ -243,10 +248,39 @@ public class Gameboard implements Serializable {
 
         startHourglass();
     }
+    public void lastPlayerFlip(Rocket rocket) {
+        Player player = rocket.getRocketPlayer();
+
+        if (controller.getGame().getGameState() != GameState.BUILDING) return;
+
+        Runnable flipTask = () -> {
+            if (hourglassFlip >= MAX_FLIPS) {
+                System.out.println("The hourglass has been flipped too many times");
+                return;
+            }
+
+            hourglassFlip++;
+            timerRunning = true;
+            System.out.println("Hourglass flipped by " + player.getNickname());
+            controller.broadcast(new GenericConfirmationMessage(player.getNickname(), player.getNickname() + " flipped the hourglass. Current flips: " + hourglassFlip));
+
+            startHourglass();
+        };
+
+        if (timerRunning) {
+            System.out.println("Timer is already running. Queuing flip for " + player.getNickname());
+            pendingFlips.add(flipTask);
+        } else {
+            flipTask.run();
+        }
+    }
+
 
     // Fa partire il timer della clessidra (3 secondi)
     public void startHourglass() {
         timerRunning = true;
+
+        controller.broadcast(new FlipHourglassGuiMessage("all"));
 
         Runnable timerTask = () -> {
             try {
@@ -263,6 +297,17 @@ public class Gameboard implements Serializable {
             }
 
             timerRunning = false;
+
+            synchronized (pendingFlips) {
+                if (!pendingFlips.isEmpty()) {
+                    System.out.println("Executing queued hourglass flip...");
+                    Runnable nextFlip = pendingFlips.poll();
+                    if (nextFlip != null) {
+                        nextFlip.run(); // Esegue subito il prossimo flip
+                        return;
+                    }
+                }
+            }
 
             if (hourglassFlip < MAX_FLIPS) {
                 System.out.println("The hourglass can be flipped again");

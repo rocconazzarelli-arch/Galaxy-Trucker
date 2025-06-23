@@ -19,7 +19,7 @@ class DrillTest {
         player.setMyBoard(playerBoard);
 
         // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
 
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         future.thenAccept(power -> assertEquals(1.0, power));
@@ -32,7 +32,7 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
         drill.rotate();
 
         //Verifing that the drill is rotated
@@ -50,9 +50,9 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 2.0
@@ -69,9 +69,9 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 0.0
@@ -87,12 +87,12 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
         //Verifing that the drill is rotated
         assertEquals(0, drill.getDirections()[1]);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 1.0
@@ -109,12 +109,12 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
         //Verifing that the drill is rotated
         assertEquals(0, drill.getDirections()[1]);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 0.0

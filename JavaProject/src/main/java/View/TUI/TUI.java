@@ -810,6 +810,9 @@ public class TUI implements View {
     @Override
     public void updateFaceTileLists(String tileToRemove) {
     }
+    @Override
+    public void startGuiHourglassTimer(){
+    }
 
     @Override
     public void startFlightPhase(String [] pathArray) {

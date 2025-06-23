@@ -21,14 +21,14 @@ class EpidemicTest {
         game.getBoard().setController(controller);
         PlayerBoard board = game.getPlayers().get(0).getRocketPlayer().getMyBoard();
         //ship
-        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board), 7, 7);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);
+        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         System.out.println("Current passengers: "+ board.checkPassengersPower()); //4
 
-        Card card= new Epidemic(null, 0, 0,2);
+        Card card= new Epidemic(null, 0, 0,2,0);
         card.accept(controller, game.getBoard(), controller);
         System.out.println("New number of passengers: "+ board.checkPassengersPower()); //2
 
@@ -43,16 +43,16 @@ class EpidemicTest {
         game.getBoard().setController(controller);
         PlayerBoard board = game.getPlayers().get(0).getRocketPlayer().getMyBoard();
         //ship
-        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board), 7, 7);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board), 7, 8);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board, AlienColor.PURPLE), 7, 9);
+        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
 
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         System.out.println("Current passengers: "+ board.checkPassengersPower()); //4
 
-        Card card= new Epidemic(null, 0, 0,2);
+        Card card= new Epidemic(null, 0, 0,2,0);
         card.accept(controller, game.getBoard(), controller);
         System.out.println("New number of passengers: "+ board.checkPassengersPower()); //1
     }
@@ -66,21 +66,21 @@ class EpidemicTest {
         game.getBoard().setController(controller);
         PlayerBoard board = game.getPlayers().get(0).getRocketPlayer().getMyBoard();
         //ship
-        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board), 7, 7);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board), 7, 8);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board, AlienColor.PURPLE), 7, 9);
+        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
-        board.addTile(new Pipe(new int[]{3,3,3,3}, 7, 6, board), 7, 6);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 5, board), 7, 5);
+        board.addTile(new Pipe(new int[]{3,3,3,3}, 7, 6, board,null), 7, 6);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 5, board,null), 7, 5);
         ((HousingUnit)board.getMatrixBoard()[7][5]).addAstronauts();
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 5, board), 8, 5);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5);
         ((HousingUnit)board.getMatrixBoard()[8][5]).addAstronauts();
 
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         System.out.println("Current passengers: "+ board.checkPassengersPower()); //8
 
-        Card card= new Epidemic(null, 0, 0,2);
+        Card card= new Epidemic(null, 0, 0,2,0);
         card.accept(controller, game.getBoard(), controller);
         System.out.println("New number of passengers: "+ board.checkPassengersPower()); //3
     }
@@ -94,20 +94,20 @@ class EpidemicTest {
         game.getBoard().setController(controller);
         PlayerBoard board = game.getPlayers().get(0).getRocketPlayer().getMyBoard();
         //ship
-        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board), 7, 7);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board), 7, 8);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board, AlienColor.PURPLE), 7, 9);
+        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 6, board), 7, 6);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 6, board,null), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[7][6]).addAstronauts();
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 7, board), 6, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 7, board,null), 6, 7);
         ((HousingUnit)board.getMatrixBoard()[6][7]).addAstronauts();
 
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         System.out.println("Current passengers: "+ board.checkPassengersPower()); //8
 
-        Card card= new Epidemic(null, 0, 0,2);
+        Card card= new Epidemic(null, 0, 0,2,0);
         card.accept(controller, game.getBoard(), controller);
         System.out.println("New number of passengers: "+ board.checkPassengersPower()); //3
     }

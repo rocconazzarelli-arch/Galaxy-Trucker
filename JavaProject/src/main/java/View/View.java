@@ -51,6 +51,7 @@ public interface View {
     void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles);
     void startFlightPhase(String [] pathArray);
     void updateFaceTileLists(String tileToRemove);
+    void startGuiHourglassTimer();
 
     void askStockIndex();
     void askFaceUpIndex();
