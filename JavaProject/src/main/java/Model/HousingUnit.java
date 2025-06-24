@@ -135,20 +135,6 @@ public class HousingUnit extends Tile implements Serializable {
         }
     }
 
-    // Aggiunge un alieno se è presente un AlienAddOn adiacente; gestisce la scelta se ce ne sono più di uno
-    public void addAlien() {
-        List<AlienColor> color = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
-        if (color.size() == 1) { //se esiste e se è solo uno
-            AlienColor col= color.get(0);
-            this.alien = new Alien(this, col); //Crea un nuovo alieno
-        }else if (color.size() > 1) { //se esiste ed è maggiore di uno
-            AlienColor col= askColor(); //sceglie quale mettere
-            this.alien = new Alien(this, col);
-        }
-        else {
-            System.out.println("No alien add on");
-        }
-    }
     // Metodo finto per la scelta del colore in presenza di più AlienAddOn (da sovrascrivere)
     public AlienColor askColor() { //finto
         return null;

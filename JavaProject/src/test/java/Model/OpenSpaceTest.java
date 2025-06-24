@@ -15,6 +15,8 @@ class OpenSpaceTest {
     void playCardTest() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
+        controller.setLearningFlight(false);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();

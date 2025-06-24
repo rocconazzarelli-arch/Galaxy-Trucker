@@ -17,16 +17,20 @@ public class GameboardTest {
     public void testMovePlayer() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        controller.setLearningFlight(false);
+        game.setController(controller);
         game.setGameState(GameState.LOGIN);
         game.newPlayer("Alice");
         Player Alice = game.getPlayerByNickname("Alice");
         game.newPlayer("Bob");
         Player Bob = game.getPlayerByNickname("Bob");
-        controller.startBuildPhase();
+        game.initializeGameBoard();
+        game.initializeDeck();
+        game.getBoard().setController(controller);
 
-        Thread.sleep(4_000);
-        controller.onMessageReceived(new FinishedBuildingMessage("Alice"), null);
-        Thread.sleep(4_000);
+        controller.preparePlayerForGame(Alice);
+        controller.preparePlayerForGame(Bob);
+
 
         // Muove il razzo di 3 passi
         game.getBoard().movePlayer(Alice.getMyRocket(), 3);

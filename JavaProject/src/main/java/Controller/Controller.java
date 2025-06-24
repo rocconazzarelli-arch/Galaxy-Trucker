@@ -29,7 +29,7 @@ public class Controller implements CardVisitor, Serializable {
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
 
-    private final Map<String, ClientConnection> connectedClients = new HashMap<>();
+    protected final Map<String, ClientConnection> connectedClients = new HashMap<>();
     private boolean isLearningFlight = false;  // Flag per il volo di prova
 
     private final AtomicInteger finishedPlayers = new AtomicInteger(0);
@@ -73,7 +73,9 @@ public class Controller implements CardVisitor, Serializable {
     public boolean isLearningFlight() {
         return this.isLearningFlight;
     }
-
+    public void setLearningFlight(boolean isLearningFlight) {
+        this.isLearningFlight = isLearningFlight;
+    }
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
@@ -1120,7 +1122,6 @@ public class Controller implements CardVisitor, Serializable {
         String nickname = message.getSender();
         String cleanNickname = nickname.split(":")[0];// Prendi solo la parte prima dei ":"
 
-        //System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
 
         ClientConnection client = connectedClients.get(cleanNickname);
         System.out.println(client);

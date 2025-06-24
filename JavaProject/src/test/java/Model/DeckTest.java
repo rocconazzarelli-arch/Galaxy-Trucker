@@ -59,4 +59,60 @@ public class DeckTest {
     @Test
     public void setDeck() {
     }
+    @Test
+    public void testAddToMainDeck() {
+        Deck deck = new Deck();
+        Card card = new Card(deck, 1, 1, 1, 0);
+        int before = deck.mainDeck.size();
+        deck.addToMainDeck(card);
+        assertEquals(before + 1, deck.mainDeck.size());
+        assertTrue(deck.mainDeck.contains(card));
+    }
+    @Test
+    public void testShuffleMainDeck() {
+        Deck deck = new Deck();
+        Card c1 = new Card(deck, 1, 1, 1, 0);
+        Card c2 = new Card(deck, 2, 2, 2, 0);
+        deck.addToMainDeck(c1);
+        deck.addToMainDeck(c2);
+
+        List<Card> before = new ArrayList<>(deck.mainDeck);
+        deck.shuffleMainDeck();
+        // potenzialmente stesso ordine, ma molto raro
+        assertNotEquals(before, deck.mainDeck);
+    }
+    @Test
+    public void testInitializeGameDeckSetsAllCardsAccessible() {
+        Deck deck = new Deck();
+        deck.create4SubDecks();
+        deck.initializeGameDeck();
+        for (Card c : deck.getGameDeck()) {
+            assertTrue(c.isAccessible());
+        }
+    }
+    @Test
+    public void testPickCardFromValidIndex() {
+        Deck deck = new Deck();
+        deck.create4SubDecks();
+
+        Card picked = deck.pickCardFrom(1);
+        assertNotNull(picked);
+        assertFalse(picked.isAccessible());
+    }
+
+    @Test
+    public void testPickCardFromInvalidIndexReturnsNull() {
+        Deck deck = new Deck();
+        deck.create4SubDecks();
+
+        assertNull(deck.pickCardFrom(0));
+        assertNull(deck.pickCardFrom(5));
+    }
+    @Test
+    public void testLearningDeckInitialization() {
+        Deck deck = new Deck(true);
+        assertEquals(8, deck.getGameDeck().size()); // 8 carte predefinite
+    }
+
+
 }
