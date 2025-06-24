@@ -107,10 +107,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));
 
-            if (isFirstPlayer) {
-                gui.sendMessageGUI(new FirstPlayerMessage(nickname, "You are the first player"));
-                gui.sendMessageGUI(new AskMaxPlayersMessage(nickname, nickname));
-            }
+
 
             System.out.println("✅ Connessione a " + ip + ":" + port + " con room: " + roomName);
         } catch (Exception e) {
