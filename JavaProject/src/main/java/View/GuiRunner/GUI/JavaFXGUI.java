@@ -21,13 +21,14 @@ public class JavaFXGUI extends Application {
 
         //creo gui prima di ogni scena
         this.gui = new Gui(null);
+        SceneController.setGui(gui);
 
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("/fxml/RoomConfigurationScene.fxml"));
+        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
         Parent root = loader.load();
 
         // Get the controller of the Start scene
-        RoomConfigurationSceneController controller = loader.getController();
+        StartScreenController controller = loader.getController();
         controller.setGui(gui);
 
 

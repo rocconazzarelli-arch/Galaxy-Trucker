@@ -18,6 +18,8 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class PopUpManager {
+
+
     /**
      * Mostra un pop-up con domanda Sì/No e restituisce il risultato tramite callback.
      * @param question la domanda da mostrare
