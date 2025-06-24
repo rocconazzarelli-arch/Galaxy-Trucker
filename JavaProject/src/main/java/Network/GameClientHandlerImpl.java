@@ -214,7 +214,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case GENERIC_ERROR :
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
-                
+                //
                 //Messaggi per simulazione
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;

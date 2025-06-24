@@ -9,7 +9,7 @@ import java.rmi.RemoteException;
 
 import View.TUI.TUI;
 
-
+//
 /**
  * Tiene riferimento allo stub RMI del client e tiene il nickname del client
  * implementa e chiama clientStub.notify(message) per inviare messaggio remoto

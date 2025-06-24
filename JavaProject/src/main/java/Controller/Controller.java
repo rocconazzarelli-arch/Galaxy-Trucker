@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import observer.ViewObservable;
-
+//
 public class Controller implements CardVisitor, Serializable {
     private Game game;
     boolean allGood;

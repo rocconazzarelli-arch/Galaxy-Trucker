@@ -20,7 +20,7 @@ public class ServerMainTest {
             String serverIp = "172.20.10.2";
             String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
-
+//
             // Avvia RMI registry sulla porta 1099
             LocateRegistry.createRegistry(1099);
 

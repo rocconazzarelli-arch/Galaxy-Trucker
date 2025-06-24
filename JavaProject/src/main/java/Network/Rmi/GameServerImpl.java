@@ -50,7 +50,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
 
         // Notifica il controller dell'ingresso
         //controller.onMessageReceived(new JoinGameMessage(username, roomName), (ClientConnection) client);
-
+//
         System.out.println("[Server] " + username + " joined room '" + roomName + "'");
     }
 

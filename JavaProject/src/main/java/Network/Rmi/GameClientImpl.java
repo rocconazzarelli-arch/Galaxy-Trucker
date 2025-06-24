@@ -16,7 +16,7 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     private TUI myTUI;
     private View myView;
     private String roomName;
-
+//
     public GameClientImpl (GameClientHandler handler, String nickname, View view, String roomName) throws RemoteException {
 
         super();

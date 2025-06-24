@@ -8,6 +8,8 @@ import java.util.Scanner;
 /**
  * Client universale che permette di connettersi al server via RMI o Socket.
  */
+
+//
 public class ClientMainTest {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

@@ -35,7 +35,7 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         this.in = new ObjectInputStream(socket.getInputStream());
         this.socketServer = socketServer;
     }
-
+    //
 
 
     public synchronized void run() {

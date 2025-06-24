@@ -4,7 +4,7 @@ import View.TUI.TUI;
 import View.GuiRunner.GUI.JavaFXGUI;
 
 import java.util.Scanner;
-
+//
 /**
  * Client universale che permette di connettersi al server via RMI o Socket.
  */

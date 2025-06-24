@@ -25,7 +25,7 @@ public class SocketServerManager extends Thread {
         this.roomManager = roomManager;
         this.clients = new HashMap<>();
     }
-
+//
     public void addNewGameRoom(String gameRoom)
     {
         this.roomManager.addGameRoom(gameRoom);

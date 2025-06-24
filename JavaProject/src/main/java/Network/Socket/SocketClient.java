@@ -25,7 +25,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
      * Costruttore del client socket.
      * Si connette al server, apre i flussi di input/output e avvia il thread di ascolto.
      */
-
+//
     public SocketClient(String address, int port, GameClientHandler handler, String nickname, String roomName) throws IOException {
         this.nickname = nickname;
         this.handler = handler;

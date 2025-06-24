@@ -16,7 +16,7 @@ import java.io.Serializable;
 
 public class ConnectionFactory implements Serializable {
 
-
+//
     public static ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
 
         // Handler comune per entrambe le connessioni

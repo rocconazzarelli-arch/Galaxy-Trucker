@@ -4,7 +4,7 @@ import Message.Message;
 import Network.Rmi.*;
 
 import java.io.Serializable;
-
+//
 //
 //gestione server(controller) -> client
 
