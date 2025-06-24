@@ -191,7 +191,7 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void startGuiHourglassTimer(){
-        Button hourglassButton = new Button("⏳ Clessidra");
+        Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
         hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));

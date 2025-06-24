@@ -1,8 +1,6 @@
 package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
-import Message.PlacedTileGuiMessage;
-import Message.TileDrawnMessage;
-import Message.TileUpMessage;
+import Message.*;
 import Model.*;
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
@@ -334,7 +332,7 @@ public class GameSceneBuilder {
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));
+        hourglassButton.setOnAction(e -> gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname())));
 
         Button checkBoardButton = new Button("Check Board");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
@@ -433,7 +431,8 @@ public class GameSceneBuilder {
 
             if (!buildPhaseEnded) {
                 buildPhaseEnded = true; // <--- blocca subito
-                startHourglassTimer(hourglassButton);
+                //manda il messaggio finished building che gestisce anche la clessidra
+                //gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
