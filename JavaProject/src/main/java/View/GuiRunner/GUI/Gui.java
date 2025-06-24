@@ -190,6 +190,11 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
+    public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
+        //metodo che aggiorna la playerboard del giocatore (se non è lui il giocatore)
+    }
+
+    @Override
     public void startGuiHourglassTimer(){
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");

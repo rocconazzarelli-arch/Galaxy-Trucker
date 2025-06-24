@@ -701,6 +701,7 @@ public class Controller implements CardVisitor, Serializable {
                 placePlayer.getMyBoard().addTile(placedTile, row1, col1);
 
                 //mandare messaggio di aggiornamento alle altre gui
+                this.broadcast(new PlayerBoardTileGuiMessage("all", imageId, row1, col1));
                 break;
 
 

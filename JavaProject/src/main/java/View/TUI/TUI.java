@@ -811,6 +811,9 @@ public class TUI implements View {
     public void updateFaceTileLists(String tileToRemove) {
     }
     @Override
+    public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column){
+    }
+    @Override
     public void startGuiHourglassTimer(){
         out.println("The hourglass is starting");
     }
