@@ -45,6 +45,7 @@ public class SceneController extends ViewObservable {
         return activeController;
     }
 
+
     public static void switchToBuildScene(Gui gui, List<Tile> faceDownTiles, List<Player> playerArray) {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
