@@ -45,8 +45,8 @@ public class DeckTest {
     //testo se pescando una carta ritorna la carta giusta del gamedeck
     public void drawCard() {
         Deck deck = new Deck();
-        Card carta1 = new Card(deck,1, 2, 2);
-        Card carta2 = new Card(deck,3, 0, 1);
+        Card carta1 = new Card(deck,1, 2, 2,0);
+        Card carta2 = new Card(deck,3, 0, 1,0);
 
         deck.addToMainDeck(carta1);
         deck.addToMainDeck(carta2);

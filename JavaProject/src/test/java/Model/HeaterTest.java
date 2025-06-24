@@ -18,7 +18,7 @@ class HeaterTest {
         player.setMyBoard(playerBoard);
 
         // Simula un motore di tipo 1
-        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
+        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, null,1);
 
         CompletableFuture<Double> future = heater.getValueAsync(controller);
         future.thenAccept(power -> System.out.println("Power calculated: " + power)); //1
@@ -31,9 +31,9 @@ class HeaterTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         // Simula un motore di tipo 2
-        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard,  null,2);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null, 2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 2.0
@@ -50,9 +50,9 @@ class HeaterTest {
         PlayerBoard playerBoard= new PlayerBoard(player,controller);
         player.setMyBoard(playerBoard);
         // Simula un motore di tipo 2
-        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
+        Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, null, 2);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null, 2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 0.0

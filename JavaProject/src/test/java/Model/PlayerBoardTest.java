@@ -22,7 +22,7 @@ public class PlayerBoardTest extends TestCase {
         rocket.setRocketPlayer(player);
 
         // Crea una tessera per il test
-        Tile testTile = new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null);
+        Tile testTile = new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null,null);
 
         // 1. Testa che una tessera venga aggiunta correttamente in una posizione valida
         int validRow = 8;
@@ -65,12 +65,12 @@ public class PlayerBoardTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 0}, -1, -1, playerBoard);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 0}, -1, -1, playerBoard,null);
         ((HousingUnit)tile1).addAstronauts();
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null);
         ((HousingUnit)tile2).addAstronauts();
         playerBoard.addTile(tile2, 7, 6);
 
@@ -88,15 +88,15 @@ public class PlayerBoardTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player,controller);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 1}, -1, -1, playerBoard);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 1}, -1, -1, playerBoard,null);
         ((HousingUnit)tile1).addAstronauts();
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null);
         ((HousingUnit)tile2).addAstronauts();
         playerBoard.addTile(tile2, 5, 6);
-        Tile tile3= new Drill(new int[]{3, 3, 3, 3}, -1,-1, playerBoard, 1);
+        Tile tile3= new Drill(new int[]{3, 3, 3, 3}, -1,-1, playerBoard,null, 1);
         playerBoard.addTile(tile3, 8, 8);
 
 
@@ -114,15 +114,15 @@ public class PlayerBoardTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 0, 3}, -1, -1, playerBoard,null);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
+        Tile tile1= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null);
         ((HousingUnit)tile1).addAstronauts();
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
+        Tile tile2= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null);
         ((HousingUnit)tile2).addAstronauts();
         playerBoard.addTile(tile2, 8, 5);
-        Tile tile3= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard);
+        Tile tile3= new HousingUnit(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null);
         ((HousingUnit)tile3).addAstronauts();
         playerBoard.addTile(tile3, 8, 4);
 
@@ -149,11 +149,11 @@ public class PlayerBoardTest extends TestCase {
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard);
+        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null);
         playerBoard.addTile(tile, 7, 7);
-        Tile tile1= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 2, false);
+        Tile tile1= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null, 2, false);
         playerBoard.addTile(tile1, 7, 8);
-        Tile tile2= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard, 1,  true);
+        Tile tile2= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null, 1,  true);
         playerBoard.addTile(tile2, 8, 8);
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
@@ -187,7 +187,7 @@ public class PlayerBoardTest extends TestCase {
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        Tile tile3= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2,  false );
+        Tile tile3= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null, 2,  false );
         playerBoard.addTile(tile3, 7, 8);
 
         playerBoard.addStorage(load, new Controller());
@@ -207,9 +207,9 @@ public class PlayerBoardTest extends TestCase {
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        Tile tile4= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard, 2,  false);
+        Tile tile4= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null, 2,  false);
         playerBoard.addTile(tile4, 7, 8);
-        Tile tile5= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard, 1,  true);
+        Tile tile5= new Storage(new int[]{0, 3, 3, 0}, -1, -1, playerBoard,null, 1,  true);
         playerBoard.addTile(tile5, 8, 7);
 
         List<Integer> load1 = new ArrayList<>(Arrays.asList(1,1,1));
@@ -240,54 +240,54 @@ public class PlayerBoardTest extends TestCase {
         ));
 
         //creo una PlayerBoard per testare
-        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board), 7, 7);
+        board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
         // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board), 8, 5); // sotto
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, 1), 9, 4);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board, 1), 9, 5);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board, 1), 9, 6);
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, 1), 9, 8);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, 1), 9, 9);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board, 1), 9, 10);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board,null, 1), 9, 4);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board,null, 1), 9, 5);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board,null, 1), 9, 6);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board,null, 1), 9, 8);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board,null, 1), 9, 9);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board,null, 1), 9, 10);
 
         // Drill
-        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board, 1), 7, 4);
-        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board, 1), 6, 5);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board, 1), 5, 6);
-        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board, 2), 6, 7);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board, 1), 5, 8);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, 1), 6, 9);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board, 1), 7, 10);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board,null, 1), 7, 4);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board,null, 1), 6, 5);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board,null, 1), 5, 6);
+        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board,null, 2), 6, 7);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board,null, 1), 5, 8);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
         // Storage generali
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, 3, false), 8, 9);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
         // Storage per rossi
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board, 1, true), 8, 8);
-        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board, 1, true), 7, 5);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
         // HousingUnit con 2 astronauti
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
         // Alien addon viola accanto alla housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board), 7, 9);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board, AlienColor.PURPLE), 7, 8);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
         // Alien addon marrone accanto all’altra housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board), 6, 6);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board, AlienColor.BROWN), 7, 6);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
 
         // PowerCenter
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board, 2), 8, 4);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, 3), 8, 6);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
         board.setNumberBatteries();
 
         //board.shoot(shootsMap, new Controller());
@@ -314,11 +314,11 @@ public class PlayerBoardTest extends TestCase {
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard);
-        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard);
-        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard);
-        Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard);
-        Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard);
+        Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard,null);
+        Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard,null);
+        Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard,null);
+        Tile shield1 = new Shield(new int[]{2, 2, 1, 1}, 7, 8, playerBoard,null);
+        Tile shield2 = new Shield(new int[]{3, 3, 3, 3}, 7, 6, playerBoard,null);
 
 
 
@@ -351,52 +351,52 @@ public class PlayerBoardTest extends TestCase {
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
 
         // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board), 8, 5); // sotto
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, 1), 9, 4);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board, 1), 9, 5);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board, 1), 9, 6);
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, 1), 9, 8);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, 1), 9, 9);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board, 1), 9, 10);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board,null, 1), 9, 4);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board,null, 1), 9, 5);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board,null, 1), 9, 6);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board,null, 1), 9, 8);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board,null, 1), 9, 9);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board,null, 1), 9, 10);
 
         // Drill
-        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board, 1), 7, 4);
-        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board, 1), 6, 5);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board, 1), 5, 6);
-        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board, 2), 6, 7);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board, 1), 5, 8);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, 1), 6, 9);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board, 1), 7, 10);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board,null, 1), 7, 4);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board,null, 1), 6, 5);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board,null, 1), 5, 6);
+        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board,null, 2), 6, 7);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board,null, 1), 5, 8);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
         // Storage generali
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, 3, false), 8, 9);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
         // Storage per rossi
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board, 1, true), 8, 8);
-        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board, 1, true), 7, 5);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
         // HousingUnit con 2 astronauti
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
         // Alien addon viola accanto alla housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board), 7, 9);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board, AlienColor.PURPLE), 7, 8);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
         // Alien addon marrone accanto all’altra housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board), 6, 6);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board, AlienColor.BROWN), 7, 6);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
 
         // PowerCenter
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board, 2), 8, 4);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, 3), 8, 6);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
 
         System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
     }

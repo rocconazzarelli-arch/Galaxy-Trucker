@@ -9,7 +9,7 @@ class CentralHousingUnitTest {
     @Test
     void removeAstronauts_Success() {
         // Inizializzo una CentralHousingUnit con 2 astronauti
-        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null);
+        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
         // Verifica che inizialmente ci siano 2 astronauti
         assertEquals(2, centralHousingUnit.countPassengers());
@@ -24,7 +24,7 @@ class CentralHousingUnitTest {
     @Test
     void removeAstronauts_Failure() {
         // Inizializzo una CentralHousingUnit con 2 astronauti
-        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null);
+        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
         // Rimuovo entrambi gli astronauti
         centralHousingUnit.removeAstronauts();
@@ -44,7 +44,7 @@ class CentralHousingUnitTest {
     @Test
     public void testEpidemicAstronauts_Success() {
         // Inizializzo una CentralHousingUnit con 2 astronauti
-        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null);
+        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
         // Verifica che inizialmente ci siano 2 astronauti
         assertEquals(2, centralHousingUnit.countPassengers());
@@ -59,7 +59,7 @@ class CentralHousingUnitTest {
     @Test
     public void testEpidemicAstronauts_Failure() {
         // Inizializzo una CentralHousingUnit con 2 astronauti
-        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null);
+        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
         // Rimuovo entrambi gli astronauti
         centralHousingUnit.removeAstronauts();

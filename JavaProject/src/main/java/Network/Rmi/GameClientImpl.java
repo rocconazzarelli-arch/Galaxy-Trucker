@@ -15,13 +15,15 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     private Network.GameClientHandlerImpl handler;
     private TUI myTUI;
     private View myView;
-
-    public GameClientImpl (GameClientHandler handler, String nickname, View view) throws RemoteException {
+    private String roomName;
+//
+    public GameClientImpl (GameClientHandler handler, String nickname, View view, String roomName) throws RemoteException {
 
         super();
         this.nickname = nickname;
         this.handler = (Network.GameClientHandlerImpl) handler;
         this.myView = view; //modifica per GUI
+        this.roomName = roomName;
 
     }
 
@@ -42,7 +44,6 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
     public boolean ping() throws RemoteException {
         return true;
     }
-
 
 
     public TUI getTUI()

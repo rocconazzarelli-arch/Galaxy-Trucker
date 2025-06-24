@@ -1,8 +1,6 @@
 package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
-import Message.PlacedTileGuiMessage;
-import Message.TileDrawnMessage;
-import Message.TileUpMessage;
+import Message.*;
 import Model.*;
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
@@ -103,9 +101,9 @@ public class GameSceneBuilder {
 
                 if (buildPhaseEnded) {
                     Alert alert = new Alert(Alert.AlertType.WARNING);
-                    alert.setTitle("Fase terminata");
-                    alert.setHeaderText("Non puoi più selezionare tile.");
-                    alert.setContentText("Il tempo della fase di costruzione è scaduto.");
+                    alert.setTitle("Building phase ended");
+                    alert.setHeaderText("You can't select any more tiles.");
+                    alert.setContentText("Building phase time is up.");
                     alert.showAndWait();
                     return;
                 }
@@ -298,23 +296,23 @@ public class GameSceneBuilder {
         peekCardButton.setOnAction(e -> {
             if (activeTile != null) {
                 Alert warn = new Alert(Alert.AlertType.WARNING);
-                warn.setTitle("Azione non permessa");
-                warn.setHeaderText("Tile non ancora piazzata");
-                warn.setContentText("Prima di sbirciare una carta, piazza o scarta la tessera attiva.");
+                warn.setTitle("Action not allowed");
+                warn.setHeaderText("Tile not yet placed");
+                warn.setContentText("Before you can peek a card, place or discard the active tile.");
                 warn.showAndWait();
                 return;
             }
 
             List<ButtonType> choices = List.of(
-                    new ButtonType("Mazzo 1"),
-                    new ButtonType("Mazzo 2"),
-                    new ButtonType("Mazzo 3"),
-                    new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE)
+                    new ButtonType("Deck 1"),
+                    new ButtonType("Deck 2"),
+                    new ButtonType("Deck 3"),
+                    new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE)
             );
 
             Alert chooser = new Alert(Alert.AlertType.CONFIRMATION);
-            chooser.setTitle("Sbircia Mazzo");
-            chooser.setHeaderText("Scegli un mazzo da sbirciare");
+            chooser.setTitle("Peek a deck");
+            chooser.setHeaderText("Select a deck to peek from");
             chooser.getButtonTypes().setAll(choices);
 
             Optional<ButtonType> result = chooser.showAndWait();
@@ -331,10 +329,10 @@ public class GameSceneBuilder {
             }
         });
 
-        Button hourglassButton = new Button("⏳ Clessidra");
+        Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));
+        hourglassButton.setOnAction(e -> gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname())));
 
         Button checkBoardButton = new Button("Check Board");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
@@ -424,16 +422,17 @@ public class GameSceneBuilder {
         checkBoardButton.setOnAction(e -> {
             if (lockedTiles.isEmpty()) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Nessuna tile piazzata");
-                alert.setHeaderText("⚠️ Devi piazzare almeno una tile prima di controllare la board");
-                alert.setContentText("Posiziona una tessera sulla nave per verificare le connessioni.");
+                alert.setTitle("No tiles were places");
+                alert.setHeaderText("⚠️ You need to place at leat one tile before checking the board");
+                alert.setContentText("Place a tile on the board to check connections.");
                 alert.showAndWait();
                 return;
             }
 
             if (!buildPhaseEnded) {
                 buildPhaseEnded = true; // <--- blocca subito
-                startHourglassTimer(hourglassButton);
+                //manda il messaggio finished building che gestisce anche la clessidra
+                //gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
@@ -534,18 +533,18 @@ public class GameSceneBuilder {
 
             if (buildPhaseEnded) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Fase terminata");
-                alert.setHeaderText("⏳ Non puoi più selezionare tile");
-                alert.setContentText("La fase di costruzione è terminata.");
+                alert.setTitle("Build phase ended");
+                alert.setHeaderText("⏳ You can't select tiles anymore");
+                alert.setContentText("The build phase has ended.");
                 alert.showAndWait();
                 return;
             }
 
             if (activeTile != null) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Tile già selezionata");
-                alert.setHeaderText("Devi prima piazzare la tile selezionata");
-                alert.setContentText("Posiziona prima la tile attiva sulla nave.");
+                alert.setTitle("Tile already selected");
+                alert.setHeaderText("You have to place the selected tile first");
+                alert.setContentText("You have to place the active tile on the ship first.");
                 alert.showAndWait();
                 return;
             }
@@ -651,11 +650,11 @@ public class GameSceneBuilder {
 
     private static void showCardPreview(Card card) {
         Stage popup = new Stage();
-        popup.setTitle("Carta sbirciata");
+        popup.setTitle("Peeked card");
         String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
         URL resource = GameSceneBuilder.class.getResource(imagePath);
         if (resource == null) {
-            showInfoPopup("Errore", "Immagine non trovata: " + imagePath);
+            showInfoPopup("Error", "Image not found: " + imagePath);
             return;
         }
         ImageView imageView = new ImageView(new Image(GameSceneBuilder.class.getResource(imagePath).toExternalForm()));
@@ -676,7 +675,7 @@ public class GameSceneBuilder {
         alert.showAndWait();
     }
 
-    private static void startHourglassTimer(Button hourglassButton) {
+    public static void startHourglassTimer(Button hourglassButton) {
         if (hourglassUsedCount >= MAX_HOURGLASS_USES)
             return;
 
@@ -692,7 +691,7 @@ public class GameSceneBuilder {
 
         hourglassUsedCount++;
         Platform.runLater(() -> {
-            hourglassButton.setText("⏳ Clessidra (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
             hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
         });
 
@@ -723,7 +722,7 @@ public class GameSceneBuilder {
 
             if (thisTimerActive[0] && hourglassRunning) {
                 Platform.runLater(() -> {
-                    countdownLabel.setText("⏳ Tempo Scaduto!");
+                    countdownLabel.setText("⏳ Time is up!");
                     buildPhaseEnded = true;
                     hourglassRunning = false;
 
@@ -736,7 +735,8 @@ public class GameSceneBuilder {
 
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("Fine fase di costruzione");
-                    alert.setHeaderText("⏳ Tempo scaduto!");
+                    alert.setHeaderText("⏳ Time is up!");
+                    alert.setHeaderText("⏳ Time is up!");
                     alert.setContentText("Non puoi più selezionare o piazzare tile.");
                     alert.showAndWait();
                 });

@@ -15,6 +15,7 @@ public enum MessageType {
     ASK_TILE_PLACEMENT, //
     ROTATE_TILE, //
     OPTIONAL_FLIP_HOURGLASS,//
+    FLIP_HOURGLASS,
     DRAW_CARD, //
     ASK_DRAW_CARD, //
     ASK_EXPLORE, //
@@ -36,6 +37,7 @@ public enum MessageType {
     TILE_DRAWN,
     TILE_UP,
     UPDATE_TILE,
+    UPDATE_PLAYERBOARD,
     PLACED_TILE_GUI,
     ASK_SHOW_CARD,
     GENERIC_ERROR,

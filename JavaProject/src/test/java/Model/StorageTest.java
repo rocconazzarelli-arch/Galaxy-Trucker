@@ -11,7 +11,7 @@ public class StorageTest {
         Controller controller = new Controller();
         Player player = new Player("Alice", 0.0, "RED", null, new Rocket(null));
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard, 3, true); // Capacity of 3, can hold red cargo
+        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard,null, 3, true); // Capacity of 3, can hold red cargo
 
         // Add a cargo of type 4 (red)
         assertTrue(storage.addCargo(4), "Red cargo should be added successfully");
@@ -32,7 +32,7 @@ public class StorageTest {
         Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard, 3, true);
+        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard,null, 3, true);
 
         // Initially, storage is empty, so capacity should be 3
         assertEquals(3, storage.checkCapacity(), "Initial capacity should be 3");
@@ -51,13 +51,13 @@ public class StorageTest {
         Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 7, 8, playerBoard, 5, true); // Can hold red cargo
+        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 7, 8, playerBoard,null, 5, true); // Can hold red cargo
 
         // Assert that storage can hold red cargo
         assertTrue(storage.checkRed(), "Storage should be able to hold red cargo");
 
         // Setup storage that cannot hold red cargo
-        Storage storage2 = new Storage(new int[]{3, 3, 3, 3}, 9, 9, playerBoard, 5, false); // Cannot hold red cargo
+        Storage storage2 = new Storage(new int[]{3, 3, 3, 3}, 9, 9, playerBoard,null, 5, false); // Cannot hold red cargo
 
         // Assert that storage cannot hold red cargo
         assertFalse(storage2.checkRed(), "Storage should not be able to hold red cargo");
@@ -69,7 +69,7 @@ public class StorageTest {
         Controller controller = new Controller();
         Player player = new Player("Alice", 0.0, "RED", null, new Rocket(null));
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard, 5, true);
+        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 5, 5, playerBoard,null, 5, true);
 
         // Add some cargos to the storage
         storage.addCargo(4); // Red cargo
@@ -86,7 +86,7 @@ public class StorageTest {
         Controller controller = new Controller();
         Player player = new Player("Bob", 0.0, "BLUE", null, new Rocket(null));
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard, 3, true);
+        Storage storage = new Storage(new int[]{3, 3, 3, 3}, 6, 7, playerBoard,null, 3, true);
 
         storage.addCargo(4); // Red cargo
         storage.addCargo(3); // Yellow cargo

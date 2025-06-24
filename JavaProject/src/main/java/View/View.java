@@ -15,6 +15,7 @@ import Model.*;
  * virtual views on the server...) must implement this interface.
  */
 public interface View {
+
     String askNickname() throws IOException;
     void firstPlayerCommunication(String firstPlayer);
     void playersLobbyUpdate(List<String> users);
@@ -42,7 +43,7 @@ public interface View {
     void askUseBatteryHeater(String sender);
     void askReEnterGame(String nickname);
     void updatePosition(String[] pathArray);
-
+//
     void showModelUpdate();
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, double score);
@@ -51,10 +52,13 @@ public interface View {
     void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles);
     void startFlightPhase(String [] pathArray);
     void updateFaceTileLists(String tileToRemove);
+    void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);
+    void startGuiHourglassTimer();
 
     void askStockIndex();
     void askFaceUpIndex();
     void simulateBuildingPhaseActions();
+
 }
 
 
