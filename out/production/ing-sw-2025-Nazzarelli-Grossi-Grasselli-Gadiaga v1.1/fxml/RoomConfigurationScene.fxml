@@ -31,13 +31,6 @@
             <font><Font name="Orbitron" size="32"/></font>
         </Label>
 
-        <!-- Room -->
-        <Label text="Room Name:" textFill="white">
-            <font><Font name="Arial Black" size="18"/></font>
-        </Label>
-        <TextField fx:id="roomNameField" promptText="Room name..." maxWidth="300"
-                   style="-fx-font-size: 14px;"/>
-
         <!-- IP -->
         <Label text="IP Address:" textFill="white">
             <font><Font name="Arial Black" size="18"/></font>
@@ -59,26 +52,7 @@
         <ChoiceBox fx:id="ConnectionTypeChoiceBox" maxWidth="300"
                    style="-fx-font-size: 14px;"/>
 
-        <!-- Create or Join -->
-        <Label text="Choose your option:" textFill="white">
-            <font><Font name="Arial Black" size="18"/></font>
-        </Label>
-        <VBox spacing="5" alignment="CENTER">
-            <RadioButton fx:id="createRoomRadio" text="🚀 Create a new room"
-                         style="-fx-text-fill: white; -fx-font-size: 16px;"/>
-            <RadioButton fx:id="joinRoomRadio" text="🌕 Join an existing room"
-                         style="-fx-text-fill: white; -fx-font-size: 16px;"/>
-        </VBox>
-
-        <!-- Player Count -->
-        <VBox fx:id="playerConfigBox" spacing="10" visible="false" managed="false" alignment="CENTER">
-            <Label text="How many players?" textFill="white">
-                <font><Font name="Arial Black" size="18"/></font>
-            </Label>
-            <ComboBox fx:id="playerCountComboBox" style="-fx-font-size: 14px;" maxWidth="120"/>
-        </VBox>
-
-        <!-- Trial -->
+        <!-- Trial Mode -->
         <CheckBox fx:id="trialModeCheckBox" text="🧪 Trial Flight mode"
                   style="-fx-text-fill: white; -fx-font-size: 16px;"/>
 
