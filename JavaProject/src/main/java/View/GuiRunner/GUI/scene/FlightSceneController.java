@@ -2,6 +2,7 @@ package View.GuiRunner.GUI.scene;
 
 import Controller.Controller;
 import Model.*;
+import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.CellPosition;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
@@ -46,12 +47,15 @@ public class FlightSceneController {
     private static Deck internalDeck = null;
 
 
-    public FlightSceneController() {
+    public FlightSceneController(Gui gui, String [] pathArray, List<Player> playerArray, List<Card> cards) {
 
         if (internalDeck == null) {
-            internalDeck = new Deck();
-            internalDeck.create4SubDecks();
-            internalDeck.initializeGameDeck();
+            for (Card card : cards) {
+                internalDeck.addToMainDeck(card);
+            }
+//            internalDeck = new Deck();
+//            internalDeck.create4SubDecks();
+//            internalDeck.initializeGameDeck();
         }
 
         root = new VBox(10);
@@ -117,29 +121,22 @@ public class FlightSceneController {
         drawnCardsBox.setPrefWidth(100);
 
 
-        Platform.runLater(() -> {
-            PopUpManager.showYesNo(
-                    "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
-                    confirmed -> {
-                        if (confirmed) {
-                            Card drawn = internalDeck.drawCard();
-                            if (drawn != null) {
-                                showCard(drawn);
-                                PopUpManager.showCardPopup(drawn);
-                                //drawn.accept(new CardExecutor(), gameboard, controller); // Esegui effetto
-                            } else {
-                                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                                alert.setTitle("Mazzo vuoto");
-                                alert.setHeaderText(null);
-                                alert.setContentText("Non ci sono più carte da pescare.");
-                                alert.showAndWait();
-                            }
-                        }
-                    }
-            );
-        });
-
-
+//        Platform.runLater(() -> {
+//            PopUpManager.showDrawCardPopup(, nick -> {
+//                Card drawn = internalDeck.drawCard();
+//                if (drawn != null) {
+//                    showCard(drawn);
+//                    PopUpManager.showCardPopup(drawn);
+//                    // drawn.accept(new CardExecutor(), gameboard, controller); // eventualmente esegui effetto
+//                } else {
+//                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+//                    alert.setTitle("Mazzo vuoto");
+//                    alert.setHeaderText(null);
+//                    alert.setContentText("Non ci sono più carte da pescare.");
+//                    alert.showAndWait();
+//                }
+//            });
+//        });
 
 
         HBox gameArea = new HBox(30);
@@ -174,7 +171,7 @@ public class FlightSceneController {
                 "GT-new_tiles_16_for web61.jpg"
         };
 
-        for (int i = 0; i < 4; i++) {
+        for (Player player : playerArray) {
             VBox playerColumn = new VBox(5); // riserva sopra, board sotto
             playerColumn.setStyle("-fx-alignment: center;");
 
@@ -190,7 +187,7 @@ public class FlightSceneController {
             boardPane.setPrefSize(220, 160);
             boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
 
-            Text label = new Text("Player " + (i + 1));
+            Text label = new Text(player.getNickname());
             label.setFill(Color.WHITE);
             label.setStyle("-fx-font-size: 14;");
             AnchorPane.setTopAnchor(label, 3.0);
@@ -217,6 +214,15 @@ public class FlightSceneController {
 
             int centerX = gridOffsetX + 3 * CELL_SIZE;
             int centerY = gridOffsetY + 2 * CELL_SIZE;
+
+            int i = switch (player.getColor()) {
+                case "RED" -> 2;
+                case "YELLOW" -> 3;
+                case "BLUE" -> 0;
+                case "GREEN" -> 1;
+                default -> -1;
+            };
+
             Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
             ImageTile fixedTile = new ImageTile(logicFixedTile, "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
             fixedTile.reveal();
@@ -228,13 +234,13 @@ public class FlightSceneController {
             boardPane.getChildren().add(fixedTile);
             placedCells.add("2,3");
 
-            Player player = new Player("Player " + (i + 1), 0.0, "red", null, null);  // esempio colore e punteggio
+            Player player1 = new Player(player.getNickname(), 0.0, player.getColor(), null, null);  // esempio colore e punteggio
             Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
-            PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+            PlayerBoard playerBoardLogic = new PlayerBoard(player1, dummyController);
             playerBoardLogic.setPosVietate(false);
 
-            player.setMyBoard(playerBoardLogic);  // collega la board al player
-            players.add(player);  // salva il player per usarlo dopo
+            player1.setMyBoard(playerBoardLogic);  // collega la board al player
+            players.add(player1);  // salva il player per usarlo dopo
 
             Label stats = new Label();
             stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
@@ -244,9 +250,9 @@ public class FlightSceneController {
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
 
-            playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            playerBoardViews.put(player1.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
 
-            Label name = new Label(player.getNickname());
+            Label name = new Label(player1.getNickname());
             name.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
             playerColumn.getChildren().add(0, name); // aggiungi sopra la riserva
 
@@ -282,7 +288,7 @@ public class FlightSceneController {
         try {
             String path = card.getImagePath();
             if (path == null) {
-                System.err.println("⚠️ Immagine non trovata per cardId: " + card.getCardId());
+                System.err.println("⚠️ Image: " + card.getCardId()+" not found");
                 return;
             }
             String fullPath = "/Images/Polytechnic/cards/" + path;
@@ -292,7 +298,6 @@ public class FlightSceneController {
             System.err.println("Errore nel caricamento della carta: " + e.getMessage());
         }
     }
-
 
 
     public void askYesNoQuestion(String question, Consumer<Boolean> callback) {

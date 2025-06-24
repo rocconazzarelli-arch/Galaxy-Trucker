@@ -155,7 +155,10 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("You can play the first card!");
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
+        List<Player> players = game.getRockets().stream()
+                .map(Rocket::getRocketPlayer)
+                .collect(Collectors.toList());
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -165,8 +168,11 @@ public class Controller implements CardVisitor, Serializable {
         game.getDeck().initializeGameDeck();
 
         System.out.println("You can play the first card!");
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray())); //da mettere a posto
-        startNextAdventureCard();
+        List<Player> players = game.getRockets().stream()
+                .map(Rocket::getRocketPlayer)
+                .collect(Collectors.toList());
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+startNextAdventureCard();
     }
 
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra

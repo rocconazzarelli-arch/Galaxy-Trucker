@@ -210,13 +210,8 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray) {
-        Platform.runLater(() -> {
-            Scene scene = SceneController.getActiveScene();
-            FlightSceneController flightController = SceneController.changeRootPane(observers,"FlightScene.fxml");
-
-            flightController.updateRocketPositions(pathArray);
-        });
+    public void startFlightPhase(String [] pathArray, List<Player> playerArray, List<Card> cards) {
+        Platform.runLater(() -> SceneController.switchToFlightScene(this, pathArray, playerArray, cards));
     }
 
     @Override
