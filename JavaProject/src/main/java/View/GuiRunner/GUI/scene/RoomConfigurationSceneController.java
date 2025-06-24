@@ -17,7 +17,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class RoomConfigurationSceneController extends ViewObservable implements Initializable {
-
+//
     // Campi connessione server
     @FXML private TextField roomNameField;
     @FXML private TextField ipField;
