@@ -111,6 +111,7 @@ public class Deck  implements Serializable {
         ArrayList<Card> level1Cards = new ArrayList<>();
         ArrayList<Card> level2Cards = new ArrayList<>();
 
+
         // Seleziona le carte dai primi 12
         for (Card c : mainDeck) {
             if (c.getLevel() == 1 && level1Cards.size() < 4) {

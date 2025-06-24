@@ -44,8 +44,9 @@ public class GameSceneBuilder {
     private static Label countdownLabel = new Label("⏳ 90");
     private static boolean hourglassRunning = false;
     private static int hourglassUsedCount = 0;
-    private static final int MAX_HOURGLASS_USES = 3;
+    private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
+    private static boolean finalPhaseStarted = false;
 
 
 
@@ -141,7 +142,7 @@ public class GameSceneBuilder {
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
                 //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
-                //gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
@@ -203,7 +204,7 @@ public class GameSceneBuilder {
                         tilePoolPane.getChildren().add(tile);
 
                         //segnalo al controller una nuova tile nelle faceUp
-                        //gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                         activeTile = null;
                     } else if (result.get() == place) {
@@ -262,7 +263,7 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
                                     //inviare messaggio al model
-                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
                                     PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname()); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
@@ -332,7 +333,13 @@ public class GameSceneBuilder {
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        //hourglassButton.setOnAction(e -> gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname())));
+        //hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) { gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
+        hourglassButton.setOnAction(e -> {
+            if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                startHourglassTimer(hourglassButton);
+            }
+        });
+
 
         Button checkBoardButton = new Button("Check Board");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
@@ -448,7 +455,7 @@ public class GameSceneBuilder {
             if (!buildPhaseEnded) {
                 buildPhaseEnded = true; // <--- blocca subito
                 //manda il messaggio finished building che gestisce anche la clessidra
-                //gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
+                gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
@@ -692,7 +699,7 @@ public class GameSceneBuilder {
     }
 
     public static void startHourglassTimer(Button hourglassButton) {
-        if (hourglassUsedCount >= MAX_HOURGLASS_USES)
+        if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
             return;
 
         // Ferma eventuale countdown attivo (con flag)
@@ -758,6 +765,13 @@ public class GameSceneBuilder {
                 });
             }
         }).start();
+    }
+    public static List<Player> getPlayers() {
+        return players;
+    }
+
+    public static Map<String, PlayerBoardView> getPlayerBoardViews() {
+        return playerBoardViews;
     }
 
     public static PlayerBoardView getPlayerBoardView(String nickname) {
