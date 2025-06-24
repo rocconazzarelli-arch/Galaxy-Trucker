@@ -58,6 +58,7 @@ public class PlayerBoard implements Serializable {
         setPosVietate(false);
     }
 
+
     public void setController(Controller controller) {
         this.controller = controller;
     }

@@ -4,9 +4,12 @@ import Message.*;
 import View.GuiRunner.GUI.Gui;
 import View.TUI.*;
 import View.View;
+import javafx.application.Platform;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+
+import static Message.MessageType.ASK_BATTERY_TILE;
 
 
 public class GameClientHandlerImpl implements GameClientHandler, Serializable {
@@ -22,7 +25,6 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
     public void handleMessage(Message message) {
 
 //        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
-
 
         switch (message.getType()) {
 
@@ -144,7 +146,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
                 if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
-                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles());
+                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray());
                 }else{ //learning flight
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
@@ -152,6 +154,11 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case UPDATE_TILE:
                 UpdateTileMessage updateMsg = (UpdateTileMessage) message;
                 myView.updateFaceTileLists(updateMsg.getTileToRemove());
+
+            case UPDATE_PLAYERBOARD:
+                PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
+                myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
+                break;
 
             case FLIP_HOURGLASS:
                 myView.startGuiHourglassTimer();
@@ -174,7 +181,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore());
+                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getPlayers());
                 break;
 
             case SHOW_LOBBY :
@@ -212,8 +219,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case GENERIC_ERROR :
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
-
-
+                //
                 //Messaggi per simulazione
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;

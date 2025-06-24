@@ -1,10 +1,12 @@
 package Network.Socket;
 
 import Controller.Controller;
-import Message.Message;
+import Message.*;
+import Network.RoomManager;
 import Network.Socket.SocketClientConnection;
 
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.HashMap;
@@ -13,35 +15,40 @@ import java.util.Map;
 public class SocketServerManager extends Thread {
 
     private int port;
-    private Controller controller;
     private Map<String, SocketClientConnection> clients;
+    public final RoomManager roomManager;
 
     private ServerSocket serverSocket;
 
-    public SocketServerManager(int port, Controller controller) {
+    public SocketServerManager(int port, RoomManager roomManager) {
         this.port = port;
-        this.controller = controller;
+        this.roomManager = roomManager;
         this.clients = new HashMap<>();
+    }
+//
+    public void addNewGameRoom(String gameRoom)
+    {
+        this.roomManager.addGameRoom(gameRoom);
     }
 
     @Override
-    public void run() {
+    public synchronized void run() {
         try {
             serverSocket = new ServerSocket(port);
             System.out.println("[SocketServerManager] Listening on port " + port);
 
             while (true) {
+
                 Socket clientSocket = serverSocket.accept();
+
                 System.out.println("DEBUG [SocketServerManager] Connessione accettata da: " + clientSocket.getRemoteSocketAddress());
 
                 System.out.println("[SocketServerManager] Client connected: " + clientSocket.getInetAddress());
 
-                SocketClientConnection newClientConn = new SocketClientConnection(clientSocket, controller);
+                SocketClientConnection newClientConn = new SocketClientConnection(clientSocket, null, this);
 
-                newClientConn.start(); //avvia il thread di ascolto
-
-
-
+                // Avvia il thread di ascolto messaggi
+                newClientConn.start();
 
             }
 
@@ -59,6 +66,8 @@ public class SocketServerManager extends Thread {
                 while (true) {
                     Message msg = (Message) in.readObject();
                     System.out.println("DEBUG [SocketServerManager] Messaggio ricevuto da " + clientConn.getNickname() + ": " + msg.getType());
+
+                    Controller controller = roomManager.getControllerByPlayer(clientConn.getNickname());
 
                     controller.onMessageReceived(msg, clientConn);
                 }

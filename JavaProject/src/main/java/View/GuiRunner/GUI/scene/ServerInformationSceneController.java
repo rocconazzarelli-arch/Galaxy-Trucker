@@ -65,7 +65,7 @@ public class ServerInformationSceneController extends ViewObservable implements 
 
         int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
         try {
-            connection = ConnectionFactory.createConnection(connectionType, room, ip, port, myGui);
+            connection = ConnectionFactory.createConnection(connectionType, room, ip, port, myGui, new String(""));
             System.out.println("✅ Connessione stabilita: " + protocol + " → " + ip + ":" + port + " (Room: " + room + ")");
 
 
