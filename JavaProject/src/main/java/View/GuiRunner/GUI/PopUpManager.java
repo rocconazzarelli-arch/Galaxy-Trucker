@@ -22,7 +22,7 @@ public class PopUpManager {
 
     /**
      * Mostra un pop-up con domanda Sì/No e restituisce il risultato tramite callback.
-     * @param question la domanda da mostrare
+     * @param options la domanda da mostrare
      * @param callback funzione da eseguire con true (Yes) o false (No)
      */
     public static void showChoicePopup(String title, String message, List<Integer> options, Consumer<Integer> callback) {
