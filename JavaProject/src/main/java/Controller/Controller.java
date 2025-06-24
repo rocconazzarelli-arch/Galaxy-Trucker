@@ -4,17 +4,14 @@ import Message.*;
 import Model.*;
 import Network.ClientConnection;
 import Network.Socket.*;
-import View.GuiRunner.GUI.SceneController;
-import View.GuiRunner.GUI.scene.EndGameSceneController;
-import observer.ViewObservable;
-import observer.ViewObserver;
 
 import java.io.Serializable;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
-import observer.ViewObservable;
+import java.util.stream.Collectors;
+
 //
 public class Controller implements CardVisitor, Serializable {
     private Game game;
@@ -102,7 +99,10 @@ public class Controller implements CardVisitor, Serializable {
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles()));
+            List<Player> players = game.getRockets().stream()
+                    .map(Rocket::getRocketPlayer)
+                    .collect(Collectors.toList());
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles(), players));
         }
 
         System.out.println("Building Phase Started !");
@@ -1006,15 +1006,8 @@ public class Controller implements CardVisitor, Serializable {
             System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
 
             //invio messaggio a tutti i client
-            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore));
+            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, allPlayers));
         }
-
-        // GUI
-        // Moving to the final scene
-//        EndGameSceneController EndGamecontroller = SceneController.changeRootPane(observers, "EndGameScene.fxml");
-
-        // Calling the EndGameScene method
-//        EndGamecontroller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 
