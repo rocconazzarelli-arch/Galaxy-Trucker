@@ -29,9 +29,7 @@
         <!-- Title -->
         <Label text="Room Setup" textFill="#FFD700" style="-fx-font-weight: bold;">
             <font><Font name="Orbitron" size="32"/></font>
-            <font>
 
-            </font>
         </Label>
 
         <!-- Room -->
