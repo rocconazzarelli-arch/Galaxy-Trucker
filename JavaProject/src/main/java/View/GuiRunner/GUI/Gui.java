@@ -4,17 +4,21 @@ import Controller.Controller;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
+import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.TUI.GalaxyTruckersPrintStream;
 import View.View;
 import View.GuiRunner.GUI.scene.*;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import observer.ViewObservable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+
+import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
 public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
@@ -25,6 +29,9 @@ public class Gui extends ViewObservable implements View {
 
     public void sendMessageGUI(Message message) {
         this.connection.sendMessageToServer(message);
+    }
+    public ClientConnection getConnection(){
+        return this.connection;
     }
 
 
@@ -174,8 +181,20 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles) {
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles));
+    }
+    @Override
+    public void updateFaceTileLists(String tileToRemove) {
+        GameSceneBuilder.removeTileFromPool(tileToRemove);
+    }
 
+    @Override
+    public void startGuiHourglassTimer(){
+        Button hourglassButton = new Button("⏳ Hourglass");
+        hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
+
+        hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));
     }
 
     @Override

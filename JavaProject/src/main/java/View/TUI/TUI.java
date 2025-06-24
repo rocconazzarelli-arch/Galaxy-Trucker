@@ -4,6 +4,7 @@ import Message.*;
 import Model.*;
 import Controller.*;
 import Network.*;
+import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 
 import java.util.*;
@@ -584,7 +585,7 @@ public class TUI implements View {
     //ASK_SHOW_CARD
     @Override
     public void askShowCard(String sender, Card card){
-        out.println("Card drowned: " + card);
+        out.println("Card drowned: " + card.getCardName());
     }
 
 
@@ -857,7 +858,7 @@ public class TUI implements View {
     @Override
     public void showWinner(String winnerName, double score) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🏆 GAME OVER — WE HAVE A WINNER! ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
         out.println("🎉 Congratulations " + winnerName + "! 🎉");
         out.println("⭐ Final Score: " + score + " points ⭐");
@@ -876,13 +877,21 @@ public class TUI implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!       ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
         out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
         out.println("💡 Start building your ship!");
         out.println();
+    }
+
+    @Override
+    public void updateFaceTileLists(String tileToRemove) {
+    }
+    @Override
+    public void startGuiHourglassTimer(){
+        out.println("The hourglass is starting");
     }
 
     @Override

@@ -16,8 +16,8 @@ public class AlienAddOn extends Tile implements Serializable {
      * @param playerBoard La plancia del giocatore a cui la tile appartiene
      * @param color Il colore dell'alieno (PURPLE o BROWN)
      */
-    public AlienAddOn(int[] connectors, int row, int column, PlayerBoard playerBoard, AlienColor color) {
-        super(connectors, row, column, playerBoard);
+    public AlienAddOn(int[] connectors, int row, int column, PlayerBoard playerBoard,String id, AlienColor color) {
+        super(connectors, row, column, playerBoard, id);
         this.color = color;
     }
 

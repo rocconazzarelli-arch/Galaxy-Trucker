@@ -14,8 +14,8 @@ public class Pipe extends Tile implements Serializable {
      * @param playerBoard La plancia del giocatore a cui appartiene la tile
      */
     // Costruttore
-    public Pipe(int[] connectors, int row, int column, PlayerBoard playerBoard) {
-        super(connectors, row, column, playerBoard);
+    public Pipe(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
+        super(connectors, row, column, playerBoard, id);
     }
 
     @Override

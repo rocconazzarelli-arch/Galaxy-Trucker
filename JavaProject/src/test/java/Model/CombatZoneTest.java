@@ -25,7 +25,7 @@ class CombatZoneTest {
         setShip(game, 1);
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());
-        Card card= new CombatZone(null, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));
+        Card card= new CombatZone(null, 0, 0,1,0, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));
         card.accept(controller, game.getBoard(), controller);
 
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
@@ -44,7 +44,7 @@ class CombatZoneTest {
         game.getBoard().setController(controller);
         setShip(game, 0);
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
-        Card card= new CombatZone(null, 0, 0,1, new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));
+        Card card= new CombatZone(null, 0, 0,1, 0,new ArrayList<>(List.of(new Action("passenger","days", 3,null), new Action("heater","passenger", 2, null), new Action("drill", null,0,List.of(new Pair(1,4), new Pair(2, 4))))));
         card.accept(controller, game.getBoard(), controller);
     }
     public void setShip(Game game, int index){
@@ -52,52 +52,52 @@ class CombatZoneTest {
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
 
         // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board), 8, 5); // sotto
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, 1), 9, 4);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board, 1), 9, 5);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board, 1), 9, 6);
-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, 1), 9, 8);
-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, 1), 9, 9);
-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board, 1), 9, 10);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board,null, 1), 9, 4);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board,null, 1), 9, 5);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board,null, 1), 9, 6);
+        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board,null, 1), 9, 8);
+        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board,null, 1), 9, 9);
+        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board,null, 1), 9, 10);
 
         // Drill
-        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board, 1), 7, 4);
-        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board, 1), 6, 5);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board, 1), 5, 6);
-        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board, 2), 6, 7);
-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board, 1), 5, 8);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, 1), 6, 9);
-        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board, 1), 7, 10);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board,null, 1), 7, 4);
+        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board,null, 1), 6, 5);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board,null, 1), 5, 6);
+        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board,null, 2), 6, 7);
+        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board,null, 1), 5, 8);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
+        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
         // Storage generali
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, 3, false), 8, 9);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
         // Storage per rossi
-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board, 1, true), 8, 8);
-        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board, 1, true), 7, 5);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
+        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
         // HousingUnit con 2 astronauti
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
         // Alien addon viola accanto alla housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board), 7, 9);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board, AlienColor.PURPLE), 7, 8);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
         // Alien addon marrone accanto all’altra housing
-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board), 6, 6);
-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board, AlienColor.BROWN), 7, 6);
+        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
+        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
 
         // PowerCenter
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board, 2), 8, 4);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, 3), 8, 6);
-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
+        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
 
         System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
     }

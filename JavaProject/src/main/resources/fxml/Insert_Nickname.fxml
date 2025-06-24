@@ -1,41 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.control.Label?>
 
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="View.GuiRunner.GUI.scene.InsertNicknameSceneController">
 
-<AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="325.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.GUI.scene.InsertNicknameSceneController">
-   <children>
-      <!-- Background Image -->
-      <ImageView fitHeight="338.0" fitWidth="600.0" layoutX="0.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../Images/hq720.jpg" />
-         </image>
-      </ImageView>
+   <!-- Background -->
+   <ImageView preserveRatio="false" fitWidth="1280" fitHeight="900">
+      <image>
+         <Image url="@../Images/capsule_616x353.png"/>
+      </image>
+   </ImageView>
 
-      <!-- Image Button -->
-      <Button fx:id="imageButton" onAction="#onSubmitButtonClick" layoutX="250.0" layoutY="200.0" style="-fx-background-color: transparent;">
-         <graphic>
-            <ImageView fx:id="imageView" fitWidth="100" fitHeight="100">
-               <image>
-                  <Image url="@../Images/png-clipart-logo-brand-font-enter-button-text-rectangle.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
+   <!-- Contenitore centrale -->
+   <VBox spacing="15" alignment="CENTER" maxWidth="300.0">
 
-      <!-- TextField -->
-      <TextField fx:id="nicknameField" layoutX="100.0" layoutY="120.0" prefHeight="50.0" prefWidth="400.0" promptText="Enter Nickname" styleClass="nickname">
+      <!-- Titolo -->
+      <Label text="Insert Nickname"
+             style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" />
+
+      <!-- Campo di testo -->
+      <TextField fx:id="nicknameField"
+                 promptText="Enter your nickname"
+                 prefWidth="250.0" prefHeight="45.0">
          <font>
-            <Font size="24.0" />
+            <Font size="16.0"/>
          </font>
       </TextField>
-      <Label fx:id="errorLabel" layoutX="100.0" layoutY="180.0" textFill="red" /> <!-- Red text for error messages -->
-   </children>
-</AnchorPane>
+
+      <!-- Contatore caratteri -->
+      <Label fx:id="charCountLabel"
+             text="Characters left: 15"
+             style="-fx-font-size: 12px; -fx-text-fill: white;" />
+
+      <!-- Messaggio di errore -->
+      <Label fx:id="errorLabel"
+             textFill="red" wrapText="true" />
+
+      <!-- Bottone di conferma -->
+      <Button fx:id="submitButton"
+              prefWidth="150.0" prefHeight="40.0"
+              text="Confirm"/>
+
+      <!-- Bottone per cambiare scena -->
+      <Button fx:id="nextSceneButton"
+              prefWidth="150.0" prefHeight="40.0"
+              text="Next"
+              onAction="#onNextSceneClick"
+              disable="true"/>
+   </VBox>
+
+</StackPane>
+
+
+
+
+
+
 

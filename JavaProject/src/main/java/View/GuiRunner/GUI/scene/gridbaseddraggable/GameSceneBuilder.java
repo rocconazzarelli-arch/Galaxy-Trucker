@@ -1,12 +1,16 @@
 package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
-import Model.PlayerBoard;
-import Model.Player;
-import Model.Tile;
+import Message.*;
+import Model.*;
+import Controller.Controller;
+import View.GuiRunner.GUI.Gui;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -15,8 +19,10 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.shape.Rectangle;
 
+import java.net.URL;
 import java.util.*;
-import Model.TileFactory;
+
+import javafx.util.Duration;
 
 public class GameSceneBuilder {
 
@@ -29,15 +35,28 @@ public class GameSceneBuilder {
     private static final List<Player> players = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static ImageTile activeTile = null;
-    private static int tilesPlaced = 0;
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
-
-
     private static final Set<String> placedCells = new HashSet<>();
+    private static Deck internalDeck = null;
+    private static boolean buildPhaseEnded = false;
+    private static Label countdownLabel = new Label("⏳ 90");
+    private static boolean hourglassRunning = false;
+    private static int hourglassUsedCount = 0;
+    private static final int MAX_HOURGLASS_USES = 3;
+    private static List<boolean[]> runningFlags = new ArrayList<>();
 
-    public static Scene createMultiplayerScene(Stage stage) {
+
+
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles) {
+
+        // inizializzazione deck locale
+        if (internalDeck == null) {
+            internalDeck = new Deck();
+            internalDeck.create4SubDecks();
+        }
+
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
 
@@ -53,15 +72,6 @@ public class GameSceneBuilder {
         tilePoolPane.setPrefHeight(280);
         tilePoolPane.setStyle("-fx-background-color: rgba(46,46,46,0.8); -fx-border-color: white;");
 
-        List<String> tileFilenames = new ArrayList<>();
-        for (int i = 0; i < 150; i++) {
-            String filename = (i == 0) ? "GT-new_tiles_16_for web.jpg" : "GT-new_tiles_16_for web" + (i + 1) + ".jpg";
-            if (!filename.equals("GT-new_tiles_16_for web33.jpg") && !filename.equals("GT-new_tiles_16_for web34.jpg")
-                    && !filename.equals("GT-new_tiles_16_for web52.jpg") && !filename.equals("GT-new_tiles_16_for web61.jpg")) {
-                tileFilenames.add(filename);
-            }
-        }
-        Collections.shuffle(tileFilenames);
 
         List<CellPosition> player1ShipCells = new ArrayList<>();
         int gridOffsetX = 14;
@@ -77,16 +87,27 @@ public class GameSceneBuilder {
             }
         }
 
-        for (String filename : tileFilenames) {
+        for (Tile imgtile : faceDownTiles) {
+            String filename = imgtile.getImageId();
             String imagePath = "/Images/Polytechnic/tiles/" + filename;
             Model.Tile logicTile = TileFactory.createTile(filename, -1, -1, null);
             if (logicTile == null) continue;
-            ImageTile tile = new ImageTile(logicTile, imagePath);
+            ImageTile tile = new ImageTile(imgtile, imagePath);
             tile.setFitWidth(CELL_SIZE);
             tile.setFitHeight(CELL_SIZE);
 
 
             tile.setOnMouseClicked(event -> {
+
+                if (buildPhaseEnded) {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Building phase ended");
+                    alert.setHeaderText("You can't select any more tiles.");
+                    alert.setContentText("Building phase time is up.");
+                    alert.showAndWait();
+                    return;
+                }
+
                 // Only rotate if it's already placed and locked
                 if (lockedTiles.contains(tile)) {
                     tile.rotateTile();
@@ -118,13 +139,17 @@ public class GameSceneBuilder {
                 }
 
                 tilePoolPane.getChildren().remove(tile);
+                //aggiorno faceDown nel controller
+                //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
+                //gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
                 placedTile.reveal();
                 placedTile.setFitWidth(CELL_SIZE);
                 placedTile.setFitHeight(CELL_SIZE);
                 activeTile = placedTile;
-                placedTile.setLayoutX(300); // o dove vuoi che appaia temporaneamente
+                placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
                 AnchorPane targetBoard = playerBoards.get(0);
                 targetBoard.getChildren().add(placedTile);
@@ -176,6 +201,10 @@ public class GameSceneBuilder {
                         // Torna alla tile pool
                         targetBoard.getChildren().remove(placedTile);
                         tilePoolPane.getChildren().add(tile);
+
+                        //segnalo al controller una nuova tile nelle faceUp
+                        //gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+
                         activeTile = null;
                     } else if (result.get() == place) {
                         final double[] mouseOffsetX = new double[1];
@@ -232,6 +261,9 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutX(nearest.x);
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
+                                    //inviare messaggio al model
+                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+
                                     PlayerBoardView view = playerBoardViews.get("Player 1"); // o il player corrente
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
                                     Tile logic = placedTile.getLogicTile();
@@ -258,6 +290,52 @@ public class GameSceneBuilder {
 
             tilePoolPane.getChildren().add(tile);
         }
+
+        Button peekCardButton = new Button("\uD83D\uDD0D Sbircia carta");
+        peekCardButton.setStyle("-fx-font-size: 16; -fx-background-color: #00695C; -fx-text-fill: white;");
+        peekCardButton.setOnAction(e -> {
+            if (activeTile != null) {
+                Alert warn = new Alert(Alert.AlertType.WARNING);
+                warn.setTitle("Action not allowed");
+                warn.setHeaderText("Tile not yet placed");
+                warn.setContentText("Before you can peek a card, place or discard the active tile.");
+                warn.showAndWait();
+                return;
+            }
+
+            List<ButtonType> choices = List.of(
+                    new ButtonType("Deck 1"),
+                    new ButtonType("Deck 2"),
+                    new ButtonType("Deck 3"),
+                    new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE)
+            );
+
+            Alert chooser = new Alert(Alert.AlertType.CONFIRMATION);
+            chooser.setTitle("Peek a deck");
+            chooser.setHeaderText("Select a deck to peek from");
+            chooser.getButtonTypes().setAll(choices);
+
+            Optional<ButtonType> result = chooser.showAndWait();
+            if (result.isPresent()) {
+                int deckIndex = choices.indexOf(result.get()) + 1;
+                if (deckIndex >= 1 && deckIndex <= 3) {
+                    Card peeked = internalDeck.pickCardFrom(deckIndex);
+                    if (peeked != null) {
+                        showCardPreview(peeked);
+                    } else {
+                        showInfoPopup("Mazzo vuoto", "Non ci sono carte accessibili in questo mazzo.");
+                    }
+                }
+            }
+        });
+
+        Button hourglassButton = new Button("⏳ Hourglass");
+        hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
+
+        hourglassButton.setOnAction(e -> gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname())));
+
+        Button checkBoardButton = new Button("Check Board");
+                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
 
                 HBox playerBoardsPane = new HBox(10);
                 playerBoardsPane.setStyle("-fx-alignment: center;");
@@ -330,6 +408,7 @@ public class GameSceneBuilder {
             Player player = new Player("Player " + (i + 1), 0.0, "red", null, null);  // esempio colore e punteggio
             Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
             PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+            playerBoardLogic.setPosVietate(false);
 
             player.setMyBoard(playerBoardLogic);  // collega la board al player
             players.add(player);  // salva il player per usarlo dopo
@@ -340,11 +419,21 @@ public class GameSceneBuilder {
 
         }
 
-
-        Button checkBoardButton = new Button("Check Board");
-                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
-
         checkBoardButton.setOnAction(e -> {
+            if (lockedTiles.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("No tiles were places");
+                alert.setHeaderText("⚠️ You need to place at leat one tile before checking the board");
+                alert.setContentText("Place a tile on the board to check connections.");
+                alert.showAndWait();
+                return;
+            }
+
+            if (!buildPhaseEnded) {
+                buildPhaseEnded = true; // <--- blocca subito
+                //manda il messaggio finished building che gestisce anche la clessidra
+                //gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
+            }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
@@ -386,25 +475,76 @@ public class GameSceneBuilder {
                 if (!error) {
                     System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
                 }
+
+                else {
+                    Platform.runLater(() -> {
+                        // Rimuovi dalla board
+                        AnchorPane board = playerBoards.get(0); // Se hai gestione per più giocatori, cambia dinamicamente
+                        board.getChildren().remove(tile);
+
+                        // Rimuovi da strutture di tracciamento
+                        String key = row + "," + col;
+                        placedCells.remove(key);
+                        lockedTiles.remove(tile);
+
+                        // Ripristina interazioni
+                        tile.setDisable(false);
+                        tile.setOnMouseClicked(ev -> {
+                            if (tile.equals(activeTile)) {
+                                tile.rotateTile();
+                            }
+                        });
+
+                        // Rimetti in riserva
+                        FlowPane reserve = playerReserves.get(0); // anche qui, usa indice giusto se multigiocatore
+                        reserve.getChildren().add(tile);
+                        reserveTiles.add(tile);
+                        setupReserveTileInteraction(tile, reserve, player1ShipCells);
+
+                    });
+                }
+
             }
         });
 
-        root.getChildren().addAll(tilePoolPane, playerBoardsPane, checkBoardButton);
+        HBox buttonRow = new HBox(20, peekCardButton, hourglassButton, checkBoardButton);
+        buttonRow.setStyle("-fx-alignment: center;");
+
+
+        countdownLabel.setStyle("-fx-font-size: 18; -fx-text-fill: white;");
+        HBox topRow = new HBox(20, tilePoolPane, countdownLabel);
+        topRow.setStyle("-fx-alignment: center;");
+
+
+        root.getChildren().addAll(topRow, playerBoardsPane, buttonRow);
+
 
 
         Scene scene = new Scene(root, 1300, 700);
         stage.setScene(scene);
+
         stage.show();
+        startHourglassTimer(hourglassButton);
         return scene;
     }
 
     private static void setupReserveTileInteraction(ImageTile t, FlowPane reserve, List<CellPosition> shipCells) {
         t.setOnMouseClicked(e -> {
+
+            if (buildPhaseEnded) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Build phase ended");
+                alert.setHeaderText("⏳ You can't select tiles anymore");
+                alert.setContentText("The build phase has ended.");
+                alert.showAndWait();
+                return;
+            }
+
             if (activeTile != null) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Tile già selezionata");
-                alert.setHeaderText("Devi prima piazzare la tile selezionata");
-                alert.setContentText("Posiziona prima la tile attiva sulla nave.");
+                alert.setTitle("Tile already selected");
+                alert.setHeaderText("You have to place the selected tile first");
+                alert.setContentText("You have to place the active tile on the ship first.");
                 alert.showAndWait();
                 return;
             }
@@ -493,27 +633,115 @@ public class GameSceneBuilder {
         });
     }
 
+    //Boolean è true se devo toglierla dalle face down, false s edalle face up
+    public static void removeTileFromPool(String imageId) {
+        Platform.runLater(() -> {
+            // Rimuovi dal pool grafico, se presente
+            for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {
+                if (node instanceof ImageTile imageTile) {
+                    if (imageTile.getImagePath().endsWith(imageId)) {
+                        tilePoolPane.getChildren().remove(imageTile);
+                        break;
+                    }
+                }
+            }
+        });
+    }
+
+    private static void showCardPreview(Card card) {
+        Stage popup = new Stage();
+        popup.setTitle("Peeked card");
+        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
+        URL resource = GameSceneBuilder.class.getResource(imagePath);
+        if (resource == null) {
+            showInfoPopup("Error", "Image not found: " + imagePath);
+            return;
+        }
+        ImageView imageView = new ImageView(new Image(GameSceneBuilder.class.getResource(imagePath).toExternalForm()));
+        imageView.setFitHeight(400);
+        imageView.setPreserveRatio(true);
+        VBox box = new VBox(imageView);
+        box.setStyle("-fx-background-color: black; -fx-padding: 10;");
+        Scene scene = new Scene(box);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    private static void showInfoPopup(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    public static void startHourglassTimer(Button hourglassButton) {
+        if (hourglassUsedCount >= MAX_HOURGLASS_USES)
+            return;
+
+        // Ferma eventuale countdown attivo (con flag)
+        hourglassRunning = false;
+
+        // Aspetta 100ms per sicurezza che il precedente thread esca
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            // ignora
+        }
+
+        hourglassUsedCount++;
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+        });
+
+        hourglassRunning = true;
+
+        boolean[] thisTimerActive = {true}; // flag locale
+        runningFlags.forEach(flag -> flag[0] = false); // disattiva i vecchi
+        runningFlags.add(thisTimerActive);
+
+
+        new Thread(() -> {
+            int timeLeft = 90;
+
+            while (timeLeft >= 0) {
+                if (!thisTimerActive[0] || !hourglassRunning) return;
+
+                final int displayTime = timeLeft;
+                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+
+                timeLeft--;
+            }
+
+            if (thisTimerActive[0] && hourglassRunning) {
+                Platform.runLater(() -> {
+                    countdownLabel.setText("⏳ Time is up!");
+                    buildPhaseEnded = true;
+                    hourglassRunning = false;
+
+                    if (activeTile != null) {
+                        FlowPane playerReserve = playerReserves.get(0);
+                        reserveTiles.add(activeTile);
+                        playerReserve.getChildren().add(activeTile);
+                        activeTile = null;
+                    }
+
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Fine fase di costruzione");
+                    alert.setHeaderText("⏳ Time is up!");
+                    alert.setHeaderText("⏳ Time is up!");
+                    alert.setContentText("Non puoi più selezionare o piazzare tile.");
+                    alert.showAndWait();
+                });
+            }
+        }).start();
+    }
+
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -17,17 +17,25 @@ public class Tile implements Serializable {
     // Array di connettori nei quattro lati: [sinistra, alto, destra, basso]
     public int[] connectors; //[sx, up, dx, down]
 
+    //Name of the tile
+    public String id;
+
     // Costruttore della tile: inizializza connettori, posizione e plancia associata
-    public Tile(int[] connectors, int row, int column, PlayerBoard playerBoard) {
+    public Tile(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
         this.connectors = connectors;
         this.row = row;
         this.column = column;
         this.playerBoard = playerBoard;
+        this.id= id;
     }
 
     // Restituisce l'array dei connettori della tile
     public int[] getConnectors() {
         return this.connectors;
+    }
+
+    public String getImageId(){
+        return id;
     }
 
     /**

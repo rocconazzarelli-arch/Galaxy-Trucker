@@ -17,8 +17,8 @@ public class CentralHousingUnit extends Tile implements Serializable {
      * @param playerBoard La plancia del giocatore proprietario
      */
     //costruttore
-    public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard) {
-        super(connectors, row, column, playerBoard);
+    public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
+        super(connectors, row, column, playerBoard, id);
         this.numAstronauts = 2;
     }
 

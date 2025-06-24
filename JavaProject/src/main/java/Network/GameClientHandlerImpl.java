@@ -146,16 +146,23 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
                 if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
-                    System.out.println("🔧 Build Phase has started! You have " + msg.getHourglassTime() + " second for each hourglass and " + msg.getMaxFlips() + " flips.");
+                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles());
                 }else{ //learning flight
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
                 break;
+            case UPDATE_TILE:
+                UpdateTileMessage updateMsg = (UpdateTileMessage) message;
+                myView.updateFaceTileLists(updateMsg.getTileToRemove());
 
-            case START_GAME:
-                StartGameMessage startGameMsg = (StartGameMessage) message;
-                //
+            case FLIP_HOURGLASS:
+                myView.startGuiHourglassTimer();
                 break;
+
+//            case START_GAME:
+//                StartGameMessage startGameMsg = (StartGameMessage) message;
+//                //
+//                break;
 
             case JOIN_GAME:
                 JoinGameMessage joinGameMsg = (JoinGameMessage) message;

@@ -25,8 +25,8 @@ public class Storage extends Tile implements Serializable {
      * @param capacity Capacità massima dello storage
      * @param canRed True se può contenere cargo rosso
      */
-    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard, int capacity, boolean canRed) {
-        super(connectors, row, column, playerBoard);
+    public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard,String id, int capacity, boolean canRed) {
+        super(connectors, row, column, playerBoard, id);
         this.capacity = capacity;
         this.canRed = canRed;
         this.cargoValues = new ArrayList<>();

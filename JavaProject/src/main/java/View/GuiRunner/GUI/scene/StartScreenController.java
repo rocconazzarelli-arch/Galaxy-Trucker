@@ -1,54 +1,32 @@
 package View.GuiRunner.GUI.scene;
 
 import View.GuiRunner.GUI.SceneController;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.event.Event;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.application.Platform;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
 import observer.ViewObservable;
 
 public class StartScreenController extends ViewObservable implements GenericSceneController {
 
     @FXML
-    private VBox size;
-    @FXML
-    private AnchorPane rootPane;
-    @FXML
     private Button playButton;
+
     @FXML
     private Button exitButton;
 
     @FXML
-    private ImageView playImageButton;
-
-    @FXML
-    private ImageView exitImageButton;
-
-    @FXML
-    public void initialize() {
-        playButton.addEventHandler(MouseEvent.MOUSE_CLICKED,  this :: onPlayButtonClick);
-        exitButton.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> System.exit(0));
+    private void onPlayButtonClick(ActionEvent event) {
+        System.out.println("▶ Play clicked → cambio scena...");
+        SceneController.changeRootPane(observers, event, "Insert_Nickname.fxml");
     }
 
-    // Action for the Play button
     @FXML
-    private void onPlayButtonClick(Event event) {
-        SceneController.changeRootPane(observers, event, "ServerInformation.fxml");
-    }
-
-    // Action for the Exit button
-    @FXML
-    void onExitButtonClick(ActionEvent event) {
-        // Define the logic when the Exit button is clicked
-        System.out.println("Exit button clicked");
-        // Exit the application
-        Platform.exit();  // Closes the application
-        System.exit(0);  // Ensures the program terminates
+    private void onExitButtonClick(ActionEvent event) {
+        System.out.println("⛔ Exit clicked → chiusura app.");
+        Platform.exit();
+        System.exit(0);
     }
 }
+
 
