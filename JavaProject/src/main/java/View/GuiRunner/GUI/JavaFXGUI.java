@@ -2,6 +2,7 @@ package View.GuiRunner.GUI;
 
 import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.RoomConfigurationSceneController;
+import View.GuiRunner.GUI.scene.ServerInformationSceneController;
 import View.GuiRunner.GUI.scene.StartScreenController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
