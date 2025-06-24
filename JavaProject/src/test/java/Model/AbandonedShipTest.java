@@ -2,7 +2,14 @@ package Model;
 
 import Controller.Controller;
 import Message.*;
+import Network.ClientConnection;
 import org.junit.jupiter.api.Test;
+
+import java.util.concurrent.CompletableFuture;
+
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 class AbandonedShipTest {
 
@@ -10,23 +17,33 @@ class AbandonedShipTest {
     public void testAbandonedShip() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        controller.setLearningFlight(false);
+        game.setController(controller);
+
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
         game.initializeDeck();
         game.getBoard().setController(controller);
+
         setShip(game, 0);//bob
         setShip(game, 1);//alice
         //game.getPlayers().get(0).getRocketPlayer().getMyBoard().tryRemovePassengerAt(7, 7);
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());
+
         Card card= new AbandonedShip(null, 3, 1,1, 30,2);
         card.accept(controller, game.getBoard(), controller);
 
         controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
+        // ✅ Assert: verifica che la tile HousingUnit sia stata rimossa da (8,7)
+        PlayerBoard aliceBoard = game.getPlayers().get(1).getRocketPlayer().getMyBoard();
+        assertNull(aliceBoard.getMatrixBoard()[8][7], "La tile HousingUnit dovrebbe essere stata rimossa");
 
+        // ✅ Assert: verifica che il numero di passeggeri sia 0
+        assertEquals(0, aliceBoard.getPassengersPower(), "Dovrebbe avere 0 passeggeri dopo l'abbandono della nave");
     }
 
     public void setShip(Game game, int index){
@@ -84,3 +101,4 @@ class AbandonedShipTest {
         System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
     }
 }
+

@@ -105,4 +105,13 @@ public class StorageTest {
         assertEquals(1, storage.getCargoValues().size(), "There should be one cargo left in storage");
         assertTrue(storage.getCargoValues().contains(4), "Only red cargo should remain in storage");
     }
+
+    @Test
+    void testSymbol() {
+        PlayerBoard dummyBoard = new PlayerBoard(new Player("Anita",0.0,null,null,null), null);
+        Tile redStorage = new Storage(new int[]{1, 0, 1, 0}, 1, 2, dummyBoard, "redStorage", 3, true);
+        Tile noRedStorage = new Storage(new int[]{1, 1, 1, 1}, 2, 3, dummyBoard, "noRed", 2, false);
+
+        assertEquals("T", redStorage.getSymbol());
+    }
 }

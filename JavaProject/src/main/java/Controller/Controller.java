@@ -29,7 +29,7 @@ public class Controller implements CardVisitor, Serializable {
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
 
-    private final Map<String, ClientConnection> connectedClients = new HashMap<>();
+    protected final Map<String, ClientConnection> connectedClients = new HashMap<>();
     private boolean isLearningFlight = false;  // Flag per il volo di prova
 
     private final AtomicInteger finishedPlayers = new AtomicInteger(0);
@@ -73,7 +73,9 @@ public class Controller implements CardVisitor, Serializable {
     public boolean isLearningFlight() {
         return this.isLearningFlight;
     }
-
+    public void setLearningFlight(boolean isLearningFlight) {
+        this.isLearningFlight = isLearningFlight;
+    }
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
@@ -153,7 +155,10 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("You can play the first card!");
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
+        List<Player> players = game.getRockets().stream()
+                .map(Rocket::getRocketPlayer)
+                .collect(Collectors.toList());
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -163,8 +168,11 @@ public class Controller implements CardVisitor, Serializable {
         game.getDeck().initializeGameDeck();
 
         System.out.println("You can play the first card!");
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray())); //da mettere a posto
-        startNextAdventureCard();
+        List<Player> players = game.getRockets().stream()
+                .map(Rocket::getRocketPlayer)
+                .collect(Collectors.toList());
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+startNextAdventureCard();
     }
 
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
@@ -1120,7 +1128,6 @@ public class Controller implements CardVisitor, Serializable {
         String nickname = message.getSender();
         String cleanNickname = nickname.split(":")[0];// Prendi solo la parte prima dei ":"
 
-        //System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + nickname);
 
         ClientConnection client = connectedClients.get(cleanNickname);
         System.out.println(client);

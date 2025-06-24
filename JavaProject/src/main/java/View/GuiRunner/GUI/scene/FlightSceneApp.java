@@ -1,6 +1,7 @@
 package View.GuiRunner.GUI.scene;
 
 import Model.*;
+import View.GuiRunner.GUI.Gui;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -11,7 +12,7 @@ import java.util.List;
 public class FlightSceneApp extends Application {
     private List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
-        // aggiungi qui tutte le tile (come hai fatto)
+        // aggiungere qui tutte le tile
         return tiles;
     }
 
@@ -20,22 +21,42 @@ public class FlightSceneApp extends Application {
     public void start(Stage primaryStage) {
         // Usa il controller che costruisce tutta la scena in Java puro
         List<Tile> tiles = createTiles();
-        FlightSceneController controller = new FlightSceneController();
+
+        List<Player> players = initializePlayers();
+
+        String[] pathArray = new String[24];
+        pathArray[23] = "RED";
+        pathArray[20] = "YELLOW";
+        pathArray[18] = "GREEN";
+        pathArray[17] = "BLUE";
+        //da popolare
+        List<Card> cards = new ArrayList<>();
+
+        FlightSceneController controller = new FlightSceneController( new Gui(null ), pathArray,  players, cards);
 
         Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
         primaryStage.setTitle("Galaxy Trucker - Flight Phase");
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // Test: Simula un percorso con 2 razzi
-        String[] path = new String[24];
-        path[0] = "RED";
-        path[2] = "BLUE";
-        controller.updateRocketPositions(path);
+
+        controller.updateRocketPositions(pathArray);
     }
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    public List<Player> initializePlayers() {
+        List<Player> players = new ArrayList<>();
+        String[] colors = {"RED", "YELLOW", "BLUE", "GREEN"};
+
+        for (String color : colors) {
+            String nickname = "Player_" + color;
+            Player player = new Player(nickname, 0.0, color, null, null);
+            players.add(player);
+        }
+        return players;
     }
 
     private void Tiles() {

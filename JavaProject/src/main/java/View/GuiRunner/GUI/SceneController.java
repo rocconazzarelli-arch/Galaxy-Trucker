@@ -1,9 +1,10 @@
 package View.GuiRunner.GUI;
 
-
+import Model.Card;
 import Model.Deck;
 import Model.Player;
 import Model.Tile;
+import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
@@ -44,11 +45,19 @@ public class SceneController extends ViewObservable {
         return activeController;
     }
 
+
     public static void switchToBuildScene(Gui gui, List<Tile> faceDownTiles, List<Player> playerArray) {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
     }
-
+    public static void switchToFlightScene(Gui gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
+        FlightSceneController controller = new FlightSceneController( gui,pathArray, playerArray,  cards);
+        Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
+        mainStage.setTitle("Galaxy Trucker - Flight Phase");
+        mainStage.setScene(scene);
+        mainStage.show();
+        controller.updateRocketPositions(pathArray);
+    }
     public static void switchToEndGameScene(Gui gui, List<Player> players) {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
         mainStage.setScene(endScene);

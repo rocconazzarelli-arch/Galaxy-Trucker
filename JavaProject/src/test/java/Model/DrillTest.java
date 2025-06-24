@@ -4,9 +4,9 @@ import Controller.*;
 import Message.BooleanResponseMessage;
 import Message.TileToDeleteFromResponse;
 import org.junit.jupiter.api.Test;
-
+//
 import java.util.concurrent.CompletableFuture;
-
+//
 import static org.junit.jupiter.api.Assertions.*;
 
 class DrillTest {
@@ -49,10 +49,11 @@ class DrillTest {
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
+        playerBoard.setPosVietate(false);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
+        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, null,2);
         //Adding two batteries
-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
+        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null,2), 6, 6);
         playerBoard.setNumberBatteries();
 
         // Chiama getPowerAsync e verifica che la potenza sia 2.0
@@ -68,6 +69,7 @@ class DrillTest {
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
+        playerBoard.setPosVietate(false);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         //Adding two batteries
@@ -86,6 +88,7 @@ class DrillTest {
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
+        playerBoard.setPosVietate(false);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
@@ -108,6 +111,7 @@ class DrillTest {
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
+        playerBoard.setPosVietate(false);
         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
@@ -123,4 +127,27 @@ class DrillTest {
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
         future.thenAccept(power -> System.out.println("Power calculated: " + power));
     }
+    @Test
+    public void testRotate_directionArrayChangesCorrectly() {
+        Drill drill = new Drill(new int[]{3,3,3,3}, 0, 0, null, "id", 1);
+        int[] original = drill.getDirections().clone();
+        drill.rotate();
+        int[] rotated = drill.getDirections();
+
+        assertEquals(original[3], rotated[0]);
+        assertEquals(original[0], rotated[1]);
+        assertEquals(original[1], rotated[2]);
+        assertEquals(original[2], rotated[3]);
+    }
+    @Test
+    public void testGetDrillType() {
+        Drill drill = new Drill(new int[]{3,3,3,3}, 0, 0, null, "id", 2);
+        assertEquals(2, drill.getDrillType());
+    }
+    @Test
+    public void testGetSymbol() {
+        Drill drill = new Drill(new int[]{3,3,3,3}, 0, 0, null, "id", 1);
+        assertEquals("D", drill.getSymbol());
+    }
+
 }

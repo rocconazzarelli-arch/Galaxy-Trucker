@@ -74,4 +74,21 @@ class CentralHousingUnitTest {
         // Verifica che non siano stati rimossi astronauti e il messaggio di errore venga stampato
         assertEquals(0, centralHousingUnit.countPassengers());
     }
+    @Test
+    public void testSetAstronauts_AddsTwoAstronauts() {
+        CentralHousingUnit unit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 0, 0, null, null);
+        assertEquals(2, unit.countPassengers()); // partenza
+
+        unit.setAstronauts();  // +2
+        assertEquals(4, unit.countPassengers());
+
+        unit.setAstronauts();  // +2
+        assertEquals(6, unit.countPassengers());
+    }
+    @Test
+    public void testGetSymbol_ReturnsH() {
+        CentralHousingUnit unit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 0, 0, null, null);
+        assertEquals("H", unit.getSymbol());
+    }
+
 }

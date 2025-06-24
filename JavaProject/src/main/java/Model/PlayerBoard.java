@@ -141,7 +141,7 @@ public class PlayerBoard implements Serializable {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {
                     matrixBoard[row][col] = tile;
-                    System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
+                    //System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                     if(player != null) {
                         controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
                     }
@@ -559,6 +559,9 @@ public class PlayerBoard implements Serializable {
             if (((CentralHousingUnit) tile).removeAstronauts()) return 1;
         }
         return 0;
+    }
+    public int getPassengersPower() {
+        return passengersPower;
     }
 
 

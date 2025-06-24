@@ -38,24 +38,6 @@ public class Tile implements Serializable {
         return id;
     }
 
-    /**
-     * Riserva la tile per il giocatore specificato.
-     * La tile viene inserita nello stock iniziale della plancia del giocatore se c'è spazio.
-     * @param player Giocatore che desidera riservare la tile
-     */
-    public void reserveTile(Player player) {
-        PlayerBoard board = player.getMyBoard();
-        this.playerBoard = board; //I'm assigning this tile to the player board since the player needs to use it if he wants to reserve it
-        Tile[] stock = board.getStockInitialArray();
-        for (int i = 0; i < stock.length; i++) {
-            if (stock[i] == null) {
-                stock[i] = this; // Inserisce la Tile nello stock
-                return;
-            }
-        }
-        //If the array is full
-        System.out.println("Error: the stock is full");
-    }
 
     /**
      * Ruota la tile verso destra, aggiornando l'array dei connettori.
