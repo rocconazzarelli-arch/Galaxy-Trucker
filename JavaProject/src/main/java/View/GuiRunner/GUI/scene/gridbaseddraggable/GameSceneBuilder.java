@@ -764,7 +764,7 @@ public class GameSceneBuilder {
         return playerBoardViews.get(nickname);
     }
 
-    public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
+    public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
         PlayerBoardView view = GameSceneBuilder.getPlayerBoardView(nickname); // o accedi alla mappa direttamente
         if (view == null) return;
 

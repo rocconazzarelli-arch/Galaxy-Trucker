@@ -46,7 +46,7 @@ public interface View {
 //
     void showModelUpdate();
     void showFirstPlayerMessage(String message);
-    void showWinner(String winnerName, double score);
+    void showWinner(String winnerName, double score, List<Player> players);
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray);

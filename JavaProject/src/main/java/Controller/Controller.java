@@ -4,10 +4,6 @@ import Message.*;
 import Model.*;
 import Network.ClientConnection;
 import Network.Socket.*;
-import View.GuiRunner.GUI.SceneController;
-import View.GuiRunner.GUI.scene.EndGameSceneController;
-import observer.ViewObservable;
-import observer.ViewObserver;
 
 import java.io.Serializable;
 import java.util.*;
@@ -16,7 +12,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import observer.ViewObservable;
 //
 public class Controller implements CardVisitor, Serializable {
     private Game game;
@@ -1011,15 +1006,8 @@ public class Controller implements CardVisitor, Serializable {
             System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
 
             //invio messaggio a tutti i client
-            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore));
+            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, allPlayers));
         }
-
-        // GUI
-        // Moving to the final scene
-//        EndGameSceneController EndGamecontroller = SceneController.changeRootPane(observers, "EndGameScene.fxml");
-
-        // Calling the EndGameScene method
-//        EndGamecontroller.setFinalResults(allPlayers, this.eliminatedPlayers);
     }
 
 

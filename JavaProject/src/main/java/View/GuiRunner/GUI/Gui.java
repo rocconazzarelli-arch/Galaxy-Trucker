@@ -193,7 +193,7 @@ public class Gui extends ViewObservable implements View {
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
         //metodo che aggiorna la playerboard del giocatore (se non è lui il giocatore)
         if(nickname!=this.connection.getNickname()){
-
+            GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
         }
     }
 
@@ -236,7 +236,8 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void showWinner(String winnerName, double score) {
+    public void showWinner(String winnerName, double score, List<Player> players) {
+        Platform.runLater(() -> SceneController.switchToEndGameScene(this, players));
 
     }
 

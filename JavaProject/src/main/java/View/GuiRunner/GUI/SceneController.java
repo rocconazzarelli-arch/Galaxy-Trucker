@@ -34,6 +34,10 @@ public class SceneController extends ViewObservable {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
     }
+    public static void switchToEndGameScene(Gui gui, List<Player> players) {
+        Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
+        mainStage.setScene(endScene);
+    }
 
     /**
      * @return the current scene

@@ -856,7 +856,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void showWinner(String winnerName, double score) {
+    public void showWinner(String winnerName, double score, List<Player> players) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
