@@ -19,7 +19,7 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-public class RoomConfigurationSceneController extends ViewObservable implements Initializable, Serializable {
+public class RoomConfigurationSceneController extends ViewObservable implements Initializable, GenericSceneController {
 
     @FXML private TextField ipField;
     @FXML private TextField portField;

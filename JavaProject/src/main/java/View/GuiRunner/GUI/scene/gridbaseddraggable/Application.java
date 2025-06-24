@@ -24,6 +24,10 @@ public class Application extends javafx.application.Application {
         Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray);
         primaryStage.setTitle("Galaxy Trucker Multiplayer GUI");
         primaryStage.setScene(scene);
+
+
+
+
         primaryStage.show();
     }
 
