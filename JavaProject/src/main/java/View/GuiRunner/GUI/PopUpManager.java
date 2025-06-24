@@ -1,14 +1,18 @@
 package View.GuiRunner.GUI;
 
+import Model.Card;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import javafx.scene.image.Image;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -127,5 +131,28 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    public static void showCardPopup(Card card) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Carta pescata");
+
+        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
+        ImageView cardImage = new ImageView(
+                new Image(PopUpManager.class.getResource(imagePath).toExternalForm())
+        );
+        cardImage.setFitHeight(400);
+        cardImage.setPreserveRatio(true);
+
+        // Chiudi cliccando sulla carta
+        cardImage.setOnMouseClicked(e -> popup.close());
+
+        VBox layout = new VBox(cardImage);
+        layout.setAlignment(Pos.CENTER);
+        layout.setStyle("-fx-background-color: black; -fx-padding: 20;");
+
+        Scene scene = new Scene(layout);
+        popup.setScene(scene);
+        popup.show();
+    }
 
 }

@@ -51,5 +51,9 @@ public class PlayerBoardView {
 
         playerBoard.addTile(logicTile, row, col);
     }
+
+    public AnchorPane getBoardPane() {
+        return visualBoard;
+    }
 }
 

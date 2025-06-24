@@ -1,43 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
 
 
-<AnchorPane fx:controller="View.GuiRunner.GUI.scene.FlightSceneController"
-            maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <ImageView fitHeight="400.0" fitWidth="600.0" layoutY="1.0">
-         <image>
-            <Image url="@../Images/GameBoard-FinalScore.png" />
-         </image>
-      </ImageView>
-      <Pane fx:id="slot23" layoutX="396.0" layoutY="59.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot0" layoutX="440.0" layoutY="82.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot1" layoutX="479.0" layoutY="112.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot2" layoutX="507.0" layoutY="162.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot3" layoutX="502.0" layoutY="218.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot4" layoutX="471.0" layoutY="258.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot5" layoutX="432.0" layoutY="288.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot6" layoutX="392.0" layoutY="307.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot7" layoutX="345.0" layoutY="316.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot8" layoutX="296.0" layoutY="321.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot9" layoutX="253.0" layoutY="323.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot10" layoutX="205.0" layoutY="314.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot11" layoutX="165.0" layoutY="305.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot12" layoutX="113.0" layoutY="280.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot13" layoutX="79.0" layoutY="253.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot14" layoutX="54.0" layoutY="207.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot15" layoutX="57.0" layoutY="150.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot16" layoutX="86.0" layoutY="107.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot17" layoutX="130.0" layoutY="74.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot18" layoutX="172.0" layoutY="59.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot19" layoutX="218.0" layoutY="50.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot20" layoutX="262.0" layoutY="42.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot21" layoutX="308.0" layoutY="43.0" prefHeight="33.0" prefWidth="33.0" />
-      <Pane fx:id="slot22" layoutX="354.0" layoutY="49.0" prefHeight="33.0" prefWidth="33.0" />
-      <ImageView fx:id="cardImageView" fitHeight="150.0" fitWidth="98.0" layoutX="251.0" layoutY="122.0" pickOnBounds="true" preserveRatio="true" />
-   </children>
-</AnchorPane>
+<AnchorPane fx:id="rootPane"
+            prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/15.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="View.GuiRunner.GUI.scene.FlightSceneController"/>
+
+
