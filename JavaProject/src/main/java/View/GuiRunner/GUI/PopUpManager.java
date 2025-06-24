@@ -23,6 +23,29 @@ public class PopUpManager {
      * @param question la domanda da mostrare
      * @param callback funzione da eseguire con true (Yes) o false (No)
      */
+    public static void showChoicePopup(String title, String message, List<Integer> options, Consumer<Integer> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle(title);
+
+        Label label = new Label(message);
+        ComboBox<Integer> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll(options);
+        comboBox.setValue(options.get(0)); // valore di default
+
+        Button confirmButton = new Button("Confirm");
+        confirmButton.setOnAction(e -> {
+            callback.accept(comboBox.getValue());
+            popup.close();
+        });
+
+        VBox layout = new VBox(10, label, comboBox, confirmButton);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
     public static void showYesNo(String question, Consumer<Boolean> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);

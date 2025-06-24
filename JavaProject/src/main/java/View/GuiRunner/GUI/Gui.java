@@ -50,7 +50,15 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askPlayersNumber() {
-
+        Platform.runLater(() -> {
+            List<Integer> options = List.of(2, 3, 4); // o quello che desideri
+            PopUpManager.showChoicePopup(
+                    "Choose Players Number",
+                    "You are the first player. Choose the total number of players:",
+                    options,
+                    number -> sendMessageGUI(new MaxPlayersMessage(connection.getNickname(), number))
+            );
+        });
     }
 
     @Override
@@ -248,12 +256,10 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void askLearningFlight() {
-
     }
 
     @Override
     public void askNicknameControl() {
-
     }
 
     @Override
