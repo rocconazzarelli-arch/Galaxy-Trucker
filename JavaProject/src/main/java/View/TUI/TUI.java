@@ -506,7 +506,7 @@ public class TUI implements View {
     //ASK_SHOW_CARD
     @Override
     public void askShowCard(String sender, Card card){
-        out.println("Card drowned: " + card);
+        out.println("Card drowned: " + card.getCardName());
     }
 
 
@@ -779,7 +779,7 @@ public class TUI implements View {
     @Override
     public void showWinner(String winnerName, double score) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🏆 GAME OVER — WE HAVE A WINNER! ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
         out.println("🎉 Congratulations " + winnerName + "! 🎉");
         out.println("⭐ Final Score: " + score + " points ⭐");
@@ -812,6 +812,7 @@ public class TUI implements View {
     }
     @Override
     public void startGuiHourglassTimer(){
+        out.println("The hourglass is starting");
     }
 
     @Override

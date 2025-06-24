@@ -118,7 +118,7 @@ public class Controller implements CardVisitor, Serializable {
     }
 
 
-    //metodo che imposta la fase di volo notificando i player notificandoli e aggiungedo i vari attributi(batterie, astronauti ecc.) alla playerboard
+    //metodo che imposta la fase di volo notificando i player notificandoli e aggiungendo i vari attributi(batterie, astronauti ecc.) alla playerboard
     public void startFlightPhase() {
 
         // Imposta lo stato su FLIGHT
@@ -162,11 +162,6 @@ public class Controller implements CardVisitor, Serializable {
         //Imposto tutte le carte come accessibili
         game.getDeck().initializeGameDeck();
 
-        // Prepara i giocatori che hanno finito la nave (dalla GUI)
-        for (Rocket rocket : game.getRockets()) {
-            Player player = rocket.getRocketPlayer();
-        }
-
         System.out.println("You can play the first card!");
         broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray())); //da mettere a posto
         startNextAdventureCard();
@@ -196,9 +191,9 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
-//        System.out.println("[Controller] Messaggio ricevuto: " + receivedMessage.getType() +
+//        System.out.println("[Controller] Messaggio ricevuto: "+ receivedMessage.getType() +
 //                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
-//        System.out.println("[DEBUG][Controller] Ricevuto messaggio: " + receivedMessage.getType() + " da " + receivedMessage.getSender());
+//        System.out.println("[DEBUG][Controller] Ricevuto messaggio: "+ receivedMessage.getType() + " da " + receivedMessage.getSender());
 
         switch (receivedMessage.getType()) {
 
@@ -505,7 +500,6 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 // Check if it's near another tile (if they are all null -> can't place the tile there)
-                boolean isAdjacent = false;
                 Tile[][] board = placingPlayer.getMyBoard().getMatrixBoard();
                 if (board[row-1][col] == null && board[row+1][col] == null && board[row][col-1] == null && board[row][col+1] == null) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), "Tile must be adjacent to an existing tile."));
@@ -582,12 +576,12 @@ public class Controller implements CardVisitor, Serializable {
 
                 Card drawnCard = game.getDeck().drawCard();
 
-                if ((game.getDeck().getGameDeck().size() == 0) || (drawnCard == null)) {
+                if ((game.getDeck().getGameDeck().isEmpty()) || (drawnCard == null)) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
                     endGame();
                     break;
                 }
-                if (game.getRockets().size() == 0) {
+                if (game.getRockets().isEmpty()) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"All players were eliminated."));
                     endGame();
                     break;
@@ -859,8 +853,6 @@ public class Controller implements CardVisitor, Serializable {
 
     public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String player, String actionType, Message message) {
         CompletableFuture<TileToDeleteFromResponse> future = new CompletableFuture<>();
-        String key = makeKey(player, actionType);
-        //System.out.println("Expected key: " + key);
         pendingTileDeleteResponses.put(makeKey(player, actionType), future::complete);
         this.update(message);
         return future;
@@ -900,7 +892,7 @@ public class Controller implements CardVisitor, Serializable {
             return;
         }
 
-        Rocket leader = rockets.get(0);  // Il primo è quello più avanti
+        // Il primo è quello più avanti
         int leaderPos = rockets.get(0).getNumRounds();
 
         for (int i = 0; i < rockets.size(); i++) {
@@ -972,7 +964,7 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("The score is: " + player.getScore());
         update(new GenericConfirmationMessage(player.getNickname(), "(eliminated) Your score is: " + player.getScore()));
 
-        if(game.getRockets().size() == 0){
+        if(game.getRockets().isEmpty()){
             this.broadcast(new GenericConfirmationMessage("all","All players were eliminated."));
             endGame();
         }
@@ -1041,7 +1033,7 @@ public class Controller implements CardVisitor, Serializable {
         if (isLearningFlight) {
             arrivalPoints = new int[] {4, 3, 2, 1};
         } else {
-            arrivalPoints = new int[] {8, 6, 4, 2};;
+            arrivalPoints = new int[] {8, 6, 4, 2};
         }
 
         Player bestShipPlayer = null;
@@ -1093,7 +1085,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     /**
-     * metodo che il server chiama ogni pochi secondi per verificare
+     * Metodo che il server chiama ogni pochi secondi per verificare
      * lo stato di ogni client collegato
      */
 //

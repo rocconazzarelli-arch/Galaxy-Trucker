@@ -87,6 +87,7 @@ public class Card implements Serializable {
         this.isAccessible = accessible;
     }
 
+    //manca case 9
     public String getImagePath() {
         return switch (cardId) {
             case 1 -> "GT-cards_I_IT_01.jpg";
@@ -134,7 +135,51 @@ public class Card implements Serializable {
         };
     }
 
-
+    public String getCardName() {
+        return switch (cardId) {
+            case 1 -> "Slavers, level "+cardLevel;
+            case 2 -> "Slavers, level "+cardLevel;
+            case 3 -> "Smugglers, level "+cardLevel;
+            case 4 -> "Smugglers, level "+cardLevel;
+            case 5 -> "Pirates, level "+cardLevel;
+            case 6 -> "Pirates, level "+cardLevel;
+            case 7 -> "Stardust, level "+cardLevel;
+            case 8 -> "Stardust, level "+cardLevel;
+            case 9 -> "Epidemic, level "+cardLevel;
+            case 10 -> "OpenSpace, level "+cardLevel;
+            case 11 -> "OpenSpace, level "+cardLevel;
+            case 12 -> "OpenSpace, leve l"+cardLevel;
+            case 13 -> "OpenSpace, level "+cardLevel;
+            case 14-> "OpenSpace, level "+cardLevel;
+            case 15 -> "OpenSpace, level "+cardLevel;
+            case 16 -> "OpenSpace, level "+cardLevel;
+            case 17 -> "MeteorSwarm, level "+cardLevel;
+            case 18 -> "MeteorSwarm, level "+cardLevel;
+            case 19 -> "MeteorSwarm, leve  l"+cardLevel;
+            case 20 -> "MeteorSwarm, level "+cardLevel;
+            case 21 -> "MeteorSwarm, level "+cardLevel;
+            case 22 -> "MeteorSwarm, level "+cardLevel;
+            case 23 -> "Planets, level "+cardLevel;
+            case 24 -> "Planets, level "+cardLevel;
+            case 25 -> "Planets, level "+cardLevel;
+            case 26 -> "Planets, level "+cardLevel;
+            case 27 -> "Planets, level "+cardLevel;
+            case 28 -> "Planets, level "+cardLevel;
+            case 29 -> "Planets, level "+cardLevel;
+            case 30 -> "Planets, level "+cardLevel;
+            case 31 -> "CombatZone, level "+cardLevel;
+            case 32 -> "CombatZone, level "+cardLevel;
+            case 33 -> "AbandonedShip, level "+cardLevel;
+            case 34-> "AbandonedShip, level "+cardLevel;
+            case 35 -> "AbandonedShip, level "+cardLevel;
+            case 36 -> "AbandonedShip, level "+cardLevel;
+            case 37 -> "AbandonedShip, level "+cardLevel;
+            case 38 -> "AbandonedShip, level "+cardLevel;
+            case 39 -> "AbandonedShip, level "+cardLevel;
+            case 40 -> "AbandonedShip, level "+cardLevel;
+            default -> null;
+        };
+    }
 
     /**
      * Metodo da sovrascrivere nelle sottoclassi per implementare il pattern Visitor.

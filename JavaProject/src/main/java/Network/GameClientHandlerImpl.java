@@ -154,13 +154,13 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.updateFaceTileLists(updateMsg.getTileToRemove());
 
             case FLIP_HOURGLASS:
-                FlipHourglassMessage flipMsg = (FlipHourglassMessage) message;
                 myView.startGuiHourglassTimer();
-
-            case START_GAME:
-                StartGameMessage startGameMsg = (StartGameMessage) message;
-                //
                 break;
+
+//            case START_GAME:
+//                StartGameMessage startGameMsg = (StartGameMessage) message;
+//                //
+//                break;
 
             case JOIN_GAME:
                 JoinGameMessage joinGameMsg = (JoinGameMessage) message;

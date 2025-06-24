@@ -280,7 +280,9 @@ public class Gameboard implements Serializable {
     public void startHourglass() {
         timerRunning = true;
 
-        controller.broadcast(new FlipHourglassGuiMessage("all"));
+        if(hourglassFlip >1) {
+            controller.broadcast(new FlipHourglassGuiMessage("all"));
+        }
 
         Runnable timerTask = () -> {
             try {
