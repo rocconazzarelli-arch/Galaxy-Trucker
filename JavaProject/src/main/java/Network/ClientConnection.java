@@ -11,10 +11,9 @@ import java.io.Serializable;
 public interface ClientConnection extends Serializable {
 
     void notifyClient(Message message);
-    String getNickname();
     void sendMessageToServer(Message message);
     boolean ping();
-    GameServerImpl getServer();
     String getRoomName();
+    String getNickname();
 
 }

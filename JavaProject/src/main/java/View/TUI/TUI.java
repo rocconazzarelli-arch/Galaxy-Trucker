@@ -22,6 +22,8 @@ public class TUI implements View {
     private ClientConnection connection;
     private String gameRoom;
 
+
+
     public TUI(ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
@@ -363,11 +365,16 @@ public class TUI implements View {
     //ASK_MAX_PLAYER
     @Override
     public void askPlayersNumber() {
+        int numOfPlayers;
 
-        int numOfPlayers;           // Default players number
         do {
             out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
+
+            if (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS) {
+                out.println("Invalid number. Please enter a number between 2 and " + Game.MAX_PLAYERS + ".");
+            }
+
         } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
         sendMessageTUI(new MaxPlayersMessage(connection.getNickname(), numOfPlayers));
@@ -924,13 +931,26 @@ public class TUI implements View {
 
 
     public int readIntegerNumber() {
+
         int number;
+
         try {
             number = Integer.parseInt(in.nextLine());
         } catch (NumberFormatException ignored) {
             number = 0;
         }
+
         return number;
+    }
+
+
+    public static void waitForMilliseconds(long milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt(); // reimposta lo stato di interruzione
+            System.out.println("Thread interrotto durante l'attesa.");
+        }
     }
 
 

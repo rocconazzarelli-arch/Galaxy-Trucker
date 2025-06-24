@@ -20,6 +20,10 @@ public class RoomManager {
         return rooms.containsKey(roomName);
     }
 
+    public GameRoom getGameRoom(String roomName) {
+        return rooms.get(roomName);
+    }
+
 
     public void addGameRoom(String roomName)
     {

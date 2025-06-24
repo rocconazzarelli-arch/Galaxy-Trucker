@@ -33,6 +33,7 @@ public class ConnectionFactory implements Serializable {
             // SOCKET CONNECTION
             SocketClient socketClient = new SocketClient(address, port, handler, username, roomName);
             //socketClient.sendMessageToServer(new JoinGameMessage(socketClient.getNickname(), roomName));
+
             return socketClient;  // socketClient implementa ClientConnection
 
         }
