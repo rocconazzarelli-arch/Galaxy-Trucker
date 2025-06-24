@@ -14,12 +14,14 @@ import java.util.Random;
 
 public class Application extends javafx.application.Application {
     private List<Tile> faceDownTiles= new ArrayList<>();
+    private List<Player> playerArray= new ArrayList<>();
 
     @Override
     public void start(Stage primaryStage) {
         initializeFaceDownTiles();
+        initializePlayers();
 
-        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles);
+        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray);
         primaryStage.setTitle("Galaxy Trucker Multiplayer GUI");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -28,6 +30,16 @@ public class Application extends javafx.application.Application {
     public static void main(String[] args) {
             launch(args);
         }
+
+    public void initializePlayers() {
+        String[] colors = {"RED", "YELLOW", "BLUE", "GREEN"};
+
+        for (String color : colors) {
+            String nickname = "Player_" + color;
+            Player player = new Player(nickname, 0.0, color, null, null);
+            playerArray.add(player);
+        }
+    }
 
     private void initializeFaceDownTiles() {
         List<Tile> tiles= new ArrayList<>();

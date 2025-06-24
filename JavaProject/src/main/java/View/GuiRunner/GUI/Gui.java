@@ -181,8 +181,8 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles) {
-        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles));
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
     }
     @Override
     public void updateFaceTileLists(String tileToRemove) {
@@ -192,6 +192,9 @@ public class Gui extends ViewObservable implements View {
     @Override
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
         //metodo che aggiorna la playerboard del giocatore (se non è lui il giocatore)
+        if(nickname!=this.connection.getNickname()){
+
+        }
     }
 
     @Override

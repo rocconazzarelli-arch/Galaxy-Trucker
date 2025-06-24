@@ -14,6 +14,8 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
+
 import observer.ViewObservable;
 //
 public class Controller implements CardVisitor, Serializable {
@@ -102,7 +104,10 @@ public class Controller implements CardVisitor, Serializable {
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles()));
+            List<Player> players = game.getRockets().stream()
+                    .map(Rocket::getRocketPlayer)
+                    .collect(Collectors.toList());
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles(), players));
         }
 
         System.out.println("Building Phase Started !");
