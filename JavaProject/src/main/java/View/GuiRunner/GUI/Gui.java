@@ -44,6 +44,10 @@ public class Gui extends ViewObservable implements View {
         return "";
     }
 
+    public void setConnection( ClientConnection connection) {
+        this.connection = connection;
+    }
+
     @Override
     public void askPlayersNumber() {
 
@@ -232,6 +236,7 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void showFirstPlayerMessage(String message) {
+        //Platform.runLater(() -> PopUpManager.showInfoPopup("First Player", message));
 
     }
 

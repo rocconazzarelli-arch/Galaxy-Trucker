@@ -55,6 +55,7 @@ public class PlayerBoard implements Serializable {
         this.numberBatteries = 0;
         this.stockInitialArray = new Tile[2];
         this.controller = controller;
+        setPosVietate(false);
     }
 
 
@@ -1396,5 +1397,19 @@ public class PlayerBoard implements Serializable {
                     });
         }
     }
+
+    public List<Tile> getAllTiles() {
+        List<Tile> tiles = new ArrayList<>();
+        for (int i = 0; i < matrixBoard.length; i++) {
+            for (int j = 0; j < matrixBoard[0].length; j++) {
+                Tile tile = matrixBoard[i][j];
+                if (tile != null) {
+                    tiles.add(tile);
+                }
+            }
+        }
+        return tiles;
+    }
+
 
 }

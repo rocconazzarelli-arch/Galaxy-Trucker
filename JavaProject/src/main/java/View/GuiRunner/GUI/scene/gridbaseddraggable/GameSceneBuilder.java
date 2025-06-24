@@ -44,8 +44,9 @@ public class GameSceneBuilder {
     private static Label countdownLabel = new Label("⏳ 90");
     private static boolean hourglassRunning = false;
     private static int hourglassUsedCount = 0;
-    private static final int MAX_HOURGLASS_USES = 3;
+    private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
+    private static boolean finalPhaseStarted = false;
 
 
 
@@ -332,7 +333,13 @@ public class GameSceneBuilder {
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        hourglassButton.setOnAction(e -> gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname())));
+        //hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) { gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
+        hourglassButton.setOnAction(e -> {
+            if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                startHourglassTimer(hourglassButton);
+            }
+        });
+
 
         Button checkBoardButton = new Button("Check Board");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
@@ -692,7 +699,7 @@ public class GameSceneBuilder {
     }
 
     public static void startHourglassTimer(Button hourglassButton) {
-        if (hourglassUsedCount >= MAX_HOURGLASS_USES)
+        if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
             return;
 
         // Ferma eventuale countdown attivo (con flag)
@@ -752,11 +759,19 @@ public class GameSceneBuilder {
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("Fine fase di costruzione");
                     alert.setHeaderText("⏳ Time is up!");
-                    alert.setContentText("You can't select or place tiles anymore.");
+                    alert.setHeaderText("⏳ Time is up!");
+                    alert.setContentText("Non puoi più selezionare o piazzare tile.");
                     alert.showAndWait();
                 });
             }
         }).start();
+    }
+    public static List<Player> getPlayers() {
+        return players;
+    }
+
+    public static Map<String, PlayerBoardView> getPlayerBoardViews() {
+        return playerBoardViews;
     }
 
     public static PlayerBoardView getPlayerBoardView(String nickname) {
