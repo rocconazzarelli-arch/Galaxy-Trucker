@@ -4,9 +4,12 @@ import Message.*;
 import View.GuiRunner.GUI.Gui;
 import View.TUI.*;
 import View.View;
+import javafx.application.Platform;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+
+import static Message.MessageType.ASK_BATTERY_TILE;
 
 
 public class GameClientHandlerImpl implements GameClientHandler, Serializable {
@@ -22,7 +25,6 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
     public void handleMessage(Message message) {
 
 //        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
-
 
         switch (message.getType()) {
 
@@ -217,8 +219,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case GENERIC_ERROR :
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
-
-
+                //
                 //Messaggi per simulazione
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;

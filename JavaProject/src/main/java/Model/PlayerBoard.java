@@ -57,6 +57,9 @@ public class PlayerBoard implements Serializable {
         this.controller = controller;
     }
 
+    public PlayerBoard(Player player, View.GuiRunner.GUI.scene.gridbaseddraggable.Controller dummyController) {
+    }
+
     public void setController(Controller controller) {
         this.controller = controller;
     }

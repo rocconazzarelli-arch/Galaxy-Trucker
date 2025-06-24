@@ -21,12 +21,16 @@ public class TUI implements View {
     private String username;
     private String clientToken;
     private ClientConnection connection;
+    private String gameRoom;
 
-    public TUI( ClientConnection connection, Tile[][] currentShipGrid) {
+
+
+    public TUI(ClientConnection connection, Tile[][] currentShipGrid) {
         this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
         this.currentShipGrid = currentShipGrid;
+        this.gameRoom = null;
     }
 
     // ============================================
@@ -106,6 +110,28 @@ public class TUI implements View {
     }
 
 
+    /**
+     * Asks the gameroom
+     */
+    public String askGameRoom() {
+        boolean firstError = true;
+        String input = null;
+        out.println("Enter your game room:");
+        do {
+            out.print(">>> ");
+            input = in.nextLine();
+//            if (!Game.isValidNickname(input) || Game.isNicknameTaken(input)) {
+//                firstError = promptInputError(firstError, "Invalid username!");
+//                input = null;
+//            }
+        } while (input == null);
+        TuiPrinter.clearConsole(out);
+        String gameRoom = input; // store username!
+
+        return gameRoom;
+    }
+
+
     @Override
     public void firstPlayerCommunication(String firstPlayer) {
 
@@ -117,13 +143,31 @@ public class TUI implements View {
     }
 
 
+
+    public boolean askIfCreateGameRoom() {
+        out.println("Do you want to create a new game room? (y/n)");
+
+        String input;
+        do {
+            out.print(">>> ");
+            input = in.nextLine().trim().toLowerCase();
+
+            if (input.equals("y")) {
+                return true;
+            } else if (input.equals("n")) {
+                return false;
+            } else {
+                out.println("Invalid input. Please enter 'y' or 'n'.");
+            }
+        } while (true);
+    }
+
+
+
+
+
     /*
     Create connection!!
-     */
-
-
-    /**
-     * Asks the connection type
      */
     public void doConnection() {
 
@@ -171,14 +215,44 @@ public class TUI implements View {
         int port = askPort(connection);
         out.println("\nServer Port: " + port);
 
+
+        boolean createRoom = askIfCreateGameRoom();
+
+        String roomName = askGameRoom();
+
+        if (createRoom) {
+
+            this.gameRoom = roomName;
+            out.println("\nCreating new game room: " + roomName);
+
+        } else {
+
+            out.println("\nJoining game room: " + roomName);
+            this.gameRoom = roomName;
+
+        }
+
         try {
-            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this);
+
+            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this, roomName);
+
+            //this.connection.getServer().roomManager.getControllerByPlayer(username).
+
+
             if (this.connection == null) {
                 promptError("Connection failed unexpectedly.", true);
             }
+
         } catch (Exception e) {
             promptError(e.getMessage(), true);
         }
+
+        if (this.connection == null) {
+            promptError("Connection not established. Cannot send LearningFlight response.", true);
+            return;
+        }
+
+        this.sendMessageTUI(new JoinGameMessage(username, roomName));
     }
 
     /**
@@ -292,11 +366,16 @@ public class TUI implements View {
     //ASK_MAX_PLAYER
     @Override
     public void askPlayersNumber() {
+        int numOfPlayers;
 
-        int numOfPlayers;           // Default players number
         do {
             out.print("How many players do you want to play with (between 2 and 4)? ");
             numOfPlayers = readIntegerNumber();
+
+            if (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS) {
+                out.println("Invalid number. Please enter a number between 2 and " + Game.MAX_PLAYERS + ".");
+            }
+
         } while (numOfPlayers < 2 || numOfPlayers > Game.MAX_PLAYERS);
 
         sendMessageTUI(new MaxPlayersMessage(connection.getNickname(), numOfPlayers));
@@ -862,15 +941,28 @@ public class TUI implements View {
         }
     }
 
-
+//
     public int readIntegerNumber() {
+
         int number;
+
         try {
             number = Integer.parseInt(in.nextLine());
         } catch (NumberFormatException ignored) {
             number = 0;
         }
+
         return number;
+    }
+
+
+    public static void waitForMilliseconds(long milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt(); // reimposta lo stato di interruzione
+            System.out.println("Thread interrotto durante l'attesa.");
+        }
     }
 
 
@@ -1031,6 +1123,9 @@ public class TUI implements View {
         }
 
 
+    }
+
+    public void start() {
     }
 }
 
