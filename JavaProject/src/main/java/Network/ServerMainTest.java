@@ -21,7 +21,7 @@ public class ServerMainTest {
         try {
 
             // Configura l'indirizzo IP del server
-            String serverIp = "172.20.10.12";
+            String serverIp = "172.20.10.2";
             String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
@@ -36,13 +36,11 @@ public class ServerMainTest {
 
 
             // Inizializza model e controller
-            /*
               Game game = new Game(0, null, null);
               Controller controller = new Controller(game);
               game.setController(controller);
               game.setGameState(GameState.LOGIN);
 
-             */
 
             // Avvia server RMI (binding al registry)
             GameServerImpl rmiServer = new GameServerImpl(null, null, roomManager);
