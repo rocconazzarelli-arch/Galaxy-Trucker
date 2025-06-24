@@ -155,6 +155,11 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 UpdateTileMessage updateMsg = (UpdateTileMessage) message;
                 myView.updateFaceTileLists(updateMsg.getTileToRemove());
 
+            case UPDATE_PLAYERBOARD:
+                PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
+                myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
+                break;
+
             case FLIP_HOURGLASS:
                 myView.startGuiHourglassTimer();
                 break;

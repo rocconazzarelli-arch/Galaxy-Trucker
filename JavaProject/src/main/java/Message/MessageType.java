@@ -37,6 +37,7 @@ public enum MessageType {
     TILE_DRAWN,
     TILE_UP,
     UPDATE_TILE,
+    UPDATE_PLAYERBOARD,
     PLACED_TILE_GUI,
     ASK_SHOW_CARD,
     GENERIC_ERROR,
