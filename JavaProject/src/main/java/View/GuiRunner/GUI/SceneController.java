@@ -1,5 +1,6 @@
 package View.GuiRunner.GUI;
 
+
 import Model.Deck;
 import Model.Player;
 import Model.Tile;
@@ -10,7 +11,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-//import network.structure.ClientSocket;
+import javafx.stage.Stage;
 import observer.ViewObservable;
 import observer.ViewObserver;
 
@@ -24,51 +25,49 @@ public class SceneController extends ViewObservable {
 
     private static Scene activeScene;
     private static GenericSceneController activeController;
-    private static javafx.stage.Stage mainStage;
+    private static Stage mainStage;
+    private static Gui gui;  // AGGIUNTO: riferimento globale alla GUI
 
-
-    public static void setMainStage(javafx.stage.Stage stage) {
+    public static void setMainStage(Stage stage) {
         mainStage = stage;
     }
+
+    public static void setGui(Gui guiInstance) {
+        gui = guiInstance;
+    }
+
+    public static Scene getActiveScene() {
+        return activeScene;
+    }
+
+    public static GenericSceneController getActiveController() {
+        return activeController;
+    }
+
     public static void switchToBuildScene(Gui gui, List<Tile> faceDownTiles, List<Player> playerArray) {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
     }
+
     public static void switchToEndGameScene(Gui gui, List<Player> players) {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
         mainStage.setScene(endScene);
     }
 
-    /**
-     * @return the current scene
-     */
-    public static Scene getActiveScene(){
-        return activeScene;
-    }
+    public static <P> P changeRootPane(List<ViewObserver> observerList, Scene scene, String fxml) {
+        P controller;
 
-    /**
-     * @return the current generic scene controller
-     */
-    public static GenericSceneController getActiveController(){
-        return activeController;
-    }
-
-
-    /**
-     * when called change the scene
-     * @param observerList is the list of the observers
-     * @param scene is the scene that replace the current scene.
-     * @param fxml is the path to the FXML library.
-     * @return the controller.
-     */
-    public static <P> P changeRootPane(List<ViewObserver> observerList, Scene scene, String fxml){
-        P controller = null;
-
-        try{
+        try {
             FXMLLoader loader = new FXMLLoader(SceneController.class.getResource("/fxml/" + fxml));
             Parent root = loader.load();
+
             controller = loader.getController();
             ((ViewObservable) controller).addAllObservers(observerList);
+
+            // AGGIUNTO: set della gui nel controller, se compatibile
+            if (controller instanceof GenericSceneController genericSceneController) {
+                genericSceneController.setGui(gui);
+            }
 
             activeController = (GenericSceneController) controller;
             activeScene = scene;
@@ -76,6 +75,7 @@ public class SceneController extends ViewObservable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
         return controller;
     }
 
@@ -88,7 +88,7 @@ public class SceneController extends ViewObservable {
      */
     public static <P> P changeRootPane(List<ViewObserver> observerList, Event event, String fxml){
         Scene scene = ((Node) event.getSource()).getScene();
-        return changeRootPane(observerList,scene,fxml);
+        return changeRootPane(observerList, scene, fxml);
     }
 
     /**
@@ -111,8 +111,8 @@ public class SceneController extends ViewObservable {
     public static void changeRootPane(GenericSceneController controller, Scene scene, String fxml){
         try{
             FXMLLoader loader = new FXMLLoader(SceneController.class.getResource("/fxml/" + fxml));
-
             loader.setController(controller);
+
             activeController = controller;
             Parent root = loader.load();
 
@@ -126,7 +126,7 @@ public class SceneController extends ViewObservable {
 
     public static void changeRootPane(GenericSceneController controller, Event event, String fxml){
         Scene scene = ((Node) event.getSource()).getScene();
-        changeRootPane(controller,scene,fxml);
+        changeRootPane(controller, scene, fxml);
     }
 
 
@@ -153,14 +153,12 @@ public class SceneController extends ViewObservable {
         try {
             root = loader.load();
         } catch (IOException e) {
-            System.out.println("exception");
             throw new RuntimeException(e);
-
         }
 
         PopUpSceneController popUpSceneController = loader.getController();
-        Scene PopUpScene = new Scene(root);
-        popUpSceneController.setScene(PopUpScene);
+        Scene popUpScene = new Scene(root);
+        popUpSceneController.setScene(popUpScene);
         popUpSceneController.displayPopUp();
     }
 }
