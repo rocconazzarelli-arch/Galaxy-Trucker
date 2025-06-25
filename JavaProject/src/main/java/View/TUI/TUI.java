@@ -4,6 +4,7 @@ import Message.*;
 import Model.*;
 import Controller.*;
 import Network.*;
+import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 
@@ -898,7 +899,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray) {
+    public void startFlightPhase(String [] pathArray, List<Player> playerArray, List<Card> cards) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);

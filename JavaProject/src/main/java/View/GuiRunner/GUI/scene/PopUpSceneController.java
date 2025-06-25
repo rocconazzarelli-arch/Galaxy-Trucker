@@ -1,5 +1,6 @@
 package View.GuiRunner.GUI.scene;
 
+import View.GuiRunner.GUI.Gui;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -21,6 +22,7 @@ public class PopUpSceneController implements GenericSceneController{
     private AnchorPane rootPane;
     @FXML
     private Button confirmButton;
+    private Gui gui;
 
     /**
      * Constructor
@@ -33,6 +35,12 @@ public class PopUpSceneController implements GenericSceneController{
         xOffset = 0;
         yOffset = 0;
     }
+
+    public void setGui(Gui gui) {
+        this.gui = gui;
+    }
+    
+    
 
     /**
      * This method initialises the scene.

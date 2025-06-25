@@ -422,7 +422,7 @@ public class GameSceneBuilder {
             playerColumn.getChildren().addAll(playerReserve, boardPane);
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
-            Player player1 = new Player(player.getNickname(), 0.0, "red", null, null);  // esempio colore e punteggio
+            Player player1 = new Player(player.getNickname(), 0.0, player.getColor(), null, null);
             Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
             PlayerBoard playerBoardLogic = new PlayerBoard(player1, dummyController);
             playerBoardLogic.setPosVietate(false);

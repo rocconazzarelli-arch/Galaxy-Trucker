@@ -8,6 +8,7 @@ import java.util.Map;
 import Controller.Controller;
 import Message.UpdateShipMessage;
 import Model.*;
+import View.GuiRunner.GUI.Gui;
 
 
 /**
@@ -50,7 +51,7 @@ public interface View {
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray);
-    void startFlightPhase(String [] pathArray);
+    void startFlightPhase(String [] pathArray, List<Player> playerArray, List<Card> cards);
     void updateFaceTileLists(String tileToRemove);
     void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);
     void startGuiHourglassTimer();

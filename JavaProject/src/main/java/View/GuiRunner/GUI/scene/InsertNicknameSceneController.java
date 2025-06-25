@@ -1,5 +1,6 @@
 package View.GuiRunner.GUI.scene;
 
+import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.SceneController;
 import javafx.event.Event;
 import javafx.fxml.FXML;
@@ -30,6 +31,11 @@ public class InsertNicknameSceneController extends ViewObservable implements Gen
     private Label charCountLabel;
 
     private static final int MAX_CHARS = 15;
+    private Gui gui;
+
+    public void setGui(Gui gui) {
+        this.gui = gui;
+    }
 
     public void initialize() {
         // Limita la lunghezza del nickname
@@ -73,7 +79,7 @@ public class InsertNicknameSceneController extends ViewObservable implements Gen
 
     @FXML
     private void onNextSceneClick(Event event) {
-        SceneController.changeRootPane(observers, event, "ServerInformation.fxml");
+        SceneController.changeRootPane(observers, event, "RoomConfigurationScene.fxml");
     }
 
 }
