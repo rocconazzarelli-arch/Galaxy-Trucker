@@ -1,9 +1,6 @@
 package View.GuiRunner.GUI;
 
-import View.GuiRunner.GUI.scene.AppState;
-import View.GuiRunner.GUI.scene.FlightSceneController;
-import View.GuiRunner.GUI.scene.RoomConfigurationSceneController;
-import View.GuiRunner.GUI.scene.StartScreenController;
+import View.GuiRunner.GUI.scene.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -24,11 +21,11 @@ public class JavaFXGUI extends Application {
         SceneController.setGui(gui);
 
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
+        loader.setLocation(getClass().getResource("/fxml/Insert_Nickname1.fxml"));
         Parent root = loader.load();
 
         // Get the controller of the Start scene
-        StartScreenController controller = loader.getController();
+        InsertNicknameSceneController controller = loader.getController();
         controller.setGui(gui);
 
 

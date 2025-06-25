@@ -1,27 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
-<BorderPane fx:controller="View.GuiRunner.GUI.scene.LobbyOverviewSceneController"
-            xmlns:fx="http://javafx.com/fxml"
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="View.GuiRunner.GUI.scene.LobbyOverviewSceneController"
             prefWidth="600" prefHeight="400">
 
     <top>
-        <Label text="Lobby Overview" style="-fx-font-size: 24px; -fx-padding: 10;" BorderPane.alignment="CENTER"/>
+        <Label text="Lobby Overview"
+               style="-fx-font-size: 24px; -fx-padding: 10;"
+               BorderPane.alignment="CENTER"/>
     </top>
 
     <center>
         <ScrollPane fitToWidth="true">
-            <VBox fx:id="lobbyListContainer" spacing="15" padding="10"/>
+            <VBox fx:id="lobbyListContainer" spacing="15">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+            </VBox>
         </ScrollPane>
     </center>
 
     <bottom>
-        <HBox spacing="10" alignment="CENTER" padding="10">
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
             <Button fx:id="refreshButton" text="🔁 Aggiorna"/>
-            <Button fx:id="backButton" text="⬅ Torna Indietro"/>
         </HBox>
     </bottom>
 

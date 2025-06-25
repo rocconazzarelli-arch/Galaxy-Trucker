@@ -264,6 +264,11 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
+    public void startFlightPhase(String[] pathArray, List<Player> playerArray, List<Card> cards) {
+
+    }
+
+    @Override
     public void askLearningFlight() {
     }
 
