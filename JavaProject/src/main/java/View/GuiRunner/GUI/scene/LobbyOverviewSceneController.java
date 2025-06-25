@@ -3,6 +3,7 @@ package View.GuiRunner.GUI.scene;
 import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
+import Network.Rmi.GameServerImpl;
 import Network.Rmi.RmiClientConnection;
 import Network.RoomManager;
 import Network.Socket.SocketClientConnection;
@@ -19,6 +20,8 @@ import observer.ViewObservable;
 
 import java.net.URL;
 import java.util.*;
+
+import static sun.print.CUPSPrinter.getServer;
 
 public class LobbyOverviewSceneController extends ViewObservable implements Initializable, GenericSceneController {
 

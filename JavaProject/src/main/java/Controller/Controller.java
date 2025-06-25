@@ -3,9 +3,10 @@ package Controller;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
+import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
 
-import java.io.Serializable;
+import java.io.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -1138,21 +1139,50 @@ startNextAdventureCard();
 
 
     public void update(Message message) {
-
         String nickname = message.getSender();
-        String cleanNickname = nickname.split(":")[0];// Prendi solo la parte prima dei ":"
-
+        String cleanNickname = nickname.split(":")[0]; // Prende solo la parte prima dei ':'
 
         ClientConnection client = connectedClients.get(cleanNickname);
-        System.out.println(client);
-        if (client != null) {
-            client.notifyClient(message);
-        } else {
-            System.out.println("NO such client registered with the name: " + cleanNickname);
+
+        if (client == null) {
+            System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname);
+            return;
         }
 
-        //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
+        // 🔍 Prova a serializzare per debuggare
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+             ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(message);  // Qui fallisce se qualcosa non è serializzabile
+        } catch (NotSerializableException e) {
+            System.err.println("❌ Messaggio non serializzabile per " + cleanNickname + ": " + e.getMessage());
+            e.printStackTrace();
+            return;
+        } catch (IOException e) {
+            System.err.println("❌ Errore I/O durante la serializzazione del messaggio per " + cleanNickname + ": " + e.getMessage());
+            return;
+        }
+
+        // ✅ Ora invia
+        try {
+            if (client instanceof RmiClientConnection) {
+                System.out.println("📡 [RMI] Inviando messaggio a " + cleanNickname);
+            } else if (client instanceof SocketClientConnection) {
+                System.out.println("🔌 [Socket] Inviando messaggio a " + cleanNickname);
+            } else {
+                System.out.println("❓ [Unknown] Tipo di connessione per " + cleanNickname + ": " + client.getClass());
+            }
+
+            client.notifyClient(message);
+            System.out.println("✅ Messaggio inviato: " + message.getType() + " → " + cleanNickname);
+
+        } catch (Exception e) {
+            System.err.println("❌ Errore durante l'invio a " + cleanNickname + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
+
+
+
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
         //System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");

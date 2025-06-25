@@ -9,6 +9,7 @@ import View.TUI.TUI;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.rmi.Naming;
 
 /**
  * Factory per creare la connessione Socket o RMI, restituendo un ClientConnection.
@@ -33,7 +34,6 @@ public class ConnectionFactory implements Serializable {
             // SOCKET CONNECTION
             SocketClient socketClient = new SocketClient(address, port, handler, username, roomName);
             //socketClient.sendMessageToServer(new JoinGameMessage(socketClient.getNickname(), roomName));
-
             return socketClient;  // socketClient implementa ClientConnection
 
         }
@@ -43,10 +43,9 @@ public class ConnectionFactory implements Serializable {
             System.setProperty("java.rmi.server.hostname", getLocalIPAddress());
 
             // RMI CONNECTION
-            GameServerInterface server = (GameServerInterface) java.rmi.Naming.lookup("//" + address + ":" + port + "/GameServer");
-            GameClientImpl clientStub = new GameClientImpl(handler, username, view, roomName); //modifica per Gui
-            RmiClientConnection connection = new RmiClientConnection(clientStub, username, server, roomName);
-            //connection.sendMessageToServer(new JoinGameMessage(username, roomName));
+            GameServerInterface server = (GameServerInterface) Naming.lookup("//" + address + ":" + port + "/GameServer");
+            GameClientImpl clientStub = new GameClientImpl(handler, username, view, roomName);
+            RmiClientConnection connection = new RmiClientConnection(clientStub, username, server, roomName); // 👈 nessun cast a GameServerImpl
             return connection;
         }
     }

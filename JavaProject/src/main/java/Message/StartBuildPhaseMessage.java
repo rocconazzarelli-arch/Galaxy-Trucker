@@ -3,9 +3,10 @@ package Message;
 import Model.Player;
 import Model.Tile;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class StartBuildPhaseMessage extends Message {
+public class StartBuildPhaseMessage extends Message implements Serializable {
     private final int hourglassTime;
     private final int maxFlips;
     private List<Tile> faceDownTiles;

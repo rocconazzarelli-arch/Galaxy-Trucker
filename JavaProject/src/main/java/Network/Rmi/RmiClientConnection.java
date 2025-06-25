@@ -19,7 +19,6 @@ public class RmiClientConnection implements ClientConnection, Serializable {
     private GameServerInterface myserver;
     private GameClientInterface clientStub;
     private String nickname;
-    //private TUI myTUI;
     private String roomName;
 
 
@@ -30,12 +29,13 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         this.roomName = roomName;
     }
 
-    public GameServerImpl getServer()
-    {
-            return (GameServerImpl)myserver;
+    private GameServerInterface server;
+
+    public GameServerInterface getServer() {
+        return server;
     }
 
-   public String getRoomName()
+    public String getRoomName()
    {
        return  this.roomName;
    }

@@ -16,7 +16,7 @@ public class TUI implements View {
 
     //Output stream
     private final GalaxyTruckersPrintStream out;
-    private Scanner in = new Scanner(System.in);
+    //private Scanner in = new Scanner(System.in);
     private Tile[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
@@ -27,7 +27,6 @@ public class TUI implements View {
 
 
     public TUI(ClientConnection connection, Tile[][] currentShipGrid) {
-        this.in = new Scanner(System.in);
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
         this.currentShipGrid = currentShipGrid;
@@ -99,6 +98,7 @@ public class TUI implements View {
      */
     @Override
     public String askNickname() {
+        Scanner in = new Scanner(System.in);
         boolean firstError = true;
         String input = null;
         out.println("Enter your username:");
@@ -124,6 +124,7 @@ public class TUI implements View {
     public String askGameRoom() {
         boolean firstError = true;
         String input = null;
+        Scanner in = new Scanner(System.in);
         out.println("Enter your game room:");
         do {
             out.print(">>> ");
@@ -154,6 +155,7 @@ public class TUI implements View {
 
     public boolean askIfCreateGameRoom() {
         out.println("Do you want to create a new game room? (y/n)");
+        Scanner in = new Scanner(System.in);
 
         String input;
         do {
@@ -184,6 +186,7 @@ public class TUI implements View {
         int connection = -1;
 
         String username = askNickname();
+        Scanner in = new Scanner(System.in);
 
         out.printf("Hi %s!%n", username);
         out.println("\nEnter the connection type (0 = Sockets or 1 = RMI):");
@@ -273,6 +276,7 @@ public class TUI implements View {
 
 
         String address;
+        Scanner in = new Scanner(System.in);
         boolean firstError = true;
 
         out.println("Enter the server address (default is \"localhost\"):");
@@ -308,6 +312,7 @@ public class TUI implements View {
     public int askPort(int connection)
     {
 
+        Scanner in = new Scanner(System.in);
         int defaultPort = (connection == 0 ? 2727 : 7272);
         out.println("\nEnter the server port (default " + defaultPort + "):");
         in.reset();
@@ -392,6 +397,7 @@ public class TUI implements View {
     //ASK_LEARNING_FLIGHT
     @Override
     public void askLearningFlight(){
+        Scanner in = new Scanner(System.in);
         out.println("Do you want to practice with a Learning Flight? (y/n)");
         String input;
         do {
@@ -415,6 +421,7 @@ public class TUI implements View {
     public void askNicknameControl(){
         boolean firstError = true;
         String input = null;
+        Scanner in = new Scanner(System.in);
         out.println("Enter your username:");
         do {
             out.print(">>> ");
@@ -456,6 +463,7 @@ public class TUI implements View {
     @Override
     public void askTileDecision(String sender, Tile tile) {
         boolean decisionMade = false;
+        Scanner in = new Scanner(System.in);
 
         while (!decisionMade) {
             out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
@@ -538,6 +546,7 @@ public class TUI implements View {
         out.println("3. Purple Alien");
 
         int choice = -1;
+        Scanner in = new Scanner(System.in);
         do {
             out.print(">>> ");
             if (in.hasNextInt()) {
@@ -576,6 +585,7 @@ public class TUI implements View {
 
         out.println(sender + ", press y if you want to draw a card.");
         String input;
+        Scanner in = new Scanner(System.in);
         do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
@@ -602,6 +612,7 @@ public class TUI implements View {
     public void askRetire(String sender) {
         out.println(sender + ", do you want to retire? (y/n)");
         String input;
+        Scanner in = new Scanner(System.in);
         do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
@@ -623,6 +634,7 @@ public class TUI implements View {
     public void askExplore(String sender) {
         out.println(sender + ", do you want to explore? (y/n)");
         String input;
+        Scanner in = new Scanner(System.in);
         do {
             out.print(">>> ");
             input = in.nextLine().trim().toLowerCase();
@@ -642,6 +654,8 @@ public class TUI implements View {
     @Override
     public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
         out.println(sender + ", choose a planet:");
+        Scanner in = new Scanner(System.in);
+
         for (int i = 0; i < availablePlanets.size(); i++) {
             out.println((i + 1) + ". " + availablePlanets.get(i));
         }
@@ -699,6 +713,7 @@ public class TUI implements View {
     //ASK_KEEP_CARGO
     @Override
     public void askKeepCargo(String sender, int cargo) {
+        Scanner in = new Scanner(System.in);
         out.println(sender + ", do you want to keep the cargo: "+cargo+"? (y/n)");
         String input;
         do {
@@ -750,6 +765,7 @@ public class TUI implements View {
         out.println(sender + ", a meteor is coming from " + dirText + ". Do you want to use a battery to activate the shield? (y/n)");
 
         String input;
+        Scanner in = new Scanner(System.in);
 
         do {
             out.print(">>> ");
@@ -771,6 +787,7 @@ public class TUI implements View {
     //ASK_USE_BATTERY_DRILL
     @Override
     public void askUseBatteryDrill(String sender) {
+        Scanner in = new Scanner(System.in);
         out.println(sender + ", do you want to use a battery to activate the drill? (y/n)");
         String input;
         do {
@@ -793,6 +810,7 @@ public class TUI implements View {
     //ASK_USE_BATTERY_HEATER
     @Override
     public void askUseBatteryHeater(String sender) {
+        Scanner in = new Scanner(System.in);
         out.println(sender + ", do you want to use a battery to activate the heater? (y/n)");
         String input;
         do {
@@ -815,6 +833,7 @@ public class TUI implements View {
 
     @Override
     public void askReEnterGame(String nickname) {
+        Scanner in = new Scanner(System.in);
         out.println(nickname + ", do you want to re-enter the game? (y/n)");
         String input;
         do {
@@ -943,6 +962,7 @@ public class TUI implements View {
 
     public void promptError(String message, boolean waitForInput) {
         out.println(ColorUI.RED_TEXT + message + ColorUI.RESET);
+        Scanner in = new Scanner(System.in);
         if (waitForInput) {
             out.println("Press Enter to continue...");
             in.nextLine();
@@ -951,6 +971,7 @@ public class TUI implements View {
 
 //
     public int readIntegerNumber() {
+        Scanner in = new Scanner(System.in);
 
         int number;
 
@@ -1009,6 +1030,7 @@ public class TUI implements View {
     public int askRow() {
         int row = -1;
         boolean valid = false;
+        Scanner in = new Scanner(System.in);
 
         // Chiedi la riga finché l'input non è valido
         while (!valid) {
@@ -1032,6 +1054,7 @@ public class TUI implements View {
     public int askColumn() {
         int col = -1;
         boolean valid = false;
+        Scanner in = new Scanner(System.in);
 
         // Chiedi la colonna finché l'input non è valido
         while (!valid) {
