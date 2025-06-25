@@ -13,7 +13,6 @@ import java.rmi.RemoteException;
 public interface GameServerInterface extends Remote, Serializable {
 
     //List<String> getConnectedClientsNicknames() throws RemoteException;
-    RoomManager roomManager = null;
 //
     //metodo che il client chiama per registrarsi al server RMI
     void registerClient(String nickname, ClientConnection connection) throws Exception;

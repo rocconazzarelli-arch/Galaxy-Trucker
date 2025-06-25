@@ -4,13 +4,13 @@ import View.TUI.TUI;
 import View.GuiRunner.GUI.JavaFXGUI;
 
 import java.util.Scanner;
-//
-/**
- * Client universale che permette di connettersi al server via RMI o Socket.
- */
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
 public class ClientMainTest3 {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        // ✅ Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
+        Scanner globalScanner = new Scanner(System.in);
         String choice;
 
         System.out.println("Benvenuto su Galaxy Truckers!!");
@@ -24,35 +24,51 @@ public class ClientMainTest3 {
                         " |__   __| |  __ \\   | |   | |  | |  / /  | ____|   |  __ \\     \n" +
                         "    | |    | |__) |  | |   | |  | | / /   | |___|   | |__) |    \n" +
                         "    | |    | | \\     | |   | |  | | \\ \\   | |____   | | \\         \n" +
-                        "    |_|    |_|  \\_\\  | |___| |  |_|  \\ \\  | _____|  |_|  \\_\\      \n" +
-                        "\n";
+                        "    |_|    |_|  \\_\\  | |___| |  |_|  \\_\\  | _____|  |_|  \\_\\      \n";
         System.out.println(galaxyTruckerLogo);
+
         while (true) {
             System.out.print("Vuoi usare l'interfaccia grafica (GUI) o testuale (TUI)? Scrivi 'GUI' o 'TUI': ");
-            choice = scanner.nextLine().trim().toUpperCase();
+            choice = globalScanner.nextLine().trim().toUpperCase();
 
             if (choice.equals("GUI")) {
                 launchGUI();
                 break;
             } else if (choice.equals("TUI")) {
-                launchTUI();
+                launchTUI(globalScanner);  // ✅ passa Scanner condiviso
                 break;
             } else {
                 System.out.println("❌ Scelta non valida. Riprova.");
             }
         }
-
-        scanner.close();
     }
 
     private static void launchGUI() {
         System.out.println("✅ Avvio della GUI...");
-        JavaFXGUI.main(new String[]{});  // Assicurati che questa classe estenda `Application` di JavaFX
+        JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
     }
 
-    private static void launchTUI() {
+    private synchronized static void launchTUI(Scanner globalScanner) {
         System.out.println("✅ Avvio della TUI...");
-        TUI myTUI = new TUI(null, null);
-        myTUI.doConnection(); // Assicurati che questo metodo avvii la logica TUI
+
+        // ✅ Coda condivisa per leggere input asincrono
+        BlockingQueue<String> inputQueue = new LinkedBlockingQueue<>();
+
+        // ✅ Thread che legge da Scanner globale e riempie la queue
+        new Thread(() -> {
+            try {
+                while (true) {
+                    if (!globalScanner.hasNextLine()) break;
+                    String line = globalScanner.nextLine();
+                    inputQueue.put(line);
+                }
+            } catch (Exception e) {
+                System.err.println("Errore lettura input: " + e.getMessage());
+            }
+        }, "InputReaderThread").start();
+
+        // ✅ Avvia la TUI con la queue
+        TUI tui = new TUI(null, null, inputQueue);
+        tui.doConnection();
     }
 }

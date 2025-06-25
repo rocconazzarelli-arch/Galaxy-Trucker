@@ -35,21 +35,23 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
         throw new UnsupportedOperationException("Use joinRoom instead of registerClient for multi-game support.");
     }
 
+    public RoomManager getRoomManager()
+    {
+        return this.roomManager;
+    }
+
     /**
      * Permette al client di entrare in una stanza (game room).
      */
     public void joinRoom(ClientConnection client, String username, String roomName) throws Exception {
 
-        GameRoom room = RoomManager.getOrCreateRoom(roomName);
+        GameRoom room = RoomManager.getRoom(roomName);
 
         Controller controller = room.getController();
 
         // Registrazione del client all'interno della stanza
         controller.registerClient(username, (RmiClientConnection) client);
 
-        // Notifica il controller dell'ingresso
-        //controller.onMessageReceived(new JoinGameMessage(username, roomName), (ClientConnection) client);
-//
         System.out.println("[Server] " + username + " joined room '" + roomName + "'");
     }
 
@@ -71,9 +73,13 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
             }
             else
             {
-                     roomManager.addGameRoom(roomName);
-                     this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
-                     this.joinRoom((RmiClientConnection) clientConnection, clientConnection.getNickname(), roomName);
+                if (message instanceof JoinGameMessage)
+                {
+
+                    roomManager.addGameRoom(roomName);
+                    this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
+                    this.joinRoom((RmiClientConnection) clientConnection, clientConnection.getNickname(), roomName);
+                }
             }
 
             Controller controller = RoomManager.getRoom(roomName).getController();
@@ -90,34 +96,6 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     /**
      * Invia un messaggio a tutti i client della stanza specificata.
      */
-    /*
-    @Override
-    public void broadcast(Message message) throws RemoteException {
-
-        String nickname = message.getSender();
-
-        // Cerca la room che contiene il nickname del sender
-        String roomName = roomManager.getRoomNameByPlayer(nickname);
-
-        if (roomName == null) {
-            System.out.println("[Server] Impossibile trovare la room per il giocatore: " + nickname);
-            return;
-        }
-
-        Controller controller = RoomManager.getRoom(roomName).getController();
-        for (ClientConnection client : controller.getConnectedClients().values()) {
-            client.notifyClient(message);
-        }
-    }
-    */
-
-
-    /**
-     * Restituisce la lista dei nomi delle stanze attive.
-     */
-    public Map<String, List<String>> listRooms() throws RemoteException {
-        return RoomManager.listRooms();
-    }
 
     /**
      * Metodo non più valido in modalità multi-stanza.

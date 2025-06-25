@@ -22,16 +22,16 @@ public class JavaFXGUI extends Application {
         SceneController.setMainStage(stage);
 
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("/fxml/Insert_Nickname1.fxml"));
+        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
         Parent root = loader.load();
 
         // Get the controller of the Start scene
-        InsertNicknameSceneController controller = loader.getController();
+        StartScreenController controller = loader.getController();
         controller.setGui(gui);
 
 
         // Create the scene and set it on the stage
-        Scene scene = new Scene(root, 700, 500);
+        Scene scene = new Scene(root, 900, 700);
         stage.setScene(scene);
         stage.setFullScreen(true);  // Set full screen if required
         stage.show();

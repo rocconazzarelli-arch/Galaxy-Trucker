@@ -17,19 +17,17 @@ import java.net.Socket;
  *Riceve i messaggi dal controller con notifyClient e li manda al client
  */
 //
-public class SocketClientConnection extends Thread implements ClientConnection {
+public class SocketClientConnection extends Thread  implements ClientConnection{
     private Socket socket;
     private ObjectInputStream in;
     private ObjectOutputStream out;
     private Controller controller;
     private String nickname;
-    private TUI tui;
     private SocketServerManager socketServer;
     private String roomName;
 
     public SocketClientConnection(Socket socket, Controller controller, SocketServerManager socketServer) throws IOException {
         this.socket = socket;
-        this.controller = controller;
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.out.flush();
         this.in = new ObjectInputStream(socket.getInputStream());
@@ -41,13 +39,14 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     public synchronized void run() {
         try {
             while (true) {
+
                 Message message = (Message) in.readObject();
                 System.out.println("[SocketClientConnection] Received: " + message.getType());
 
-                if (nickname == null && message instanceof JoinGameMessage join) {
+                if (message instanceof JoinGameMessage join) {
 
                     this.roomName = join.getRoomName();
-                    this.nickname = join.getNickname();
+                    this.nickname = join.getSender();
 
                     Controller controller;
 
@@ -81,7 +80,6 @@ public class SocketClientConnection extends Thread implements ClientConnection {
     @Override
     public void sendMessageToServer(Message message) {
         // not used for server-side connection
-
     }
 
 
@@ -139,10 +137,8 @@ public class SocketClientConnection extends Thread implements ClientConnection {
         return socketServer;
     }
 
-
     public Socket getSocket() {
         return this.socket;
     }
-
 
 }

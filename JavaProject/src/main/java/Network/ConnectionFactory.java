@@ -46,6 +46,7 @@ public class ConnectionFactory implements Serializable {
             GameServerInterface server = (GameServerInterface) Naming.lookup("//" + address + ":" + port + "/GameServer");
             GameClientImpl clientStub = new GameClientImpl(handler, username, view, roomName);
             RmiClientConnection connection = new RmiClientConnection(clientStub, username, server, roomName); // 👈 nessun cast a GameServerImpl
+            connection.setMyServer(server);
             return connection;
         }
     }

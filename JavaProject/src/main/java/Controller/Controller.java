@@ -5,14 +5,18 @@ import Model.*;
 import Network.ClientConnection;
 import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
+import View.GuiRunner.GUI.SceneController;
+import observer.ViewObservable;
+import observer.ViewObserver;
 
-import java.io.*;
+import java.io.Serializable;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+import observer.ViewObservable;
 //
 public class Controller implements CardVisitor, Serializable {
     private Game game;
@@ -29,7 +33,6 @@ public class Controller implements CardVisitor, Serializable {
     private Map<String, Consumer<String>> pendingPassengerTypeResponses = new HashMap<>();
     private Set<String> firstPlayerMessagesSent = new HashSet<>();
     private Map<String, Consumer<Boolean>> pendingReEnterResponses = new HashMap<>();
-
     protected final Map<String, ClientConnection> connectedClients = new HashMap<>();
     private boolean isLearningFlight = false;  // Flag per il volo di prova
 
@@ -80,13 +83,12 @@ public class Controller implements CardVisitor, Serializable {
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
-        game.setController(this);
 
         //setup iniziale così ho già in memoria gameboard e deck per dopo
-        game.initializeGameBoard();
-        game.initializeDeck();
+        this.game.initializeGameBoard();
+        this.game.initializeDeck();
 
-        game.setGameState(GameState.BUILDING);
+        this.game.setGameState(GameState.BUILDING);
 
 
         //Avvia la prima clessidra
@@ -99,6 +101,7 @@ public class Controller implements CardVisitor, Serializable {
             maxFlips = 3;       // flip totali (il primo parte subito, gli altri 2 possono essere girati)
         }
         System.out.println("Players connected: " + game.getRockets().size());
+
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
@@ -244,7 +247,9 @@ startNextAdventureCard();
                 break;
 
             case JOIN_GAME:
+
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
+
 
                 if (game.getGameState() != GameState.LOGIN) {
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE",
@@ -252,7 +257,7 @@ startNextAdventureCard();
                     break;
                 }
 
-                String nickname = joinMessage.getUsername();
+                String nickname = joinMessage.getSender();
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
@@ -1033,11 +1038,6 @@ startNextAdventureCard();
         }
     }
 
-    //GETCLIENTS
-    public ClientConnection getClient(String nickname) {
-        return connectedClients.get(nickname);
-    }
-
 
     public void calcPoints() {
         int index = 0;
@@ -1144,58 +1144,33 @@ startNextAdventureCard();
 
 
     public void update(Message message) {
-        String nickname = message.getSender();
-        String cleanNickname = nickname.split(":")[0]; // Prende solo la parte prima dei ':'
 
-        ClientConnection client = connectedClients.get(cleanNickname);
+        String cleanNickname = message.getSender();
 
-        for(String name : connectedClients.keySet()){
-            System.out.println(name);
-        }
-        if (client == null) {
-            System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname);
-            return;
-        }
+        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
 
-        // 🔍 Prova a serializzare per debuggare
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
-             ObjectOutputStream oos = new ObjectOutputStream(baos)) {
-            oos.writeObject(message);  // Qui fallisce se qualcosa non è serializzabile
-        } catch (NotSerializableException e) {
-            System.err.println("❌ Messaggio non serializzabile per " + cleanNickname + ": " + e.getMessage());
-            e.printStackTrace();
-            return;
-        } catch (IOException e) {
-            System.err.println("❌ Errore I/O durante la serializzazione del messaggio per " + cleanNickname + ": " + e.getMessage());
-            return;
-        }
+        System.out.println("CleanNickname:" + cleanNickname +"dell'utente");
 
-        // ✅ Ora invia
-        try {
-            if (client instanceof RmiClientConnection) {
-                System.out.println("📡 [RMI] Inviando messaggio a " + cleanNickname);
-            } else if (client instanceof SocketClientConnection) {
-                System.out.println("🔌 [Socket] Inviando messaggio a " + cleanNickname);
-            } else {
-                System.out.println("❓ [Unknown] Tipo di connessione per " + cleanNickname + ": " + client.getClass());
-            }
+        ClientConnection client = this.connectedClients.get(cleanNickname);
 
+        System.out.println(client);
+
+        if (client != null) {
             client.notifyClient(message);
-            System.out.println("✅ Messaggio inviato: " + message.getType() + " → " + cleanNickname);
-
-        } catch (Exception e) {
-            System.err.println("❌ Errore durante l'invio a " + cleanNickname + ": " + e.getMessage());
-            e.printStackTrace();
+        } else {
+            System.out.println("NO such client registered with the name: " + cleanNickname);
         }
+
+        //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
     }
 
 
 
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
-        //System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
-        for (String nickname : connectedClients.keySet()) {
-            ClientConnection client = connectedClients.get(nickname);
+        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
+        for (String nickname : this.connectedClients.keySet()) {
+            ClientConnection client = this.connectedClients.get(nickname);
             client.notifyClient(message);
         }
     }
@@ -1216,7 +1191,9 @@ startNextAdventureCard();
      */
     public void registerClient(String nickname, ClientConnection clientConnection) {
         this.connectedClients.put(nickname, clientConnection);
+        this.lobby.add(nickname);
         System.out.println("[Controller] Client " + nickname + " registered in controller.");
+        System.out.println("[Controller] Client " + nickname + " with connection: "+ clientConnection);
     }
 
 

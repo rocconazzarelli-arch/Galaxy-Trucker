@@ -29,15 +29,14 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         this.roomName = roomName;
     }
 
-    private GameServerInterface server;
 
     public GameServerInterface getServer() {
-        return server;
+        return this.myserver;
     }
 
     public String getRoomName()
    {
-       return  this.roomName;
+       return this.roomName;
    }
 
     public void setMyServer(GameServerInterface myserver)
@@ -88,7 +87,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
     }
 
 
-    public void notifyClient(Message message){
+    public synchronized void notifyClient(Message message){
         try{
             clientStub.notify(message); //chiamo metodo remoto sul client
 
