@@ -4,9 +4,6 @@ import Message.*;
 import Model.*;
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -21,8 +18,6 @@ import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.*;
-
-import javafx.util.Duration;
 
 public class GameSceneBuilder {
 
@@ -46,7 +41,6 @@ public class GameSceneBuilder {
     private static int hourglassUsedCount = 0;
     private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
-    private static boolean finalPhaseStarted = false;
 
 
 
@@ -455,6 +449,7 @@ public class GameSceneBuilder {
             if (!buildPhaseEnded) {
                 buildPhaseEnded = true; // <--- blocca subito
                 //manda il messaggio finished building che gestisce anche la clessidra
+                internalDeck.initializeGameDeck();
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
@@ -802,6 +797,5 @@ public class GameSceneBuilder {
             view.getVisualBoard().getChildren().add(guiTile);
         });
     }
-
 
 }

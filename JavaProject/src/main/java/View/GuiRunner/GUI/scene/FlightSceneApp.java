@@ -7,6 +7,7 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import Controller.Controller;
 
 public class FlightSceneApp extends Application {
     private List<Tile> createTiles() {
@@ -18,20 +19,25 @@ public class FlightSceneApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Usa il controller che costruisce tutta la scena in Java puro
-        List<Tile> tiles = createTiles();
-        FlightSceneController controller = new FlightSceneController();
+        Player p1 = new Player("Alice", 0.0, "RED", null, null);
+        Player p2 = new Player("Bob", 0.0, "BLUE", null, null);
 
-        Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
-        primaryStage.setTitle("Galaxy Trucker - Flight Phase");
+        Controller dummyController = new Controller();
+        PlayerBoard b1 = new PlayerBoard(p1, dummyController);
+        PlayerBoard b2 = new PlayerBoard(p2, dummyController);
+        p1.setMyBoard(b1);
+        p2.setMyBoard(b2);
+
+        Tile tile = new Pipe(new int[]{1,3,3,0}, 5, 4, b1, "GT-new_tiles_16_for web53.jpg");
+        b1.addTile(tile, 5, 4);
+
+        List<Player> players = List.of(p1, p2);
+
+        FlightSceneController controller = new FlightSceneController(primaryStage, null, players);
+        Scene scene = new Scene(controller.getRoot(), 1300, 700);
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // Test: Simula un percorso con 2 razzi
-        String[] path = new String[24];
-        path[0] = "RED";
-        path[2] = "BLUE";
-        controller.updateRocketPositions(path);
     }
 
     public static void main(String[] args) {

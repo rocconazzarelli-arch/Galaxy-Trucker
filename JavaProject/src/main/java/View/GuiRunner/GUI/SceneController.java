@@ -3,6 +3,7 @@ package View.GuiRunner.GUI;
 import Model.Deck;
 import Model.Player;
 import Model.Tile;
+import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
@@ -34,6 +35,23 @@ public class SceneController extends ViewObservable {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
     }
+
+    public static FlightSceneController switchToFlightScene(Gui gui, List<Player> playerArray) {
+        FlightSceneController controller = new FlightSceneController(mainStage, gui, playerArray);
+        Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
+        mainStage.setScene(flightScene);
+        activeScene = flightScene;
+        activeController = controller;
+        return controller;
+    }
+
+    /**
+     public static void switchToFlightScene(Gui gui, List<Player> playerArray) {
+     Scene flightScene = View.GuiRunner.GUI.scene.FlightSceneController(mainStage, gui, faceDownTiles, playerArray);
+     mainStage.setScene(flightScene);
+     }
+     **/
+
     public static void switchToEndGameScene(Gui gui, List<Player> players) {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
         mainStage.setScene(endScene);
