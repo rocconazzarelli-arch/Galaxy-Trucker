@@ -22,6 +22,8 @@ import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.start
 
 public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
+    private List<Player> currentPlayers;
+
 
     public Gui( ClientConnection connection) {
         this.connection = connection;
@@ -201,6 +203,7 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+        this.currentPlayers = playerArray;
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
     }
     @Override
@@ -225,9 +228,13 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray, List<Player> playerArray, List<Card> cards) {
-        Platform.runLater(() -> SceneController.switchToFlightScene(this, pathArray, playerArray, cards));
+    public void startFlightPhase(String[] pathArray) {
+        Platform.runLater(() -> {
+            FlightSceneController controller = SceneController.switchToFlightScene(this, currentPlayers);
+            controller.updateRocketPositions(pathArray);
+        });
     }
+
 
     @Override
     public void showModelUpdate() {

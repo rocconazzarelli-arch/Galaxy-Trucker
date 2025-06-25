@@ -1,62 +1,47 @@
 package View.GuiRunner.GUI.scene;
 
 import Model.*;
-import View.GuiRunner.GUI.Gui;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import Controller.Controller;
 
 public class FlightSceneApp extends Application {
     private List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
-        // aggiungere qui tutte le tile
+        // aggiungi qui tutte le tile (come hai fatto)
         return tiles;
     }
 
 
     @Override
     public void start(Stage primaryStage) {
-        // Usa il controller che costruisce tutta la scena in Java puro
-        List<Tile> tiles = createTiles();
+        Player p1 = new Player("Alice", 0.0, "RED", null, null);
+        Player p2 = new Player("Bob", 0.0, "BLUE", null, null);
 
-        List<Player> players = initializePlayers();
+        Controller dummyController = new Controller();
+        PlayerBoard b1 = new PlayerBoard(p1, dummyController);
+        PlayerBoard b2 = new PlayerBoard(p2, dummyController);
+        p1.setMyBoard(b1);
+        p2.setMyBoard(b2);
 
-        String[] pathArray = new String[24];
-        pathArray[23] = "RED";
-        pathArray[20] = "YELLOW";
-        pathArray[18] = "GREEN";
-        pathArray[17] = "BLUE";
-        //da popolare
-        List<Card> cards = new ArrayList<>();
+        Tile tile = new Pipe(new int[]{1,3,3,0}, 5, 4, b1, "GT-new_tiles_16_for web53.jpg");
+        b1.addTile(tile, 5, 4);
 
-        FlightSceneController controller = new FlightSceneController( new Gui(null ), pathArray,  players, cards);
+        List<Player> players = List.of(p1, p2);
 
-        Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
-        primaryStage.setTitle("Galaxy Trucker - Flight Phase");
+        FlightSceneController controller = new FlightSceneController(primaryStage, null, players);
+        Scene scene = new Scene(controller.getRoot(), 1300, 700);
         primaryStage.setScene(scene);
         primaryStage.show();
 
-
-        controller.updateRocketPositions(pathArray);
     }
 
     public static void main(String[] args) {
         launch(args);
-    }
-
-    public List<Player> initializePlayers() {
-        List<Player> players = new ArrayList<>();
-        String[] colors = {"RED", "YELLOW", "BLUE", "GREEN"};
-
-        for (String color : colors) {
-            String nickname = "Player_" + color;
-            Player player = new Player(nickname, 0.0, color, null, null);
-            players.add(player);
-        }
-        return players;
     }
 
     private void Tiles() {
