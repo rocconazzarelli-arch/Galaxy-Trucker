@@ -123,6 +123,11 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
 
             playersBox.getChildren().add(title);
 
+            String room = this.gui.getConnection().getRoomName();
+            Label roomName = new Label("Room: " + room);
+            roomName.setStyle("-fx-font-weight: bold; -fx-font-size: 14;");
+            playersBox.getChildren().add(roomName);
+
             for (String player : players) {
                 Label playerLabel = new Label("👤 " + player);
                 playersBox.getChildren().add(playerLabel);
