@@ -80,8 +80,11 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
                             connectAndSendMessages(roomName, nickname, ip, port, connectionType, true);
                         });
                     } else {
-                        // NO → unisciti a stanza esistente (default)
-                        connectAndSendMessages("default", nickname, ip, port, connectionType, false);
+                        // NO → unisciti ad una room esistente
+                        PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
+                            connectAndSendMessages(roomName, nickname, ip, port, connectionType, false);
+                        });
+
                     }
                 }
         );
