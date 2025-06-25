@@ -26,6 +26,10 @@ public class PopUpManager {
      * @param callback funzione da eseguire con true (Yes) o false (No)
      */
     public static void showChoicePopup(String title, String message, List<Integer> options, Consumer<Integer> callback) {
+        if (options == null || options.isEmpty()) {
+            System.err.println("⚠️ Lista opzioni vuota, popup non mostrato.");
+            return;
+        }
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.setTitle(title);
@@ -44,7 +48,7 @@ public class PopUpManager {
         VBox layout = new VBox(10, label, comboBox, confirmButton);
         layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
 
-        popup.setScene(new Scene(layout));
+        popup.setScene(new Scene(layout, 300, 150));
         popup.showAndWait();
     }
 

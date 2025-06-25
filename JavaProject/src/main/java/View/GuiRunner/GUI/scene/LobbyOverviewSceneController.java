@@ -2,6 +2,7 @@ package View.GuiRunner.GUI.scene;
 
 import Network.RoomManager;
 import View.GuiRunner.GUI.Gui;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -66,4 +67,27 @@ public class LobbyOverviewSceneController implements Initializable {
 
     public void setGui(Gui gui) {
     }
+
+    public void updateLobbyPlayers(List<String> players) {
+        Platform.runLater(() -> {
+            lobbyListContainer.getChildren().clear();
+
+            VBox playersBox = new VBox(5);
+            playersBox.setPadding(new Insets(10));
+            playersBox.setStyle("-fx-border-color: darkgray; -fx-background-color: #e8f4ff;");
+
+            Label title = new Label("Players in lobby:");
+            title.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+
+            playersBox.getChildren().add(title);
+
+            for (String player : players) {
+                Label playerLabel = new Label("👤 " + player);
+                playersBox.getChildren().add(playerLabel);
+            }
+
+            lobbyListContainer.getChildren().add(playersBox);
+        });
+    }
+
 }

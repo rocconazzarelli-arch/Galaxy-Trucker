@@ -6,6 +6,7 @@ import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
 import View.GuiRunner.GUI.PopUpManager;
+import View.GuiRunner.GUI.SceneController;
 import View.GuiRunner.GUI.scene.AppState;
 import View.GuiRunner.GUI.Gui;
 import javafx.event.ActionEvent;
@@ -96,9 +97,11 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));
 
-
-
             System.out.println("✅ Connessione a " + ip + ":" + port + " con room: " + roomName);
+
+            // Vai subito alla scena della lobby
+            SceneController.changeRootPane(observers, confirmRoomButton.getScene(), "LobbyOverview.fxml");
+
         } catch (Exception e) {
             showAlert("Errore durante la connessione: " + e.getMessage());
             e.printStackTrace();

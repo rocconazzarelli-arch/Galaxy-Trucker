@@ -28,7 +28,7 @@ public class Gameboard implements Serializable {
     // Callback da eseguire quando la clessidra arriva al terzo flip
     private Runnable finalPhaseCallback;
 
-    private Thread hourglassThread;
+    private transient Thread  hourglassThread;
 
     private final Queue<Runnable> pendingFlips = new LinkedList<>();
 

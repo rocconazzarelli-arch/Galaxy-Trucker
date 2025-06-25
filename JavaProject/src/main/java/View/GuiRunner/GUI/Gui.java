@@ -63,7 +63,14 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
-
+        Platform.runLater(() -> {
+            LobbyOverviewSceneController controller = (LobbyOverviewSceneController) SceneController.getActiveController();
+            if (controller != null) {
+                controller.updateLobbyPlayers(users);
+            } else {
+                System.out.println("❗ LobbyOverviewSceneController non disponibile.");
+            }
+        });
 
     }
 
