@@ -1,21 +1,26 @@
 package Message;
 
-import Model.Tile;  // Assuming Tile is the type of objects in the ship grid
+import Model.Tile;
 import Utility.GameConstants;
 
 public class UpdateShipMessage extends Message {
+    private final String nickname;
     private final Tile[][] shipGrid;
 
-    // Constructor to initialize the ship grid
-    public UpdateShipMessage(Tile[][] shipGrid) {
-        super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP); // Assuming MessageType.UPDATE_SHIP is defined
+    public UpdateShipMessage(String nickname, Tile[][] shipGrid) {
+        super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP);
+        this.nickname = nickname;
         this.shipGrid = shipGrid;
     }
 
-    // Getter for the ship grid
+    public String getNickname() {
+        return nickname;
+    }
+
     public Tile[][] getShipGrid() {
         return shipGrid;
     }
 }
+
 
 

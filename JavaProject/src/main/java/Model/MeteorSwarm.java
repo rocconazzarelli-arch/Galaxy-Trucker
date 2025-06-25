@@ -1,6 +1,8 @@
 package Model;
 import Controller.*;
 import Message.GenericConfirmationMessage;
+import Message.UpdateShipMessage;
+import Network.ClientConnection;
 
 import java.io.Serializable;
 import java.util.List;
