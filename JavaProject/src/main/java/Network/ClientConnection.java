@@ -12,6 +12,7 @@ public interface ClientConnection extends Serializable {
 
     void notifyClient(Message message);
     void sendMessageToServer(Message message);
+
     boolean ping();
     String getRoomName();
     String getNickname();

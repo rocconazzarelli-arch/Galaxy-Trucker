@@ -5,6 +5,7 @@ import Controller.*;
 import Model.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,6 +34,8 @@ public class RoomManager {
         }
     }
 
+
+
     public Controller getControllerByPlayer(String nickname) {
         String roomName = getRoomNameByPlayer(nickname);
         if (roomName != null) {
@@ -57,8 +60,12 @@ public class RoomManager {
         return rooms.computeIfAbsent(roomName, name -> new GameRoom(name, new ArrayList<>()));
     }
 
-    public static List<String> listRooms() {
-        return new ArrayList<>(rooms.keySet());
+    public static Map<String, List<String>> listRooms() {
+        Map<String, List<String>> roomMap = new HashMap<>();
+        for (Map.Entry<String, GameRoom> entry : rooms.entrySet()) {
+            roomMap.put(entry.getKey(), new ArrayList<>(entry.getValue().getRoomMembers()));
+        }
+        return roomMap;
     }
 
     public static GameRoom getRoom(String name) {

@@ -100,6 +100,7 @@ public class SceneController extends ViewObservable {
             activeController = (GenericSceneController) controller;
             activeScene = scene;
             activeScene.setRoot(root);
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

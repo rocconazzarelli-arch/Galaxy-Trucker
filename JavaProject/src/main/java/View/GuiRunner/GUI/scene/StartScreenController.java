@@ -16,7 +16,6 @@ public class StartScreenController extends ViewObservable implements GenericScen
         this.gui = gui;
     }
 
-
     @FXML
     private Button playButton;
 

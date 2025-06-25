@@ -80,6 +80,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
                         PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
                             connectAndSendMessages(roomName, nickname, ip, port, connectionType, true);
                         });
+                        this.gui.askPlayersNumber();
                     } else {
                         // NO → unisciti ad una room esistente
                         PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {

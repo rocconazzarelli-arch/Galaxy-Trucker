@@ -5,6 +5,4 @@ package View.GuiRunner.GUI.scene;
  */
 public interface GenericSceneController {
     void setGui(View.GuiRunner.GUI.Gui gui);
-
-
 }

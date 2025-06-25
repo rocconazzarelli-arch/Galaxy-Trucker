@@ -5,13 +5,12 @@ import Controller.Controller;
 import Message.*;
 import Network.ClientConnection;
 import Network.RoomManager;
-import Network.Socket.SocketClientConnection;
 
-import javax.management.remote.rmi.RMIConnectionImpl;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.List;
+import java.util.Map;
 
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
 
@@ -116,7 +115,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
     /**
      * Restituisce la lista dei nomi delle stanze attive.
      */
-    public List<String> listRooms() throws RemoteException {
+    public Map<String, List<String>> listRooms() throws RemoteException {
         return RoomManager.listRooms();
     }
 

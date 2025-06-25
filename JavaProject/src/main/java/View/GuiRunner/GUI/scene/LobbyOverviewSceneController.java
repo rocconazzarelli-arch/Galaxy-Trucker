@@ -1,73 +1,109 @@
 package View.GuiRunner.GUI.scene;
 
+import Message.JoinGameMessage;
+import Network.ClientConnection;
+import Network.ConnectionFactory;
+import Network.Rmi.RmiClientConnection;
 import Network.RoomManager;
+import Network.Socket.SocketClientConnection;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.PopUpManager;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import observer.ViewObservable;
+
 import java.net.URL;
 import java.util.*;
 
-public class LobbyOverviewSceneController implements Initializable {
+public class LobbyOverviewSceneController extends ViewObservable implements Initializable, GenericSceneController {
 
+    @FXML private TextField ipField;
+    @FXML private TextField portField;
+    @FXML private ChoiceBox<String> ConnectionTypeChoiceBox;
+    @FXML private CheckBox trialModeCheckBox;
+    @FXML private Button confirmRoomButton;
     @FXML private VBox lobbyListContainer;
     @FXML private Button refreshButton;
-    @FXML private Button backButton;
-    private final RoomManager roomManager;
+    private Gui gui;
 
-    public LobbyOverviewSceneController(RoomManager roomManager) {
-        this.roomManager = roomManager;
+    public void setGui(Gui gui) {
+        this.gui = gui;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        refreshButton.setOnAction(e -> loadLobbies());
-        backButton.setOnAction(e -> goBackToPreviousScene());
-
-        loadLobbies(); // iniziale
+        System.out.println("✅ LobbyOverViewSceneController inizializzato");
+        initializeButtons();
     }
 
-    private void loadLobbies() {
-
-        // Mock data: in pratica lo ricevi da server
-        Map<String, List<String>> lobbyToPlayers = new HashMap<>();
-        lobbyToPlayers.put("GalaxyHeroes", Arrays.asList("Alice", "Bob"));
-        lobbyToPlayers.put("StarDestroyers", List.of("Charlie"));
-        lobbyToPlayers.put("CometCrashers", Arrays.asList("Diana", "Eve", "Frank"));
-
-        lobbyListContainer.getChildren().clear();
-
-        for (Map.Entry<String, List<String>> entry : lobbyToPlayers.entrySet()) {
-            VBox lobbyBox = new VBox(5);
-            lobbyBox.setPadding(new Insets(5));
-            lobbyBox.setStyle("-fx-border-color: gray; -fx-border-width: 1; -fx-background-color: #f0f8ff;");
-
-            Label lobbyName = new Label("Stanza: " + entry.getKey());
-            lobbyName.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
-
-            VBox playersBox = new VBox();
-            for (String player : entry.getValue()) {
-                Label playerLabel = new Label("👤 " + player);
-                playersBox.getChildren().add(playerLabel);
-            }
-
-            lobbyBox.getChildren().addAll(lobbyName, playersBox);
-            lobbyListContainer.getChildren().add(lobbyBox);
+    private void initializeButtons() {
+        if (refreshButton != null) {
+            refreshButton.setOnAction(event -> {
+                System.out.println("🔁 Refresh button clicked");
+                updateLobbyPlayers(Collections.emptyList());
+            });
         }
     }
 
-    private void goBackToPreviousScene() {
-        // Logica per tornare indietro
-        System.out.println("Torna alla schermata precedente");
-        // gui.setScene(previousScene); // esempio
+    public void updateLobbyPlayers(List<String> persons) {
+        Platform.runLater(() -> {
+        VBox roomsBox = new VBox();
+        roomsBox.setSpacing(10);
+        roomsBox.setPadding(new Insets(10));
+
+        ClientConnection connection = gui.getConnection();
+        if (connection == null) {
+            System.out.println("❌ Connessione non trovata.");
+            return;
+        }
+
+        RoomManager roomManager;
+        if (connection instanceof RmiClientConnection) {
+            roomManager = ((RmiClientConnection) connection).getServer().roomManager;
+        } else {
+            roomManager = ((SocketClientConnection) connection).getServer().roomManager;
+        }
+
+        if (roomManager == null) {
+            System.out.println("❌ RoomManager non disponibile.");
+            return;
+        }
+
+        Map<String, List<String>> rooms = roomManager.listRooms();
+
+        for (Map.Entry<String, List<String>> entry : rooms.entrySet()) {
+            VBox roomBox = new VBox();
+            roomBox.setStyle("-fx-border-color: black; -fx-background-color: lightgray; -fx-padding: 10;");
+            roomBox.setSpacing(5);
+
+            Label roomName = new Label("Room: " + entry.getKey());
+            roomName.setStyle("-fx-font-weight: bold; -fx-font-size: 14;");
+            roomBox.getChildren().add(roomName);
+
+            for (String player : entry.getValue()) {
+                Label playerLabel = new Label("- " + player);
+                roomBox.getChildren().add(playerLabel);
+            }
+
+            roomsBox.getChildren().add(roomBox);
+        }
+
+        // Inserisci roomsBox nel contenitore della lobby
+        lobbyListContainer.getChildren().add(roomsBox);
+        });
     }
 
-    public void setGui(Gui gui) {
-    }
 
+
+
+
+
+    /*
     public void updateLobbyPlayers(List<String> players) {
         Platform.runLater(() -> {
             lobbyListContainer.getChildren().clear();
@@ -90,4 +126,5 @@ public class LobbyOverviewSceneController implements Initializable {
         });
     }
 
+     */
 }
