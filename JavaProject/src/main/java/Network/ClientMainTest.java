@@ -16,6 +16,19 @@ public class ClientMainTest {
         String choice;
 
         System.out.println("Benvenuto su Galaxy Truckers!!");
+        String galaxyTruckerLogo =
+                "          ____     __       _           __       __      __  __    __       \n" +
+                        " / ___|   /  \\    | |         /  \\     \\\\   / /  \\\\_/ /   \n" +
+                        "| |  _   / /\\\\   | |        / /\\\\     \\\\ / /    \\   /   \n" +
+                        "| |_| | / ____ \\  | |____   / ____\\\\     / / \\\\    | | \n" +
+                        "\\____|/_/    \\\\ | _____| /_/     \\\\  /_/   \\\\    |_| \n" +
+                        "  _______   _____     _     _   __    __   _____     _____       \n" +
+                        " |__   __| |  __ \\  | |   | |  | |  / /  | ____|   |  __ \\     \n" +
+                        "    | |    | |__) |  | |   | |  | | / /   | |___|   | |__) |    \n" +
+                        "    | |    | | \\    | |   | |  | | \\\\  | |____   | | \\         \n" +
+                        "    |_|    |_|  \\\\ | |___| |  |_|  \\\\ | _____|  |_|  \\\\      \n" +
+                        "\n";
+        System.out.println(galaxyTruckerLogo);
 
         while (true) {
             System.out.print("Vuoi usare l'interfaccia grafica (GUI) o testuale (TUI)? Scrivi 'GUI' o 'TUI': ");

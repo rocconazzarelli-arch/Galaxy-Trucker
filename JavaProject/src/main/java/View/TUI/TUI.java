@@ -62,12 +62,19 @@ public class TUI implements View {
     public void startViewAndConnection() {
 
         String galaxyTruckerLogo =
-                "  ____       _                   _______             _             \n" +
-                        " / ___| __ _| | _____ _ __ ___  |__   __|           | |            \n" +
-                        "| |  _ / _` | |/ / _ \\ '__/ __|    | | __ _ _ __ __| | ___  _ __  \n" +
-                        "| |_| | (_| |   <  __/ |  \\__ \\    | |/ _` | '__/ _` |/ _ \\| '_ \\ \n" +
-                        " \\____|\\__,_|_|\\_\\___|_|  |___/    | | (_| | | | (_| | (_) | | | |\n" +
-                        "                               |_|\\__,_|_|  \\__,_|\\___/|_| |_|\n";
+                "          ____     __       _           __       __      __  __    __       \n" +
+                        " / ___|   /  \\    | |         /  \\     \\\\   / /  \\\\_/ /   \n" +
+                        "| |  _   / /\\\\   | |        / /\\\\     \\\\ / /    \\   /   \n" +
+                        "| |_| | / ____ \\  | |____   / ____\\\\     / / \\\\    | | \n" +
+                        "\\____|/_/    \\\\ | _____| /_/     \\\\  /_/   \\\\    |_| \n" +
+                        "  _______   _____     _     _   __    __   _____     _____       \n" +
+                        " |__   __| |  __ \\  | |   | |  | |  / /  | ____|   |  __ \\     \n" +
+                        "    | |    | |__) |  | |   | |  | | / /   | |___|   | |__) |    \n" +
+                        "    | |    | | \\    | |   | |  | | \\\\  | |____   | | \\         \n" +
+                        "    |_|    |_|  \\\\ | |___| |  |_|  \\\\ | _____|  |_|  \\\\      \n" +
+                        "\n";
+
+
 
         out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
         out.println("Welcome to Galaxy Trucker – The Space Trucking Adventure!");
@@ -899,7 +906,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray, List<Player> playerArray, List<Card> cards) {
+    public void startFlightPhase(String [] pathArray) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
