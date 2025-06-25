@@ -11,6 +11,7 @@ import View.GuiRunner.GUI.scene.gridbaseddraggable.PlayerBoardView;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -332,8 +333,6 @@ public class FlightSceneController implements GenericSceneController {
     }
 
 
-
-
     public void askYesNoQuestion(String question, Consumer<Boolean> callback) {
         PopUpManager.showYesNo(question, callback);
     }
@@ -426,6 +425,38 @@ public class FlightSceneController implements GenericSceneController {
             }
         }
     }
+
+    public void refreshPlayerView(String nickname) {
+        PlayerBoardView view = playerBoardViews.get(nickname);
+        if (view == null) {
+            System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
+            return;
+        }
+
+        AnchorPane visualBoard = view.getVisualBoard();
+
+        visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+
+        populateBoardVisualsFromLogic(view);
+
+        VBox playerColumn = null;
+        for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
+            if (node instanceof VBox column) {
+                for (Node child : column.getChildren()) {
+                    if (child instanceof Label label && label.getText().equals(nickname)) {
+                        playerColumn = column;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
+            Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
+            statsLabel.setText(generatePlayerStats(view.getPlayerBoard(), new FlowPane()));
+        }
+    }
+
 }
 
 

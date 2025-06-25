@@ -591,6 +591,15 @@ startNextAdventureCard();
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
+                for (Rocket rocket1 : game.getRockets()) {
+                    Player p = rocket1.getRocketPlayer();
+                    Tile[][] matrix = p.getMyBoard().getMatrixBoard();
+                    ClientConnection client = connectedClients.get(p.getNickname());
+
+                    if (client != null) {
+                        client.notifyClient(new UpdateShipMessage(p.getNickname(), matrix));
+                    }
+                }
 
                 break;
 
@@ -1016,6 +1025,11 @@ startNextAdventureCard();
             //invio messaggio a tutti i client
             broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, allPlayers));
         }
+    }
+
+    //GETCLIENTS
+    public ClientConnection getClient(String nickname) {
+        return connectedClients.get(nickname);
     }
 
 

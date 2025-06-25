@@ -1411,5 +1411,14 @@ public class PlayerBoard implements Serializable {
         return tiles;
     }
 
+    public void updateFromMatrix(Tile[][] newMatrix) {
+        for (int r = 0; r < newMatrix.length; r++) {
+            for (int c = 0; c < newMatrix[r].length; c++) {
+                this.matrixBoard[r][c] = newMatrix[r][c];
+            }
+        }
+    }
+
+
 
 }

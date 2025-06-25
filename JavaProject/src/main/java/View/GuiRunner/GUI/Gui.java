@@ -23,6 +23,7 @@ import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.start
 public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
     private List<Player> currentPlayers;
+    private FlightSceneController flightController;
 
 
     public Gui( ClientConnection connection) {
@@ -231,9 +232,17 @@ public class Gui extends ViewObservable implements View {
     public void startFlightPhase(String[] pathArray) {
         Platform.runLater(() -> {
             FlightSceneController controller = SceneController.switchToFlightScene(this, currentPlayers);
+            this.flightController = controller;
             controller.updateRocketPositions(pathArray);
         });
     }
+
+    public void refreshGuiBoard(String nickname) {
+        if (flightController != null) {
+            Platform.runLater(() -> flightController.refreshPlayerView(nickname));
+        }
+    }
+
 
 
     @Override
@@ -300,17 +309,26 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void firstPlayerCommunication(String sender) {
-
     }
 
     @Override
     public void updateShip(UpdateShipMessage updateShipmsg) {
+        String nickname = updateShipmsg.getNickname();
+        Tile[][] updatedMatrix = updateShipmsg.getShipGrid();
+
+        Player player = getPlayerByNickname(nickname);
+        if (player == null) {
+            System.err.println("❌ Player non trovato: " + nickname);
+            return;
+        }
+
+        player.getMyBoard().updateFromMatrix(updatedMatrix);
 
     }
 
+
     @Override
     public void printShipRepresentation(String shipRepresentation) {
-
     }
 
     @Override
@@ -344,6 +362,18 @@ public class Gui extends ViewObservable implements View {
                         (row, col) -> sendMessageGUI(new TileToDeleteFromResponse(sender, row, col)))
         );
     }
+
+    private Player getPlayerByNickname(String nickname) {
+        if (currentPlayers == null) return null;
+
+        for (Player p : currentPlayers) {
+            if (p.getNickname().equals(nickname)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
 
 
 }
