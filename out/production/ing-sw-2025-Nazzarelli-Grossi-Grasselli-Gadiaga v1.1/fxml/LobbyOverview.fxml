@@ -4,23 +4,35 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="View.GuiRunner.GUI.scene.LobbyOverviewSceneController"
-            prefWidth="600" prefHeight="400">
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<?import java.net.URL?>
+<BorderPane prefHeight="400" prefWidth="600" style="-fx-background-color: transparent;"
+            xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1"
+            fx:controller="View.GuiRunner.GUI.scene.LobbyOverviewSceneController">
+
+<ImageView fitHeight="930.0" fitWidth="1477.0">
+        <image>
+            <Image url="@../Images/background_blue.png" />
+        </image>
+    </ImageView>
 
     <top>
         <Label text="Lobby Overview"
-               style="-fx-font-size: 24px; -fx-padding: 10;"
+               style="-fx-font-size: 24px; -fx-padding: 10; -fx-text-fill: white;"
                BorderPane.alignment="CENTER"/>
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true">
-            <VBox fx:id="lobbyListContainer" spacing="15">
-                <padding>
-                    <Insets top="10" right="10" bottom="10" left="10"/>
-                </padding>
-            </VBox>
+        <ScrollPane fitToWidth="true" styleClass="lobby-scroll">
+            <content>
+                <VBox fx:id="lobbyListContainer" spacing="15">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                </VBox>
+            </content>
         </ScrollPane>
     </center>
 
@@ -32,5 +44,9 @@
             <Button fx:id="refreshButton" text="🔁 Aggiorna"/>
         </HBox>
     </bottom>
+
+    <stylesheets>
+        <URL value="@../Style/lobby.css"/>
+    </stylesheets>
 
 </BorderPane>

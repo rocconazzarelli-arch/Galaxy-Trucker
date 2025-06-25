@@ -697,6 +697,7 @@ startNextAdventureCard();
                 Player placePlayer = game.getPlayerByNickname(tpm.getSender());
 
                 Tile placedTile = null;
+                System.out.println("Placed tile: " + imageId);
                 for (Tile t : game.getAllTiles()) {
                     if (t.getImageId().equals(imageId)) {
                         placedTile = t;

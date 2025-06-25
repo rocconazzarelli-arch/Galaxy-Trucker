@@ -41,6 +41,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("✅ LobbyOverViewSceneController inizializzato");
+
         initializeButtons();
     }
 
@@ -56,6 +57,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
     public void updateLobbyPlayers(List<String> persons) {
         Platform.runLater(() -> {
         VBox roomsBox = new VBox();
+        roomsBox.setStyle("-fx-border-color: black; -fx-background-color: lightgray; -fx-padding: 10;");
         roomsBox.setSpacing(10);
         roomsBox.setPadding(new Insets(10));
 
@@ -80,6 +82,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
         Map<String, List<String>> rooms = roomManager.listRooms();
 
         for (Map.Entry<String, List<String>> entry : rooms.entrySet()) {
+
             VBox roomBox = new VBox();
             roomBox.setStyle("-fx-border-color: black; -fx-background-color: lightgray; -fx-padding: 10;");
             roomBox.setSpacing(5);
@@ -89,7 +92,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
             roomBox.getChildren().add(roomName);
 
             for (String player : entry.getValue()) {
-                Label playerLabel = new Label("- " + player);
+                Label playerLabel = new Label("👤 "  + player);
                 roomBox.getChildren().add(playerLabel);
             }
 
@@ -106,8 +109,8 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
 
 
 
-    /*
-    public void updateLobbyPlayers(List<String> players) {
+
+    public void updateSingleLobbyPlayers(List<String> players) {
         Platform.runLater(() -> {
             lobbyListContainer.getChildren().clear();
 
@@ -129,5 +132,5 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
         });
     }
 
-     */
+
 }

@@ -44,12 +44,9 @@ public interface View {
     void askUseBatteryHeater(String sender);
     void askReEnterGame(String nickname);
     void updatePosition(String[] pathArray);
-//
     void showModelUpdate();
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, double score, List<Player> players);
-
-    void startFlightPhase(String[] pathArray, List<Player> playerArray, List<Card> cards);
 
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
