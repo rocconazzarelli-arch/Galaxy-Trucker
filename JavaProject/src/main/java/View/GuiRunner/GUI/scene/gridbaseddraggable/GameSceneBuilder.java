@@ -714,7 +714,7 @@ public class GameSceneBuilder {
         runningFlags.add(thisTimerActive);
 
         new Thread(() -> {
-            int timeLeft = 90;
+            int timeLeft = 5;
 
             while (timeLeft >= 0) {
                 if (!thisTimerActive[0] || !hourglassRunning) return;
