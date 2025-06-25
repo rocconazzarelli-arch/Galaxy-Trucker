@@ -1,51 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.StackPane?>
 
-<?import javafx.scene.control.Tooltip?>
-<StackPane xmlns="http://javafx.com/javafx/23.0.1"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="View.GuiRunner.GUI.scene.StartScreenController">
-
-    <!-- Immagine di sfondo -->
-    <ImageView fitWidth="1280" fitHeight="900" preserveRatio="false">
-        <image>
-            <Image url="@../Images/capsule_616x353.png"/>
-        </image>
-    </ImageView>
+<StackPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.GuiRunner.GUI.scene.StartScreenController">
+   <ImageView fitHeight="930.0" fitWidth="1477.0">
+      <image>
+         <Image url="@../Images/start_screen.PNG" />
+      </image>
+   </ImageView>
 
     <!-- Contenitore sovrapposto -->
-    <AnchorPane prefWidth="1280" prefHeight="720">
+    <AnchorPane prefHeight="888.0" prefWidth="1280">
 
         <!-- Bottone PLAY (verde) -->
-        <Button fx:id="playButton"
-                layoutX="40" layoutY="640"
-                prefHeight="45.0" prefWidth="120.0"
-                text="Play"
-                onAction="#onPlayButtonClick"
-                style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10;">
+        <Button fx:id="playButton" layoutX="40" layoutY="640" onAction="#onPlayButtonClick" prefHeight="45.0" prefWidth="120.0" style="-fx-background-color: D30085; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10;" text="Play">
             <tooltip>
-                <Tooltip text="Start the game"/>
+                <Tooltip text="Start the game" />
             </tooltip>
         </Button>
 
         <!-- Bottone EXIT (rosso) -->
-        <Button fx:id="exitButton"
-                layoutX="180" layoutY="640"
-                prefHeight="45.0" prefWidth="120.0"
-                text="Exit"
-                onAction="#onExitButtonClick"
-                style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10;">
+        <Button fx:id="exitButton" layoutX="180" layoutY="640" onAction="#onExitButtonClick" prefHeight="45.0" prefWidth="120.0" style="-fx-background-color: B2A48F; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10;" text="Exit">
             <tooltip>
-                <Tooltip text="Exit the game"/>
+                <Tooltip text="Exit the game" />
             </tooltip>
         </Button>
 
     </AnchorPane>
 
 </StackPane>
-

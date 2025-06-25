@@ -12,9 +12,9 @@
            fx:controller="View.GuiRunner.GUI.scene.RoomConfigurationSceneController">
 
     <!-- Background -->
-    <ImageView fx:id="backgroundImage" fitWidth="1280" fitHeight="900" preserveRatio="false">
+    <ImageView fitHeight="930.0" fitWidth="1477.0">
         <image>
-            <Image url="@/Images/capsule_616x353.png"/>
+            <Image url="@../Images/start_screen.PNG" />
         </image>
     </ImageView>
 

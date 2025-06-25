@@ -21,7 +21,7 @@ public class ServerMainTest {
         try {
 
             // Configura l'indirizzo IP del server
-            String serverIp = "172.20.10.3";
+            String serverIp = "172.20.10.2";
             String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
