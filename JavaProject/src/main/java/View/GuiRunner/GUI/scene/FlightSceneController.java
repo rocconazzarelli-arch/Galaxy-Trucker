@@ -40,6 +40,7 @@ public class FlightSceneController implements GenericSceneController {
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
     private static final Set<String> placedCells = new HashSet<>();
+    private Gui gui;
 
     public FlightSceneController(Stage stage, Gui gui, List<Player> playerArray) {
 
@@ -335,6 +336,12 @@ public class FlightSceneController implements GenericSceneController {
 
     public void askYesNoQuestion(String question, Consumer<Boolean> callback) {
         PopUpManager.showYesNo(question, callback);
+    }
+
+    @Override
+    public void setGui(Gui gui) {
+        this.gui = gui;
+
     }
 
     private static class CellPosition {
