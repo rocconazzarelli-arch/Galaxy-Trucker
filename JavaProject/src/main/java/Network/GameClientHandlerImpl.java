@@ -154,6 +154,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case UPDATE_TILE:
                 UpdateTileMessage updateMsg = (UpdateTileMessage) message;
                 myView.updateFaceTileLists(updateMsg.getTileToRemove());
+                break;
 
             case UPDATE_PLAYERBOARD:
                 PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
