@@ -26,10 +26,10 @@ public class ServerMainTest {
             RoomManager roomManager = new RoomManager();
 
             // Inizializza Game e Controller
-            Game game = new Game(0, null, null);
-            Controller controller = new Controller(game);
-            game.setController(controller);
-            game.setGameState(GameState.LOGIN);
+//            Game game = new Game(0, null, null);
+//            Controller controller = new Controller(game);
+//            game.setController(controller);
+//            game.setGameState(GameState.LOGIN);
 
             // Crea il server RMI e lo registra nel registry
             GameServerImpl rmiServer = new GameServerImpl(null, null, roomManager);

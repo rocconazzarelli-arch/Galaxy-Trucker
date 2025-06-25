@@ -697,9 +697,13 @@ startNextAdventureCard();
                 Player placePlayer = game.getPlayerByNickname(tpm.getSender());
 
                 Tile placedTile = null;
-                System.out.println("Placed tile: " + imageId);
+                String imageName = imageId.substring(imageId.lastIndexOf('/') + 1);  // estrae solo il nome del file
+
+                System.out.println("[Controller] imageName: " + imageId);
                 for (Tile t : game.getAllTiles()) {
-                    if (t.getImageId().equals(imageId)) {
+                    String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
+                    System.out.println("[Controller] tileImageName: " + tileImageName);
+                    if (tileImageName.equals(imageName)) {
                         placedTile = t;
                         break;
                     }
@@ -1145,6 +1149,9 @@ startNextAdventureCard();
 
         ClientConnection client = connectedClients.get(cleanNickname);
 
+        for(String name : connectedClients.keySet()){
+            System.out.println(name);
+        }
         if (client == null) {
             System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname);
             return;

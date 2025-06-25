@@ -288,7 +288,8 @@ public class Game implements Serializable {
     }
 
     // Restituisce la lista di tile visibili
-    public List<Tile> getAllTiles(){ return this.allTiles; }
+    public List<Tile> getAllTiles(){
+        return this.allTiles; }
     public List<Tile> getFaceUpTiles() {
         return this.faceUpTiles;
     }

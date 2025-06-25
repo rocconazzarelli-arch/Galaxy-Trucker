@@ -68,8 +68,10 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
         RoomManager roomManager;
         if (connection instanceof RmiClientConnection) {
             roomManager = ((RmiClientConnection) connection).getServer().roomManager;
+            System.out.println("RoomManager per RMI.");
         } else {
             roomManager = ((SocketClientConnection) connection).getServer().roomManager;
+            System.out.println("RoomManager per Socket.");
         }
 
         if (roomManager == null) {

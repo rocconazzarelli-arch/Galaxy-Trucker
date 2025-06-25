@@ -69,7 +69,7 @@ public class Gui extends ViewObservable implements View {
         Platform.runLater(() -> {
             LobbyOverviewSceneController controller = (LobbyOverviewSceneController) SceneController.getActiveController();
             if (controller != null) {
-                controller.updateLobbyPlayers(users);
+                controller.updateSingleLobbyPlayers(users);
             } else {
                 System.out.println("❗ LobbyOverviewSceneController non disponibile.");
             }
@@ -272,13 +272,6 @@ public class Gui extends ViewObservable implements View {
 
     }
 
-    /*
-    @Override
-    public void startFlightPhase(String[] pathArray, List<Player> playerArray, List<Card> cards) {
-
-    }
-
-     */
 
     @Override
     public void askLearningFlight() {

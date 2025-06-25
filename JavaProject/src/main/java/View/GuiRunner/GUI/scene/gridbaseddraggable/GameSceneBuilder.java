@@ -263,9 +263,9 @@ public class GameSceneBuilder {
                                     view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
                                     Tile logic = placedTile.getLogicTile();
                                     int[] connectors = logic.getConnectors();
-                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
-                                    System.out.println("Position on matrix: row=" + (nearest.row + 5) + ", col=" + (nearest.col + 4));
-                                    System.out.println("Connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
+//                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
+//                                    System.out.println("Position on matrix: row=" + (nearest.row + 5) + ", col=" + (nearest.col + 4));
+//                                    System.out.println("Connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
 
                                     placedTile.setOnMousePressed(null);
                                     placedTile.setOnMouseDragged(null);
