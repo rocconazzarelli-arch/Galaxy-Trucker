@@ -26,7 +26,7 @@ public class StartScreenController extends ViewObservable implements GenericScen
     @FXML
     private void onPlayButtonClick(ActionEvent event) {
         System.out.println("▶ Play clicked → cambio scena...");
-        SceneController.changeRootPane(observers, event, "Insert_Nickname.fxml");
+        SceneController.changeRootPane(observers, event, "Insert_Nickname1.fxml");
     }
 
     @FXML

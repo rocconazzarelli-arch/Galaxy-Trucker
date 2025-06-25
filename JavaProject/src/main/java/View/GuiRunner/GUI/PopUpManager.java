@@ -71,7 +71,7 @@ public class PopUpManager {
         layout.getChildren().addAll(label, yesButton, noButton);
         layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
 
-        popup.setScene(new Scene(layout));
+        popup.setScene(new Scene(layout, 300, 150));
         popup.showAndWait();
     }
 
@@ -179,5 +179,31 @@ public class PopUpManager {
         popup.setScene(scene);
         popup.show();
     }
+
+    public static void showTextInputPopup(String title, String message, String defaultValue, Consumer<String> callback) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle(title);
+
+        Label label = new Label(message);
+        TextField inputField = new TextField(defaultValue);
+
+        Button confirm = new Button("Confirm");
+        confirm.setOnAction(e -> {
+            String input = inputField.getText().trim();
+            if (!input.isEmpty()) {
+                callback.accept(input);
+                popup.close();
+            } else {
+                label.setText("⚠️ Inserisci un nome valido.");
+            }
+        });
+
+        VBox layout = new VBox(10, label, inputField, confirm);
+        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+        popup.setScene(new Scene(layout));
+        popup.showAndWait();
+    }
+
 
 }

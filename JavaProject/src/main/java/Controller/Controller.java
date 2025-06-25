@@ -284,7 +284,7 @@ startNextAdventureCard();
                         this.update(new AskLearningFlightMessage(nickname));
                     }
 
-                    if (players.size() == game.getMaxPlayers()) {
+                    if (players.size() == game.getMaxPlayers() && players.size() > 1) {
                         game.addFromLobbyToGame();
                         this.startBuildPhase();
                     }

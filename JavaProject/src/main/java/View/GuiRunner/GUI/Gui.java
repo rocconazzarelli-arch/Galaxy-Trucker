@@ -40,7 +40,7 @@ public class Gui extends ViewObservable implements View {
      * Message to open insert nickname page.
      */
     public String askNickname() {
-        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname.fxml" ));
+        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname1.fxml" ));
 
         return "";
     }

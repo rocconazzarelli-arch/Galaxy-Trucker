@@ -5,6 +5,7 @@ import Message.FirstPlayerMessage;
 import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
+import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.scene.AppState;
 import View.GuiRunner.GUI.Gui;
 import javafx.event.ActionEvent;
@@ -70,32 +71,23 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
 
         // Mostra popup: vuoi creare una nuova room?
-        Alert confirm = new Alert(AlertType.CONFIRMATION);
-        confirm.setTitle("Create New Room?");
-        confirm.setHeaderText("Vuoi creare una nuova stanza?");
-        confirm.setContentText("Scegli YES per crearla, NO per unirti a una esistente.");
+        PopUpManager.showYesNo(
+                "Do you want to create a new room?",
+                isCreating -> {
+                    if (isCreating) {
+                        // YES → chiedi nome stanza
+                        PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
+                            connectAndSendMessages(roomName, nickname, ip, port, connectionType, true);
+                        });
+                    } else {
+                        // NO → unisciti ad una room esistente
+                        PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
+                            connectAndSendMessages(roomName, nickname, ip, port, connectionType, false);
+                        });
 
-        ButtonType yesBtn = new ButtonType("YES", ButtonBar.ButtonData.YES);
-        ButtonType noBtn = new ButtonType("NO", ButtonBar.ButtonData.NO);
-        confirm.getButtonTypes().setAll(yesBtn, noBtn);
-
-        Optional<ButtonType> result = confirm.showAndWait();
-
-        if (result.isPresent() && result.get() == yesBtn) {
-            // Se YES → chiedi nome stanza
-            TextInputDialog dialog = new TextInputDialog("room");
-            dialog.setTitle("Room Name");
-            dialog.setHeaderText("Inserisci il nome della stanza:");
-            dialog.setContentText("Nome:");
-
-            dialog.showAndWait().ifPresent(roomName -> {
-                connectAndSendMessages(roomName, nickname, ip, port, connectionType, true);
-            });
-
-        } else {
-            // Se NO → unisciti a stanza esistente (default)
-            connectAndSendMessages("default", nickname, ip, port, connectionType, false);
-        }
+                    }
+                }
+        );
     }
 
     private void connectAndSendMessages(String roomName, String nickname, String ip, int port, int connectionType, boolean isFirstPlayer) {
