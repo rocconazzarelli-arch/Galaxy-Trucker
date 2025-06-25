@@ -137,13 +137,23 @@ public class Gui extends ViewObservable implements View {
     public void askShowCard(String sender, Card card){
         Platform.runLater(() -> {
             GenericSceneController generic = SceneController.getActiveController();
+            System.out.println("Controller attivo: " + (generic != null ? generic.getClass().getName() : "null"));
+
             if (generic instanceof FlightSceneController flightController) {
                 flightController.showCard(card);
             } else {
-                System.err.println("❌ La scena attiva non è FlightSceneController");
+                System.err.println("❌ La scena attiva non è FlightSceneController, cambio scena...");
+
+                FlightSceneController newFlightController = SceneController.switchToFlightScene(this, currentPlayers);
+
+                newFlightController.showCard(card);
+
+                // Aggiorna il riferimento locale (opzionale, se usi flightController)
+                this.flightController = newFlightController;
             }
         });
     }
+
 
     @Override
     public void askExplore(String sender) {

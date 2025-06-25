@@ -405,26 +405,32 @@ public class FlightSceneController implements GenericSceneController {
             for (int col = 0; col < matrix[0].length; col++) {
                 Tile logicTile = matrix[row][col];
                 if (logicTile != null) {
-                    String imageId = logicTile.getImageId(); // <-- deve essere disponibile
+                    String imageId = logicTile.getImageId();
                     String imagePath = "/Images/Polytechnic/tiles/" + imageId;
+
+                    if (getClass().getResource(imagePath) == null) {
+                        System.err.println("⚠️ Immagine non trovata: " + imagePath + " per tile: " + logicTile.getClass().getSimpleName());
+                        continue;
+                    }
 
                     ImageTile guiTile = new ImageTile(logicTile, imagePath);
                     guiTile.reveal();
                     guiTile.setFitWidth(37);
                     guiTile.setFitHeight(37);
 
-                    int x = 14 + (col - 4) * 37; // offset grafico colonna
-                    int y = 10 + (row - 5) * 37; // offset grafico riga
+                    int x = 14 + (col - 4) * 37;
+                    int y = 10 + (row - 5) * 37;
 
                     guiTile.setLayoutX(x);
                     guiTile.setLayoutY(y);
-                    guiTile.setDisable(true); // non interattiva
+                    guiTile.setDisable(true);
 
                     visualBoard.getChildren().add(guiTile);
                 }
             }
         }
     }
+
 
     public void refreshPlayerView(String nickname) {
         PlayerBoardView view = playerBoardViews.get(nickname);
