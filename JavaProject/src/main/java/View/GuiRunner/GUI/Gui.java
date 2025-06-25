@@ -24,6 +24,7 @@ public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
     private List<Player> currentPlayers;
 
+
     public Gui( ClientConnection connection) {
         this.connection = connection;
     }
