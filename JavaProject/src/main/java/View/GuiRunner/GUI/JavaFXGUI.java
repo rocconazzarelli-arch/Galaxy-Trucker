@@ -19,6 +19,7 @@ public class JavaFXGUI extends Application {
         //creo gui prima di ogni scena
         this.gui = new Gui(null);
         SceneController.setGui(gui);
+        SceneController.setMainStage(stage);
 
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("/fxml/Insert_Nickname1.fxml"));
