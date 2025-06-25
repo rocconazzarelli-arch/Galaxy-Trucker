@@ -21,8 +21,6 @@ import observer.ViewObservable;
 import java.net.URL;
 import java.util.*;
 
-import static sun.print.CUPSPrinter.getServer;
-
 public class LobbyOverviewSceneController extends ViewObservable implements Initializable, GenericSceneController {
 
     @FXML private TextField ipField;
