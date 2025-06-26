@@ -31,6 +31,11 @@ public class SocketServerManager extends Thread {
         this.roomManager.addGameRoom(gameRoom);
     }
 
+    public RoomManager getRoomManager()
+    {
+        return this.roomManager;
+    }
+
     @Override
     public synchronized void run() {
         try {

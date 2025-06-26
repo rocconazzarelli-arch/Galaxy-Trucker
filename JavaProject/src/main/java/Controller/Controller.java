@@ -5,14 +5,18 @@ import Model.*;
 import Network.ClientConnection;
 import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
+import View.GuiRunner.GUI.SceneController;
+import observer.ViewObservable;
+import observer.ViewObserver;
 
-import java.io.*;
+import java.io.Serializable;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+import observer.ViewObservable;
 //
 public class Controller implements CardVisitor, Serializable {
     private Game game;
@@ -80,13 +84,12 @@ public class Controller implements CardVisitor, Serializable {
 
     //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
     public void startBuildPhase() {
-        game.setController(this);
 
         //setup iniziale così ho già in memoria gameboard e deck per dopo
-        game.initializeGameBoard();
-        game.initializeDeck();
+        this.game.initializeGameBoard();
+        this.game.initializeDeck();
 
-        game.setGameState(GameState.BUILDING);
+        this.game.setGameState(GameState.BUILDING);
 
 
         //Avvia la prima clessidra
@@ -252,7 +255,7 @@ startNextAdventureCard();
                     break;
                 }
 
-                String nickname = joinMessage.getUsername();
+                String nickname = joinMessage.getSender();
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
@@ -673,49 +676,64 @@ startNextAdventureCard();
                 //GUI
             case TILE_DRAWN:
                 TileDrawnMessage mesg = (TileDrawnMessage) receivedMessage;
-                Tile drawn = mesg.getDrawnTile();
-                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
-                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
+                String drawn = mesg.getDrawnTile();
+                String tileDrawn = drawn.substring(drawn.lastIndexOf('/') + 1);
+
+                System.out.println("[CONTROLLER] il giocatore " + mesg.getSender() + "ha pescato la tile " + tileDrawn);
+
+                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
+                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", drawn.getImageId()));
+                this.broadcast(new UpdateTileMessage("all", drawn));
                 break;
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
-                Tile up = messg.getUpTile();
+                String up = messg.getUpTile();
+                String tileUp = up.substring(up.lastIndexOf('/') + 1);
 
-                game.getFaceUpTiles().add(up);
-
-                // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", up.getImageId()));
-                break;
-            case PLACED_TILE_GUI:
-                PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
-                String imageId = tpm.getPlacedTileId();
-                int row1 = tpm.getRow();
-                int col1 = tpm.getCol();
-                Player placePlayer = game.getPlayerByNickname(tpm.getSender());
+                System.out.println("[CONTROLLER] il giocatore " + messg.getSender() + "ha aggiunto a faceUp la tile" + tileUp);
 
                 Tile placedTile = null;
-                String imageName = imageId.substring(imageId.lastIndexOf('/') + 1);  // estrae solo il nome del file
-
-                System.out.println("[Controller] imageName: " + imageId);
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
-                    System.out.println("[Controller] tileImageName: " + tileImageName);
-                    if (tileImageName.equals(imageName)) {
+                    if (tileImageName.equals(tileUp)) {
                         placedTile = t;
                         break;
                     }
                 }
+                game.getFaceUpTiles().add(placedTile);
 
-                placedTile.setRow(row1);
-                placedTile.setCol(col1);
-                placedTile.setPlayerBoard(placePlayer.getMyBoard());
-                placePlayer.getMyBoard().addTile(placedTile, row1, col1);
+                // manda messaggio gui
+                this.broadcast(new UpdateTileMessage("all", up));
+                break;
+            case PLACED_TILE_GUI:
+                PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
+                String imageName = tpm.getPlacedTileId().substring(tpm.getPlacedTileId().lastIndexOf('/') + 1);  // estrae solo il nome del file
+
+                System.out.println("[CONTROLLER] il giocatore " + tpm.getSender() + "ha posizionato la tile" + imageName);
+
+
+                int row1 = tpm.getRow();
+                int col1 = tpm.getCol();
+                Player placePlayer = game.getPlayerByNickname(tpm.getSender());
+
+                Tile placedTile1 = null;
+                for (Tile t : game.getAllTiles()) {
+                    String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
+                    if (tileImageName.equals(imageName)) {
+                        placedTile1 = t;
+                        break;
+                    }
+                }
+
+                placedTile1.setRow(row1);
+                placedTile1.setCol(col1);
+                placedTile1.setPlayerBoard(placePlayer.getMyBoard());
+                placePlayer.getMyBoard().addTile(placedTile1, row1, col1);
 
                 //mandare messaggio di aggiornamento alle altre gui
-                this.broadcast(new PlayerBoardTileGuiMessage("all", imageId, row1, col1));
+                this.broadcast(new PlayerBoardTileGuiMessage("all", tpm.getPlacedTileId(), row1, col1));
                 break;
 
 
@@ -1033,11 +1051,6 @@ startNextAdventureCard();
         }
     }
 
-    //GETCLIENTS
-    public ClientConnection getClient(String nickname) {
-        return connectedClients.get(nickname);
-    }
-
 
     public void calcPoints() {
         int index = 0;
@@ -1144,58 +1157,33 @@ startNextAdventureCard();
 
 
     public void update(Message message) {
-        String nickname = message.getSender();
-        String cleanNickname = nickname.split(":")[0]; // Prende solo la parte prima dei ':'
 
-        ClientConnection client = connectedClients.get(cleanNickname);
+        String cleanNickname = message.getSender();
 
-        for(String name : connectedClients.keySet()){
-            System.out.println(name);
-        }
-        if (client == null) {
-            System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname);
-            return;
-        }
+        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
 
-        // 🔍 Prova a serializzare per debuggare
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
-             ObjectOutputStream oos = new ObjectOutputStream(baos)) {
-            oos.writeObject(message);  // Qui fallisce se qualcosa non è serializzabile
-        } catch (NotSerializableException e) {
-            System.err.println("❌ Messaggio non serializzabile per " + cleanNickname + ": " + e.getMessage());
-            e.printStackTrace();
-            return;
-        } catch (IOException e) {
-            System.err.println("❌ Errore I/O durante la serializzazione del messaggio per " + cleanNickname + ": " + e.getMessage());
-            return;
-        }
+        System.out.println("CleanNickname:" + cleanNickname +"dell'utente");
 
-        // ✅ Ora invia
-        try {
-            if (client instanceof RmiClientConnection) {
-                System.out.println("📡 [RMI] Inviando messaggio a " + cleanNickname);
-            } else if (client instanceof SocketClientConnection) {
-                System.out.println("🔌 [Socket] Inviando messaggio a " + cleanNickname);
-            } else {
-                System.out.println("❓ [Unknown] Tipo di connessione per " + cleanNickname + ": " + client.getClass());
-            }
+        ClientConnection client = this.connectedClients.get(cleanNickname);
 
+        System.out.println(client);
+
+        if (client != null) {
             client.notifyClient(message);
-            System.out.println("✅ Messaggio inviato: " + message.getType() + " → " + cleanNickname);
-
-        } catch (Exception e) {
-            System.err.println("❌ Errore durante l'invio a " + cleanNickname + ": " + e.getMessage());
-            e.printStackTrace();
+        } else {
+            System.out.println("NO such client registered with the name: " + cleanNickname);
         }
+
+        //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
     }
 
 
 
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
-        //System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
-        for (String nickname : connectedClients.keySet()) {
-            ClientConnection client = connectedClients.get(nickname);
+        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
+        for (String nickname : this.connectedClients.keySet()) {
+            ClientConnection client = this.connectedClients.get(nickname);
             client.notifyClient(message);
         }
     }
@@ -1216,7 +1204,9 @@ startNextAdventureCard();
      */
     public void registerClient(String nickname, ClientConnection clientConnection) {
         this.connectedClients.put(nickname, clientConnection);
+        this.lobby.add(nickname);
         System.out.println("[Controller] Client " + nickname + " registered in controller.");
+        System.out.println("[Controller] Client " + nickname + " with connection: "+ clientConnection);
     }
 
 

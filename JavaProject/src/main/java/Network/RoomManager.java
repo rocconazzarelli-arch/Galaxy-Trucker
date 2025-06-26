@@ -56,8 +56,8 @@ public class RoomManager {
         return null; // non trovato
     }
 
-    public static synchronized GameRoom getOrCreateRoom(String roomName) {
-        return rooms.computeIfAbsent(roomName, name -> new GameRoom(name, new ArrayList<>()));
+    public static GameRoom getRoom(String roomName) {
+        return rooms.get(roomName);
     }
 
     public static Map<String, List<String>> listRooms() {
@@ -68,7 +68,4 @@ public class RoomManager {
         return roomMap;
     }
 
-    public static GameRoom getRoom(String name) {
-        return rooms.get(name);
-    }
 }

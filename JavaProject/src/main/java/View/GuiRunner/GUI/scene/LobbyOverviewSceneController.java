@@ -4,6 +4,7 @@ import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
 import Network.Rmi.GameServerImpl;
+import Network.Rmi.GameServerInterface;
 import Network.Rmi.RmiClientConnection;
 import Network.RoomManager;
 import Network.Socket.SocketClientConnection;
@@ -34,24 +35,27 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
 
     public void setGui(Gui gui) {
         this.gui = gui;
+
     }
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("✅ LobbyOverViewSceneController inizializzato");
-
-        initializeButtons();
+        //initializeButtons();
     }
-
+    /*
     private void initializeButtons() {
         if (refreshButton != null) {
             refreshButton.setOnAction(event -> {
                 System.out.println("🔁 Refresh button clicked");
-                updateLobbyPlayers(Collections.emptyList());
+                updateLobbyPlayers();
             });
         }
     }
 
+     */
+    /*
     public void updateLobbyPlayers(List<String> persons) {
         Platform.runLater(() -> {
         VBox roomsBox = new VBox();
@@ -60,6 +64,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
         roomsBox.setPadding(new Insets(10));
 
         ClientConnection connection = gui.getConnection();
+
         if (connection == null) {
             System.out.println("❌ Connessione non trovata.");
             return;
@@ -67,7 +72,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
 
         RoomManager roomManager;
         if (connection instanceof RmiClientConnection) {
-            roomManager = ((RmiClientConnection) connection).getServer().roomManager;
+            roomManager = GameServerInterface.roomManager;
             System.out.println("RoomManager per RMI.");
         } else {
             roomManager = ((SocketClientConnection) connection).getServer().roomManager;
@@ -103,6 +108,9 @@ public class LobbyOverviewSceneController extends ViewObservable implements Init
         lobbyListContainer.getChildren().add(roomsBox);
         });
     }
+
+
+     */
 
 
 
