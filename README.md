@@ -1,5 +1,7 @@
 # 🌌 Galaxy Trucker - Progetto Finale di Ingegneria del Software (AA 2024-2025)
 
+![Gioco](JavaProject/src/main/resources/Images/start_screen.PNG)
+
 Implementazione del gioco da tavolo **Galaxy Trucker** come progetto di Ingegneria del Software. Il progetto consiste nell’implementazione di un sistema client-server in grado di gestire **più partite simultaneamente**, ciascuna composta da **2 a 4 giocatori**. Ogni giocatore può scegliere se giocare tramite interfaccia **Testutale (TUI)** o **grafica (GUI)**.
 
 Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato di una rete personalizzata. Maggiori dettagli architetturali sono descritti nei diagrammi e nella documentazione.
