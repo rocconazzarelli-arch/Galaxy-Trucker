@@ -13,25 +13,24 @@ import java.util.List;
 public class ApplicationLobbyOverview extends Application {
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LobbyOverview.fxml"));
-        Parent root = loader.load();
+    public void start(Stage primaryStage) {
+        // Crea controller
+        LobbyOverviewSceneController controller = new LobbyOverviewSceneController();
 
-        // Collegamento della GUI (dummy)
-        LobbyOverviewSceneController controller = loader.getController();
-        Gui dummyGui = new Gui(null);  // Puoi settare una connessione fittizia o vera se ce l'hai
+        // Dummy GUI (puoi sostituire con quella vera se vuoi test reale)
+        Gui dummyGui = new Gui(null);
         controller.setGui(dummyGui);
 
-        // Simulazione chiamata a updateLobbyPlayers()
-        List<String> fakePlayers = List.of("Alice", "Bob", "Charlie");
-        controller.updateSingleLobbyPlayers(fakePlayers);  // <-- chiamata diretta
-
-
+        // ⚠️ Crea prima la scena
+        Scene scene = controller.createScene();
+        primaryStage.setScene(scene);
         primaryStage.setTitle("Galaxy Trucker - Lobby Overview");
-        primaryStage.setScene(new Scene(root, 800, 600));
+        primaryStage.setFullScreen(true); // opzionale
         primaryStage.show();
 
-
+        // ✅ Solo dopo aver mostrato la scena, puoi aggiornare la lobby
+        List<String> fakePlayers = List.of("Alice", "Bob", "Charlie");
+        controller.updateSingleLobbyPlayers(fakePlayers);
     }
 
     public static void main(String[] args) {

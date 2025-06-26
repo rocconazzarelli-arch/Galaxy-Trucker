@@ -6,6 +6,7 @@ import Model.Player;
 import Model.Tile;
 import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
+import View.GuiRunner.GUI.scene.InsertNicknameSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
@@ -32,10 +33,13 @@ public class SceneController extends ViewObservable {
     public static void setMainStage(Stage stage) {
         mainStage = stage;
     }
-
-    public static void setGui(Gui guiInstance) {
-        gui = guiInstance;
+    public static Stage getMainStage() {
+        return mainStage;
     }
+
+//    public static void setGui(Gui guiInstance) {
+//        gui = guiInstance;
+//    }
 
     public static Scene getActiveScene() {
         return activeScene;
@@ -81,6 +85,12 @@ public class SceneController extends ViewObservable {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
         mainStage.setScene(endScene);
     }
+
+    public static void switchToNicknameScene(Gui gui) {
+
+    }
+
+
 
     public static <P> P changeRootPane(List<ViewObserver> observerList, Scene scene, String fxml) {
         P controller;
