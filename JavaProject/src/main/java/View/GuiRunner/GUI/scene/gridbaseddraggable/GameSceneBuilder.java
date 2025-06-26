@@ -423,17 +423,17 @@ public class GameSceneBuilder {
             playerColumn.getChildren().addAll(playerReserve, boardPane);
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
-            Player player1 = new Player(player.getNickname(), 0.0, player.getColor(), null, null);
-            Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
-            PlayerBoard playerBoardLogic = new PlayerBoard(player1, dummyController);
+
+            Controller dummyController = new Controller(); // usa il vero controller se disponibile
+            PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
             playerBoardLogic.setPosVietate(false);
 
-            player.setMyBoard(playerBoardLogic);  // collega la board al player
-            players.add(player1);  // salva il player per usarlo dopo
+            player.setMyBoard(playerBoardLogic);
+            players.add(player); // usa il player originale, non una copia
 
-            playerBoardViews.put(player1.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
-
+            playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
             playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+
 
         }
 
@@ -519,6 +519,9 @@ public class GameSceneBuilder {
                         reserve.getChildren().add(tile);
                         reserveTiles.add(tile);
                         setupReserveTileInteraction(tile, reserve, player1ShipCells);
+
+                        PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname());
+                        view.getPlayerBoard().deleteTile(row, col);
 
                     });
                 }
