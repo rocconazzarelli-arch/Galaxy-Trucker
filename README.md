@@ -7,6 +7,14 @@ Implementazione del gioco da tavolo **Galaxy Trucker** come progetto di Ingegner
 Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato di una rete personalizzata. Maggiori dettagli architetturali sono descritti nei diagrammi e nella documentazione.
 
 ---
+### Componenti del Gruppo
+
+ - David Gadiaga
+ - Nicholas Grasselli
+ - Anita Grossi
+ - Rocco Nazzarelli
+
+---
 
 ## 📚 Documentazione
 
@@ -15,6 +23,8 @@ Di seguito vengono riportati alcuni dei diagrammi uml più significativi
  - [UML INIZIALI](deliverables/UML%20INIZIALI)
  - [UML FINALI](deliverables/UML%20FINALI)
 
+### JavaDoc
+La maggior parte delle classi e dei metodi sono stati commentati e descritti seguendo lo standard Java con JavaDoc. La documentazione è disponibile su report JavaDoc.
 
 
 ### 📊 Line Coverage Report
@@ -31,7 +41,7 @@ I test unitari presenti nella directory `test/` coprono:
 | **Maven**       | Build automation tool |
 | **JavaFX**      | Libreria grafica per la GUI |
 | **JUnit**       | Framework di testing |
-| **PlantUML**    | Generatore di diagrammi UML |
+| **Draw.io**    | Generatore di diagrammi UML |
 ---
 
 ## ✨ Funzionalità
