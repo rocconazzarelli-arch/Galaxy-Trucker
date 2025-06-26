@@ -11,7 +11,7 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 ## 📚 Documentazione
 
 ### UML
-Alcuni dei diagrammi UML più significativi inclusi nel progetto:
+Di seguito vengono riportati alcuni dei diagrammi uml più significativi
 
 
 ### 📊 Line Coverage Report
@@ -40,7 +40,7 @@ I test unitari presenti nella directory `test/` coprono:
 - ✔️ Comunicazione via Socket
 
 ### 🧠 Funzionalità Avanzate (2FA)
-- 💬 **Volo di prova**: 
+- 💬 **Volo di prova**:  avviodel gioco con regole diversificate
 - ♻️ **Partite multiple**: il server può gestire **più partite simultaneamente**
 
 ---
