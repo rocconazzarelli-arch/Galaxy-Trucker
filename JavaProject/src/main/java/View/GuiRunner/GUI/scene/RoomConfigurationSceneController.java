@@ -7,13 +7,16 @@ import Network.ClientConnection;
 import Network.ConnectionFactory;
 import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.SceneController;
-import View.GuiRunner.GUI.scene.AppState;
 import View.GuiRunner.GUI.Gui;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import observer.ViewObservable;
 
 import java.io.Serializable;
@@ -21,29 +24,94 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-public class RoomConfigurationSceneController extends ViewObservable implements Initializable, GenericSceneController {
+public class RoomConfigurationSceneController extends ViewObservable implements GenericSceneController {
 
-    @FXML private TextField ipField;
-    @FXML private TextField portField;
-    @FXML private ChoiceBox<String> ConnectionTypeChoiceBox;
-    @FXML private CheckBox trialModeCheckBox;
-    @FXML private Button confirmRoomButton;
-
+    private TextField ipField;
+    private TextField portField;
+    private ChoiceBox<String> connectionTypeChoiceBox;
+    private CheckBox trialModeCheckBox;
+    private Button confirmRoomButton;
     private Gui gui;
 
     public void setGui(Gui gui) {
         this.gui = gui;
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("✅ RoomConfigurationSceneController inizializzato");
+    public Scene createScene() {
+        // Background
+        ImageView background = new ImageView(
+                new Image(RoomConfigurationSceneController.class.getResource("/Images/start_screen.PNG").toExternalForm()));
+        background.setFitWidth(1477);
+        background.setFitHeight(930);
 
-        ConnectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
-        ConnectionTypeChoiceBox.setValue("RMI");
+        // VBox centrale
+        VBox contentBox = new VBox(20);
+        contentBox.setMaxWidth(900);
+        contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.65);");
+        contentBox.setPadding(new Insets(30));
+        contentBox.setLayoutY(30);
+        contentBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
+
+        // Titolo
+        Label titleLabel = new Label("Room Setup");
+        titleLabel.setFont(Font.font("Orbitron", 32));
+        titleLabel.setTextFill(Color.GOLD);
+        titleLabel.setStyle("-fx-font-weight: bold;");
+
+        // IP input
+        Label ipLabel = createLabel("IP Address:");
+        ipField = new TextField();
+        ipField.setPromptText("127.0.0.1");
+        ipField.setMaxWidth(300);
+        ipField.setStyle("-fx-font-size: 14px;");
+
+        // Port input
+        Label portLabel = createLabel("Port:");
+        portField = new TextField();
+        portField.setPromptText("1099");
+        portField.setMaxWidth(300);
+        portField.setStyle("-fx-font-size: 14px;");
+
+        // Connection type
+        Label connLabel = createLabel("Connection Type:");
+        connectionTypeChoiceBox = new ChoiceBox<>();
+        connectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
+        connectionTypeChoiceBox.setValue("RMI");
+        connectionTypeChoiceBox.setMaxWidth(300);
+        connectionTypeChoiceBox.setStyle("-fx-font-size: 14px;");
+
+        // Trial mode
+        trialModeCheckBox = new CheckBox("🧪 Trial Flight mode");
+        trialModeCheckBox.setStyle("-fx-text-fill: white; -fx-font-size: 16px;");
+
+        // Confirm button
+        confirmRoomButton = new Button("Confirm");
+        confirmRoomButton.setStyle("-fx-background-color: #DAA520; -fx-text-fill: white; -fx-font-size: 16px;");
+        confirmRoomButton.setMaxWidth(200);
+        confirmRoomButton.setOnAction(this::onConfirmRoom);
+
+        // Aggiunta elementi al VBox
+        contentBox.getChildren().addAll(
+                titleLabel,
+                ipLabel, ipField,
+                portLabel, portField,
+                connLabel, connectionTypeChoiceBox,
+                trialModeCheckBox,
+                confirmRoomButton
+        );
+
+        StackPane root = new StackPane(background, contentBox);
+        return new Scene(root, 1477, 930);
     }
 
-    @FXML
+    private Label createLabel(String text) {
+        Label label = new Label(text);
+        label.setFont(Font.font("Arial Black", 18));
+        label.setTextFill(Color.WHITE);
+        return label;
+    }
+
+
     public void onConfirmRoom(ActionEvent actionEvent) {
         String nickname = AppState.getNickname();
         if (nickname == null || nickname.isEmpty()) {
@@ -53,7 +121,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
         String ip = ipField.getText().trim();
         String portText = portField.getText().trim();
-        String protocol = ConnectionTypeChoiceBox.getValue();
+        String protocol = connectionTypeChoiceBox.getValue();
         boolean isTrialMode = trialModeCheckBox.isSelected();
 
         if (ip.isEmpty() || portText.isEmpty()) {
@@ -112,7 +180,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
     }
 
     private void showAlert(String message) {
-        Alert alert = new Alert(AlertType.ERROR);
+        Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Errore");
         alert.setHeaderText(null);
         alert.setContentText(message);

@@ -143,16 +143,16 @@ public class PlayerBoard implements Serializable {
                     matrixBoard[row][col] = tile;
                     //System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                     if(player != null) {
-                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
+                        this.controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
                     }
                 }
                 else {
                     System.out.println("There's no cell to insert a tile here");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "There's no cell to insert a tile here"));
+                    this.controller.update(new GenericConfirmationMessage(player.getNickname(), "There's no cell to insert a tile here"));
                 }
             } else {
                 System.out.println("There's already a tile here");
-                controller.update(new GenericConfirmationMessage(player.getNickname(), "There's already a tile here"));
+                this.controller.update(new GenericConfirmationMessage(player.getNickname(), "There's already a tile here"));
             }
         }
     }

@@ -17,7 +17,6 @@ public class GameRoom {
         private  ArrayList<String> roomMembers;
 
 
-
         public GameRoom(String roomName, ArrayList<String> roomMembers) {
             this.roomName = roomName;
             this.roomMembers = roomMembers;
@@ -26,7 +25,6 @@ public class GameRoom {
             this.game.setController(this.controller);
             this.game.setGameState(GameState.LOGIN);
         }
-
 
         public Game getGame() {
             return game;
