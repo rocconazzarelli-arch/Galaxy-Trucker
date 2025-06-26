@@ -31,12 +31,12 @@ public class RmiClientConnection implements ClientConnection, Serializable {
 
 
     public GameServerInterface getServer() {
-        return myserver;
+        return this.myserver;
     }
 
     public String getRoomName()
    {
-       return  this.roomName;
+       return this.roomName;
    }
 
     public void setMyServer(GameServerInterface myserver)

@@ -41,6 +41,7 @@ public class GameSceneBuilder {
     private static int hourglassUsedCount = 0;
     private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
+    private static int hourglassFinishedCount = 0;  // conta quante clessidre sono terminate
 
 
 
@@ -529,6 +530,9 @@ public class GameSceneBuilder {
                 }
 
             }
+            if (hourglassFinishedCount == 2 && !buildPhaseEnded) {
+                startHourglassTimer(hourglassButton);
+            }
         });
 
         HBox buttonRow = new HBox(20, peekCardButton, hourglassButton, checkBoardButton);
@@ -703,31 +707,20 @@ public class GameSceneBuilder {
         if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
             return;
 
-        // Ferma eventuale countdown attivo (con flag)
-        hourglassRunning = false;
-
-        // Aspetta 100ms per sicurezza che il precedente thread esca
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            // ignora
-        }
-
         hourglassUsedCount++;
+        hourglassRunning = true;
+
         Platform.runLater(() -> {
             hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
             hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
         });
 
-        hourglassRunning = true;
-
-        boolean[] thisTimerActive = {true}; // flag locale
-        runningFlags.forEach(flag -> flag[0] = false); // disattiva i vecchi
+        boolean[] thisTimerActive = {true};
+        runningFlags.forEach(flag -> flag[0] = false);
         runningFlags.add(thisTimerActive);
 
-
         new Thread(() -> {
-            int timeLeft = 90;
+            int timeLeft = 5;
 
             while (timeLeft >= 0) {
                 if (!thisTimerActive[0] || !hourglassRunning) return;
@@ -745,9 +738,16 @@ public class GameSceneBuilder {
             }
 
             if (thisTimerActive[0] && hourglassRunning) {
+                hourglassFinishedCount++;  // aumenta contatore clessidre terminate
+
                 Platform.runLater(() -> {
                     countdownLabel.setText("⏳ Time is up!");
-                    buildPhaseEnded = true;
+
+                    // Solo alla fine della TERZA clessidra termina la fase di building
+                    if (hourglassFinishedCount == 3) {
+                        buildPhaseEnded = true;
+                    }
+
                     hourglassRunning = false;
 
                     if (activeTile != null) {
@@ -758,15 +758,17 @@ public class GameSceneBuilder {
                     }
 
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Fine fase di costruzione");
-                    alert.setHeaderText("⏳ Time is up!");
-                    alert.setHeaderText("⏳ Time is up!");
-                    alert.setContentText("Non puoi più selezionare o piazzare tile.");
+                    alert.setTitle("Clessidra terminata");
+                    alert.setHeaderText("⏳ Tempo scaduto!");
+                    alert.setContentText(hourglassFinishedCount == 3
+                            ? "La fase di costruzione è terminata."
+                            : "Puoi continuare a costruire.");
                     alert.showAndWait();
                 });
             }
         }).start();
     }
+
     public static List<Player> getPlayers() {
         return players;
     }

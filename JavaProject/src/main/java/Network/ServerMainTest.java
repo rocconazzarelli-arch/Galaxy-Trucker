@@ -15,12 +15,12 @@ public class ServerMainTest {
     public static void main(String[] args) {
         try {
             // Configura l'indirizzo IP del server
-            String serverIp = "172.20.10.2";
-            String port = "1099";
+            String serverIp = "172.20.10.12";
+            String port = "1098";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
             // Avvia RMI registry sulla porta 1099
-            LocateRegistry.createRegistry(1099);
+            LocateRegistry.createRegistry(1098);
 
             // Crea RoomManager condiviso
             RoomManager roomManager = new RoomManager();
@@ -37,7 +37,7 @@ public class ServerMainTest {
             System.out.println("[RMI] Server attivo su: " + serverIp + ":" + port + "/GameServer");
 
             // Avvia il server Socket
-            int socketPort = 2727;
+            int socketPort = 2728;
             SocketServerManager socketServer = new SocketServerManager(socketPort, roomManager);
             socketServer.start();
             System.out.println("[Socket] Server attivo su porta: " + socketPort);
