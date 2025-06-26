@@ -77,13 +77,13 @@ public class TileFactory {
 
         //central housing unit
         tilePrototypes.put("GT-new_tiles_16_for web33.jpg",
-                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, null));
+                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, "GT-new_tiles_16_for web33.jpg"));
         tilePrototypes.put("GT-new_tiles_16_for web34.jpg",
-                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, null));
+                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, "GT-new_tiles_16_for web34.jpg"));
         tilePrototypes.put("GT-new_tiles_16_for web52.jpg",
-                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, null));
+                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, "GT-new_tiles_16_for web52.jpg"));
         tilePrototypes.put("GT-new_tiles_16_for web61.jpg",
-                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, null));
+                new CentralHousingUnit(new int[]{1, 1, 1, 1}, -1, -1, null, "GT-new_tiles_16_for web61.jpg"));
 
         //housing unit
         tilePrototypes.put("GT-new_tiles_16_for web35.jpg",
