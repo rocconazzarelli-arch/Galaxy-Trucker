@@ -260,8 +260,14 @@ public class GameSceneBuilder {
                                     //inviare messaggio al model
                                     gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
-                                    PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname()); // o il player corrente
-                                    view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
+                                    // Già presente ed è corretto:
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(
+                                            gui.getConnection().getNickname(),
+                                            placedTile.getImagePath(),
+                                            nearest.row,
+                                            nearest.col
+                                    ));
+
                                     Tile logic = placedTile.getLogicTile();
                                     int[] connectors = logic.getConnectors();
 //                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
@@ -424,15 +430,15 @@ public class GameSceneBuilder {
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
 
-            Controller dummyController = new Controller(); // usa il vero controller se disponibile
-            PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
-            playerBoardLogic.setPosVietate(false);
+            //Controller dummyController = new Controller(); // usa il vero controller se disponibile
+            //PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+            //playerBoardLogic.setPosVietate(false);
 
-            player.setMyBoard(playerBoardLogic);
+            //player.setMyBoard(playerBoardLogic);
             players.add(player); // usa il player originale, non una copia
 
-            playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
-            playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+           // playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            //playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
 
 
         }
@@ -519,9 +525,6 @@ public class GameSceneBuilder {
                         reserve.getChildren().add(tile);
                         reserveTiles.add(tile);
                         setupReserveTileInteraction(tile, reserve, player1ShipCells);
-
-                        PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname());
-                        view.getPlayerBoard().deleteTile(row, col);
 
                     });
                 }
@@ -779,10 +782,20 @@ public class GameSceneBuilder {
     }
 
     public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
-        PlayerBoardView view = GameSceneBuilder.getPlayerBoardView(nickname); // o accedi alla mappa direttamente
-        if (view == null) return;
+        // Trova l'AnchorPane della board del giocatore
+        Optional<Player> player = players.stream()
+                .filter(p -> p.getNickname().equals(nickname))
+                .findFirst();
 
-        Tile tile = TileFactory.createTile(tileToAdd, row, column, view.getPlayerBoard());
+        if (player.isEmpty()) return;
+
+        int index = players.indexOf(player.get());
+        if (index < 0 || index >= playerBoards.size()) return;
+
+        AnchorPane board = playerBoards.get(index);
+
+        // Crea la tile solo per visualizzazione
+        Tile tile = TileFactory.createTile(tileToAdd, row, column, null); // <-- usa null
         if (tile == null) return;
 
         String imagePath = "/Images/Polytechnic/tiles/" + tileToAdd;
@@ -799,8 +812,9 @@ public class GameSceneBuilder {
 
         Platform.runLater(() -> {
             System.out.println("✅ Aggiungo tile a board di " + nickname);
-            view.getVisualBoard().getChildren().add(guiTile);
+            board.getChildren().add(guiTile);
         });
     }
+
 
 }
