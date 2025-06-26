@@ -22,7 +22,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
 
     @Override
-    public synchronized void handleMessage(Message message) {
+    public void handleMessage(Message message) {
 
 //        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
 

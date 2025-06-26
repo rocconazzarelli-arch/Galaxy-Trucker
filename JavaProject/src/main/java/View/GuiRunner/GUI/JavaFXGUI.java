@@ -14,6 +14,7 @@ public class JavaFXGUI extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+
         // Load the Start scene
 
         //creo gui prima di ogni scena

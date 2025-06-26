@@ -206,7 +206,7 @@ startNextAdventureCard();
 //        System.out.println("[Controller] Messaggio ricevuto: "+ receivedMessage.getType() +
 //                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
 //        System.out.println("[DEBUG][Controller] Ricevuto messaggio: "+ receivedMessage.getType() + " da " + receivedMessage.getSender());
-
+        System.out.println("OK");
         switch (receivedMessage.getType()) {
 
             case MAX_PLAYERS_FOR_GAME:
@@ -281,7 +281,7 @@ startNextAdventureCard();
 
                     ArrayList<String> players = new ArrayList<>(game.getLobby());
                     this.broadcast(new ShowLobbyMessage(players));
-                    this.update(new GenericConfirmationMessage(nickname + ":ADDED_TO_LOBBY",
+                    this.update(new GenericConfirmationMessage(nickname,
                             "Added successfully. Current lobby: " + players));
 
                     if (players.size() == 1 && firstPlayerMessagesSent.add(nickname)) {
@@ -1147,9 +1147,17 @@ startNextAdventureCard();
 
         String cleanNickname = message.getSender();
 
-        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
+        if (cleanNickname.contains(":")) {
+            cleanNickname = cleanNickname.split(":")[0];  // rimuove eventuali ":qualcosa"
+        }
 
-        System.out.println("CleanNickname:" + cleanNickname +"dell'utente");
+        System.out.println("🔎 cleanNickname usato per cercare in connectedClients: " + cleanNickname);
+        System.out.println("🔑 Chiavi attualmente in connectedClients: " + connectedClients.keySet());
+
+        System.out.println("[UPDATE] Nickname richiesto: " + cleanNickname);
+
+        System.out.println("[UPDATE] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
+
 
         ClientConnection client = this.connectedClients.get(cleanNickname);
 
@@ -1157,8 +1165,11 @@ startNextAdventureCard();
 
         if (client != null) {
             client.notifyClient(message);
+
+
         } else {
             System.out.println("NO such client registered with the name: " + cleanNickname);
+
         }
 
         //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
@@ -1182,7 +1193,7 @@ startNextAdventureCard();
 
 
 
-    //PARTE RMI
+
     /**
      *
      * @param nickname
@@ -1190,10 +1201,20 @@ startNextAdventureCard();
      * serve a rispondere al client dopo aver elaborato un messaggio.
      */
     public void registerClient(String nickname, ClientConnection clientConnection) {
+        System.out.println("📥 [Controller.registerClient] this: " + this);
+        System.out.println("📥 [Controller.registerClient] Registrazione di: " + nickname);
+        if (nickname.contains(":")) {
+            nickname = nickname.split(":")[0];  // PULIZIA PRIMA del put
+        }
+
+        System.out.println("🆕 Registrazione client con chiave: " + nickname);
         this.connectedClients.put(nickname, clientConnection);
         this.lobby.add(nickname);
-        System.out.println("[Controller] Client " + nickname + " registered in controller.");
-        System.out.println("[Controller] Client " + nickname + " with connection: "+ clientConnection);
+        System.out.println("[REGISTERCLIENT] Client " + nickname + " registered in controller.");
+        System.out.println("[REGISTERCLIENT] Client " + nickname + " with connection: "+ clientConnection);
+        System.out.println("[REGISTERCLIENT]" + connectedClients.keySet());
+
+
     }
 
 

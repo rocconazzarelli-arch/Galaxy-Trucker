@@ -37,7 +37,7 @@ public class SocketServerManager extends Thread {
     }
 
     @Override
-    public synchronized void run() {
+    public void run() {
         try {
             serverSocket = new ServerSocket(port);
             System.out.println("[SocketServerManager] Listening on port " + port);

@@ -87,7 +87,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
     }
 
 
-    public synchronized void notifyClient(Message message){
+    public void notifyClient(Message message){
         try{
             clientStub.notify(message); //chiamo metodo remoto sul client
 

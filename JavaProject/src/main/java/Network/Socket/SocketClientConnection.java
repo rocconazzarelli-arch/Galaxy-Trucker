@@ -36,7 +36,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
     //
 
 
-    public synchronized void run() {
+    public void run() {
         try {
             while (true) {
 
@@ -89,6 +89,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
         try {
             out.writeObject(message);
             out.flush();
+            out.reset();
         } catch (IOException e) {
             System.out.println("[SocketClientConnection] Error sending message: " + e.getMessage());
             e.printStackTrace();
@@ -127,6 +128,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
         try {
             out.writeObject(new PingMessage());
             out.flush();
+            out.reset();
             return true;
         } catch (IOException e) {
             return false;
