@@ -38,7 +38,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     //Constructor
-    public Controller(Game game){
+    public Controller(Game game) {
         this.game = game;
         this.allGood = false;
         this.lobby = new ArrayList<>();
@@ -673,46 +673,60 @@ startNextAdventureCard();
                 //GUI
             case TILE_DRAWN:
                 TileDrawnMessage mesg = (TileDrawnMessage) receivedMessage;
-                Tile drawn = mesg.getDrawnTile();
-                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
-                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
+                String drawn = mesg.getDrawnTile();
+                String tileDrawn = drawn.substring(drawn.lastIndexOf('/') + 1);
+
+                System.out.println("[CONTROLLER] il giocatore " + mesg.getSender() + "ha pescato la tile " + tileDrawn);
+
+                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
+                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", drawn.getImageId()));
+                this.broadcast(new UpdateTileMessage("all", drawn));
                 break;
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
-                Tile up = messg.getUpTile();
+                String up = messg.getUpTile();
+                String tileUp = up.substring(up.lastIndexOf('/') + 1);
 
-                game.getFaceUpTiles().add(up);
+                System.out.println("[CONTROLLER] il giocatore " + messg.getSender() + "ha aggiunto a faceUp la tile" + tileUp);
+
+                Tile placedTile = null;
+                for (Tile t : game.getAllTiles()) {
+                    String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
+                    if (tileImageName.equals(tileUp)) {
+                        placedTile = t;
+                        break;
+                    }
+                }
+                game.getFaceUpTiles().add(placedTile);
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", up.getImageId()));
+                this.broadcast(new UpdateTileMessage("all", up));
                 break;
             case PLACED_TILE_GUI:
                 PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
+                System.out.println("[CONTROLLER] il giocatore " + tpm.getSender() + "ha posizionato la tile" + tpm.getPlacedTileId());
+
                 String imageId = tpm.getPlacedTileId();
                 int row1 = tpm.getRow();
                 int col1 = tpm.getCol();
                 Player placePlayer = game.getPlayerByNickname(tpm.getSender());
 
-                Tile placedTile = null;
+                Tile placedTile1 = null;
                 String imageName = imageId.substring(imageId.lastIndexOf('/') + 1);  // estrae solo il nome del file
-
-                System.out.println("[Controller] imageName: " + imageId);
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
-                    System.out.println("[Controller] tileImageName: " + tileImageName);
                     if (tileImageName.equals(imageName)) {
-                        placedTile = t;
+                        placedTile1 = t;
                         break;
                     }
                 }
 
-                placedTile.setRow(row1);
-                placedTile.setCol(col1);
-                placedTile.setPlayerBoard(placePlayer.getMyBoard());
-                placePlayer.getMyBoard().addTile(placedTile, row1, col1);
+                placedTile1.setRow(row1);
+                placedTile1.setCol(col1);
+                placedTile1.setPlayerBoard(placePlayer.getMyBoard());
+                placePlayer.getMyBoard().addTile(placedTile1, row1, col1);
 
                 //mandare messaggio di aggiornamento alle altre gui
                 this.broadcast(new PlayerBoardTileGuiMessage("all", imageId, row1, col1));
@@ -1153,7 +1167,8 @@ startNextAdventureCard();
             System.out.println(name);
         }
         if (client == null) {
-            System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname);
+            System.out.println("❌ Nessun client registrato con il nome: " + cleanNickname+" con messaggio "+ message + ((GenericConfirmationMessage)message).getConfirmationMessage());
+            System.err.println("❓ Chiavi disponibili in connectedClients: " + connectedClients.keySet());
             return;
         }
 
@@ -1195,6 +1210,7 @@ startNextAdventureCard();
     public void broadcast(Message message) {
         //System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : connectedClients.keySet()) {
+            //System.out.println("[BROADCAST] " + nickname);
             ClientConnection client = connectedClients.get(nickname);
             client.notifyClient(message);
         }

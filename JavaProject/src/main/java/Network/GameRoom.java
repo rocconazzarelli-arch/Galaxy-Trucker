@@ -22,7 +22,7 @@ public class GameRoom {
             this.roomMembers = roomMembers;
             this.game = new Game(0, null, null);
             this.controller = new Controller(game);
-            game.setController(controller);
+            game.setController(this.controller);
             game.setGameState(GameState.LOGIN);
         }
 

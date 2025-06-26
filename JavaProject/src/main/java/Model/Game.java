@@ -386,8 +386,8 @@ public class Game implements Serializable {
 
         //Setting the parameters
         Double score = 0.0;
-        PlayerBoard myBoard = new PlayerBoard(null, controller);
-        myBoard.setPosVietate(controller.isLearningFlight());
+        PlayerBoard myBoard = new PlayerBoard(null, this.controller);
+        myBoard.setPosVietate(this.controller.isLearningFlight());
         myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard, null), 7, 7);
 
         Rocket myRocket = new Rocket(null);
@@ -397,7 +397,7 @@ public class Game implements Serializable {
         myRocket.setRocketPlayer(player);
         myBoard.setPlayer(player);
 
-        controller.update(new GenericConfirmationMessage(nickname, "Your color is " + color));
+        this.controller.update(new GenericConfirmationMessage(nickname, "Your color is " + color));
 
         // Add the newly created player to the players list
         players.add(player);

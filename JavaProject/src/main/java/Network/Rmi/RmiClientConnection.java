@@ -29,10 +29,9 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         this.roomName = roomName;
     }
 
-    private GameServerInterface server;
 
     public GameServerInterface getServer() {
-        return server;
+        return myserver;
     }
 
     public String getRoomName()

@@ -136,7 +136,8 @@ public class GameSceneBuilder {
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
                 //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
-                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
+                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
@@ -198,7 +199,8 @@ public class GameSceneBuilder {
                         tilePoolPane.getChildren().add(tile);
 
                         //segnalo al controller una nuova tile nelle faceUp
-                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
+                        System.out.println("[GUI] Tile faceUp: " + tile.getImagePath());
+                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                         activeTile = null;
                     } else if (result.get() == place) {
@@ -257,6 +259,7 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
                                     //inviare messaggio al model
+                                    System.out.println("[GUI] Placed tile: " + tile.getImagePath());
                                     gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
                                     PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname()); // o il player corrente
@@ -327,7 +330,9 @@ public class GameSceneBuilder {
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        //hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) { gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
+        hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+            System.out.println("[GUI] messaggio per girare la clessidra");
+            gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
                 startHourglassTimer(hourglassButton);
@@ -450,6 +455,7 @@ public class GameSceneBuilder {
                 buildPhaseEnded = true; // <--- blocca subito
                 //manda il messaggio finished building che gestisce anche la clessidra
                 internalDeck.initializeGameDeck();
+                System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
