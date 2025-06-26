@@ -676,49 +676,64 @@ startNextAdventureCard();
                 //GUI
             case TILE_DRAWN:
                 TileDrawnMessage mesg = (TileDrawnMessage) receivedMessage;
-                Tile drawn = mesg.getDrawnTile();
-                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
-                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(drawn.getImageId()));
+                String drawn = mesg.getDrawnTile();
+                String tileDrawn = drawn.substring(drawn.lastIndexOf('/') + 1);
+
+                System.out.println("[CONTROLLER] il giocatore " + mesg.getSender() + "ha pescato la tile " + tileDrawn);
+
+                game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
+                game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
 
                 // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", drawn.getImageId()));
+                this.broadcast(new UpdateTileMessage("all", drawn));
                 break;
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
-                Tile up = messg.getUpTile();
+                String up = messg.getUpTile();
+                String tileUp = up.substring(up.lastIndexOf('/') + 1);
 
-                game.getFaceUpTiles().add(up);
-
-                // manda messaggio gui
-                this.broadcast(new UpdateTileMessage("all", up.getImageId()));
-                break;
-            case PLACED_TILE_GUI:
-                PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
-                String imageId = tpm.getPlacedTileId();
-                int row1 = tpm.getRow();
-                int col1 = tpm.getCol();
-                Player placePlayer = game.getPlayerByNickname(tpm.getSender());
+                System.out.println("[CONTROLLER] il giocatore " + messg.getSender() + "ha aggiunto a faceUp la tile" + tileUp);
 
                 Tile placedTile = null;
-                String imageName = imageId.substring(imageId.lastIndexOf('/') + 1);  // estrae solo il nome del file
-
-                System.out.println("[Controller] imageName: " + imageId);
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
-                    System.out.println("[Controller] tileImageName: " + tileImageName);
-                    if (tileImageName.equals(imageName)) {
+                    if (tileImageName.equals(tileUp)) {
                         placedTile = t;
                         break;
                     }
                 }
+                game.getFaceUpTiles().add(placedTile);
 
-                placedTile.setRow(row1);
-                placedTile.setCol(col1);
-                placedTile.setPlayerBoard(placePlayer.getMyBoard());
-                placePlayer.getMyBoard().addTile(placedTile, row1, col1);
+                // manda messaggio gui
+                this.broadcast(new UpdateTileMessage("all", up));
+                break;
+            case PLACED_TILE_GUI:
+                PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
+                String imageName = tpm.getPlacedTileId().substring(tpm.getPlacedTileId().lastIndexOf('/') + 1);  // estrae solo il nome del file
+
+                System.out.println("[CONTROLLER] il giocatore " + tpm.getSender() + "ha posizionato la tile" + imageName);
+
+
+                int row1 = tpm.getRow();
+                int col1 = tpm.getCol();
+                Player placePlayer = game.getPlayerByNickname(tpm.getSender());
+
+                Tile placedTile1 = null;
+                for (Tile t : game.getAllTiles()) {
+                    String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
+                    if (tileImageName.equals(imageName)) {
+                        placedTile1 = t;
+                        break;
+                    }
+                }
+
+                placedTile1.setRow(row1);
+                placedTile1.setCol(col1);
+                placedTile1.setPlayerBoard(placePlayer.getMyBoard());
+                placePlayer.getMyBoard().addTile(placedTile1, row1, col1);
 
                 //mandare messaggio di aggiornamento alle altre gui
-                this.broadcast(new PlayerBoardTileGuiMessage("all", imageId, row1, col1));
+                this.broadcast(new PlayerBoardTileGuiMessage("all", tpm.getPlacedTileId(), row1, col1));
                 break;
 
 
