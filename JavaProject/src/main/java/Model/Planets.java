@@ -49,16 +49,17 @@ public class Planets extends Card implements Serializable {
                     .thenAccept(response -> {
                         if (response) {
                             List<Integer> availablePlanets = new ArrayList<>(planetCargo.keySet());
+                            List<List<Integer>> cargo = new ArrayList<>(planetCargo.values());
                             if(controller.getOfflinePlayers().contains(player)){
-                                Random random = new Random();
-                                int randomIndex = random.nextInt(availablePlanets.size());
-                                int whichPlanet= availablePlanets.get(randomIndex);
-                                player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
-                                planetCargo.remove(whichPlanet);
-                                gameBoard.movePlayer(rocket, -steps);
-                                processPlayer(rockets, index + 1, gameBoard, controller);
+//                                Random random = new Random();
+//                                int randomIndex = random.nextInt(availablePlanets.size());
+//                                int whichPlanet= availablePlanets.get(randomIndex);
+//                                player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
+//                                planetCargo.remove(whichPlanet);
+//                                gameBoard.movePlayer(rocket, -steps);
+//                                processPlayer(rockets, index + 1, gameBoard, controller);
                             }else{
-                                controller.askPlanetChoiceAsync(player.getNickname(), new AskWhichPlanetMessage(player.getNickname(), availablePlanets))
+                                controller.askPlanetChoiceAsync(player.getNickname(), new AskWhichPlanetMessage(player.getNickname(), availablePlanets, cargo))
                                         .thenAccept(whichPlanet -> {
                                             player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
                                             planetCargo.remove(whichPlanet);

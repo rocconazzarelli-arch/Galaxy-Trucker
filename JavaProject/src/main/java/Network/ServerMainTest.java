@@ -32,7 +32,7 @@ public class ServerMainTest {
 //            game.setGameState(GameState.LOGIN);
 
             // Crea il server RMI e lo registra nel registry
-            GameServerImpl rmiServer = new GameServerImpl(null, null, roomManager);
+            GameServerImpl rmiServer = new GameServerImpl( roomManager);
             Naming.rebind("//" + serverIp + ":" + port + "/GameServer", rmiServer);
             System.out.println("[RMI] Server attivo su: " + serverIp + ":" + port + "/GameServer");
 

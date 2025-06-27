@@ -161,7 +161,8 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
     private void connectAndSendMessages(String roomName, String nickname, String ip, int port, int connectionType, boolean isFirstPlayer) {
         try {
-            ClientConnection connection = ConnectionFactory.createConnection(
+            ConnectionFactory connectionFactory = new ConnectionFactory();
+            ClientConnection connection = connectionFactory.createConnection(
                     connectionType, nickname, ip, port, gui, roomName
             );
 

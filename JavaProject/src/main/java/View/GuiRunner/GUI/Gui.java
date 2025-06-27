@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import observer.ViewObservable;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -83,7 +84,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
+    public void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo) {
         Platform.runLater(() ->
                 PopUpManager.showPlanetChoice("Choose a Planet",
                         sender + ", choose a planet from the list:",
@@ -117,12 +118,12 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askTileDecision(String sender, Tile tile) {
+    public void askTileDecision(String sender, String tile, int[] connectors) {
 
     }
 
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
 
     }
 
@@ -352,12 +353,12 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void simulateBuildingPhaseActions() {
+    public void simulateBuildingPhaseActions(boolean isLearningFlight) {
 
     }
 
     @Override
-    public void askPassengerTile(String sender, Controller controller) {
+    public void askPassengerTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Passenger",
                         sender + ", choose a tile to remove a passenger from:",
@@ -366,7 +367,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askBatteryTile(String sender, Controller controller) {
+    public void askBatteryTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Battery",
                         sender + ", choose a tile to remove a battery from:",

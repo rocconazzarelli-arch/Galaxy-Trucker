@@ -17,6 +17,7 @@ import observer.ViewObservable;
 import observer.ViewObserver;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -37,6 +38,9 @@ public class SceneController extends ViewObservable {
         gui = guiInstance;
     }
 
+    public static Stage getMainStage() {
+        return mainStage;
+    }
     public static Scene getActiveScene() {
         return activeScene;
     }
@@ -53,7 +57,7 @@ public class SceneController extends ViewObservable {
 
     public static FlightSceneController switchToFlightScene(Gui gui)
     {
-        FlightSceneController controller = new FlightSceneController(mainStage, gui);
+        FlightSceneController controller = new FlightSceneController(mainStage, gui, new ArrayList<>());
         Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
         mainStage.setScene(flightScene);
         activeScene = flightScene;
