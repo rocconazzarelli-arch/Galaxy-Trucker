@@ -5,7 +5,7 @@ import Model.*;
 import Network.ClientConnection;
 import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
-//import View.GuiRunner.GUI.SceneController;
+import View.GuiRunner.GUI.SceneController;
 import observer.ViewObservable;
 import observer.ViewObserver;
 
@@ -181,6 +181,10 @@ public class Controller implements CardVisitor, Serializable {
                 .collect(Collectors.toList());
         broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
 startNextAdventureCard();
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+        }
+        startNextAdventureCard();
     }
 
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
