@@ -14,9 +14,11 @@ public class PlayerBoardView {
     //private PlayerBoard playerBoard;
     private AnchorPane visualBoard;
     private Set<String> posVietate;
+    private String playerName;
+    private String[][] matrix;
 
 
-    public PlayerBoardView(PlayerBoard playerBoard, AnchorPane visualBoard) {
+    public PlayerBoardView(AnchorPane visualBoard, String nickname, String [][]matrix) {
         this.gridPane = new GridPane();
         //this.playerBoard = playerBoard;
         this.visualBoard = visualBoard;
@@ -24,7 +26,8 @@ public class PlayerBoardView {
                 "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
         ));
 
-
+        this.playerName = nickname;
+        this.matrix = matrix;
 
         gridPane.setHgap(5);
         gridPane.setVgap(5);
@@ -37,6 +40,13 @@ public class PlayerBoardView {
 //    public PlayerBoard getPlayerBoard() {
 //        return playerBoard;
 //    }
+
+    public void updateMatrix(String [][]matrix) {
+        this.matrix = matrix;
+    }
+    public String[][] getMatrix() {
+        return matrix;
+    }
 
     public AnchorPane getVisualBoard() {
         return visualBoard;

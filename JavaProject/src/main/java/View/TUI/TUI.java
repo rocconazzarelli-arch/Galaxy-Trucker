@@ -495,7 +495,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void updateShip(String nickname, String[][] updatedMatrix ) {
+    public void updateShip(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
 //        this.currentShipGrid = updatedMatrix;
 //        showModelUpdate();
     }

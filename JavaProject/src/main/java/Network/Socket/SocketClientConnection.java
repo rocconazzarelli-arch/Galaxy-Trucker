@@ -126,16 +126,6 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         return nickname;
     }
 
-    @Override
-    public boolean ping() {
-        try {
-            out.writeObject(new PingMessage());
-            out.flush();
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
-    }
 
     public SocketServerManager getServer() {
         return socketServer;

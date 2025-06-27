@@ -42,152 +42,156 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<Player> players) {
-//
-//
+    public FlightSceneController(Stage stage, Gui gui, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
         root.setAlignment(Pos.TOP_CENTER);
 
-//        BackgroundImage backgroundImage = new BackgroundImage(
-//                new Image(getClass().getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1500, 1500, false, true),
-//                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-//                BackgroundPosition.CENTER, BackgroundSize.DEFAULT
-//        );
-//        root.setBackground(new Background(backgroundImage));
-//
-//        ImageView trackImage = new ImageView(
-//                new Image(getClass().getResource("/Images/GameBoard-FinalScore.png").toExternalForm())
-//        );
-//        trackImage.setFitWidth(600);
-//        trackImage.setFitHeight(400);
-//        trackImage.setPreserveRatio(false);
-//
-//        Pane overlayPane = new Pane();
-//        overlayPane.setPrefSize(600, 400);
-//
-//        double[][] positions = {
-//                {440, 82}, {479, 112}, {507, 162}, {502, 218}, {471, 258}, {432, 288}, {392, 307},
-//                {345, 316}, {296, 321}, {253, 323}, {205, 314}, {165, 305}, {113, 280}, {79, 253},
-//                {54, 207}, {57, 150}, {86, 107}, {130, 74}, {172, 59}, {218, 50}, {262, 42},
-//                {308, 43}, {354, 49}, {396, 59}
-//        };
-//
-//        for (int i = 0; i < positions.length; i++) {
-//            Pane slot = new Pane();
-//            slot.setPrefSize(33, 33);
-//            slot.setLayoutX(positions[i][0]);
-//            slot.setLayoutY(positions[i][1]);
-//            rocketSlots[i] = slot;
-//            overlayPane.getChildren().add(slot);
-//        }
-//
+        BackgroundImage backgroundImage = new BackgroundImage(
+                new Image(getClass().getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1500, 1500, false, true),
+                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER, BackgroundSize.DEFAULT
+        );
+        root.setBackground(new Background(backgroundImage));
+
+        ImageView trackImage = new ImageView(
+                new Image(getClass().getResource("/Images/GameBoard-FinalScore.png").toExternalForm())
+        );
+        trackImage.setFitWidth(600);
+        trackImage.setFitHeight(400);
+        trackImage.setPreserveRatio(false);
+
+        Pane overlayPane = new Pane();
+        overlayPane.setPrefSize(600, 400);
+
+        double[][] positions = {
+                {440, 82}, {479, 112}, {507, 162}, {502, 218}, {471, 258}, {432, 288}, {392, 307},
+                {345, 316}, {296, 321}, {253, 323}, {205, 314}, {165, 305}, {113, 280}, {79, 253},
+                {54, 207}, {57, 150}, {86, 107}, {130, 74}, {172, 59}, {218, 50}, {262, 42},
+                {308, 43}, {354, 49}, {396, 59}
+        };
+
+        for (int i = 0; i < positions.length; i++) {
+            Pane slot = new Pane();
+            slot.setPrefSize(33, 33);
+            slot.setLayoutX(positions[i][0]);
+            slot.setLayoutY(positions[i][1]);
+            rocketSlots[i] = slot;
+            overlayPane.getChildren().add(slot);
+        }
+
         cardImageView = new ImageView();
-//        cardImageView.setFitWidth(98);
-//        cardImageView.setFitHeight(150);
-//        cardImageView.setLayoutX(251);
-//        cardImageView.setLayoutY(122);
-//        cardImageView.setPreserveRatio(true);
-//        overlayPane.getChildren().add(cardImageView);
-//
-//        Group combinedGroup = new Group(trackImage, overlayPane);
-//        // 📦 Immagine retro mazzo
-//        ImageView deckBack = new ImageView(
-//                new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
-//        );
-//        deckBack.setFitHeight(150);
-//        deckBack.setPreserveRatio(true);
-//
-//        VBox deckBox = new VBox(deckBack);
-//        deckBox.setAlignment(Pos.CENTER);
-//        deckBox.setSpacing(5);
-//
-//        VBox drawnCardsBox = new VBox(5);
-//        drawnCardsBox.setAlignment(Pos.TOP_CENTER);
-//        drawnCardsBox.setStyle("-fx-background-color: rgba(0,0,0,0.4); -fx-padding: 5;");
-//        drawnCardsBox.setPrefWidth(100);
-//
-//        Platform.runLater(() -> {
-//            PopUpManager.showYesNo(
-//                    "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
-//                    confirmed -> {
-//                        if (confirmed) {
-//                            gui.sendMessageGUI(new DrawCardMessage(gui.getConnection().getNickname()));
-//                        }
-//                    }
-//            );
-//        });
-//
-//
-//        HBox gameArea = new HBox(30);
-//        gameArea.setAlignment(Pos.CENTER);
-//        gameArea.getChildren().addAll(deckBox, combinedGroup);  // Mazzo a sinistra
-//
-//
-//        HBox playerBoardsBox = new HBox(20);
-//        playerBoardsBox.setAlignment(Pos.CENTER);
-//
-//        List<CellPosition> player1ShipCells = new ArrayList<>();
-//        int gridOffsetX = 14;
-//        int gridOffsetY = 10;
-//        for (int row = 0; row < 5; row++) {
-//            for (int col = 0; col < 7; col++) {
-//                String key = row + "," + col;
-//                if (!forbiddenCells.contains(key)) {
-//                    int x = gridOffsetX + col * CELL_SIZE;
-//                    int y = gridOffsetY + row * CELL_SIZE;
-//                    player1ShipCells.add(new CellPosition(row, col, x, y));
-//                }
-//            }
-//        }
-//
-//        HBox playerBoardsPane = new HBox(10);
-//        playerBoardsPane.setStyle("-fx-alignment: center;");
-//
-//        String[] fixedTilePaths = {
-//                "GT-new_tiles_16_for web33.jpg",
-//                "GT-new_tiles_16_for web34.jpg",
-//                "GT-new_tiles_16_for web52.jpg",
-//                "GT-new_tiles_16_for web61.jpg"
-//        };
-//
-//        String currentNickname = gui.getConnection().getNickname();
-//        playerArray.sort((p1, p2) -> {
-//            if (p1.getNickname().equals(currentNickname)) return -1;
-//            if (p2.getNickname().equals(currentNickname)) return 1;
-//            return 0;
-//        });
-//
-//        for (Player player : playerArray) {
-//            PlayerBoard board = player.getMyBoard(); // logica già presente
-//            AnchorPane boardPane = new AnchorPane();
-//            boardPane.setPrefSize(220, 160);
-//            boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
-//
-//            // Crea la view logica + visuale
-//            PlayerBoardView view = new PlayerBoardView(board, boardPane);
-//            playerBoardViews.put(player.getNickname(), view);
-//
-//            // Ricostruisci graficamente la board con le tile piazzate
-//            populateBoardVisualsFromLogic(view);
-//
-//            // 📛 Label con il nome del giocatore
-//            Label name = new Label(player.getNickname());
-//            name.setStyle("-fx-text-fill: white; -fx-font-size: 14;");
-//
-//            // 🧮 (Opzionale) Statistiche
-//            Label stats = new Label(generatePlayerStats(board, new FlowPane())); // se non hai riserve in volo
-//            stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
-//
-//            // 📦 Colonna grafica per ogni giocatore
-//            VBox playerColumn = new VBox(5, name, boardPane, stats);
-//            playerColumn.setAlignment(Pos.CENTER);
-//
-//            // Aggiungi al contenitore di tutte le board
-//            playerBoardsBox.getChildren().add(playerColumn);
-//        }
-//
-//
+        cardImageView.setFitWidth(98);
+        cardImageView.setFitHeight(150);
+        cardImageView.setLayoutX(251);
+        cardImageView.setLayoutY(122);
+        cardImageView.setPreserveRatio(true);
+        overlayPane.getChildren().add(cardImageView);
+
+        Group combinedGroup = new Group(trackImage, overlayPane);
+        // 📦 Immagine retro mazzo
+        ImageView deckBack = new ImageView(
+                new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
+        );
+        deckBack.setFitHeight(150);
+        deckBack.setPreserveRatio(true);
+
+        VBox deckBox = new VBox(deckBack);
+        deckBox.setAlignment(Pos.CENTER);
+        deckBox.setSpacing(5);
+
+        VBox drawnCardsBox = new VBox(5);
+        drawnCardsBox.setAlignment(Pos.TOP_CENTER);
+        drawnCardsBox.setStyle("-fx-background-color: rgba(0,0,0,0.4); -fx-padding: 5;");
+        drawnCardsBox.setPrefWidth(100);
+
+        Platform.runLater(() -> {
+            PopUpManager.showYesNo(
+                    "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
+                    confirmed -> {
+                        if (confirmed) {
+                            gui.sendMessageGUI(new DrawCardMessage(gui.getConnection().getNickname()));
+                        }
+                    }
+            );
+        });
+
+
+        HBox gameArea = new HBox(30);
+        gameArea.setAlignment(Pos.CENTER);
+        gameArea.getChildren().addAll(deckBox, combinedGroup);  // Mazzo a sinistra
+
+
+        HBox playerBoardsBox = new HBox(20);
+        playerBoardsBox.setAlignment(Pos.CENTER);
+
+        //Metto la playerboard del giocatore della gui per primo
+        String currentNickname = gui.getConnection().getNickname();
+        players.sort((n1, n2) -> {
+            if (n1.equals(currentNickname)) return -1;
+            if (n2.equals(currentNickname)) return 1;
+            return 0;
+        });
+
+
+        //non viene usata?
+        List<CellPosition> player1ShipCells = new ArrayList<>();
+        int gridOffsetX = 14;
+        int gridOffsetY = 10;
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 7; col++) {
+                String key = row + "," + col;
+                if (!forbiddenCells.contains(key)) {
+                    int x = gridOffsetX + col * CELL_SIZE;
+                    int y = gridOffsetY + row * CELL_SIZE;
+                    player1ShipCells.add(new CellPosition(row, col, x, y));
+                }
+            }
+        }
+
+        HBox playerBoardsPane = new HBox(10);
+        playerBoardsPane.setStyle("-fx-alignment: center;");
+
+        String[] fixedTilePaths = {
+                "GT-new_tiles_16_for web33.jpg",
+                "GT-new_tiles_16_for web34.jpg",
+                "GT-new_tiles_16_for web52.jpg",
+                "GT-new_tiles_16_for web61.jpg"
+        };
+
+
+
+        for (String player : players) {
+            //PlayerBoard board = player.getMyBoard(); // logica già presente
+            AnchorPane boardPane = new AnchorPane();
+            boardPane.setPrefSize(220, 160);
+            boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
+
+            // Crea la view logica + visuale
+            PlayerBoardView view = new PlayerBoardView(boardPane, player, matrix);
+            playerBoardViews.put(player, view);
+
+            // Ricostruisci graficamente la board con le tile piazzate
+            populateBoardVisualsFromLogic(view);
+
+            // Label con il nome del giocatore
+            Label name = new Label(player);
+            name.setStyle("-fx-text-fill: white; -fx-font-size: 14;");
+
+            // Statistiche
+            Label stats = new Label(generatePlayerStats(view, new FlowPane(),matrix,batteries,cargo,passengers,aliens));
+            stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
+
+            // Colonna grafica per ogni giocatore
+            VBox playerColumn = new VBox(5, name, boardPane, stats);
+            playerColumn.setAlignment(Pos.CENTER);
+
+            // Aggiungi al contenitore di tutte le board
+            playerBoardsBox.getChildren().add(playerColumn);
+        }
+
+
     }
 
     public VBox getRoot() {
@@ -195,43 +199,43 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     public void updateRocketPositions(String[] pathArray) {
-//        for (int i = 0; i < rocketSlots.length; i++) {
-//            Pane slot = rocketSlots[i];
-//            slot.getChildren().clear();
-//
-//            if (pathArray[i] != null) {
-//                String color = pathArray[i].toLowerCase();
-//                Image rocketImage = new Image(getClass().getResourceAsStream("/images/rocket_" + color + ".png"));
-//                ImageView rocket = new ImageView(rocketImage);
-//                rocket.setFitWidth(28);
-//                rocket.setFitHeight(28);
-//                rocket.setPreserveRatio(true);
-//                slot.getChildren().add(rocket);
-//            }
-//        }
+        for (int i = 0; i < rocketSlots.length; i++) {
+            Pane slot = rocketSlots[i];
+            slot.getChildren().clear();
+
+            if (pathArray[i] != null) {
+                String color = pathArray[i].toLowerCase();
+                Image rocketImage = new Image(getClass().getResourceAsStream("/images/rocket_" + color + ".png"));
+                ImageView rocket = new ImageView(rocketImage);
+                rocket.setFitWidth(28);
+                rocket.setFitHeight(28);
+                rocket.setPreserveRatio(true);
+                slot.getChildren().add(rocket);
+            }
+        }
     }
 
     public void showCard(String cardImageString, int cardID) {
-//        try {
-//            String path = cardImageString;
-//            if (path == null) {
-//                System.err.println("⚠️ Immagine non trovata per cardId: " + cardID);
-//                return;
-//            }
-//            String fullPath = "/Images/Polytechnic/cards/" + path;
-//            Image image = new Image(getClass().getResourceAsStream(fullPath));
-//            cardImageView.setImage(image);
-//
-//            // ✨ ANIMAZIONE: fade-in
-//            cardImageView.setOpacity(0);
-//            javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(javafx.util.Duration.millis(500), cardImageView);
-//            ft.setFromValue(0);
-//            ft.setToValue(1);
-//            ft.play();
-//
-//        } catch (Exception e) {
-//            System.err.println("Errore nel caricamento della carta: " + e.getMessage());
-//        }
+        try {
+            String path = cardImageString;
+            if (path == null) {
+                System.err.println("⚠️ Immagine non trovata per cardId: " + cardID);
+                return;
+            }
+            String fullPath = "/Images/Polytechnic/cards/" + path;
+            Image image = new Image(getClass().getResourceAsStream(fullPath));
+            cardImageView.setImage(image);
+
+            // ✨ ANIMAZIONE: fade-in
+            cardImageView.setOpacity(0);
+            javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(javafx.util.Duration.millis(500), cardImageView);
+            ft.setFromValue(0);
+            ft.setToValue(1);
+            ft.play();
+
+        } catch (Exception e) {
+            System.err.println("Errore nel caricamento della carta: " + e.getMessage());
+        }
     }
 
 
@@ -246,29 +250,17 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     private static class CellPosition {
-//        int row, col, x, y;
-//
-//        public CellPosition(int row, int col, int x, int y) {
-//            this.row = row;
-//            this.col = col;
-//            this.x = x;
-//            this.y = y;
-//        }
+        int row, col, x, y;
+
+        public CellPosition(int row, int col, int x, int y) {
+            this.row = row;
+            this.col = col;
+            this.x = x;
+            this.y = y;
+        }
     }
 
-    private String generatePlayerStats(PlayerBoard board, FlowPane reserve) {
-        int batteries = board.getNumberBatteries();
-        int cargo = board.countTotalCargo();
-        int passengers = board.checkPassengersPower(); // già esistente
-        int aliens = 0;
-
-        for (Tile[] row : board.getMatrixBoard()) {
-            for (Tile tile : row) {
-                if (tile instanceof HousingUnit unit && unit.hasAlien()) {
-                    aliens++;
-                }
-            }
-        }
+    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
 
         int reserved = reserve.getChildren().size();
 
@@ -277,92 +269,88 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     private void showDrawnCardPopup(Card card) {
-//        Stage popup = new Stage();
-//        popup.setTitle("Carta pescata");
-//
-//        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
-//
-//        ImageView cardImage = new ImageView(
-//                new Image(getClass().getResource(imagePath).toExternalForm())
-//        );
-//
-//        cardImage.setFitHeight(400);
-//        cardImage.setPreserveRatio(true);
-//
-//        VBox box = new VBox(cardImage);
-//        box.setStyle("-fx-background-color: black; -fx-padding: 10;");
-//        box.setAlignment(Pos.CENTER);
-//
-//        Scene scene = new Scene(box);
-//        popup.setScene(scene);
-//        popup.show();
+        Stage popup = new Stage();
+        popup.setTitle("Carta pescata");
+
+        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
+
+        ImageView cardImage = new ImageView(
+                new Image(getClass().getResource(imagePath).toExternalForm())
+        );
+
+        cardImage.setFitHeight(400);
+        cardImage.setPreserveRatio(true);
+
+        VBox box = new VBox(cardImage);
+        box.setStyle("-fx-background-color: black; -fx-padding: 10;");
+        box.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(box);
+        popup.setScene(scene);
+        popup.show();
     }
 
     private void populateBoardVisualsFromLogic(PlayerBoardView view) {
-//        AnchorPane visualBoard = view.getVisualBoard();
-//        PlayerBoard logicBoard = view.getPlayerBoard();
-//        Tile[][] matrix = logicBoard.getMatrixBoard();
-//
-//        for (int row = 0; row < matrix.length; row++) {
-//            for (int col = 0; col < matrix[0].length; col++) {
-//                Tile logicTile = matrix[row][col];
-//                if (logicTile != null) {
-//                    String imageId = logicTile.getImageId();
-//                    String imagePath = "/Images/Polytechnic/tiles/" + imageId;
-//
-//                    if (getClass().getResource(imagePath) == null) {
-//                        System.err.println("⚠️ Immagine non trovata: " + imagePath + " per tile: " + logicTile.getClass().getSimpleName());
-//                        continue;
-//                    }
-//
-//                    ImageTile guiTile = new ImageTile(imagePath);
-//                    guiTile.reveal();
-//                    guiTile.setFitWidth(37);
-//                    guiTile.setFitHeight(37);
-//
-//                    int x = 14 + (col - 4) * 37;
-//                    int y = 10 + (row - 5) * 37;
-//
-//                    guiTile.setLayoutX(x);
-//                    guiTile.setLayoutY(y);
-//                    guiTile.setDisable(true);
-//
-//                    visualBoard.getChildren().add(guiTile);
-//                }
-//            }
-//        }
+        String[][] matrix = view.getMatrix();
+
+        for (int row = 0; row < matrix.length; row++) {
+            for (int col = 0; col < matrix[0].length; col++) {
+                String imagePath = matrix[row][col];
+
+                if (imagePath != null && !imagePath.isEmpty()) {
+                    if (getClass().getResource(imagePath) == null) {
+                        System.err.println("⚠️ Immagine non trovata: " + imagePath + " alla posizione [" + row + "," + col + "]");
+                        continue;
+                    }
+
+                    ImageTile guiTile = new ImageTile(imagePath);
+                    guiTile.reveal();
+                    guiTile.setFitWidth(37);
+                    guiTile.setFitHeight(37);
+
+                    int x = 14 + (col - 4) * 37;
+                    int y = 10 + (row - 5) * 37;
+
+                    guiTile.setLayoutX(x);
+                    guiTile.setLayoutY(y);
+                    guiTile.setDisable(true);
+
+                    view.getVisualBoard().getChildren().add(guiTile);
+                }
+            }
+        }
     }
 
 
-    public void refreshPlayerView(String nickname) {
-//        PlayerBoardView view = playerBoardViews.get(nickname);
-//        if (view == null) {
-//            System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
-//            return;
-//        }
-//
-//        AnchorPane visualBoard = view.getVisualBoard();
-//
-//        visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
-//
-//        populateBoardVisualsFromLogic(view);
-//
-//        VBox playerColumn = null;
-//        for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
-//            if (node instanceof VBox column) {
-//                for (Node child : column.getChildren()) {
-//                    if (child instanceof Label label && label.getText().equals(nickname)) {
-//                        playerColumn = column;
-//                        break;
-//                    }
-//                }
-//            }
-//        }
-//
-//        if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
-//            Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
-//            statsLabel.setText(generatePlayerStats(view.getPlayerBoard(), new FlowPane()));
-//        }
+    public void refreshPlayerView(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+        PlayerBoardView view = playerBoardViews.get(nickname);
+        if (view == null) {
+            System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
+            return;
+        }
+
+        AnchorPane visualBoard = view.getVisualBoard();
+
+        visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+
+        populateBoardVisualsFromLogic(view);
+
+        VBox playerColumn = null;
+        for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
+            if (node instanceof VBox column) {
+                for (Node child : column.getChildren()) {
+                    if (child instanceof Label label && label.getText().equals(nickname)) {
+                        playerColumn = column;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
+            Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
+            statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix,  batteries,  cargo,  passengers,  aliens));
+        }
     }
 
 }

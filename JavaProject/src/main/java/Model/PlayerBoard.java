@@ -461,6 +461,19 @@ public class PlayerBoard implements Serializable {
                 .thenApply(v -> futures.stream().mapToDouble(f -> f.join()).sum());
     }
 
+    //ALIENS:
+    public int getAlienNumber(){
+        int alienNumber = 0;
+        for (Tile[] row : getMatrixBoard()) {
+            for (Tile tile : row) {
+                if (tile instanceof HousingUnit unit && unit.hasAlien()) {
+                    alienNumber++;
+                }
+            }
+        }
+        return alienNumber;
+    }
+
     //PASSENGER:
     public int checkPassengersPower(){
         int power = 0;

@@ -20,15 +20,10 @@ import observer.ViewObservable;
 
 public class InsertNicknameSceneController extends ViewObservable {
 
-    @FXML
     private TextField nicknameField;
-    @FXML
     private Label charCountLabel;
-    @FXML
     private Label errorLabel;
-    @FXML
     private Button submitButton;
-    @FXML
     private Button nextSceneButton;
     private static final int MAX_CHARS = 15;
     private String nickname;

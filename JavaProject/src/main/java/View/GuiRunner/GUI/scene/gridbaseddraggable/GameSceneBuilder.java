@@ -52,7 +52,7 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles, List<Player>playerArray) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray) {
 
         guiRef = gui;
 
@@ -446,8 +446,8 @@ public class GameSceneBuilder {
             case "GREEN" -> 1;
             default -> -1;
         };
-        Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
-        ImageTile fixedTile = new ImageTile(logicFixedTile, "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+        //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
+        ImageTile fixedTile = new ImageTile( "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
         fixedTile.reveal();
         fixedTile.setFitWidth(CELL_SIZE);
         fixedTile.setFitHeight(CELL_SIZE);
@@ -862,7 +862,7 @@ public class GameSceneBuilder {
                 return;
             }
 
-            ImageTile tile = new ImageTile(logicTile, tilePath);
+            ImageTile tile = new ImageTile( tilePath);
             tile.reveal(); // mostra faccia visibile
             tile.setFitWidth(37);
             tile.setFitHeight(37);
@@ -886,7 +886,7 @@ public class GameSceneBuilder {
                 guiRef.sendMessageGUI(new TileDrawnMessage(guiRef.getConnection().getNickname(), tile.getImagePath()));
 
                 // Crea una nuova istanza logica e grafica
-                ImageTile newTile = new ImageTile(logicTile, tile.getImagePath());
+                ImageTile newTile = new ImageTile( tile.getImagePath());
                 newTile.reveal();
                 newTile.setFitWidth(CELL_SIZE);
                 newTile.setFitHeight(CELL_SIZE);
@@ -901,7 +901,7 @@ public class GameSceneBuilder {
 
                 // Abilita rotazione
                 newTile.setOnMouseClicked(ev -> {
-                    if (newTile.equals(activeTile)) newTile.rotateTile();
+                    if (newTile.equals(activeTile)) rotateTile(newTile);
                 });
 
                 // Abilita drag & drop
@@ -986,7 +986,7 @@ public class GameSceneBuilder {
                             guiRef.getConnection().getNickname(),
                             imageId,
                             nearest.row + 5,
-                            nearest.col + 4
+                            nearest.col + 4, tile.getNumberOfRotation()
                     ));
                 }
             }

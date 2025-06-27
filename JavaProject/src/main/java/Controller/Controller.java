@@ -628,7 +628,8 @@ public class Controller implements CardVisitor, Serializable {
 
                     if (client != null) {
                         //p2.getMyBoard().printPlayerBoard2(this, p2.getNickname());
-                        client.notifyClient(new UpdateShipMessage(p.getNickname(), idMatrix));
+                        client.notifyClient(new UpdateShipMessage(p.getNickname(), idMatrix, p.getMyBoard().getNumberBatteries(), p.getMyBoard().countTotalCargo()
+                                , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber()));
                     }
                 }
 
@@ -1174,41 +1175,41 @@ public class Controller implements CardVisitor, Serializable {
      * lo stato di ogni client collegato
      */
 //
-    public void checkAlivePlayers() {
-        List<Rocket> toMoveOffline = new ArrayList<>();
-        List<Rocket> toMoveOnline = new ArrayList<>();
-
-        for (Rocket rocket : game.getRockets()) {
-            Player player = rocket.getRocketPlayer();
-
-
-            ClientConnection connection = connectedClients.get(player.getNickname());
-
-            if (connection == null) {
-                continue;
-            }
-
-            boolean reachable = connection.ping();
-
-            if (reachable && offlinePlayers.contains(player)){
-                toMoveOnline.add(rocket);
-            } else if (!reachable && onlinePlayers.contains(player)) {
-                toMoveOffline.add(rocket);
-            }
-        }
-
-        for (Rocket rocket : toMoveOffline) {
-            Player player = rocket.getRocketPlayer();
-            setOffline(player);
-            System.out.println("[DISCONNECTION] " + player.getNickname() + " is now OFFLINE.");
-        }
-
-        for (Rocket rocket: toMoveOnline) {
-            Player player = rocket.getRocketPlayer();
-            setOnline(player);
-            System.out.println("[RECONNECTED] " + player.getNickname() + " is now ONLINE.");
-        }
-    }
+//    public void checkAlivePlayers() {
+//        List<Rocket> toMoveOffline = new ArrayList<>();
+//        List<Rocket> toMoveOnline = new ArrayList<>();
+//
+//        for (Rocket rocket : game.getRockets()) {
+//            Player player = rocket.getRocketPlayer();
+//
+//
+//            ClientConnection connection = connectedClients.get(player.getNickname());
+//
+//            if (connection == null) {
+//                continue;
+//            }
+//
+//            boolean reachable = connection.ping();
+//
+//            if (reachable && offlinePlayers.contains(player)){
+//                toMoveOnline.add(rocket);
+//            } else if (!reachable && onlinePlayers.contains(player)) {
+//                toMoveOffline.add(rocket);
+//            }
+//        }
+//
+//        for (Rocket rocket : toMoveOffline) {
+//            Player player = rocket.getRocketPlayer();
+//            setOffline(player);
+//            System.out.println("[DISCONNECTION] " + player.getNickname() + " is now OFFLINE.");
+//        }
+//
+//        for (Rocket rocket: toMoveOnline) {
+//            Player player = rocket.getRocketPlayer();
+//            setOnline(player);
+//            System.out.println("[RECONNECTED] " + player.getNickname() + " is now ONLINE.");
+//        }
+//    }
 
 
 

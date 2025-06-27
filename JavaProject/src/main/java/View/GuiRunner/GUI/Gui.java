@@ -46,8 +46,8 @@ public class Gui extends ViewObservable implements View, Serializable {
      * Message to open insert nickname page.
      */
     public String askNickname() {
-        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname1.fxml" ));
-
+//        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname1.fxml" ));
+//
         return "";
     }
 
@@ -269,12 +269,6 @@ public class Gui extends ViewObservable implements View, Serializable {
         });
     }
 
-    public void refreshGuiBoard(String nickname) {
-        if (flightController != null) {
-            Platform.runLater(() -> flightController.refreshPlayerView(nickname));
-        }
-    }
-
 
 
     @Override
@@ -340,18 +334,10 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void updateShip(String nickname, String[][] updatedMatrix ) {
-
-        //non va bene così
-
-//        Player player = getPlayerByNickname(nickname);
-//        if (player == null) {
-//            System.err.println("❌ Player non trovato: " + nickname);
-//            return;
-//        }
-//
-//        player.getMyBoard().updateFromMatrix(updatedMatrix);
-
+    public void updateShip(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+        if (flightController != null) {
+            Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens));
+        }
     }
 
 

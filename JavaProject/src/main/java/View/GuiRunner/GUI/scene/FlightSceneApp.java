@@ -15,6 +15,8 @@ public class FlightSceneApp extends Application {
         // aggiungi qui tutte le tile (come hai fatto)
         return tiles;
     }
+    private List<String> players = new ArrayList<>();
+    private String[][] matrix;
 
 
     @Override
@@ -44,6 +46,15 @@ public class FlightSceneApp extends Application {
         launch(args);
     }
 
+    private void populateMatrix() {
+        //cambio da matrice di tile a matrice di string
+//        String[][] idMatrix = new String[matrix.length][matrix[0].length];
+//        for (int i = 0; i < matrix.length; i++) {
+//            for (int j = 0; j < matrix[i].length; j++) {
+//                idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+//            }
+//        }
+    }
     private void Tiles() {
         List<Tile> tiles= new ArrayList<>();
         tiles.add(new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null, "GT-new_tiles_16_for web53.jpg")); //GT-new_tiles_16_for web53.jpg
