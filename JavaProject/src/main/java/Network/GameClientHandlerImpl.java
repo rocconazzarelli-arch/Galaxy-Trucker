@@ -183,6 +183,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case FLIP_HOURGLASS:
+                System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
                 myView.startGuiHourglassTimer();
                 break;
 
@@ -214,7 +215,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid());
+                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid(), UpdateShipmsg.getBatteries(), UpdateShipmsg.getCargo(), UpdateShipmsg.getPassengers(), UpdateShipmsg.getAliens());
                 break;
 
             case PRINT_SHIP:

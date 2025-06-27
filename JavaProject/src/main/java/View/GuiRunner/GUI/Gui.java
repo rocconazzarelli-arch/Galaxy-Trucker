@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.*;
 
-import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
+//import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
 public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
@@ -46,8 +46,8 @@ public class Gui extends ViewObservable implements View {
      * Message to open insert nickname page.
      */
     public String askNickname() {
-        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname1.fxml" ));
-
+//        Platform.runLater(() -> SceneController.changeRootPane(observers, "Insert_Nickname1.fxml" ));
+//
         return "";
     }
 
@@ -256,8 +256,12 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void startGuiHourglassTimer() {
-        GameSceneBuilder.startHourglassTimer(GameSceneBuilder.getHourglassButton());
+        System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
+        GameSceneBuilder.startHourglassTimerFromServer(GameSceneBuilder.getHourglassButton());
     }
+
+
+
 
 
     @Override
@@ -268,13 +272,6 @@ public class Gui extends ViewObservable implements View {
             controller.updateRocketPositions(pathArray);
         });
     }
-
-    public void refreshGuiBoard(String nickname) {
-        if (flightController != null) {
-            Platform.runLater(() -> flightController.refreshPlayerView(nickname));
-        }
-    }
-
 
 
     @Override
@@ -340,18 +337,10 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void updateShip(String nickname, String[][] updatedMatrix ) {
-
-        //non va bene così
-
-//        Player player = getPlayerByNickname(nickname);
-//        if (player == null) {
-//            System.err.println("❌ Player non trovato: " + nickname);
-//            return;
-//        }
-//
-//        player.getMyBoard().updateFromMatrix(updatedMatrix);
-
+    public void updateShip(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+        if (flightController != null) {
+            Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens));
+        }
     }
 
 
