@@ -23,9 +23,9 @@ import java.util.*;
 
 //import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
-public class Gui extends ViewObservable implements View {
+public class Gui extends ViewObservable implements View, Serializable {
     private ClientConnection connection;
-    private List<Player> currentPlayers;
+    private List<String> currentPlayers;
     private FlightSceneController flightController;
     private static final Set<String> addedFaceUpTiles = new HashSet<>();
 
@@ -216,9 +216,10 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         this.currentPlayers = playerArray;
-        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray,  playerColor));
+
     }
 
     @Override
@@ -379,17 +380,6 @@ public class Gui extends ViewObservable implements View {
         );
     }
 
-
-    private Player getPlayerByNickname(String nickname) {
-        if (currentPlayers == null) return null;
-
-        for (Player p : currentPlayers) {
-            if (p.getNickname().equals(nickname)) {
-                return p;
-            }
-        }
-        return null;
-    }
 
     @Override
     public void addFaceUpTile(String tilePath) {

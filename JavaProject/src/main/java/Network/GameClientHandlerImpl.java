@@ -1,7 +1,7 @@
 package Network;
 
 import Message.*;
-//import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.Gui;
 import View.TUI.*;
 import View.View;
 import javafx.application.Platform;
@@ -148,7 +148,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
                 if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
-                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles());
+                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray(), msg.getColor());
                 }else{ //learning flight
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
@@ -205,7 +205,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getAllScores());
+                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getPlayers());
                 break;
 
             case SHOW_LOBBY :

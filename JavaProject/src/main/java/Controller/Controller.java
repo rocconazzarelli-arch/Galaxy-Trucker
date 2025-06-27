@@ -105,14 +105,16 @@ public class Controller implements CardVisitor, Serializable {
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
             System.out.println(nickname);
-            List<Player> players = game.getRockets().stream()
+            List<String> players = game.getRockets().stream()
                     .map(Rocket::getRocketPlayer)
+                    .map(Player::getNickname)
                     .collect(Collectors.toList());
             List<String> tileIds = game.getFaceDownTiles()
                     .stream()
                     .map(Tile::getImageId)
                     .toList();
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players));
+            String color = rocket.getRocketPlayer().getColor();
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players, color));
         }
 
         System.out.println("Building Phase Started !");
