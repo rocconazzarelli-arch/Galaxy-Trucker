@@ -166,7 +166,9 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+        }
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -179,8 +181,10 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
-startNextAdventureCard();
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+        }
+        startNextAdventureCard();
     }
 
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
@@ -465,7 +469,7 @@ startNextAdventureCard();
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2( this, currentPlayer.getNickname());
+                        currentPlayer.getMyBoard().printPlayerBoard2(  currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
