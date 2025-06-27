@@ -16,8 +16,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import observer.ViewObservable;
-//
+
+
 public class Controller implements CardVisitor, Serializable {
     private Game game;
     boolean allGood;
@@ -40,8 +40,11 @@ public class Controller implements CardVisitor, Serializable {
     private final AtomicInteger finishedPlayers = new AtomicInteger(0);
 
 
-
-    //Constructor
+    /**
+     * Constructor for the controller
+     * @param game
+     *
+     */
     public Controller(Game game){
         this.game = game;
         this.allGood = false;
@@ -82,17 +85,18 @@ public class Controller implements CardVisitor, Serializable {
         this.isLearningFlight = isLearningFlight;
     }
 
-    //Imposta il gioco nella fase di costruzione nave quindi azionando clessidra, e notificando i player dell'inizio della fase e delle azioni che possono fare
+
+    /**
+     * Set the game in the building phase
+     */
+
     public void startBuildPhase() {
 
-        //setup iniziale così ho già in memoria gameboard e deck per dopo
         this.game.initializeGameBoard();
         this.game.initializeDeck();
 
         this.game.setGameState(GameState.BUILDING);
 
-
-        //Avvia la prima clessidra
         int hourglassTime= 0;
         int maxFlips= 0;
         if(!this.isLearningFlight) {
@@ -123,22 +127,30 @@ public class Controller implements CardVisitor, Serializable {
         }
     }
 
-
+    /**
+     * Method that sets the flight phase, preparing the players who finished the ship
+     */
     //metodo che imposta la fase di volo notificando i player notificandoli e aggiungendo i vari attributi(batterie, astronauti ecc.) alla playerboard
     public void startFlightPhase() {
 
-        // Imposta lo stato su FLIGHT
+        /**
+         * setting the game in Flight phase
+         */
         game.setGameState(GameState.FLIGHT);
-        //Imposto tutte le carte come accessibili
+
         game.getDeck().initializeGameDeck();
 
-        // Lista giocatori che non hanno finito la nave
+        /**
+         * List of players who haven't finished the ship
+         */
         List<Player> incompletes = new ArrayList<>();
 
         // Debug
         System.out.println("[DEBUG] Transitioning to FLIGHT phase. Preparing players...");
 
-        // Prepara i giocatori che hanno finito la nave (dalla GUI)
+        /**
+         * Preparing the players who have finished the ship
+         */
         for (Rocket rocket : game.getRockets()) {
             Player player = rocket.getRocketPlayer();
             if (player.hasCompletedAssembly()) {
@@ -148,10 +160,11 @@ public class Controller implements CardVisitor, Serializable {
             }
         }
 
-        // Mischio i giocatori incompleti
         Collections.shuffle(incompletes);
 
-        //preparo i giocatori che al termine della clessidra non hanno finito la nave
+        /**
+         * Prepares the incompletes ships for the next phase
+         */
         for(Player p : incompletes){
             preparePlayerForGame(p);
             System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
@@ -165,6 +178,10 @@ public class Controller implements CardVisitor, Serializable {
         broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
         startNextAdventureCard();
     }
+
+    /**
+     * Method for the learning flight that sets the game in the flight phase
+     */
     public void startLearningFlightPhase(){
         // Imposta lo stato su FLIGHT
         game.setGameState(GameState.FLIGHT);
@@ -179,8 +196,11 @@ public class Controller implements CardVisitor, Serializable {
 startNextAdventureCard();
     }
 
-    // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
-    //controllare che non ci siano già altre giocatori che hanno finito
+    /**
+     *  Method that works when the first player finish his ship and actions
+     *  the last or last two hourglass.
+     * @param nickname
+     */
     public void onPlayerFinished(String nickname) {
         Player player = game.getPlayerByNickname(nickname);
         player.setHasCompletedAssembly(true);
@@ -201,12 +221,16 @@ startNextAdventureCard();
         }
     }
 
+    /**
+     * Main method that controls the logic of the game
+     * @param receivedMessage the message received from the sender
+     * @param clientConnection the connected client
+     * @throws Exception
+     */
+
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
-//        System.out.println("[Controller] Messaggio ricevuto: "+ receivedMessage.getType() +
-//                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
-//        System.out.println("[DEBUG][Controller] Ricevuto messaggio: "+ receivedMessage.getType() + " da " + receivedMessage.getSender());
-        System.out.println("OK");
+
         switch (receivedMessage.getType()) {
 
             case MAX_PLAYERS_FOR_GAME:
@@ -317,7 +341,7 @@ startNextAdventureCard();
                 break;
 
 
-            case PICK_TILE: //deve avere un tasto
+            case PICK_TILE:
 
                 PickTileMessage pickTileMessage = (PickTileMessage) receivedMessage;
                 Player player = game.getPlayerByNickname(receivedMessage.getSender());
@@ -334,7 +358,6 @@ startNextAdventureCard();
 
                 Tile drawnTile;
 
-                // If the player wants to pick from their personal STOCK
                 if (pickTileMessage.isFromStock()) {
                     int stockIndex = pickTileMessage.getStockIndex();
                     Tile[] stock = player.getMyBoard().getStockInitialArray();
@@ -352,7 +375,7 @@ startNextAdventureCard();
                                 this.update(new GenericConfirmationMessage(player.getNickname(), i + ". " + tile + " [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors())));
                             }
                         }
-                        //Asking to pick a tile
+
                         this.update(new AskStockIndexMessage(player.getNickname()));
                         return;
                     }else if (stockIndex < 0 || stockIndex >= stock.length || stock[stockIndex] == null) {
@@ -361,10 +384,9 @@ startNextAdventureCard();
                     }
 
                     drawnTile = stock[stockIndex];
-                    stock[stockIndex] = null;  // remove the tile from stock
+                    stock[stockIndex] = null;
                 }
 
-                // If the player wants to pick from face-up tiles
                 else if (pickTileMessage.isFromFaceUp()) {
                     if (!game.hasFaceUpTiles()){
                         this.update(new GenericErrorMessage(player.getNickname(), "No face-up tiles available."));
@@ -372,12 +394,12 @@ startNextAdventureCard();
                     }
                     int index = pickTileMessage.getFaceUpIndex();
                     if(index == -1){
-                        //Printing the current pile
+
                         for (int i = 0; i < game.getFaceUpTiles().size(); i++) {
                             Tile tile = game.getFaceUpTiles().get(i);
                             this.update(new GenericConfirmationMessage(player.getNickname(), i + ". " + tile + " [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors())));
                         }
-                        //Asking to pick a tile
+
                         this.update(new AskFaceUpIndexMessage(player.getNickname()));
                         return;
                     }else if (index < 0 || index >= game.getFaceUpTiles().size()) {
@@ -389,7 +411,7 @@ startNextAdventureCard();
                     System.out.println("Tile picked from face-up pile.");
                 }
 
-                // Otherwise, draw from face-down deck
+
                 else {
                     if (!game.hasFaceDownTiles()) {
                         this.update(new GenericErrorMessage(player.getNickname(), "No face-down tiles available."));
@@ -399,7 +421,6 @@ startNextAdventureCard();
                     System.out.println("Tile randomly drawn from the face-down pile.");
                 }
 
-                // Assign the tile to the player
                 player.setTileInHand(drawnTile);
 
                 // Send message to the client to choose whether to place, discard, or reserve it
@@ -407,7 +428,7 @@ startNextAdventureCard();
 
                 break;
 
-            case ROTATE_TILE: //deve avere un tasto
+            case ROTATE_TILE:
 
                 Player rotatingPlayer = game.getPlayerByNickname(receivedMessage.getSender());
                 Tile tileToRotate = rotatingPlayer.getTileInHand();
@@ -417,7 +438,7 @@ startNextAdventureCard();
                     break;
                 }
 
-                // Shift right
+
                 tileToRotate.rotate();
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
 
@@ -496,30 +517,29 @@ startNextAdventureCard();
                     break;
                 }
 
-                // Check if the cell is already occupied
+
                 if (placingPlayer.getMyBoard().getMatrixBoard()[row][col] != null) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), "A tile already exists at that position. "));
                     break;
                 }
 
-                // Check if it's near another tile (if they are all null -> can't place the tile there)
                 Tile[][] board = placingPlayer.getMyBoard().getMatrixBoard();
                 if (board[row-1][col] == null && board[row+1][col] == null && board[row][col-1] == null && board[row][col+1] == null) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), "Tile must be adjacent to an existing tile."));
                     Tile tile1 = placingPlayer.getTileInHand();
                     game.addToFaceUp(tile1);
-                    placingPlayer.setTileInHand(null); // remove tile from hand
+                    placingPlayer.setTileInHand(null);
                     break;
                 }
 
-                // Place the tile
+
                 placingPlayer.getMyBoard().addTile(tileToPlace, row, col);
-                // Setting the parametres
+
                 tileToPlace.setRow(row);
                 tileToPlace.setCol(col);
                 tileToPlace.setPlayerBoard(placingPlayer.getMyBoard());
 
-                placingPlayer.setTileInHand(null); // remove tile from hand now that it's placed
+                placingPlayer.setTileInHand(null);
 
                 break;
 
@@ -531,7 +551,7 @@ startNextAdventureCard();
                 break;
 
             case FINISHED_BUILDING:
-                //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
+
                 FinishedBuildingMessage msg = (FinishedBuildingMessage) receivedMessage;
                 Player playerDone = game.getPlayerByNickname(msg.getSender());
 
@@ -550,12 +570,12 @@ startNextAdventureCard();
                     preparePlayerForGame(playerDone);
                 }else{
                     onPlayerFinished(msg.getSender());
-                    //If everyone is done, then the flight phase starts
+
                     int finished = finishedPlayers.incrementAndGet();
                     if (finished == game.getRockets().size()) {
                         System.out.println("🚀 All players finished! Skipping remaining hourglass time.");
-                        game.getBoard().stopHourglass(); // metodo che interrompe hourglassThread
-                        startFlightPhase(); // avvia la fase di volo
+                        game.getBoard().stopHourglass();
+                        startFlightPhase();
                     }
                 }
                 break;
@@ -568,7 +588,6 @@ startNextAdventureCard();
                     break;
                 }
 
-                //After the first card, we check these every time
                 if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight){
                     checkPlayersToEliminate();
                     askAllPlayersIfTheyWantToRetire(0);
@@ -590,10 +609,9 @@ startNextAdventureCard();
                     break;
                 }
 
-                // Showing the card to everyone (con grafica)
+
                 this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard));
 
-                // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
                 for (Rocket rocket1 : game.getRockets()) {
                     Player p = rocket1.getRocketPlayer();
@@ -636,21 +654,18 @@ startNextAdventureCard();
                 TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
                 String p = response.getSender();
 
-                // BATTERY
                 String batteryKey = makeKey(p, "BATTERY");
                 if (pendingTileDeleteResponses.containsKey(batteryKey)) {
                     pendingTileDeleteResponses.remove(batteryKey).accept(response);
                     break;
                 }
 
-                // CARGO
                 String cargoKey = makeKey(p, "CARGO");
                 if (pendingTileDeleteResponses.containsKey(cargoKey)) {
                     pendingTileDeleteResponses.remove(cargoKey).accept(response);
                     break;
                 }
 
-                //PASSENGER
                 String passengerKey = makeKey(p, "PASSENGER");
                 System.out.println("Received key: " + passengerKey);
                 if (pendingTileDeleteResponses.containsKey(passengerKey)) {
@@ -684,9 +699,9 @@ startNextAdventureCard();
                 game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
                 game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
 
-                // manda messaggio gui
                 this.broadcast(new UpdateTileMessage("all", drawn));
                 break;
+
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
                 String up = messg.getUpTile();
@@ -704,9 +719,10 @@ startNextAdventureCard();
                 }
                 game.getFaceUpTiles().add(placedTile);
 
-                // manda messaggio gui
+
                 this.broadcast(new UpdateTileMessage("all", up));
                 break;
+
             case PLACED_TILE_GUI:
                 PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
                 String imageName = tpm.getPlacedTileId().substring(tpm.getPlacedTileId().lastIndexOf('/') + 1);  // estrae solo il nome del file
@@ -783,8 +799,14 @@ startNextAdventureCard();
         }
     }
 
-    //metodo da usare per ogni giocatore che finisce la playerBoard
-    // o per tutti quelli che non l'hanno finita quando finisce il timer (poi capire in che ordine)
+
+    /**
+     *
+     * @param player each player that finished the playerboard.
+     * Sets players for the game
+     *
+     */
+
     public void preparePlayerForGame(Player player) {
         int[] possiblePositions;
         if(isLearningFlight){
@@ -813,14 +835,13 @@ startNextAdventureCard();
 
         rocket.setNumRounds(0);
 
-        // Inserisci colore nel path
+
         game.getBoard().setPathArray(chosenPosition, player.getColor());
 
-        // Setup della board del giocatore
         PlayerBoard board = player.getMyBoard();
         board.checkBoardConnections();
         board.setNumberBatteries();
-        board.setPassengerPower(this); // va a chiedere anche alieni ecc
+        board.setPassengerPower(this);
 
         if(isLearningFlight){
             int numPlayers;
@@ -838,12 +859,25 @@ startNextAdventureCard();
         }
     }
 
+    /**
+     * Method that gets the first player in the order of tha gameboard and ask him to draw
+     * the card from the Maindeck.
+     */
 
     public void startNextAdventureCard() {
-        game.getBoard().orderPlayer(); //riordino il rocketArray
+        game.getBoard().orderPlayer();
         Player firstPlayer = game.getRockets().get(0).getRocketPlayer();
-        this.update(new AskDrawCardMessage(firstPlayer.getNickname())); // messaggio di richiesta
+        this.update(new AskDrawCardMessage(firstPlayer.getNickname()));
     }
+
+    /**
+     * Asynchronously asks a yes/no question to the specified player and returns their response.
+     *
+     * @param nickname the nickname of the player to ask.
+     * @param message the message containing the question to send to the player.
+     * @return a CompletableFuture<Boolean> that completes with the player's response.
+     *
+     */
 
 
     public CompletableFuture<Boolean> askPlayerAsync(String nickname, Message message) {
@@ -856,7 +890,12 @@ startNextAdventureCard();
         this.update(message);
         return future;
     }
-
+    /**
+     * Asynchronously asks the player to choose a planet and returns the selected planet index.
+     * @param nickname the nickname of the player to ask.
+     * @param message the message prompting the player to choose a planet.
+     * @return a CompletableFuture<Integer> that completes with the ID/index of the chosen planet.
+     */
 
     public CompletableFuture<Integer> askPlanetChoiceAsync(String nickname, Message message) {
         CompletableFuture<Integer> future = new CompletableFuture<>();
@@ -869,6 +908,13 @@ startNextAdventureCard();
         return future;
     }
 
+    /**
+     * Asynchronously asks the player to choose the type of passenger to board and returns the choice.
+     *
+     * @param playerNickname the nickname of the player to ask.
+     * @param message the message prompting the player for a passenger type.
+     * @return a that completes with the chosen passenger type.
+     */
 
     public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
         CompletableFuture<String> future = new CompletableFuture<>();
@@ -877,12 +923,29 @@ startNextAdventureCard();
         return future;
     }
 
+    /**
+     * Asynchronously asks the player whether to keep a cargo and returns their yes/no response.
+     *
+     * @param player the nickname of the player to ask.
+     * @param message the message prompting the player for cargo confirmation.
+     * @return a CompletableFuture<Boolean> that completes with {@code true} if the player wants to keep the cargo, {@code false} otherwise.
+     */
+
     public CompletableFuture<Boolean> askKeepCargoAsync(String player, AskKeepCargoMessage message) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();
         pendingYesNoResponses.put(player, future::complete);
         this.update(message);
         return future;
     }
+
+    /**
+     * Asynchronously asks the player to choose a tile to remove or replace as part of a specific action.
+     *
+     * @param player the nickname of the player to ask.
+     * @param actionType the type of action that requires tile placement (e.g., "BATTERY", "CARGO", "PASSENGER").
+     * @param message the message prompting the player for the tile placement decision.
+     * @return a  CompletableFuture<TileToDeleteFromResponse> that completes with the tile placement decision.
+     */
 
     public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String player, String actionType, Message message) {
         CompletableFuture<TileToDeleteFromResponse> future = new CompletableFuture<>();
@@ -893,6 +956,14 @@ startNextAdventureCard();
     private String makeKey(String player, String actionType) {
         return player + "_" + actionType;
     }
+    /**
+     * Asynchronously asks the player whether to use a shield to block damage from a specific direction.
+     *
+     * @param player the nickname of the player to ask.
+     * @param direction the direction of the incoming damage (e.g., 0=left, 1=up, 2=right, 3=down).
+     * @return a CompletableFuture<Boolean> that completes with {@code true} if the shield should be used, {@code false} otherwise.
+     */
+
 
     public CompletableFuture<Boolean> askUseShieldAsync(String player, int direction) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();
@@ -1189,8 +1260,11 @@ startNextAdventureCard();
     }
 
 
-
-    //metodo per mandare messaggi generali a tutti i client
+    /**
+     *
+     * @param message
+     * Sends a message to all client in the game
+     */
     public void broadcast(Message message) {
         System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : this.connectedClients.keySet()) {
@@ -1288,6 +1362,4 @@ startNextAdventureCard();
         stardust.playCard(gameboard, controller);
     }
 
-    public void addSocketClientHandler(SocketClientConnection handler) {
-    }
 }
