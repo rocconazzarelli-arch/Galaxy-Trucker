@@ -610,11 +610,11 @@ public class TUI implements View, Serializable {
 
     //ASK_WHICH_PLANET
     @Override
-    public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
+    public void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo) {
         out.println(sender + ", choose a planet:");
 
         for (int i = 0; i < availablePlanets.size(); i++) {
-            out.println((i + 1) + ". " + availablePlanets.get(i));
+            out.println((i + 1) + ". " + planetCargo.get(i));
         }
 
         int choice = -1;
@@ -980,7 +980,7 @@ public class TUI implements View, Serializable {
 
     //metodo per simulare i tasti
     @Override
-    public void simulateBuildingPhaseActions() {
+    public void simulateBuildingPhaseActions(boolean isLearningFlight) {
         boolean buildingPhaseActive = true;
 
         while (buildingPhaseActive) {
@@ -988,8 +988,11 @@ public class TUI implements View, Serializable {
             out.println("Choose an action:");
             out.println("1. Pick a tile");
             out.println("2. Pick a card");
-            out.println("3. Flip hourglass");
-            out.println("4. Finished building");
+            out.println("3. Finished building");
+            if(!isLearningFlight){
+                out.println("4. Flip hourglass");
+            }
+
 
             // Leggi la scelta principale
             int choice = readIntegerNumberFromQueue();
@@ -1022,11 +1025,11 @@ public class TUI implements View, Serializable {
                     sendMessageTUI(new PickCardMessage(this.connection.getNickname(), 1));
                     break;
 
-                case 3:
+                case 4:
                     sendMessageTUI(new FlipHourglassMessage(this.connection.getNickname()));
                     break;
 
-                case 4:
+                case 3:
                     buildingPhaseActive = false;
                     sendMessageTUI(new FinishedBuildingMessage(this.connection.getNickname()));
                     break;

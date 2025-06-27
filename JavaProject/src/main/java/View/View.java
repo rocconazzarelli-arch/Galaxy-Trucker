@@ -34,7 +34,7 @@ public interface View {
     void askShowCard(String sender, String cardString, String cardImageString, int cardID);
     void askRetire(String sender);
     void askExplore(String sender);
-    void askWhichPlanet(String sender, List<Integer> availablePlanets);
+    void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo);
     void askBatteryTile(String sender);
     void askPassengerTile(String sender);
     void askKeepCargo(String sender, int cargo);
@@ -58,7 +58,7 @@ public interface View {
 
     void askStockIndex();
     void askFaceUpIndex();
-    void simulateBuildingPhaseActions();
+    void simulateBuildingPhaseActions(boolean isLearningFlight);
 
 }
 
