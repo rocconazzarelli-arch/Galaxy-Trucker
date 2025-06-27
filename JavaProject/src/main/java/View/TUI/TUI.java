@@ -193,7 +193,7 @@ public class TUI implements View, Serializable {
     /**
      * Create connection!!
      */
-    public void doConnection() {
+    public void doConnection(ConnectionFactory connectionFactory) {
 
         boolean validConnection = false;
         boolean firstError = true;
@@ -247,7 +247,7 @@ public class TUI implements View, Serializable {
         }
 
         try {
-            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this, roomName);
+            this.connection = connectionFactory.createConnection(connection, username, address, port, this, roomName);
 
             if (this.connection == null) {
                 promptError("Connection failed unexpectedly.", true);
@@ -301,19 +301,19 @@ public class TUI implements View, Serializable {
         } while (true);
     }
 
-    public void connectionResponse(ConnectionResponse response) {
-
-        TuiPrinter.clearConsole(out);
-        if (response.getStatus() == MessageStatus.ERROR) {
-
-
-            promptError(response.getMessage(), false);
-            out.println();
-            doConnection();
-        } else {
-            out.println("Connected to server with username " + getUsername());
-        }
-    }
+//    public void connectionResponse(ConnectionResponse response) {
+//
+//        TuiPrinter.clearConsole(out);
+//        if (response.getStatus() == MessageStatus.ERROR) {
+//
+//
+//            promptError(response.getMessage(), false);
+//            out.println();
+//            doConnection();
+//        } else {
+//            out.println("Connected to server with username " + getUsername());
+//        }
+//    }
 
     public void loadResponse() {
 
@@ -483,8 +483,8 @@ public class TUI implements View, Serializable {
 
     //ASK_TILE_PLACEMENT
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
-        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
+        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
 
 
         // Ask the user to select a tile (row and column)
@@ -496,8 +496,8 @@ public class TUI implements View, Serializable {
 
     @Override
     public void updateShip(String nickname, String[][] updatedMatrix ) {
-        this.currentShipGrid = updatedMatrix;
-        showModelUpdate();
+//        this.currentShipGrid = updatedMatrix;
+//        showModelUpdate();
     }
 
     @Override
