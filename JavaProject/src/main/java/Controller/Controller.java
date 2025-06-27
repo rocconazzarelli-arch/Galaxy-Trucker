@@ -122,7 +122,7 @@ public class Controller implements CardVisitor, Serializable {
             String nickname = rocket.getRocketPlayer().getNickname();
             // Avvia un thread per ogni giocatore
             new Thread(() -> {
-                update(new SimulazioneMessage(nickname));
+                update(new SimulazioneMessage(nickname, isLearningFlight));
             }).start();
         }
     }
@@ -312,7 +312,6 @@ startNextAdventureCard();
 
 
             case PICK_CARD:
-
                 PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
                 Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -541,7 +540,13 @@ startNextAdventureCard();
 
                 System.out.println("é stato usato l'optional flip hourglass");
                 game.getBoard().optionalFlipByPlayer(rocket);
+
+                // 🔁 Notifica tutti i client (incluso chi ha inviato)
+                for (String nick : connectedClients.keySet()) {
+                    this.update(new FlipHourglassMessage(nick));
+                }
                 break;
+
 
             case FINISHED_BUILDING:
                 //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
@@ -657,6 +662,11 @@ startNextAdventureCard();
             case TILE_PLACEMENT:
                 TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
                 String p = response.getSender();
+                Player p1 = game.getPlayerByNickname(p);
+
+                //Gli mostro la board per prendere la sua decisione
+                this.update(new GenericConfirmationMessage(response.getSender(), "This is your PlayerBoard"));
+                p1.getMyBoard().printPlayerBoard2( p1.getNickname());
 
                 // BATTERY
                 String batteryKey = makeKey(p, "BATTERY");
@@ -792,8 +802,8 @@ startNextAdventureCard();
 
                 System.out.println("=== FINAL SCORES ===");
                 for (Rocket r : game.getRockets()) {
-                    Player p1 = r.getRocketPlayer();
-                    System.out.println(p1.getNickname() + ": " + p1.getScore() + " points");
+                    Player pl = r.getRocketPlayer();
+                    System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
                 }
                 break;
 
@@ -1240,7 +1250,6 @@ startNextAdventureCard();
 
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
-        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : this.connectedClients.keySet()) {
             ClientConnection client = this.connectedClients.get(nickname);
             client.notifyClient(message);

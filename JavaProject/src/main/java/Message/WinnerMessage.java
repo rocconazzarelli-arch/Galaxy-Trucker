@@ -3,7 +3,6 @@ package Message;
 import Model.Player;
 
 import java.util.List;
-import java.util.Map;
 
 public class WinnerMessage extends Message {
 
@@ -33,6 +32,4 @@ public class WinnerMessage extends Message {
     public List<Player> getPlayers() {
         return players;
     }
-
-     */
 }

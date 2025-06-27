@@ -15,7 +15,7 @@ public class ServerMainTest {
     public static void main(String[] args) {
         try {
             // Configura l'indirizzo IP del server
-            String serverIp = "172.20.10.12";
+            String serverIp = "172.20.10.2";
             String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
@@ -32,7 +32,7 @@ public class ServerMainTest {
 //            game.setGameState(GameState.LOGIN);
 
             // Crea il server RMI e lo registra nel registry
-            GameServerImpl rmiServer = new GameServerImpl(roomManager);
+            GameServerImpl rmiServer = new GameServerImpl( roomManager);
             Naming.rebind("//" + serverIp + ":" + port + "/GameServer", rmiServer);
             System.out.println("[RMI] Server attivo su: " + serverIp + ":" + port + "/GameServer");
 

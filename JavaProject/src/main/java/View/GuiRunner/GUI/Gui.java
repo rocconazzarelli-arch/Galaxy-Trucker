@@ -13,10 +13,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import observer.ViewObservable;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.*;
 
 import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
@@ -24,6 +26,8 @@ public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
     private List<Player> currentPlayers;
     private FlightSceneController flightController;
+    private static final Set<String> addedFaceUpTiles = new HashSet<>();
+
 
 
     public Gui( ClientConnection connection) {
@@ -83,7 +87,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askWhichPlanet(String sender, List<Integer> availablePlanets) {
+    public void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo) {
         Platform.runLater(() ->
                 PopUpManager.showPlanetChoice("Choose a Planet",
                         sender + ", choose a planet from the list:",
@@ -219,13 +223,28 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void updateFaceTileLists(String tileToRemove) {
-        GameSceneBuilder.removeTileFromPool(tileToRemove);
+    public void updateFaceTileLists(String tilePath) {
+        String imageId = tilePath.substring(tilePath.lastIndexOf("/") + 1);
+        System.out.println("🔄 [updateFaceTileLists] Tile ricevuta da altro client: " + tilePath);
+
+        if (GameSceneBuilder.hasTileInPool(imageId)) {
+            System.out.println("❌ [updateFaceTileLists] Tile già presente, la rimuovo");
+            GameSceneBuilder.removeTileFromPool(imageId);
+            addedFaceUpTiles.remove(imageId);  // per sicurezza
+        } else if (!addedFaceUpTiles.contains(imageId)) {
+            System.out.println("➕ [addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
+            GameSceneBuilder.addTileToFaceUp(tilePath);
+            addedFaceUpTiles.add(imageId);
+        } else {
+            System.out.println("🔁 [updateFaceTileLists] Tile già aggiunta precedentemente → ignoro");
+        }
     }
+
+
 
     @Override
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
-        //if (nickname.equals(this.connection.getNickname())) return;
+        if (nickname.equals(this.connection.getNickname())) return;
 
         System.out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
         System.out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
@@ -236,12 +255,10 @@ public class Gui extends ViewObservable implements View {
 
 
     @Override
-    public void startGuiHourglassTimer(){
-        Button hourglassButton = new Button("⏳ Hourglass");
-        hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
-
-        hourglassButton.setOnAction(e -> startHourglassTimer(hourglassButton));
+    public void startGuiHourglassTimer() {
+        GameSceneBuilder.startHourglassTimer(GameSceneBuilder.getHourglassButton());
     }
+
 
     @Override
     public void startFlightPhase(String[] pathArray) {
@@ -352,7 +369,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void simulateBuildingPhaseActions() {
+    public void simulateBuildingPhaseActions(boolean isLearningFlight) {
 
     }
 
@@ -385,6 +402,12 @@ public class Gui extends ViewObservable implements View {
         }
         return null;
     }
+
+    @Override
+    public void addFaceUpTile(String tilePath) {
+        Platform.runLater(() -> GameSceneBuilder.addTileToFaceUp(tilePath));
+    }
+
 
 
 

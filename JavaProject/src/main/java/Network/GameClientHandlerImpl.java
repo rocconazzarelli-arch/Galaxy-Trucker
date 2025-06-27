@@ -73,7 +73,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case ASK_WHICH_PLANET:
                 AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;
-                myView.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets());
+                myView.askWhichPlanet(whichPlanetMsg.getSender(), whichPlanetMsg.getAvailablePlanets(), whichPlanetMsg.getCargo());
                 break;
 
             case ASK_NICKNAME:
@@ -245,7 +245,13 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 //Messaggi per simulazione
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
-                myView.simulateBuildingPhaseActions();
+                myView.simulateBuildingPhaseActions(simulazioneMessage.getBoolean());
+                break;
+
+
+            case ADD_FACEUP_TILE:
+                AddFaceUpTileMessage msg1 = (AddFaceUpTileMessage) message;
+                myView.addFaceUpTile(msg1.getTilePath());
                 break;
 
 

@@ -68,7 +68,7 @@ public enum MessageType {
     PRINT_SHIP,
     ASK_LEARNING_FLIGHT,
     LEARNING_FLIGHT,
-    SIMULAZIONE,
+    SIMULAZIONE, ADD_FACEUP_TILE,
 
 
 }
