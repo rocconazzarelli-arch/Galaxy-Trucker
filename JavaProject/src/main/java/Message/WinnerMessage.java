@@ -8,7 +8,7 @@ public class WinnerMessage extends Message {
 
     private final String winnerName;
     private final double score;
-    private final List<Player> players;
+    //private final List<Player> players;
 
     public WinnerMessage(String receiverNickname, String winnerName, double score, List<Player> players) {
         super(receiverNickname, MessageType.WINNER); //receiver è chi riceve il msg

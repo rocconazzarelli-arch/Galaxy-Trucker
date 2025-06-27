@@ -27,18 +27,18 @@ public interface View {
     void showPlayersList(List<String> players);
     void askTileDecision(String sender, Tile tile); // PLACE, DISCARD, RESERVE
     void askTilePlacement(String sender, Tile tile);
-    void updateShip(UpdateShipMessage msg);
+    void updateShip(String sender, Tile[][] currentShipGrid);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
-    void askShowCard(String sender, Card card);
+    void askShowCard(String sender, String cardString, String cardImageString, int cardID);
     void askRetire(String sender);
     void askExplore(String sender);
     void askWhichPlanet(String sender, List<Integer> availablePlanets);
-    void askBatteryTile(String sender, Controller controller);
-    void askPassengerTile(String sender, Controller controller);
+    void askBatteryTile(String sender);
+    void askPassengerTile(String sender);
     void askKeepCargo(String sender, int cargo);
-    void askCargoPlacement(String sender, int cargo, Controller controller);
+    void askCargoPlacement(String sender, int cargo);
     void askUseBatteryShield(String sender, int direction);
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);

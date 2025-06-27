@@ -122,7 +122,7 @@ public class GameSceneBuilder {
                         warn.showAndWait();
                         return;
                     }
-                    // If it *was* already snapped into a cell but not fully locked, lock it now
+                    // If it was already snapped into a cell but not fully locked, lock it now
                     activeTile.setOnMousePressed(null);
                     activeTile.setOnMouseDragged(null);
                     activeTile.setOnMouseReleased(null);
@@ -137,8 +137,7 @@ public class GameSceneBuilder {
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
                 //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
-                System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
-                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
+                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(logicTile,imagePath);
@@ -200,8 +199,7 @@ public class GameSceneBuilder {
                         tilePoolPane.getChildren().add(tile);
 
                         //segnalo al controller una nuova tile nelle faceUp
-                        System.out.println("[GUI] Tile faceUp: " + tile.getImagePath());
-                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getImagePath()));
+                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getLogicTile()));
 
                         activeTile = null;
                     } else if (result.get() == place) {
@@ -260,7 +258,6 @@ public class GameSceneBuilder {
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
                                     //inviare messaggio al model
-                                    System.out.println("[GUI] Placed tile: " + tile.getImagePath());
                                     gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
                                     PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname()); // o il player corrente
@@ -331,9 +328,7 @@ public class GameSceneBuilder {
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
 
-        hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
-            System.out.println("[GUI] messaggio per girare la clessidra");
-            gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
+        //hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) { gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
                 startHourglassTimer(hourglassButton);
@@ -342,17 +337,17 @@ public class GameSceneBuilder {
 
 
         Button checkBoardButton = new Button("Check Board");
-                checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
+        checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
 
-                HBox playerBoardsPane = new HBox(10);
-                playerBoardsPane.setStyle("-fx-alignment: center;");
+        HBox playerBoardsPane = new HBox(10);
+        playerBoardsPane.setStyle("-fx-alignment: center;");
 
-                String[] fixedTilePaths = {
-                        "GT-new_tiles_16_for web33.jpg",
-                        "GT-new_tiles_16_for web34.jpg",
-                        "GT-new_tiles_16_for web52.jpg",
-                        "GT-new_tiles_16_for web61.jpg"
-                };
+        String[] fixedTilePaths = {
+                "GT-new_tiles_16_for web33.jpg",
+                "GT-new_tiles_16_for web34.jpg",
+                "GT-new_tiles_16_for web52.jpg",
+                "GT-new_tiles_16_for web61.jpg"
+        };
 
         String currentNickname = gui.getConnection().getNickname();
         playerArray.sort((p1, p2) -> {
@@ -428,17 +423,21 @@ public class GameSceneBuilder {
             playerColumn.getChildren().addAll(playerReserve, boardPane);
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
-            Player player1 = new Player(player.getNickname(), 0.0, player.getColor(), null, null);
-            Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
-            PlayerBoard playerBoardLogic = new PlayerBoard(player1, dummyController);
-            playerBoardLogic.setPosVietate(false);
 
-            player.setMyBoard(playerBoardLogic);  // collega la board al player
-            players.add(player1);  // salva il player per usarlo dopo
 
-            playerBoardViews.put(player1.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            //Controller dummyController = new Controller(); // usa il vero controller se disponibile
 
-            playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+
+            //PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+
+            //playerBoardLogic.setPosVietate(false);
+
+            //player.setMyBoard(playerBoardLogic);
+            players.add(player); // usa il player originale, non una copia
+
+            //playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            //playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+
 
         }
 
@@ -456,7 +455,6 @@ public class GameSceneBuilder {
                 buildPhaseEnded = true; // <--- blocca subito
                 //manda il messaggio finished building che gestisce anche la clessidra
                 internalDeck.initializeGameDeck();
-                System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
@@ -525,6 +523,9 @@ public class GameSceneBuilder {
                         reserve.getChildren().add(tile);
                         reserveTiles.add(tile);
                         setupReserveTileInteraction(tile, reserve, player1ShipCells);
+
+                        PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname());
+                        view.getPlayerBoard().deleteTile(row, col);
 
                     });
                 }

@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import observer.ViewObservable;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +21,7 @@ import java.util.Scanner;
 
 import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
-public class Gui extends ViewObservable implements View {
+public class Gui extends ViewObservable implements View, Serializable {
     private ClientConnection connection;
     private List<Player> currentPlayers;
     private FlightSceneController flightController;
@@ -93,7 +94,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askCargoPlacement(String sender, int cargo, Controller controller) {
+    public void askCargoPlacement(String sender, int cargo) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Place Cargo",
                         sender + ", you received cargo with value: " + cargo + ". Choose a storage tile:",
@@ -134,19 +135,19 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askShowCard(String sender, Card card){
+    public void askShowCard(String sender, String cardString, String cardImagePath, int cardID){
         Platform.runLater(() -> {
             GenericSceneController generic = SceneController.getActiveController();
             System.out.println("Controller attivo: " + (generic != null ? generic.getClass().getName() : "null"));
 
             if (generic instanceof FlightSceneController flightController) {
-                flightController.showCard(card);
+                flightController.showCard(cardImagePath, cardID);
             } else {
                 System.err.println("❌ La scena attiva non è FlightSceneController, cambio scena...");
 
-                FlightSceneController newFlightController = SceneController.switchToFlightScene(this, currentPlayers);
+                FlightSceneController newFlightController = SceneController.switchToFlightScene(this);
 
-                newFlightController.showCard(card);
+                newFlightController.showCard(cardImagePath, cardID);
 
                 // Aggiorna il riferimento locale (opzionale, se usi flightController)
                 this.flightController = newFlightController;
@@ -215,8 +216,9 @@ public class Gui extends ViewObservable implements View {
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
         this.currentPlayers = playerArray;
-        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, currentPlayers));
     }
+
     @Override
     public void updateFaceTileLists(String tileToRemove) {
         GameSceneBuilder.removeTileFromPool(tileToRemove);
@@ -241,7 +243,7 @@ public class Gui extends ViewObservable implements View {
     @Override
     public void startFlightPhase(String[] pathArray) {
         Platform.runLater(() -> {
-            FlightSceneController controller = SceneController.switchToFlightScene(this, currentPlayers);
+            FlightSceneController controller = SceneController.switchToFlightScene(this);
             this.flightController = controller;
             controller.updateRocketPositions(pathArray);
         });
@@ -282,7 +284,6 @@ public class Gui extends ViewObservable implements View {
 
     }
 
-
     @Override
     public void askLearningFlight() {
     }
@@ -318,9 +319,10 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void updateShip(UpdateShipMessage updateShipmsg) {
-        String nickname = updateShipmsg.getNickname();
-        Tile[][] updatedMatrix = updateShipmsg.getShipGrid();
+    public void updateShip(String sender, Tile[][] currentShipGrid)
+    {
+
+        String nickname = sender;
 
         Player player = getPlayerByNickname(nickname);
         if (player == null) {
@@ -328,7 +330,7 @@ public class Gui extends ViewObservable implements View {
             return;
         }
 
-        player.getMyBoard().updateFromMatrix(updatedMatrix);
+        player.getMyBoard().updateFromMatrix(currentShipGrid);
 
     }
 
@@ -352,7 +354,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askPassengerTile(String sender, Controller controller) {
+    public void askPassengerTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Passenger",
                         sender + ", choose a tile to remove a passenger from:",
@@ -361,7 +363,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askBatteryTile(String sender, Controller controller) {
+    public void askBatteryTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Battery",
                         sender + ", choose a tile to remove a battery from:",

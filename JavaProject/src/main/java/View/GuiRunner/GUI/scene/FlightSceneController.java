@@ -35,7 +35,6 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<ImageTile> reserveTiles = new HashSet<>();
     private static final Set<ImageTile> lockedTiles = new HashSet<>();
     private static final List<AnchorPane> playerBoards = new ArrayList<>();
-    private static final List<Player> players = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
@@ -43,7 +42,7 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<Player> playerArray) {
+    public FlightSceneController(Stage stage, Gui gui) {
 
 
         root = new VBox(10);
@@ -309,11 +308,11 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    public void showCard(Card card) {
+    public void showCard(String cardImageString, int cardID) {
         try {
-            String path = card.getImagePath();
+            String path = cardImageString;
             if (path == null) {
-                System.err.println("⚠️ Immagine non trovata per cardId: " + card.getCardId());
+                System.err.println("⚠️ Immagine non trovata per cardId: " + cardID);
                 return;
             }
             String fullPath = "/Images/Polytechnic/cards/" + path;
