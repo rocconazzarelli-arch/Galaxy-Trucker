@@ -633,7 +633,6 @@ public class Controller implements CardVisitor, Serializable {
                                 , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber()));
                     }
                 }
-
                 break;
 
             case BOOLEAN_RESPONSE:

@@ -1012,7 +1012,6 @@ public class GameSceneBuilder {
 
 
 
-
     public static void rotateTile(ImageTile guiTile) {
         guiTile.setRotate((guiTile.getRotate() + 90) % 360);
     }

@@ -90,7 +90,7 @@ public class FlightSceneController implements GenericSceneController {
         overlayPane.getChildren().add(cardImageView);
 
         Group combinedGroup = new Group(trackImage, overlayPane);
-        // 📦 Immagine retro mazzo
+        // Immagine retro mazzo
         ImageView deckBack = new ImageView(
                 new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
         );

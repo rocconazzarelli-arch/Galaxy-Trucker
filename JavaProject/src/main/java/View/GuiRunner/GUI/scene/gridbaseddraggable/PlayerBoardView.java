@@ -44,6 +44,7 @@ public class PlayerBoardView {
     public void updateMatrix(String [][]matrix) {
         this.matrix = matrix;
     }
+
     public String[][] getMatrix() {
         return matrix;
     }
