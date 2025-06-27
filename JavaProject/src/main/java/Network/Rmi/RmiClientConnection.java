@@ -86,6 +86,12 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         return nickname;
     }
 
+    @Override
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
+
 
     public void notifyClient(Message message){
         try{

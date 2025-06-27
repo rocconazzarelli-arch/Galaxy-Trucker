@@ -42,10 +42,12 @@ public class GameSceneBuilder {
     private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
     private static int hourglassFinishedCount = 0;  // conta quante clessidre sono terminate
+    private static final Map<String, AnchorPane> playerBoardMap = new HashMap<>();
 
 
 
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles, List<Player>playerArray) {
+
 
         // inizializzazione deck locale
         if (internalDeck == null) {
@@ -261,10 +263,14 @@ public class GameSceneBuilder {
                                     placedCells.add(key);
                                     //inviare messaggio al model
                                     System.out.println("[GUI] Placed tile: " + tile.getImagePath());
-                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+                                    int logicRow = nearest.row + 5;
+                                    int logicCol = nearest.col + 4;
+                                    String imageId = placedTile.getImagePath().substring(placedTile.getImagePath().lastIndexOf("/") + 1);
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), imageId, logicRow, logicCol));
+                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), logicRow, logicCol));
+                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
 
-                                    PlayerBoardView view = playerBoardViews.get(gui.getConnection().getNickname()); // o il player corrente
-                                    view.getPlayerBoard().addTile(placedTile.getLogicTile(), nearest.row + 5, nearest.col + 4); // offset
+
                                     Tile logic = placedTile.getLogicTile();
                                     int[] connectors = logic.getConnectors();
 //                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
@@ -373,16 +379,10 @@ public class GameSceneBuilder {
             playerReserves.add(playerReserve); // salva nella lista globale
 
             // 🔸 Board personale
+            // 🔸 Board personale
             AnchorPane boardPane = new AnchorPane();
-            boardPane.setPrefSize(220, 160);
+            boardPane.setPrefSize(260, 200); // già aggiornato!
             boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
-
-            Text label = new Text(player.getNickname());
-            label.setFill(Color.WHITE);
-            label.setStyle("-fx-font-size: 14;");
-            AnchorPane.setTopAnchor(label, 3.0);
-            AnchorPane.setLeftAnchor(label, 3.0);
-            boardPane.getChildren().add(label);
 
             ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()));
             boardImage.setFitWidth(285);
@@ -391,7 +391,18 @@ public class GameSceneBuilder {
             AnchorPane.setLeftAnchor(boardImage, 0.0);
             AnchorPane.setBottomAnchor(boardImage, 0.0);
             AnchorPane.setRightAnchor(boardImage, 0.0);
+
             boardPane.getChildren().add(boardImage);
+            boardImage.toBack();
+
+
+            Text label = new Text(player.getNickname());
+            label.setFill(Color.WHITE);
+            label.setStyle("-fx-font-size: 14;");
+            AnchorPane.setTopAnchor(label, 3.0);
+            AnchorPane.setLeftAnchor(label, 3.0);
+            boardPane.getChildren().add(label);
+
 
             for (CellPosition cell : player1ShipCells) {
                 Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
@@ -428,17 +439,19 @@ public class GameSceneBuilder {
             playerColumn.getChildren().addAll(playerReserve, boardPane);
             playerBoardsPane.getChildren().add(playerColumn);
             playerBoards.add(boardPane);
-            Player player1 = new Player(player.getNickname(), 0.0, player.getColor(), null, null);
-            Controller dummyController = new Controller(); // o un tuo mock / istanza corretta
-            PlayerBoard playerBoardLogic = new PlayerBoard(player1, dummyController);
-            playerBoardLogic.setPosVietate(false);
 
-            player.setMyBoard(playerBoardLogic);  // collega la board al player
-            players.add(player1);  // salva il player per usarlo dopo
+            //Controller dummyController = new Controller(); // usa il vero controller se disponibile
+            //PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
+            //playerBoardLogic.setPosVietate(false);
 
-            playerBoardViews.put(player1.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            //player.setMyBoard(playerBoardLogic);
+            players.add(player); // usa il player originale, non una copia
 
-            playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+           // playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
+            //playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
+
+            playerBoardMap.put(player.getNickname(), boardPane);
+            System.out.println("✅ [put] Salvo board di " + player.getNickname() + " → hash=" + System.identityHashCode(boardPane));
 
         }
 
@@ -782,10 +795,17 @@ public class GameSceneBuilder {
     }
 
     public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
-        PlayerBoardView view = GameSceneBuilder.getPlayerBoardView(nickname); // o accedi alla mappa direttamente
-        if (view == null) return;
+        AnchorPane board = playerBoardMap.get(nickname);
+        System.out.println("✅ [update] Sto usando board hash=" + System.identityHashCode(board));
 
-        Tile tile = TileFactory.createTile(tileToAdd, row, column, view.getPlayerBoard());
+        if (board == null) {
+            System.err.println("❌ Board GUI non trovata per " + nickname);
+            return;
+        }
+
+        System.out.println("🎯 Board trovata → hash=" + System.identityHashCode(board));
+
+        Tile tile = TileFactory.createTile(tileToAdd, row, column, null);
         if (tile == null) return;
 
         String imagePath = "/Images/Polytechnic/tiles/" + tileToAdd;
@@ -796,14 +816,21 @@ public class GameSceneBuilder {
 
         int x = 14 + (column - 4) * 37;
         int y = 10 + (row - 5) * 37;
+
         guiTile.setLayoutX(x);
         guiTile.setLayoutY(y);
-        guiTile.setDisable(true); // non interattiva
+        guiTile.setDisable(true);
 
         Platform.runLater(() -> {
-            System.out.println("✅ Aggiungo tile a board di " + nickname);
-            view.getVisualBoard().getChildren().add(guiTile);
+            System.out.println("🧩 Aggiunta tile: " + tileToAdd + " per " + nickname + " @ " + x + "," + y);
+            System.out.println("🧾 Prima dell'aggiunta: board children = " + board.getChildren().size());
+            guiTile.toFront();
+            board.getChildren().add(guiTile);
+            board.requestLayout();
+            System.out.println("🧾 Dopo l'aggiunta: board children = " + board.getChildren().size());
         });
     }
 
+
 }
+

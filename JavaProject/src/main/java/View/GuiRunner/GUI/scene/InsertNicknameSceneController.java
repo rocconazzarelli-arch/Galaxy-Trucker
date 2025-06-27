@@ -3,6 +3,7 @@ package View.GuiRunner.GUI.scene;
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.SceneController;
 import javafx.event.Event;
+import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -19,10 +20,15 @@ import observer.ViewObservable;
 
 public class InsertNicknameSceneController extends ViewObservable {
 
+    @FXML
     private TextField nicknameField;
+    @FXML
     private Label charCountLabel;
+    @FXML
     private Label errorLabel;
+    @FXML
     private Button submitButton;
+    @FXML
     private Button nextSceneButton;
     private static final int MAX_CHARS = 15;
     private String nickname;
@@ -109,6 +115,7 @@ public class InsertNicknameSceneController extends ViewObservable {
         new Thread(() -> notifyObserver(obs -> obs.onUpdateNickname(nickname))).start();
     }
 
+    @FXML
     private void onNextSceneClick(Event event) {
         // Creo controller scena nickname
         RoomConfigurationSceneController controller = new RoomConfigurationSceneController();

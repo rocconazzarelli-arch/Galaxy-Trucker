@@ -217,6 +217,7 @@ public class Gui extends ViewObservable implements View {
         this.currentPlayers = playerArray;
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
     }
+
     @Override
     public void updateFaceTileLists(String tileToRemove) {
         GameSceneBuilder.removeTileFromPool(tileToRemove);
@@ -224,11 +225,15 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
-        //metodo che aggiorna la playerboard del giocatore (se non è lui il giocatore)
-        if(nickname!=this.connection.getNickname()){
-            GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
-        }
+        //if (nickname.equals(this.connection.getNickname())) return;
+
+        System.out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
+        System.out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
+
+        GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
     }
+
+
 
     @Override
     public void startGuiHourglassTimer(){

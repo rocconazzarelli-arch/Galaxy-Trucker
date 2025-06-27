@@ -272,10 +272,10 @@ startNextAdventureCard();
 
             case JOIN_GAME:
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
+                String fullSender = joinMessage.getSender();           // es. "David:GUI"
 
                 if (game.getGameState() != GameState.LOGIN) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE",
-                            "Cannot join. Current game state: " + game.getGameState()));
+                    this.update(new GenericErrorMessage(fullSender, "Cannot join. Current game state: " + game.getGameState()));
                     break;
                 }
 
@@ -700,6 +700,15 @@ startNextAdventureCard();
                 game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
 
                 this.broadcast(new UpdateTileMessage("all", drawn));
+                System.out.println("FaceDown after: " + game.getFaceDownTiles().size());
+                System.out.println("FaceUp after: " + game.getFaceUpTiles().size());
+
+                // manda messaggio gui
+                for (String nickName : connectedClients.keySet()){
+                    if (!nickName.equals(mesg.getSender())) {
+                        this.update(new UpdateTileMessage(nickName, drawn));
+                    }
+                }
                 break;
 
             case TILE_UP:
@@ -721,6 +730,15 @@ startNextAdventureCard();
 
 
                 this.broadcast(new UpdateTileMessage("all", up));
+                System.out.println("FaceUp after: " + game.getFaceUpTiles().size());
+
+
+                // manda messaggio gui
+                for (String nickName : connectedClients.keySet()){
+                    if (!nickName.equals(messg.getSender())) {
+                        this.update(new UpdateTileMessage(nickName, up));
+                    }
+                }
                 break;
 
             case PLACED_TILE_GUI:
@@ -748,8 +766,14 @@ startNextAdventureCard();
                 placedTile1.setPlayerBoard(placePlayer.getMyBoard());
                 placePlayer.getMyBoard().addTile(placedTile1, row1, col1);
 
+                this.update(new PlayerBoardTileGuiMessage(tpm.getSender(), tpm.getPlacedTileId(), row1, col1));
+
                 //mandare messaggio di aggiornamento alle altre gui
-                this.broadcast(new PlayerBoardTileGuiMessage("all", tpm.getPlacedTileId(), row1, col1));
+                for (String nickName : connectedClients.keySet()){
+                    if (!nickName.equals(tpm.getSender())) {
+                        this.update(new PlayerBoardTileGuiMessage(nickName, tpm.getPlacedTileId(), row1, col1));
+                    }
+                }
                 break;
 
 

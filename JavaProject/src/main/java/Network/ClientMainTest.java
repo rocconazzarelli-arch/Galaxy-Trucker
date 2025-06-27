@@ -1,5 +1,6 @@
 package Network;
 
+import View.GuiRunner.GUI.Gui;
 import View.TUI.TUI;
 import View.GuiRunner.GUI.JavaFXGUI;
 

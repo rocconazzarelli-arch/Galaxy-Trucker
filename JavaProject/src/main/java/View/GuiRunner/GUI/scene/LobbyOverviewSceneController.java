@@ -2,6 +2,7 @@ package View.GuiRunner.GUI.scene;
 
 import View.GuiRunner.GUI.Gui;
 import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -13,7 +14,9 @@ import observer.ViewObservable;
 import java.util.List;
 public class LobbyOverviewSceneController extends ViewObservable implements  GenericSceneController {
 
+    @FXML
     private VBox lobbyListContainer;
+    @FXML
     private Button refreshButton;
     private Gui gui;
 
