@@ -5,10 +5,14 @@ import Controller.*;
 import java.io.Serializable;
 import java.util.List;
 
-// Classe astratta che rappresenta una carta evento del gioco.
-// Ogni carta ha un mazzo di provenienza, un valore in crediti, un numero di passi, un livello e uno stato di accessibilità.
+
+
+/**
+ * Class that represents an adventure card in the game, each card is from a deck, a value, number of steps
+ * a level and a state of accessibility
+ */
 public class Card implements Serializable {
-    // COdice identificativo della carta
+    // Codice identificativo della carta
     protected int cardId;
     // Mazzo da cui la carta proviene
     private Deck deck;
@@ -23,7 +27,7 @@ public class Card implements Serializable {
 
 
     /**
-     * Costruttore principale della carta.
+     * Main constructor of the card
      * @param deck Mazzo di provenienza
      * @param credit Crediti guadagnabili
      * @param steps Numero di passi da compiere
@@ -182,8 +186,8 @@ public class Card implements Serializable {
     }
 
     /**
-     * Metodo da sovrascrivere nelle sottoclassi per implementare il pattern Visitor.
-     * Permette al visitor di eseguire operazioni specifiche su una determinata carta.
+     * Method to overwrite in the subclasses for implement the pattern visitor
+     * it allows the visitor to execute specific operation on a certain card
      * @param visitor Visitor che visita la carta
      * @param gameboard La plancia di gioco
      * @param controller Il controller del gioco

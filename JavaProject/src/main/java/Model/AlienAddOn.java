@@ -2,14 +2,12 @@ package Model;
 
 import java.io.Serializable;
 
-// Tile speciale che rappresenta un modulo per alieni da collegare alla nave del giocatore.
-// Ogni modulo è associato a un colore di alieno (PURPLE o BROWN).
 public class AlienAddOn extends Tile implements Serializable {
-    // Colore dell'alieno associato al modulo: può essere PURPLE o BROWN
+
     private AlienColor color; //PURPLE O BROWN
     /**
-     * Costruisce una tile AlienAddOn, specificando i connettori, la posizione,
-     * il playerBoard di appartenenza e il colore dell'alieno associato.
+     * It builds a tile AlienAddon, specifying the connectors, the position, the playerboard and the color of
+     * the associated alien
      * @param connectors Array dei connettori della tile
      * @param row Riga sulla board
      * @param column Colonna sulla board

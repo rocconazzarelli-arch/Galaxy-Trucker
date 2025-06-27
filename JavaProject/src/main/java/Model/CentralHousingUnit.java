@@ -2,41 +2,47 @@ package Model;
 
 import java.io.Serializable;
 
-// Tile centrale abitativa che ospita astronauti.
-// Ogni unità centrale inizia con 2 astronauti e può aggiungerne o rimuoverne in base agli eventi di gioco.
+
+/**
+ * Central Housing Unit, that hosts the astronauts
+ * Each unit has 2 astronauts and can add or remove them depending on the events of the game
+ */
+
 public class CentralHousingUnit extends Tile implements Serializable {
-    // Numero di astronauti attualmente presenti nella tile
     private int numAstronauts;
 
     /**
-     * Costruisce una CentralHousingUnit inizializzando connettori, posizione, plancia del giocatore e astronauti iniziali.
-     * Nota: la tile parte sempre con 2 astronauti indipendentemente dal parametro passato.
+     * Build a CentralHousingUnit initializing connector, position, playerboard and initial astronauts.
+     * Each Tile starts with 2 astronauts
      * @param connectors Array dei connettori della tile
      * @param row Riga sulla board
      * @param column Colonna sulla board
      * @param playerBoard La plancia del giocatore proprietario
      */
-    //costruttore
     public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
         super(connectors, row, column, playerBoard, id);
         this.numAstronauts = 2;
     }
 
-    // Restituisce il numero attuale di astronauti presenti nella tile
-    //metodo per contare gli astronauti a bordo
+    /**
+     *
+     * @return number of astronauts in the tile
+     */
     public int countPassengers() {
         return numAstronauts;
     }
 
-    // Aggiunge 2 astronauti all'unità abitativa
-    //metodo per aggiungere astronauti
+    /**
+     * Adds two astronauts in the housing unit
+     */
     public void setAstronauts(){
         numAstronauts+= 2;
     }
 
     /**
-     * Rimuove 1 astronauta dalla tile, se disponibile.
-     * @return true se la rimozione è avvenuta, false altrimenti
+     *
+     * Removes 1 astronaut from the tile if avalabile
+     * @return true if the remove happened
      */
     // Removes 1 astronaut
     public boolean removeAstronauts(){
@@ -50,8 +56,8 @@ public class CentralHousingUnit extends Tile implements Serializable {
     }
 
     /**
-     * Simula la perdita di 1 astronauta a causa di un'epidemia.
-     * Stampa un messaggio di conferma o avviso se non ci sono astronauti.
+     * Method that simulates the loss of 1 astronaut in case of the adventure card epidemic
+     * Print a confirm message or alert if there aren't  astronauts
      */
     public void epidemicAstronauts() {
         if (numAstronauts>0) {
