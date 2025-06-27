@@ -25,7 +25,7 @@ import java.util.*;
 
 public class Gui extends ViewObservable implements View, Serializable {
     private ClientConnection connection;
-    private List<Player> currentPlayers;
+    private List<String> currentPlayers;
     private FlightSceneController flightController;
     private static final Set<String> addedFaceUpTiles = new HashSet<>();
 
@@ -216,7 +216,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray, String playerColor) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         this.currentPlayers = playerArray;
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray,  playerColor));
 
@@ -380,16 +380,6 @@ public class Gui extends ViewObservable implements View, Serializable {
         );
     }
 
-    private Player getPlayerByNickname(String nickname) {
-        if (currentPlayers == null) return null;
-
-        for (Player p : currentPlayers) {
-            if (p.getNickname().equals(nickname)) {
-                return p;
-            }
-        }
-        return null;
-    }
 
     @Override
     public void addFaceUpTile(String tilePath) {

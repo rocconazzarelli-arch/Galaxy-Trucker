@@ -10,10 +10,10 @@ public class StartBuildPhaseMessage extends Message implements Serializable {
     private final int hourglassTime;
     private final int maxFlips;
     private List<String> faceDownTiles;
-    private List<Player> playerArray;
+    private List<String> playerArray;
     private String color;
 
-    public StartBuildPhaseMessage(String sender, int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray, String color) {
+    public StartBuildPhaseMessage(String sender, int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String color) {
         super(sender, MessageType.START_BUILD_PHASE);
         this.hourglassTime = hourglassTime;
         this.maxFlips = maxFlips;
@@ -33,7 +33,7 @@ public class StartBuildPhaseMessage extends Message implements Serializable {
     public List<String> getFaceDownTiles() {
         return faceDownTiles;
     }
-    public List<Player> getPlayerArray() {
+    public List<String> getPlayerArray() {
         return playerArray;
     }
     public String getColor() {
