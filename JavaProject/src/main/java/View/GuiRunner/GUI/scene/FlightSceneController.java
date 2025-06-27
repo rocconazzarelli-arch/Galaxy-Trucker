@@ -151,6 +151,7 @@ public class FlightSceneController implements GenericSceneController {
                 "GT-new_tiles_16_for web61.jpg"
         };
 
+
         String currentNickname = gui.getConnection().getNickname();
         playerArray.sort((p1, p2) -> {
             if (p1.getNickname().equals(currentNickname)) return -1;

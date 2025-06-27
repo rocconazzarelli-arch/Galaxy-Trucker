@@ -5,7 +5,7 @@ import Model.*;
 import Network.ClientConnection;
 import Network.Rmi.RmiClientConnection;
 import Network.Socket.*;
-import View.GuiRunner.GUI.SceneController;
+//import View.GuiRunner.GUI.SceneController;
 import observer.ViewObservable;
 import observer.ViewObserver;
 
@@ -112,7 +112,7 @@ public class Controller implements CardVisitor, Serializable {
                     .stream()
                     .map(Tile::getImageId)
                     .toList();
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players));
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds));
         }
 
         System.out.println("Building Phase Started !");
@@ -166,7 +166,7 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -179,7 +179,7 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
 startNextAdventureCard();
     }
 
@@ -465,7 +465,7 @@ startNextAdventureCard();
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2( this, currentPlayer.getNickname());
+                        currentPlayer.getMyBoard().printPlayerBoard2( currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
@@ -1091,8 +1091,14 @@ startNextAdventureCard();
             System.out.println("=== WINNER ===");
             System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
 
+            // Crea mappa nickname → punteggio (intero arrotondato)
+            Map<String, Double> finalScores = new HashMap<>();
+            for (Player pl : allPlayers) {
+                finalScores.put(pl.getNickname(),  pl.getScore());
+            }
+
             //invio messaggio a tutti i client
-            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, allPlayers));
+            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, finalScores));
         }
     }
 

@@ -20,7 +20,7 @@ import java.util.Scanner;
 
 import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
-public class Gui extends ViewObservable implements View, Serializable {
+public class Gui extends ViewObservable implements View {
     private ClientConnection connection;
     private List<Player> currentPlayers;
     private FlightSceneController flightController;
@@ -117,12 +117,12 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askTileDecision(String sender, Tile tile) {
+    public void askTileDecision(String sender, String tile, int[] connectors) {
 
     }
 
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
 
     }
 
@@ -357,7 +357,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askPassengerTile(String sender, Controller controller) {
+    public void askPassengerTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Passenger",
                         sender + ", choose a tile to remove a passenger from:",
@@ -366,13 +366,14 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void askBatteryTile(String sender, Controller controller) {
+    public void askBatteryTile(String sender) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Remove Battery",
                         sender + ", choose a tile to remove a battery from:",
                         (row, col) -> sendMessageGUI(new TileToDeleteFromResponse(sender, row, col)))
         );
     }
+
 
     private Player getPlayerByNickname(String nickname) {
         if (currentPlayers == null) return null;

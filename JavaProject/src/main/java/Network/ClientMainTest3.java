@@ -1,7 +1,7 @@
 package Network;
 
 import View.TUI.TUI;
-import View.GuiRunner.GUI.JavaFXGUI;
+//import View.GuiRunner.GUI.JavaFXGUI;
 
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
@@ -45,7 +45,7 @@ public class ClientMainTest3 {
 
     private static void launchGUI() {
         System.out.println("✅ Avvio della GUI...");
-        JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
+        //JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
     }
 
     private synchronized static void launchTUI(Scanner globalScanner) {

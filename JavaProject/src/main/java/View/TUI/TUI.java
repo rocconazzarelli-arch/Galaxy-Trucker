@@ -4,8 +4,6 @@ import Message.*;
 import Model.*;
 import Controller.*;
 import Network.*;
-import View.GuiRunner.GUI.Gui;
-import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 
 import java.io.Serializable;
@@ -17,7 +15,6 @@ public class TUI implements View, Serializable {
 
     //Output stream
     private final GalaxyTruckersPrintStream out;
-    //private Scanner in = new Scanner(System.in);
     private String[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
@@ -301,19 +298,22 @@ public class TUI implements View, Serializable {
         } while (true);
     }
 
-//    public void connectionResponse(ConnectionResponse response) {
-//
-//        TuiPrinter.clearConsole(out);
-//        if (response.getStatus() == MessageStatus.ERROR) {
-//
-//
-//            promptError(response.getMessage(), false);
-//            out.println();
-//            doConnection();
-//        } else {
-//            out.println("Connected to server with username " + getUsername());
-//        }
-//    }
+    /*
+    public void connectionResponse(ConnectionResponse response) {
+
+        TuiPrinter.clearConsole(out);
+        if (response.getStatus() == MessageStatus.ERROR) {
+
+
+            promptError(response.getMessage(), false);
+            out.println();
+            doConnection();
+        } else {
+            out.println("Connected to server with username " + getUsername());
+        }
+    }
+
+     */
 
     public void loadResponse() {
 
@@ -800,7 +800,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void showWinner(String winnerName, double score, List<Player> players) {
+    public void showWinner(String winnerName, double score, Map<String, Double> finaleScores) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
@@ -822,7 +822,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);

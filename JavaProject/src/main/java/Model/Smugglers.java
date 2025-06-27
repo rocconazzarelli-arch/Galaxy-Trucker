@@ -84,7 +84,7 @@ public class Smugglers extends Enemies implements Serializable {
             } else if (firePowerResult < firePower) {
                 int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
                 while(leftToRemove > 0){
-                    rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                    rocket.getRocketPlayer().getMyBoard().removeBatteries();
                     leftToRemove--;
                 }
                 processSmugglersEffect(rockets, index + 1, gameBoard, controller);
@@ -102,7 +102,7 @@ public class Smugglers extends Enemies implements Serializable {
                         } else if (firePowerResult < firePower) {
                             int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
                             while(leftToRemove > 0){
-                                rocket.getRocketPlayer().getMyBoard().removeBatteries(controller);
+                                rocket.getRocketPlayer().getMyBoard().removeBatteries();
                                 leftToRemove--;
                             }
                             processSmugglersEffect(rockets, index + 1, gameBoard, controller);

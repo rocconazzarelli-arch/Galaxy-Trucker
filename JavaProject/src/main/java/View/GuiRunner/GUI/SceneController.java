@@ -37,6 +37,11 @@ public class SceneController extends ViewObservable {
         gui = guiInstance;
     }
 
+    public static Stage getMainStage()
+    {
+        return mainStage;
+    }
+
     public static Scene getActiveScene() {
         return activeScene;
     }
