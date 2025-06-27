@@ -535,6 +535,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case OPTIONAL_FLIP_HOURGLASS:
+                System.out.println("[SERVER] Ricevuto OPTIONAL_FLIP_HOURGLASS da " + receivedMessage.getSender());
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
                 Rocket rocket = playerFlipping.getMyRocket();
 

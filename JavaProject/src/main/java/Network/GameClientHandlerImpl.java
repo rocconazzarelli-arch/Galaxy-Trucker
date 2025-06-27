@@ -183,6 +183,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case FLIP_HOURGLASS:
+                System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
                 myView.startGuiHourglassTimer();
                 break;
 

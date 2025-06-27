@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.*;
 
-import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
+//import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
 public class Gui extends ViewObservable implements View, Serializable {
     private ClientConnection connection;
@@ -256,8 +256,12 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void startGuiHourglassTimer() {
-        GameSceneBuilder.startHourglassTimer(GameSceneBuilder.getHourglassButton());
+        System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
+        GameSceneBuilder.startHourglassTimerFromServer(GameSceneBuilder.getHourglassButton());
     }
+
+
+
 
 
     @Override
@@ -268,7 +272,6 @@ public class Gui extends ViewObservable implements View, Serializable {
             controller.updateRocketPositions(pathArray);
         });
     }
-
 
 
     @Override

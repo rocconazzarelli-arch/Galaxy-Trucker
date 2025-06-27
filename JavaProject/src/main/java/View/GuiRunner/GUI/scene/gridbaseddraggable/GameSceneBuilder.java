@@ -901,7 +901,7 @@ public class GameSceneBuilder {
 
                 // Abilita rotazione
                 newTile.setOnMouseClicked(ev -> {
-                    if (newTile.equals(activeTile)) rotateTile(newTile);
+                    if (newTile.equals(activeTile)) newTile.add1Rotation();
                 });
 
                 // Abilita drag & drop
