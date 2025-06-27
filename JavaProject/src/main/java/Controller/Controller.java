@@ -112,7 +112,7 @@ public class Controller implements CardVisitor, Serializable {
                     .stream()
                     .map(Tile::getImageId)
                     .toList();
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds));
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players));
         }
 
         System.out.println("Building Phase Started !");
@@ -163,10 +163,25 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("You can play the first card!");
-        List<Player> players = game.getRockets().stream()
+        List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
+                .map(Player::getNickname)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
+
+        for(String nickname: connectedClients.keySet()){
+            Player p =game.getPlayerByNickname(nickname);
+            //cambio da matrice di tile a matrice di string
+            Tile[][] matrix = p.getMyBoard().getMatrixBoard();
+            String[][] idMatrix = new String[matrix.length][matrix[0].length];
+            for (int i = 0; i < matrix.length; i++) {
+                for (int j = 0; j < matrix[i].length; j++) {
+                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+                }
+            }
+
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, idMatrix, p.getMyBoard().getNumberBatteries(), p.getMyBoard().countTotalCargo()
+                    , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber() ));
+        }
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -176,13 +191,24 @@ public class Controller implements CardVisitor, Serializable {
         game.getDeck().initializeGameDeck();
 
         System.out.println("You can play the first card!");
-        List<Player> players = game.getRockets().stream()
+        List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
+                .map(Player::getNickname)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
-startNextAdventureCard();
+
         for(String nickname: connectedClients.keySet()){
-            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+            Player p =game.getPlayerByNickname(nickname);
+            //cambio da matrice di tile a matrice di string
+            Tile[][] matrix = p.getMyBoard().getMatrixBoard();
+            String[][] idMatrix = new String[matrix.length][matrix[0].length];
+            for (int i = 0; i < matrix.length; i++) {
+                for (int j = 0; j < matrix[i].length; j++) {
+                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+                }
+            }
+
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, idMatrix, p.getMyBoard().getNumberBatteries(), p.getMyBoard().countTotalCargo()
+                    , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber() ));
         }
         startNextAdventureCard();
     }
@@ -468,7 +494,7 @@ startNextAdventureCard();
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2( currentPlayer.getNickname());
+                        currentPlayer.getMyBoard().printPlayerBoard2(  currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
@@ -1106,14 +1132,8 @@ startNextAdventureCard();
             System.out.println("=== WINNER ===");
             System.out.println("Congratulations " + winner.getNickname() + "! You have won with " + highestScore + " points!");
 
-            // Crea mappa nickname → punteggio (intero arrotondato)
-            Map<String, Double> finalScores = new HashMap<>();
-            for (Player pl : allPlayers) {
-                finalScores.put(pl.getNickname(),  pl.getScore());
-            }
-
             //invio messaggio a tutti i client
-            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, finalScores));
+            broadcast(new WinnerMessage("all", winner.getNickname(), highestScore, allPlayers));
         }
     }
 

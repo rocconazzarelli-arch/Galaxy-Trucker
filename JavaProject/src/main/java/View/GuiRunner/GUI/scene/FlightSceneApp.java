@@ -17,10 +17,19 @@ public class FlightSceneApp extends Application {
     }
     private List<String> players = new ArrayList<>();
     private String[][] matrix;
+    private  int batteries;
+    private  int cargo;
+    private  int passengers;
+    private  int aliens;
 
 
     @Override
     public void start(Stage primaryStage) {
+        this.batteries = 0;
+        this.cargo = 0;
+        this.passengers = 0;
+        this.aliens = 0;
+
         Player p1 = new Player("Alice", 0.0, "RED", null, null);
         Player p2 = new Player("Bob", 0.0, "BLUE", null, null);
 
@@ -33,9 +42,9 @@ public class FlightSceneApp extends Application {
         Tile tile = new Pipe(new int[]{1,3,3,0}, 5, 4, b1, "GT-new_tiles_16_for web53.jpg");
         b1.addTile(tile, 5, 4);
 
-        List<Player> players = List.of(p1, p2);
+        List<String> players = List.of(p1.getNickname(), p2.getNickname());
 
-        FlightSceneController controller = new FlightSceneController(primaryStage, null, players);
+        FlightSceneController controller = new FlightSceneController(primaryStage, null, players, matrix, batteries, cargo, passengers, aliens);
         Scene scene = new Scene(controller.getRoot(), 1300, 700);
         primaryStage.setScene(scene);
         primaryStage.show();

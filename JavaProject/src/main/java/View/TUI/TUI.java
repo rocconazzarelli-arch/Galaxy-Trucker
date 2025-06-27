@@ -5,6 +5,7 @@ import Model.*;
 import Controller.*;
 import Network.*;
 import View.View;
+import javafx.stage.Stage;
 
 import java.io.Serializable;
 import java.util.*;
@@ -843,7 +844,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray) {
+    public void startFlightPhase(String[] pathArray,  List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);

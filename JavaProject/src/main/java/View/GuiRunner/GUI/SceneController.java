@@ -58,9 +58,9 @@ public class SceneController extends ViewObservable {
         mainStage.setScene(buildScene);
     }
 
-    public static FlightSceneController switchToFlightScene(Gui gui)
+    public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens)
     {
-        FlightSceneController controller = new FlightSceneController(mainStage, gui, new ArrayList<>());
+        FlightSceneController controller = new FlightSceneController( mainStage,  gui, players, matrix,  batteries,  cargo,  passengers,  aliens);
         Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
         mainStage.setScene(flightScene);
         activeScene = flightScene;

@@ -11,6 +11,7 @@ import View.GuiRunner.GUI.scene.*;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
 import observer.ViewObservable;
 
 import java.io.Serializable;
@@ -148,12 +149,10 @@ public class Gui extends ViewObservable implements View {
             } else {
                 System.err.println("❌ La scena attiva non è FlightSceneController, cambio scena...");
 
-                FlightSceneController newFlightController = SceneController.switchToFlightScene(this);
+//                FlightSceneController newFlightController = SceneController.switchToFlightScene(this);
 
-                newFlightController.showCard(cardImagePath, cardID);
+                ((FlightSceneController)generic).showCard(cardImagePath, cardID);
 
-                // Aggiorna il riferimento locale (opzionale, se usi flightController)
-                this.flightController = newFlightController;
             }
         });
     }
@@ -265,9 +264,9 @@ public class Gui extends ViewObservable implements View {
 
 
     @Override
-    public void startFlightPhase(String[] pathArray) {
+    public void startFlightPhase(String[] pathArray, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
         Platform.runLater(() -> {
-            FlightSceneController controller = SceneController.switchToFlightScene(this);
+            FlightSceneController controller = SceneController.switchToFlightScene( this, players,  matrix,  batteries,  cargo,  passengers,  aliens);
             this.flightController = controller;
             controller.updateRocketPositions(pathArray);
         });
