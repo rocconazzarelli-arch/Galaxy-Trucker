@@ -52,7 +52,7 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles, List<Player>playerArray) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray) {
 
         guiRef = gui;
 
@@ -101,7 +101,6 @@ public class GameSceneBuilder {
             tile.setFitWidth(CELL_SIZE);
             tile.setFitHeight(CELL_SIZE);
 
-
             tile.setOnMouseClicked(event -> {
 
                 if (buildPhaseEnded) {
@@ -132,7 +131,7 @@ public class GameSceneBuilder {
                         warn.showAndWait();
                         return;
                     }
-                    // If it was already snapped into a cell but not fully locked, lock it now
+                    // If it *was* already snapped into a cell but not fully locked, lock it now
                     activeTile.setOnMousePressed(null);
                     activeTile.setOnMouseDragged(null);
                     activeTile.setOnMouseReleased(null);
@@ -151,8 +150,7 @@ public class GameSceneBuilder {
                 gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                 tile.reveal();
-                ImageTile placedTile = new ImageTile(imagePath);
-                placedTile.reveal();
+                ImageTile placedTile = new ImageTile(imagePath);                placedTile.reveal();
                 placedTile.setFitWidth(CELL_SIZE);
                 placedTile.setFitHeight(CELL_SIZE);
                 activeTile = placedTile;
@@ -351,11 +349,13 @@ public class GameSceneBuilder {
 
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
-                System.out.println("[GUI] messaggio per girare la clessidra");
+                System.out.println("[GUI] Clessidra: invio messaggio al server");
                 gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));
-                startHourglassTimer(hourglassButton);
             }
         });
+
+
+
 
 
         Button checkBoardButton = new Button("Check Board");
@@ -446,8 +446,8 @@ public class GameSceneBuilder {
             case "GREEN" -> 1;
             default -> -1;
         };
-        Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
-        ImageTile fixedTile = new ImageTile(logicFixedTile, "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+        //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
+        ImageTile fixedTile = new ImageTile("/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
         fixedTile.reveal();
         fixedTile.setFitWidth(CELL_SIZE);
         fixedTile.setFitHeight(CELL_SIZE);
@@ -552,11 +552,6 @@ public class GameSceneBuilder {
 //                    });
 //                }
 
-            }
-
-            //perchè?
-            if (hourglassFinishedCount == 2 && !buildPhaseEnded) {
-                startHourglassTimer(hourglassButton);
             }
         });
 
@@ -731,9 +726,12 @@ public class GameSceneBuilder {
     }
 
     public static void startHourglassTimer(Button hourglassButton) {
-        System.out.println("arriva il messaggio che deve ripartire una clessidra");
-        if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
+        System.out.println("[startHourglassTimer] Clessidra locale");
+
+        if (hourglassRunning || hourglassUsedCount >= MAX_HOURGLASS_USES) {
+            System.out.println("⛔ Clessidra già in esecuzione o terminata");
             return;
+        }
 
         hourglassUsedCount++;
         hourglassRunning = true;
@@ -743,15 +741,45 @@ public class GameSceneBuilder {
             hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
         });
 
+        hourglassButton.setOnAction(e -> {
+            if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                System.out.println("[GUI] Clessidra: invio messaggio al server");
+                guiRef.sendMessageGUI(new FlipHourglassMessage(guiRef.getConnection().getNickname()));
+
+                // Disattiva localmente subito
+                hourglassButton.setDisable(true);
+            }
+        });
+
+
+        startCommonHourglassCountdown();
+    }
+
+    public static void startHourglassTimerFromServer(Button hourglassButton) {
+        System.out.println("⏳ Avvio clessidra da MESSAGGIO SERVER (ignora flag hourglassRunning)");
+
+        hourglassUsedCount++;
+        hourglassRunning = true;
+
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+            countdownLabel.setText("⏳ 90");
+        });
+
+        startCommonHourglassCountdown();
+    }
+
+
+    private static void startCommonHourglassCountdown() {
         boolean[] thisTimerActive = {true};
         runningFlags.forEach(flag -> flag[0] = false);
         runningFlags.add(thisTimerActive);
 
         new Thread(() -> {
-            int timeLeft = 5;
-
+            int timeLeft = 90;
             while (timeLeft >= 0) {
-                if (!thisTimerActive[0] || !hourglassRunning) return;
+                if (!thisTimerActive[0]) return;
 
                 final int displayTime = timeLeft;
                 Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
@@ -761,42 +789,21 @@ public class GameSceneBuilder {
                 } catch (InterruptedException e) {
                     return;
                 }
-
                 timeLeft--;
             }
 
-            if (thisTimerActive[0] && hourglassRunning) {
-                hourglassFinishedCount++;  // aumenta contatore clessidre terminate
+            if (thisTimerActive[0]) {
+                hourglassFinishedCount++;
 
                 Platform.runLater(() -> {
                     countdownLabel.setText("⏳ Time is up!");
-
-                    // Solo alla fine della TERZA clessidra termina la fase di building
-                    if (hourglassFinishedCount == 3) {
-                        buildPhaseEnded = true;
-                    }
-
                     hourglassRunning = false;
-
-                    if (activeTile != null) {
-                        String nickname = guiRef.getConnection().getNickname();
-                        FlowPane playerReserve = playerReserveMap.get(nickname);
-                        reserveTiles.add(activeTile);
-                        playerReserve.getChildren().add(activeTile);
-                        activeTile = null;
-                    }
-
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Clessidra terminata");
-                    alert.setHeaderText("⏳ Tempo scaduto!");
-                    alert.setContentText(hourglassFinishedCount == 3
-                            ? "La fase di costruzione è terminata."
-                            : "Puoi continuare a costruire.");
-                    alert.showAndWait();
                 });
             }
         }).start();
     }
+
+
 
     public static List<Player> getPlayers() {
         return players;
@@ -862,7 +869,7 @@ public class GameSceneBuilder {
                 return;
             }
 
-            ImageTile tile = new ImageTile(logicTile, tilePath);
+            ImageTile tile = new ImageTile( tilePath);
             tile.reveal(); // mostra faccia visibile
             tile.setFitWidth(37);
             tile.setFitHeight(37);
@@ -886,7 +893,7 @@ public class GameSceneBuilder {
                 guiRef.sendMessageGUI(new TileDrawnMessage(guiRef.getConnection().getNickname(), tile.getImagePath()));
 
                 // Crea una nuova istanza logica e grafica
-                ImageTile newTile = new ImageTile(logicTile, tile.getImagePath());
+                ImageTile newTile = new ImageTile( tile.getImagePath());
                 newTile.reveal();
                 newTile.setFitWidth(CELL_SIZE);
                 newTile.setFitHeight(CELL_SIZE);
@@ -901,7 +908,7 @@ public class GameSceneBuilder {
 
                 // Abilita rotazione
                 newTile.setOnMouseClicked(ev -> {
-                    if (newTile.equals(activeTile)) newTile.rotateTile();
+                    if (newTile.equals(activeTile)) newTile.add1Rotation();
                 });
 
                 // Abilita drag & drop
@@ -982,12 +989,7 @@ public class GameSceneBuilder {
                     lockedTiles.add(tile);
                     activeTile = null;
 
-                    guiRef.sendMessageGUI(new PlacedTileGuiMessage(
-                            guiRef.getConnection().getNickname(),
-                            imageId,
-                            nearest.row + 5,
-                            nearest.col + 4
-                    ));
+                    guiRef.sendMessageGUI(new PlacedTileGuiMessage(guiRef.getConnection().getNickname(), imageId, nearest.row + 5, nearest.col + 4, 0));
                 }
             }
         });
