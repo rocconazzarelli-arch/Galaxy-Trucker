@@ -132,7 +132,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile.toString());
         controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia stata messa tra le faceUp
@@ -156,7 +156,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile.toString());
         controller.onMessageReceived(msg, null);
 
         // Controlla che la tile sia nello stock e non più in mano
@@ -180,7 +180,7 @@ public class ControllerTest extends TestCase {
         player.setTileInHand(tile);
 
         // Manda la decisione di scartare
-        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile);
+        TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile.toString());
         controller.onMessageReceived(msg, null);
 
         // La tile dovrebbe essere ancora in mano (si aspetta solo che venga piazzata)

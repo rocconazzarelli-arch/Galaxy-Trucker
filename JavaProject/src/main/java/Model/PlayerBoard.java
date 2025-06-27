@@ -103,7 +103,7 @@ public class PlayerBoard implements Serializable {
             System.out.println();
         }
     }
-    public void printPlayerBoard2(Controller controller, String recipientNickname) {
+    public void printPlayerBoard2( String recipientNickname) {
         StringBuilder shipRepresentation = new StringBuilder();
 
         for (int i = minRows; i < numRows; i++) {
@@ -122,7 +122,7 @@ public class PlayerBoard implements Serializable {
         }
 
         // Invia il messaggio con la rappresentazione della nave al giocatore
-        controller.update(new PrintShipMessage(recipientNickname, shipRepresentation.toString()));
+        this.controller.update(new PrintShipMessage(recipientNickname, shipRepresentation.toString()));
     }
 
 
@@ -136,23 +136,23 @@ public class PlayerBoard implements Serializable {
         tile.setRow(row);
         tile.setCol(col);
         String pos = row + "," + col;
-        System.out.println("OK2");
+        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
         if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {
                     matrixBoard[row][col] = tile;
                     //System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
                     if(player != null) {
-                        this.controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
+                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile placed at position: " + pos));
                     }
                 }
                 else {
                     System.out.println("There's no cell to insert a tile here");
-                    this.controller.update(new GenericConfirmationMessage(player.getNickname(), "There's no cell to insert a tile here"));
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "There's no cell to insert a tile here"));
                 }
             } else {
                 System.out.println("There's already a tile here");
-                this.controller.update(new GenericConfirmationMessage(player.getNickname(), "There's already a tile here"));
+                controller.update(new GenericConfirmationMessage(player.getNickname(), "There's already a tile here"));
             }
         }
     }
@@ -388,7 +388,7 @@ public class PlayerBoard implements Serializable {
         if(!(controller.isLearningFlight() && controller.getGame().getGameState()==GameState.BUILDING)){
             this.player.addScore(-1);
         }
-        player.getMyBoard().printPlayerBoard2(controller, player.getNickname());
+        player.getMyBoard().printPlayerBoard2(player.getNickname());
         checkBoardConnections();
     }
 
@@ -814,7 +814,7 @@ public class PlayerBoard implements Serializable {
                                     controller.askUseShieldAsync(player.getNickname(), direction)
                                             .thenAccept(response -> {
                                                 if (response) {
-                                                    removeBatteries(controller);
+                                                    removeBatteries();
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
                                                     controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
@@ -864,7 +864,7 @@ public class PlayerBoard implements Serializable {
                                     controller.askUseShieldAsync(player.getNickname(), direction)
                                             .thenAccept(response -> {
                                                 if (response) {
-                                                    removeBatteries(controller);
+                                                    removeBatteries();
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
                                                     controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
@@ -914,7 +914,7 @@ public class PlayerBoard implements Serializable {
                                     controller.askUseShieldAsync(player.getNickname(), direction)
                                             .thenAccept(response -> {
                                                 if (response) {
-                                                    removeBatteries(controller);
+                                                    removeBatteries();
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
                                                     controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
@@ -965,7 +965,7 @@ public class PlayerBoard implements Serializable {
                                     controller.askUseShieldAsync(player.getNickname(), direction)
                                             .thenAccept(response -> {
                                                 if (response) {
-                                                    removeBatteries(controller);
+                                                    removeBatteries();
                                                     System.out.println("Shield used to block the meteor at " + finalRow + "," + finalCol);
                                                     controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor at " + finalRow + "," + finalCol));
                                                     return;
@@ -1072,7 +1072,7 @@ public class PlayerBoard implements Serializable {
                                 controller.askUseShieldAsync(player.getNickname(), direction)
                                         .thenAccept(response -> {
                                             if (response) {
-                                                removeBatteries(controller);
+                                                removeBatteries();
                                                 System.out.println("Shield used to block the meteor.");
                                                 controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
@@ -1126,7 +1126,7 @@ public class PlayerBoard implements Serializable {
                                 controller.askUseShieldAsync(player.getNickname(), direction)
                                         .thenAccept(response -> {
                                             if (response) {
-                                                removeBatteries(controller);
+                                                removeBatteries();
                                                 System.out.println("Shield used to block the meteor.");
                                                 controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
@@ -1193,7 +1193,7 @@ public class PlayerBoard implements Serializable {
                                 controller.askUseShieldAsync(player.getNickname(), direction)
                                         .thenAccept(response -> {
                                             if (response) {
-                                                removeBatteries(controller);
+                                                removeBatteries();
                                                 System.out.println("Shield used to block the meteor.");
                                                 controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
@@ -1265,7 +1265,7 @@ public class PlayerBoard implements Serializable {
                                 controller.askUseShieldAsync(player.getNickname(), direction)
                                         .thenAccept(response -> {
                                             if (response) {
-                                                removeBatteries(controller);
+                                                removeBatteries();
                                                 System.out.println("Shield used to block the meteor.");
                                                 controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
@@ -1339,10 +1339,10 @@ public class PlayerBoard implements Serializable {
         System.out.println("Batteries setted: "+number+" batteries");
         this.numberBatteries = number;
     }
-    public void removeBatteries(Controller controller) {
+    public void removeBatteries() {
         String playerName= getPlayer().getNickname();
 
-        if(controller.getOfflinePlayers().contains(player)){
+        if(this.controller.getOfflinePlayers().contains(player)){
             List<Tile> possibleTiles = new ArrayList<>();
             Tile choosenTile= null;
             for (int i = 0; i < numRows; i++) {
@@ -1364,11 +1364,11 @@ public class PlayerBoard implements Serializable {
                     controller.update(new GenericConfirmationMessage(player.getNickname(), "Battery removed from tile at " + row + "," + col));
                     return;
                 } else {
-                    removeBatteries(controller); // Ask again
+                    removeBatteries(); // Ask again
                 }
             }
         }else{
-            controller.askTilePlacementAsync(playerName, "BATTERY", new AskBatteryTileMessage(playerName, controller))
+            this.controller.askTilePlacementAsync(playerName, "BATTERY", new AskBatteryTileMessage(playerName))
                     .thenAccept(response -> {
                         int row = response.getRow();
                         int col = response.getCol();
@@ -1376,7 +1376,7 @@ public class PlayerBoard implements Serializable {
                         if (matrixBoard[row][col] == null) {
                             System.out.println("There is no tile in that position. Try an other position!");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), "There is no tile in that position. Try an other position!"));
-                            removeBatteries(controller); // Ask again
+                            removeBatteries(); // Ask again
                             return;
                         }
 
@@ -1387,12 +1387,12 @@ public class PlayerBoard implements Serializable {
                                 controller.update(new GenericConfirmationMessage(player.getNickname(), "Battery removed from tile at " + row + "," + col));
                                 return;
                             } else {
-                                removeBatteries(controller); // Ask again
+                                removeBatteries(); // Ask again
                             }
                         } else {
                             System.out.println("Tile requested isn't a power center");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile requested isn't a power center"));
-                            removeBatteries(controller); // Ask again
+                            removeBatteries(); // Ask again
                         }
                     });
         }

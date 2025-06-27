@@ -51,36 +51,36 @@ public class TuiPrinter {
         }
     }
 
-    public static void printShipWithSymbols(GalaxyTruckersPrintStream out, Tile[][] shipGrid, boolean[][] validPositions) {
-        int rows = shipGrid.length;
-        int cols = shipGrid[0].length;
-
-        // Print column numbers for easier reference
-        out.print("   ");
-        for (int col = 0; col < cols; col++) {
-            out.print("  " + col + " ");
-        }
-        out.println();
-
-        // Loop through each row of the ship
-        for (int row = 0; row < rows; row++) {
-            out.print(" " + row + " "); // Print row number
-
-            // Loop through each column in the row
-            for (int col = 0; col < cols; col++) {
-                if (validPositions[row][col]) {
-                    Tile tile = shipGrid[row][col];
-                    if (tile == null) {
-                        out.print("[ . ]"); // Empty valid slot
-                    } else {
-                        out.print("[" + tile + "]");
-                    }
-                } else {
-                    out.print("[ X ]"); // Invalid slot
-                }
-            }
-            out.println();
-        }
+    public static void printShipWithSymbols(GalaxyTruckersPrintStream out, String[][] shipGrid, boolean[][] validPositions) {
+//        int rows = shipGrid.length;
+//        int cols = shipGrid[0].length;
+//
+//        // Print column numbers for easier reference
+//        out.print("   ");
+//        for (int col = 0; col < cols; col++) {
+//            out.print("  " + col + " ");
+//        }
+//        out.println();
+//
+//        // Loop through each row of the ship
+//        for (int row = 0; row < rows; row++) {
+//            out.print(" " + row + " "); // Print row number
+//
+//            // Loop through each column in the row
+//            for (int col = 0; col < cols; col++) {
+//                if (validPositions[row][col]) {
+//                    String tile = shipGrid[row][col];
+//                    if (tile == null) {
+//                        out.print("[ . ]"); // Empty valid slot
+//                    } else {
+//                        out.print("[" + tile + "]");
+//                    }
+//                } else {
+//                    out.print("[ X ]"); // Invalid slot
+//                }
+//            }
+//            out.println();
+//        }
     }
 
 

@@ -62,7 +62,6 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         // IP input
         Label ipLabel = createLabel("IP Address:");
         ipField = new TextField();
-        ipField.setPromptText("10.173.216.98");
         ipField.setMaxWidth(300);
         ipField.setStyle("-fx-font-size: 14px;");
 
@@ -173,8 +172,12 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
             System.out.println("✅ Connessione a " + ip + ":" + port + " con room: " + roomName);
 
-            SceneController.changeRootPane(observers, confirmRoomButton.getScene(), "LobbyOverview.fxml");
+            LobbyOverviewSceneController lobbyController = new LobbyOverviewSceneController();
+            lobbyController.setGui(gui);
+            lobbyController.addAllObservers(observers);
 
+            Scene lobbyScene = lobbyController.createScene();
+            SceneController.getMainStage().setScene(lobbyScene);
         } catch (Exception e) {
             showAlert("Errore durante la connessione: " + e.getMessage());
             e.printStackTrace();

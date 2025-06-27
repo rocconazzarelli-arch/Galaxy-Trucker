@@ -5,9 +5,9 @@ import Utility.GameConstants;
 
 public class UpdateShipMessage extends Message {
     private final String nickname;
-    private final Tile[][] shipGrid;
+    private final String[][] shipGrid;
 
-    public UpdateShipMessage(String nickname, Tile[][] shipGrid) {
+    public UpdateShipMessage(String nickname, String[][] shipGrid) {
         super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP);
         this.nickname = nickname;
         this.shipGrid = shipGrid;
@@ -17,7 +17,7 @@ public class UpdateShipMessage extends Message {
         return nickname;
     }
 
-    public Tile[][] getShipGrid() {
+    public String[][] getShipGrid() {
         return shipGrid;
     }
 }

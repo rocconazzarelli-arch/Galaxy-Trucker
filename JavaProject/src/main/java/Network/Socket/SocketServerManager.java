@@ -7,12 +7,13 @@ import Network.Socket.SocketClientConnection;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SocketServerManager extends Thread {
+public class SocketServerManager extends Thread implements Serializable {
 
     private int port;
     private Map<String, SocketClientConnection> clients;
@@ -37,7 +38,7 @@ public class SocketServerManager extends Thread {
     }
 
     @Override
-    public void run() {
+    public  void run() {
         try {
             serverSocket = new ServerSocket(port);
             System.out.println("[SocketServerManager] Listening on port " + port);

@@ -8,17 +8,17 @@ import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.concurrent.BlockingQueue;
 
-import static View.TUI.TuiPrinter.printShipWithSymbols;
 
-public class TUI implements View {
+public class TUI implements View, Serializable {
 
     //Output stream
     private final GalaxyTruckersPrintStream out;
     //private Scanner in = new Scanner(System.in);
-    private Tile[][] currentShipGrid;
+    private String[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
     private String clientToken;
@@ -28,7 +28,7 @@ public class TUI implements View {
 
 
 
-    public TUI(ClientConnection connection, Tile[][] currentShipGrid, BlockingQueue<String> inputQueue) {
+    public TUI(ClientConnection connection, String[][] currentShipGrid, BlockingQueue<String> inputQueue) {
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
         this.currentShipGrid = currentShipGrid;
@@ -47,18 +47,20 @@ public class TUI implements View {
      */
 
 
-    private synchronized int readIntegerNumberFromQueue() {
-        while (true) {
-            try {
+    private synchronized int readIntegerNumberFromQueue()
+    {
+            try
+            {
                 String line = inputQueue.take();
                 return Integer.parseInt(line.trim());
-            } catch (NumberFormatException e) {
+            } catch (NumberFormatException e)
+            {
                 out.println("Invalid input format. Please enter a valid number.");
+                return -1;
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 return -1; // oppure gestisci come errore
             }
-        }
     }
 
     private String readLineFromQueue() {
@@ -91,7 +93,7 @@ public class TUI implements View {
 
 
     // Start the TUI and handle connection info
-    public void startViewAndConnection() {
+    public void startViewAndConnection(ConnectionFactory connectionFactory) {
 
         String galaxyTruckerLogo =
                 "          ____     __       _           __       __      __  __    __       \n" +
@@ -111,7 +113,7 @@ public class TUI implements View {
         out.println(ColorUI.YELLOW_TEXT + galaxyTruckerLogo + ColorUI.RESET);
         out.println("Welcome to Galaxy Trucker – The Space Trucking Adventure!");
         out.println("Starting the connection phase...");
-        this.doConnection();
+        this.doConnection(connectionFactory);
 
     }
 
@@ -119,11 +121,6 @@ public class TUI implements View {
     public void setConnection(ClientConnection connection)
     {
         this.connection = connection;
-    }
-
-    public void setCurrentShipGrid(Tile[][] currentShipGrid)
-    {
-        this.currentShipGrid = currentShipGrid;
     }
 
     /**
@@ -196,7 +193,7 @@ public class TUI implements View {
     /**
      * Create connection!!
      */
-    public void doConnection() {
+    public void doConnection(ConnectionFactory connectionFactory) {
 
         boolean validConnection = false;
         boolean firstError = true;
@@ -250,7 +247,7 @@ public class TUI implements View {
         }
 
         try {
-            this.connection = ConnectionFactory.createConnection(connection, username, address, port, this, roomName);
+            this.connection = connectionFactory.createConnection(connection, username, address, port, this, roomName);
 
             if (this.connection == null) {
                 promptError("Connection failed unexpectedly.", true);
@@ -304,19 +301,19 @@ public class TUI implements View {
         } while (true);
     }
 
-    public void connectionResponse(ConnectionResponse response) {
-
-        TuiPrinter.clearConsole(out);
-        if (response.getStatus() == MessageStatus.ERROR) {
-
-
-            promptError(response.getMessage(), false);
-            out.println();
-            doConnection();
-        } else {
-            out.println("Connected to server with username " + getUsername());
-        }
-    }
+//    public void connectionResponse(ConnectionResponse response) {
+//
+//        TuiPrinter.clearConsole(out);
+//        if (response.getStatus() == MessageStatus.ERROR) {
+//
+//
+//            promptError(response.getMessage(), false);
+//            out.println();
+//            doConnection();
+//        } else {
+//            out.println("Connected to server with username " + getUsername());
+//        }
+//    }
 
     public void loadResponse() {
 
@@ -437,11 +434,11 @@ public class TUI implements View {
 
     //ASK_TILE_DECISION
     @Override
-    public void askTileDecision(String sender, Tile tile) {
+    public void askTileDecision(String sender, String tile, int[] connectors) {
         boolean decisionMade = false;
 
         while (!decisionMade) {
-            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
             out.println("What do you want to do?");
             out.println("1. PLACE");
             out.println("2. DISCARD");
@@ -486,8 +483,8 @@ public class TUI implements View {
 
     //ASK_TILE_PLACEMENT
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
-        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
+        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
 
 
         // Ask the user to select a tile (row and column)
@@ -498,9 +495,9 @@ public class TUI implements View {
     }
 
     @Override
-    public void updateShip(UpdateShipMessage msg) {
-        this.currentShipGrid = msg.getShipGrid();
-        showModelUpdate();
+    public void updateShip(String nickname, String[][] updatedMatrix ) {
+//        this.currentShipGrid = updatedMatrix;
+//        showModelUpdate();
     }
 
     @Override
@@ -510,7 +507,7 @@ public class TUI implements View {
 
     @Override
     public void showModelUpdate() {
-        printShipWithSymbols(out, currentShipGrid, validPositions);
+        //printShipWithSymbols(out, currentShipGrid, validPositions);
     }
 
     //ASK_PASSENGER_TYPE
@@ -570,8 +567,8 @@ public class TUI implements View {
 
     //ASK_SHOW_CARD
     @Override
-    public void askShowCard(String sender, Card card){
-        out.println("Card drowned: " + card.getCardName());
+    public void askShowCard(String sender, String cardString, String cardImageString, int cardID){
+        out.println("Card drowned: " + cardString);
     }
 
 
@@ -639,7 +636,7 @@ public class TUI implements View {
 
     //ASK_BATTERY_TILE
     @Override
-    public void askBatteryTile(String sender, Controller controller) {
+    public void askBatteryTile(String sender) {
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
 
         int row = askRow();      // già usa queue
@@ -651,7 +648,7 @@ public class TUI implements View {
 
     //ASK_PASSENGER_TILE
     @Override
-    public void askPassengerTile(String sender, Controller controller) {
+    public void askPassengerTile(String sender) {
         out.println(sender + ", choose a tile to remove a passenger from:");
 
         int row = askRow();      // già usa queue
@@ -680,7 +677,7 @@ public class TUI implements View {
 
     //ASK_CARGO_PLACEMENT
     @Override
-    public void askCargoPlacement(String sender, int cargo, Controller controller) {
+    public void askCargoPlacement(String sender, int cargo) {
         out.println(sender + ", you received cargo with value: " + cargo);
         out.println("Please choose a storage tile to place your cargo:");
 
@@ -825,7 +822,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
@@ -889,7 +886,7 @@ public class TUI implements View {
         }
     }
 
-//
+   /*
     public int readIntegerNumber() {
         Scanner in = new Scanner(System.in);
 
@@ -903,16 +900,9 @@ public class TUI implements View {
 
         return number;
     }
+    */
 
 
-    public static void waitForMilliseconds(long milliseconds) {
-        try {
-            Thread.sleep(milliseconds);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt(); // reimposta lo stato di interruzione
-            System.out.println("Thread interrotto durante l'attesa.");
-        }
-    }
 
 
     public String getUsername() {

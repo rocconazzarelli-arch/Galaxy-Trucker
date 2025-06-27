@@ -4,9 +4,9 @@ import Model.Tile;
 
 public class TileDecisionResponseMessage extends Message {
     private TileDecisionType decision;
-    private Tile tile;
+    private String tile;
 
-    public TileDecisionResponseMessage(String sender, TileDecisionType decision, Tile tile) {
+    public TileDecisionResponseMessage(String sender, TileDecisionType decision, String tile) {
         super(sender, MessageType.TILE_DECISION);
         this.decision = decision;
         this.tile = tile;
@@ -16,7 +16,7 @@ public class TileDecisionResponseMessage extends Message {
         return decision;
     }
 
-    public Tile getTile() {
+    public String getTile() {
         return tile;
     }
 }

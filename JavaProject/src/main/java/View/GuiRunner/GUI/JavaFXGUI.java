@@ -7,31 +7,33 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import static View.GuiRunner.GUI.SceneController.setMainStage;
-
 
 public class JavaFXGUI extends Application {
 
     private Gui gui;
 
     @Override
-    public void start(Stage stage) {
-        // 1. Creo la GUI
+    public void start(Stage stage) throws Exception {
+        // Load the Start scene
+
+        //creo gui prima di ogni scena
         this.gui = new Gui(null);
+        SceneController.setGui(gui);
+        SceneController.setMainStage(stage);
 
-        // 2. Setto lo stage principale nel controller delle scene
-        setMainStage(stage);
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("/fxml/startScreen.fxml"));
+        Parent root = loader.load();
 
-        // 3. Creo manualmente il controller della start screen
-        StartScreenController controller = new StartScreenController();
+        // Get the controller of the Start scene
+        StartScreenController controller = loader.getController();
         controller.setGui(gui);
 
-        // 4. Creo la scena direttamente in Java
-        Scene scene = controller.createScene();
 
-        // 5. Imposto la scena sullo stage
+        // Create the scene and set it on the stage
+        Scene scene = new Scene(root, 900, 700);
         stage.setScene(scene);
-        stage.setFullScreen(true);  // se vuoi fullscreen
+        stage.setFullScreen(true);  // Set full screen if required
         stage.show();
     }
 

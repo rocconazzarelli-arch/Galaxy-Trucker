@@ -6,7 +6,6 @@ import Model.Player;
 import Model.Tile;
 import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
-import View.GuiRunner.GUI.scene.InsertNicknameSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
@@ -33,13 +32,10 @@ public class SceneController extends ViewObservable {
     public static void setMainStage(Stage stage) {
         mainStage = stage;
     }
-    public static Stage getMainStage() {
-        return mainStage;
-    }
 
-//    public static void setGui(Gui guiInstance) {
-//        gui = guiInstance;
-//    }
+    public static void setGui(Gui guiInstance) {
+        gui = guiInstance;
+    }
 
     public static Scene getActiveScene() {
         return activeScene;
@@ -50,13 +46,14 @@ public class SceneController extends ViewObservable {
     }
 
 
-    public static void switchToBuildScene(Gui gui, List<Tile> faceDownTiles, List<Player> playerArray) {
+    public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<Player> playerArray) {
         Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray);
         mainStage.setScene(buildScene);
     }
 
-    public static FlightSceneController switchToFlightScene(Gui gui, List<Player> playerArray) {
-        FlightSceneController controller = new FlightSceneController(mainStage, gui, playerArray);
+    public static FlightSceneController switchToFlightScene(Gui gui)
+    {
+        FlightSceneController controller = new FlightSceneController(mainStage, gui);
         Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
         mainStage.setScene(flightScene);
         activeScene = flightScene;
@@ -85,12 +82,6 @@ public class SceneController extends ViewObservable {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
         mainStage.setScene(endScene);
     }
-
-    public static void switchToNicknameScene(Gui gui) {
-
-    }
-
-
 
     public static <P> P changeRootPane(List<ViewObserver> observerList, Scene scene, String fxml) {
         P controller;
