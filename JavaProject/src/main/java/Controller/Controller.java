@@ -112,7 +112,8 @@ public class Controller implements CardVisitor, Serializable {
                     .stream()
                     .map(Tile::getImageId)
                     .toList();
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players));
+            String color = rocket.getRocketPlayer().getColor();
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players, color));
         }
 
         System.out.println("Building Phase Started !");

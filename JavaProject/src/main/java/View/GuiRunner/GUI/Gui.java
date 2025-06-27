@@ -216,9 +216,9 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray, String playerColor) {
         this.currentPlayers = playerArray;
-        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray,  playerColor));
     }
 
     @Override

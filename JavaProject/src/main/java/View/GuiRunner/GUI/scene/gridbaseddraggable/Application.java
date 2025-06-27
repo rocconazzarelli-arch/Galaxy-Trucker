@@ -21,7 +21,8 @@ public class Application extends javafx.application.Application {
         initializeFaceDownTiles();
         initializePlayers();
 
-        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray);
+        String playerColor = "BLUE";
+        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray, playerColor);
         primaryStage.setTitle("Galaxy Trucker Multiplayer GUI");
         primaryStage.setScene(scene);
 
