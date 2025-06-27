@@ -5,16 +5,17 @@ import Controller.*;
 import Model.*;
 
 import java.awt.*;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 
-public class GameRoom {
-
+public class GameRoom implements Serializable {
 
         private final String roomName;
         private final Game game;
         private final Controller controller;
         private  ArrayList<String> roomMembers;
+
 
 
         public GameRoom(String roomName, ArrayList<String> roomMembers) {
@@ -25,6 +26,7 @@ public class GameRoom {
             this.game.setController(this.controller);
             this.game.setGameState(GameState.LOGIN);
         }
+
 
         public Game getGame() {
             return game;

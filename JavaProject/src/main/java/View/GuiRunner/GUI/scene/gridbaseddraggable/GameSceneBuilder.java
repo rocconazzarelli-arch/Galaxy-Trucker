@@ -121,7 +121,7 @@ public class GameSceneBuilder {
                         warn.showAndWait();
                         return;
                     }
-                    // If it *was* already snapped into a cell but not fully locked, lock it now
+                    // If it was already snapped into a cell but not fully locked, lock it now
                     activeTile.setOnMousePressed(null);
                     activeTile.setOnMouseDragged(null);
                     activeTile.setOnMouseReleased(null);
@@ -831,3 +831,4 @@ public class GameSceneBuilder {
         guiTile.setRotate((guiTile.getRotate() + 90) % 360);
     }
 }
+

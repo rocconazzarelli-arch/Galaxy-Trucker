@@ -20,7 +20,7 @@ import java.util.Scanner;
 
 import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
-public class Gui extends ViewObservable implements View {
+public class Gui extends ViewObservable implements View, Serializable {
     private ClientConnection connection;
     private List<Player> currentPlayers;
     private FlightSceneController flightController;
@@ -93,7 +93,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askCargoPlacement(String sender, int cargo, Controller controller) {
+    public void askCargoPlacement(String sender, int cargo) {
         Platform.runLater(() ->
                 PopUpManager.showRowColPopup("Place Cargo",
                         sender + ", you received cargo with value: " + cargo + ". Choose a storage tile:",
@@ -117,12 +117,12 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askTileDecision(String sender, String tile, int[] connectors) {
+    public void askTileDecision(String sender, Tile tile) {
 
     }
 
     @Override
-    public void askTilePlacement(String sender, String tile, int[] connectors) {
+    public void askTilePlacement(String sender, Tile tile) {
 
     }
 
@@ -134,19 +134,19 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askShowCard(String sender, Card card){
+    public void askShowCard(String sender, String cardString, String cardImagePath, int cardID){
         Platform.runLater(() -> {
             GenericSceneController generic = SceneController.getActiveController();
             System.out.println("Controller attivo: " + (generic != null ? generic.getClass().getName() : "null"));
 
             if (generic instanceof FlightSceneController flightController) {
-                flightController.showCard(card);
+                flightController.showCard(cardImagePath, cardID);
             } else {
                 System.err.println("❌ La scena attiva non è FlightSceneController, cambio scena...");
 
-                FlightSceneController newFlightController = SceneController.switchToFlightScene(this, currentPlayers);
+                FlightSceneController newFlightController = SceneController.switchToFlightScene(this);
 
-                newFlightController.showCard(card);
+                newFlightController.showCard(cardImagePath, cardID);
 
                 // Aggiorna il riferimento locale (opzionale, se usi flightController)
                 this.flightController = newFlightController;
@@ -246,7 +246,7 @@ public class Gui extends ViewObservable implements View {
     @Override
     public void startFlightPhase(String[] pathArray) {
         Platform.runLater(() -> {
-            FlightSceneController controller = SceneController.switchToFlightScene(this, currentPlayers);
+            FlightSceneController controller = SceneController.switchToFlightScene(this);
             this.flightController = controller;
             controller.updateRocketPositions(pathArray);
         });

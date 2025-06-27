@@ -31,18 +31,18 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             //Messages with an answer
             case ASK_BATTERY_TILE:
                 AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;
-                myView.askBatteryTile(batteryMsg.getSender(), batteryMsg.getController());
+                myView.askBatteryTile(batteryMsg.getSender());
                 break;
 
 
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                myView.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType(), cargoMsg.getController());
+                myView.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
                 break;
 
             case ASK_PASSENGER_TILE:
                 AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;
-                myView.askPassengerTile(passMsg.getSender(), passMsg.getController());
+                myView.askPassengerTile(passMsg.getSender());
                 break;
 
             case ASK_MAX_PLAYER :
@@ -60,6 +60,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case ASK_TILE_DECISION:
+                System.out.println("Arrivo handler");
                 AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
                 myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile(), askTileDecisionMessage.getConnectors());
                 break;
@@ -134,7 +135,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case ASK_SHOW_CARD:
                 AskShowCardMessage cardMsg = (AskShowCardMessage) message;
-                myView.askShowCard(cardMsg.getSender(), cardMsg.getCard());
+                myView.askShowCard(cardMsg.getSender(), cardMsg.getCardString(), cardMsg.getCardImageString(), cardMsg.getCardID());
                 break;
 
             case START_FLIGHT_PHASE:

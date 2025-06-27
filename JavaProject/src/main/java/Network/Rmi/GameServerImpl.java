@@ -9,14 +9,12 @@ import Network.RoomManager;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.List;
-import java.util.Map;
 
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
 
     public final RoomManager roomManager;
 
-    public GameServerImpl(Object o, Object object, RoomManager roomManager) throws RemoteException {
+    public GameServerImpl(RoomManager roomManager) throws RemoteException {
         super();
         this.roomManager = roomManager;
     }
@@ -45,12 +43,12 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
      */
     public void joinRoom(ClientConnection client, String username, String roomName) throws Exception {
 
-        GameRoom room = RoomManager.getRoom(roomName);
+        GameRoom room = this.roomManager.getRoom(roomName);
 
         Controller controller = room.getController();
 
         // Registrazione del client all'interno della stanza
-        controller.registerClient(username, (RmiClientConnection) client);
+        controller.registerClient(((RmiClientConnection) client).getNickname(), (RmiClientConnection) client);
 
         System.out.println("[Server] " + username + " joined room '" + roomName + "'");
     }
@@ -76,16 +74,13 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
                 if (message instanceof JoinGameMessage)
                 {
 
-                    roomManager.addGameRoom(roomName);
+                    this.roomManager.addGameRoom(roomName);
                     this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
                     this.joinRoom((RmiClientConnection) clientConnection, clientConnection.getNickname(), roomName);
                 }
             }
 
-            Controller controller = RoomManager.getRoom(roomName).getController();
-        System.out.println("📤 [DEBUG] Controller recuperato per '" + roomName + "': " + controller);
-        System.out.println("🔑 [DEBUG] ClientConnection nickname: " + clientConnection.getNickname());
-        System.out.println("📚 [DEBUG] connectedClients nella stanza: " + controller.getConnectedClients().keySet());
+            Controller controller = this.roomManager.getRoom(roomName).getController();
 
             try {
                 controller.onMessageReceived(message, clientConnection);

@@ -3,16 +3,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
-
 <?import java.net.URL?>
+
 <BorderPane prefHeight="400" prefWidth="600" style="-fx-background-color: transparent;"
             xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1"
             fx:controller="View.GuiRunner.GUI.scene.LobbyOverviewSceneController">
 
-<ImageView fitHeight="930.0" fitWidth="1477.0">
+    <ImageView fitHeight="930.0" fitWidth="1477.0">
         <image>
             <Image url="@../Images/background_blue.png" />
         </image>
@@ -35,15 +34,6 @@
             </content>
         </ScrollPane>
     </center>
-
-    <bottom>
-        <HBox spacing="10" alignment="CENTER">
-            <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
-            </padding>
-            <Button fx:id="refreshButton" text="🔁 Aggiorna"/>
-        </HBox>
-    </bottom>
 
     <stylesheets>
         <URL value="@../Style/lobby.css"/>

@@ -9,7 +9,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class ClientMainTest {
-    public static void main(String[] args) {
+    public static synchronized void main(String[] args) {
         // ✅ Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
         Scanner globalScanner = new Scanner(System.in);
         String choice;
@@ -69,7 +69,8 @@ public class ClientMainTest {
         }, "InputReaderThread").start();
 
         // ✅ Avvia la TUI con la queue
+        ConnectionFactory connectionFactory = new ConnectionFactory();
         TUI tui = new TUI(null, null, inputQueue);
-        tui.doConnection();
+        tui.doConnection(connectionFactory);
     }
 }

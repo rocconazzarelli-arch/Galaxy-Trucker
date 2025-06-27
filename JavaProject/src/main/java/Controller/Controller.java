@@ -545,12 +545,12 @@ startNextAdventureCard();
                 Player playerDone = game.getPlayerByNickname(msg.getSender());
 
                 this.update(new GenericConfirmationMessage(msg.getSender(), "This is your PlayerBoard"));
-                playerDone.getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                playerDone.getMyBoard().printPlayerBoard2( playerDone.getNickname());
 
                 for (Rocket other : game.getRockets()) {
                     if (!other.getRocketPlayer().getNickname().equals(playerDone.getNickname())) {
                         this.update(new GenericConfirmationMessage(msg.getSender(), "This is "+other.getRocketPlayer().getNickname()+" PlayerBoard"));
-                        other.getRocketPlayer().getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                        other.getRocketPlayer().getMyBoard().printPlayerBoard2( playerDone.getNickname());
                     }
                 }
 
@@ -600,7 +600,7 @@ startNextAdventureCard();
                 }
 
                 // Showing the card to everyone (con grafica)
-                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard));
+                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
@@ -1244,7 +1244,7 @@ startNextAdventureCard();
 
 
 
-
+    //PARTE RMI
     /**
      *
      * @param nickname
