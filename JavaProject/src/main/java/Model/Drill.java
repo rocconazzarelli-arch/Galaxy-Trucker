@@ -54,7 +54,7 @@ public class Drill extends Tile implements Serializable {
                     new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname())
             ).thenAccept(useBattery -> {
                 if (useBattery) {
-                    getPlayerBoard().removeBatteries(controller);
+                    getPlayerBoard().removeBatteries();
                     future.complete(2.0);
                 } else {
                     future.complete(0.0);
@@ -72,7 +72,7 @@ public class Drill extends Tile implements Serializable {
                     new AskUseBatteryDrillMessage(getPlayerBoard().getPlayer().getNickname())
             ).thenAccept(useBattery -> {
                 if (useBattery) {
-                    getPlayerBoard().removeBatteries(controller);
+                    getPlayerBoard().removeBatteries();
                     future.complete(1.0); // drillType = 2 / 2 = 1
                 } else {
                     future.complete(0.0);

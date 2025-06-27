@@ -108,7 +108,11 @@ public class Controller implements CardVisitor, Serializable {
             List<Player> players = game.getRockets().stream()
                     .map(Rocket::getRocketPlayer)
                     .collect(Collectors.toList());
-            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, game.getFaceDownTiles(), players));
+            List<String> tileIds = game.getFaceDownTiles()
+                    .stream()
+                    .map(Tile::getImageId)
+                    .toList();
+            update(new StartBuildPhaseMessage(nickname,hourglassTime, maxFlips, tileIds, players));
         }
 
         System.out.println("Building Phase Started !");
@@ -118,7 +122,7 @@ public class Controller implements CardVisitor, Serializable {
             String nickname = rocket.getRocketPlayer().getNickname();
             // Avvia un thread per ogni giocatore
             new Thread(() -> {
-                update(new SimulazioneMessage(nickname));
+                update(new SimulazioneMessage(nickname, isLearningFlight));
             }).start();
         }
     }
@@ -162,7 +166,9 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+        }
         startNextAdventureCard();
     }
     public void startLearningFlightPhase(){
@@ -175,8 +181,10 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
-startNextAdventureCard();
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray()));
+        }
+        startNextAdventureCard();
     }
 
     // Per gestire il caso in cui non viene azionata la seconda clessidra allora il giocatore che ha finito fa iniziare le ultime due una dopo l'altra
@@ -304,7 +312,6 @@ startNextAdventureCard();
 
 
             case PICK_CARD:
-
                 PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
                 Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
@@ -407,7 +414,7 @@ startNextAdventureCard();
                 player.setTileInHand(drawnTile);
 
                 // Send message to the client to choose whether to place, discard, or reserve it
-                this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile));
+                this.update(new AskTileDecisionMessage(player.getNickname(), drawnTile.toString(), drawnTile.getConnectors()));
 
                 break;
 
@@ -425,16 +432,16 @@ startNextAdventureCard();
                 tileToRotate.rotate();
                 System.out.println("Tile rotated to the right for player: " + rotatingPlayer.getNickname());
 
-                this.update(new GenericErrorMessage(rotatingPlayer.getNickname(), "New connectors [sx, up, dx, down] = " + Arrays.toString(tileToRotate.getConnectors())));
+                this.update(new GenericConfirmationMessage(rotatingPlayer.getNickname(), "New connectors [sx, up, dx, down] = " + Arrays.toString(tileToRotate.getConnectors())));
 
-                this.update(new AskTileDecisionMessage(rotatingPlayer.getNickname(), tileToRotate));
+                this.update(new AskTileDecisionMessage(rotatingPlayer.getNickname(), tileToRotate.toString(), tileToRotate.getConnectors()));
                 break;
 
 
             case TILE_DECISION:
 
                 TileDecisionResponseMessage decisionMessage = (TileDecisionResponseMessage) receivedMessage;
-                Player currentPlayer = game.getPlayerByNickname(receivedMessage.getSender());
+                Player currentPlayer = game.getPlayerByNickname(decisionMessage.getSender());
                 Tile tile = currentPlayer.getTileInHand();
 
                 if (tile == null) {
@@ -461,7 +468,7 @@ startNextAdventureCard();
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2( this, currentPlayer.getNickname());
+                        currentPlayer.getMyBoard().printPlayerBoard2(  currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
@@ -471,7 +478,7 @@ startNextAdventureCard();
                                 }
                             }
                         }
-                        this.update(new AskTilePlacementMessage(currentPlayer.getNickname(), tile));
+                        this.update(new AskTilePlacementMessage(currentPlayer.getNickname(), tile.toString(), tile.getConnectors()));
                         break;
                 }
                 break;
@@ -530,6 +537,8 @@ startNextAdventureCard();
             case OPTIONAL_FLIP_HOURGLASS:
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
                 Rocket rocket = playerFlipping.getMyRocket();
+
+                System.out.println("é stato usato l'optional flip hourglass");
                 game.getBoard().optionalFlipByPlayer(rocket);
 
                 // 🔁 Notifica tutti i client (incluso chi ha inviato)
@@ -545,12 +554,12 @@ startNextAdventureCard();
                 Player playerDone = game.getPlayerByNickname(msg.getSender());
 
                 this.update(new GenericConfirmationMessage(msg.getSender(), "This is your PlayerBoard"));
-                playerDone.getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                playerDone.getMyBoard().printPlayerBoard2( playerDone.getNickname());
 
                 for (Rocket other : game.getRockets()) {
                     if (!other.getRocketPlayer().getNickname().equals(playerDone.getNickname())) {
                         this.update(new GenericConfirmationMessage(msg.getSender(), "This is "+other.getRocketPlayer().getNickname()+" PlayerBoard"));
-                        other.getRocketPlayer().getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                        other.getRocketPlayer().getMyBoard().printPlayerBoard2( playerDone.getNickname());
                     }
                 }
 
@@ -600,7 +609,7 @@ startNextAdventureCard();
                 }
 
                 // Showing the card to everyone (con grafica)
-                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard));
+                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
@@ -609,8 +618,17 @@ startNextAdventureCard();
                     Tile[][] matrix = p.getMyBoard().getMatrixBoard();
                     ClientConnection client = connectedClients.get(p.getNickname());
 
+                    //cambio da matrice di tile a matrice di string
+                    String[][] idMatrix = new String[matrix.length][matrix[0].length];
+                    for (int i = 0; i < matrix.length; i++) {
+                        for (int j = 0; j < matrix[i].length; j++) {
+                            idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+                        }
+                    }
+
                     if (client != null) {
-                        client.notifyClient(new UpdateShipMessage(p.getNickname(), matrix));
+                        //p2.getMyBoard().printPlayerBoard2(this, p2.getNickname());
+                        client.notifyClient(new UpdateShipMessage(p.getNickname(), idMatrix));
                     }
                 }
 
@@ -644,6 +662,11 @@ startNextAdventureCard();
             case TILE_PLACEMENT:
                 TileToDeleteFromResponse response = (TileToDeleteFromResponse) receivedMessage;
                 String p = response.getSender();
+                Player p1 = game.getPlayerByNickname(p);
+
+                //Gli mostro la board per prendere la sua decisione
+                this.update(new GenericConfirmationMessage(response.getSender(), "This is your PlayerBoard"));
+                p1.getMyBoard().printPlayerBoard2( p1.getNickname());
 
                 // BATTERY
                 String batteryKey = makeKey(p, "BATTERY");
@@ -737,7 +760,7 @@ startNextAdventureCard();
             case PLACED_TILE_GUI:
                 PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
                 String imageName = tpm.getPlacedTileId().substring(tpm.getPlacedTileId().lastIndexOf('/') + 1);  // estrae solo il nome del file
-
+                int rotations= tpm.getNumberOfRotation();
 
                 int row1 = tpm.getRow();
                 int col1 = tpm.getCol();
@@ -748,11 +771,15 @@ startNextAdventureCard();
                 Tile placedTile1 = null;
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
-                    System.out.println("[Controller] tileImageName: " + tileImageName);
                     if (tileImageName.equals(imageName)) {
                         placedTile1 = t;
                         break;
                     }
+                }
+
+                //ruotiamo la tile
+                for(int i=0; i<rotations; i++){
+                    placedTile1.rotate();
                 }
 
                 placedTile1.setRow(row1);
@@ -775,8 +802,8 @@ startNextAdventureCard();
 
                 System.out.println("=== FINAL SCORES ===");
                 for (Rocket r : game.getRockets()) {
-                    Player p1 = r.getRocketPlayer();
-                    System.out.println(p1.getNickname() + ": " + p1.getScore() + " points");
+                    Player pl = r.getRocketPlayer();
+                    System.out.println(pl.getNickname() + ": " + pl.getScore() + " points");
                 }
                 break;
 
@@ -1196,13 +1223,6 @@ startNextAdventureCard();
             cleanNickname = cleanNickname.split(":")[0];  // rimuove eventuali ":qualcosa"
         }
 
-        System.out.println("🔎 cleanNickname usato per cercare in connectedClients: " + cleanNickname);
-        System.out.println("🔑 Chiavi attualmente in connectedClients: " + connectedClients.keySet());
-
-        System.out.println("[UPDATE] Nickname richiesto: " + cleanNickname);
-
-        System.out.println("[UPDATE] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
-
 
         ClientConnection client = this.connectedClients.get(cleanNickname);
 
@@ -1224,7 +1244,6 @@ startNextAdventureCard();
 
     //metodo per mandare messaggi generali a tutti i client
     public void broadcast(Message message) {
-        System.out.println("[DEBUG][Controller] Broadcast del messaggio " + message.getType() + " ai client registrati:");
         for (String nickname : this.connectedClients.keySet()) {
             ClientConnection client = this.connectedClients.get(nickname);
             client.notifyClient(message);
@@ -1238,7 +1257,7 @@ startNextAdventureCard();
 
 
 
-
+    //PARTE RMI
     /**
      *
      * @param nickname

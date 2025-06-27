@@ -25,20 +25,20 @@ public interface View {
     void askNicknameControl();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
     void showPlayersList(List<String> players);
-    void askTileDecision(String sender, Tile tile); // PLACE, DISCARD, RESERVE
-    void askTilePlacement(String sender, Tile tile);
-    void updateShip(UpdateShipMessage msg);
+    void askTileDecision(String sender, String tile, int[] connectors); // PLACE, DISCARD, RESERVE
+    void askTilePlacement(String sender, String tile, int[] connectors);
+    void updateShip(String nickname, String[][] updatedMatrix);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
-    void askShowCard(String sender, Card card);
+    void askShowCard(String sender, String cardString, String cardImageString, int cardID);
     void askRetire(String sender);
     void askExplore(String sender);
-    void askWhichPlanet(String sender, List<Integer> availablePlanets);
-    void askBatteryTile(String sender, Controller controller);
-    void askPassengerTile(String sender, Controller controller);
+    void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo);
+    void askBatteryTile(String sender);
+    void askPassengerTile(String sender);
     void askKeepCargo(String sender, int cargo);
-    void askCargoPlacement(String sender, int cargo, Controller controller);
+    void askCargoPlacement(String sender, int cargo);
     void askUseBatteryShield(String sender, int direction);
     void askUseBatteryDrill(String sender);
     void askUseBatteryHeater(String sender);
@@ -50,7 +50,7 @@ public interface View {
 
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
-    void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray);
+    void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray);
     void startFlightPhase(String [] pathArray);
     void updateFaceTileLists(String tileToRemove);
     void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);
@@ -58,7 +58,7 @@ public interface View {
 
     void askStockIndex();
     void askFaceUpIndex();
-    void simulateBuildingPhaseActions();
+    void simulateBuildingPhaseActions(boolean isLearningFlight);
 
     void addFaceUpTile(String tilePath);
 }

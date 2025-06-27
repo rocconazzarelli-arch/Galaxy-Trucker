@@ -9,10 +9,10 @@ import java.util.List;
 public class StartBuildPhaseMessage extends Message implements Serializable {
     private final int hourglassTime;
     private final int maxFlips;
-    private List<Tile> faceDownTiles;
+    private List<String> faceDownTiles;
     private List<Player> playerArray;
 
-    public StartBuildPhaseMessage(String sender, int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+    public StartBuildPhaseMessage(String sender, int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
         super(sender, MessageType.START_BUILD_PHASE);
         this.hourglassTime = hourglassTime;
         this.maxFlips = maxFlips;
@@ -28,7 +28,7 @@ public class StartBuildPhaseMessage extends Message implements Serializable {
         return maxFlips;
     }
 
-    public List<Tile> getFaceDownTiles() {
+    public List<String> getFaceDownTiles() {
         return faceDownTiles;
     }
     public List<Player> getPlayerArray() {

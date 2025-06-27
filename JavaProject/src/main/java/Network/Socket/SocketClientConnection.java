@@ -17,7 +17,7 @@ import java.net.Socket;
  *Riceve i messaggi dal controller con notifyClient e li manda al client
  */
 //
-public class SocketClientConnection extends Thread  implements ClientConnection{
+public class SocketClientConnection extends Thread  implements ClientConnection, Serializable{
     private Socket socket;
     private ObjectInputStream in;
     private ObjectOutputStream out;
@@ -69,6 +69,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
                     System.out.println("[SocketClientConnection] Registered client: " + nickname);
                 }
 
+                System.out.println(message);
                 this.controller.onMessageReceived(message, this);
             }
         } catch (Exception e) {
@@ -85,14 +86,16 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
 
 
     @Override
+
     public void notifyClient(Message message) {
         try {
-            out.writeObject(message);
-            out.flush();
-            out.reset();
+            synchronized (out) {
+                out.writeObject(message);
+                out.flush();
+            }
         } catch (IOException e) {
-            System.out.println("[SocketClientConnection] Error sending message: " + e.getMessage());
-            e.printStackTrace();
+            System.err.println("[SocketClientConnection] ❌ Errore nell'invio del messaggio al client: " + e.getMessage());
+            // Puoi anche loggare o notificare il controller/server per gestire la disconnessione del client
         }
     }
 
@@ -128,7 +131,6 @@ public class SocketClientConnection extends Thread  implements ClientConnection{
         try {
             out.writeObject(new PingMessage());
             out.flush();
-            out.reset();
             return true;
         } catch (IOException e) {
             return false;

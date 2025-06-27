@@ -18,7 +18,11 @@ import java.rmi.Naming;
 public class ConnectionFactory implements Serializable {
 
 //
-    public static ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
+    public ConnectionFactory()
+    {
+
+    }
+    public ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
 
         // Handler comune per entrambe le connessioni
         GameClientHandlerImpl handler;
