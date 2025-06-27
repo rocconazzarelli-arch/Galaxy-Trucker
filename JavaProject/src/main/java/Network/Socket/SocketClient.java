@@ -32,6 +32,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         this.socket = new Socket(address, port);
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.out.flush();
+        this.out.reset();
         this.in = new ObjectInputStream(socket.getInputStream());
         new Thread(this).start();
 
@@ -49,6 +50,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         try {
             out.writeObject(message);
             out.flush();
+            out.reset();
         } catch (IOException e) {
             System.out.println("[SocketClient] Error sending message: " + e.getMessage());
         }
@@ -84,7 +86,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
      * Ogni messaggio ricevuto viene gestito dall'handler.
      */
     @Override
-    public synchronized void run() {
+    public void run() {
         try {
             while (true) {
                 Message msg = (Message) in.readObject();
@@ -108,6 +110,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         try {
             out.writeObject(new PingMessage());
             out.flush();
+            out.reset();
             return true;
         } catch (IOException e) {
             return false;

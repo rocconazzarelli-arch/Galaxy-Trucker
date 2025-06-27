@@ -83,6 +83,9 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
             }
 
             Controller controller = RoomManager.getRoom(roomName).getController();
+        System.out.println("📤 [DEBUG] Controller recuperato per '" + roomName + "': " + controller);
+        System.out.println("🔑 [DEBUG] ClientConnection nickname: " + clientConnection.getNickname());
+        System.out.println("📚 [DEBUG] connectedClients nella stanza: " + controller.getConnectedClients().keySet());
 
             try {
                 controller.onMessageReceived(message, clientConnection);
