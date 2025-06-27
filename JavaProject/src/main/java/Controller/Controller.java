@@ -530,9 +530,14 @@ startNextAdventureCard();
             case OPTIONAL_FLIP_HOURGLASS:
                 Player playerFlipping = game.getPlayerByNickname(receivedMessage.getSender());
                 Rocket rocket = playerFlipping.getMyRocket();
-
                 game.getBoard().optionalFlipByPlayer(rocket);
+
+                // 🔁 Notifica tutti i client (incluso chi ha inviato)
+                for (String nick : connectedClients.keySet()) {
+                    this.update(new FlipHourglassMessage(nick));
+                }
                 break;
+
 
             case FINISHED_BUILDING:
                 //quando client finirà nave, il controller riceverà il messaggio e sistemerà nave e girerà clessidre
@@ -754,8 +759,6 @@ startNextAdventureCard();
                 placedTile1.setCol(col1);
                 placedTile1.setPlayerBoard(placePlayer.getMyBoard());
                 placePlayer.getMyBoard().addTile(placedTile1, row1, col1);
-
-                this.update(new PlayerBoardTileGuiMessage(tpm.getSender(), tpm.getPlacedTileId(), row1, col1));
 
                 //mandare messaggio di aggiornamento alle altre gui
                 for (String nickName : connectedClients.keySet()){

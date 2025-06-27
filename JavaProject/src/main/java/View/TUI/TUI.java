@@ -1048,6 +1048,9 @@ public class TUI implements View {
         }
     }
 
+    @Override
+    public void addFaceUpTile(String tilePath) {
+    }
 
 
 }

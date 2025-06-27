@@ -248,6 +248,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
 
+            case ADD_FACEUP_TILE:
+                AddFaceUpTileMessage msg1 = (AddFaceUpTileMessage) message;
+                myView.addFaceUpTile(msg1.getTilePath());
+                break;
+
+
         }
 
 

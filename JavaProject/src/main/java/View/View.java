@@ -60,6 +60,7 @@ public interface View {
     void askFaceUpIndex();
     void simulateBuildingPhaseActions();
 
+    void addFaceUpTile(String tilePath);
 }
 
 
