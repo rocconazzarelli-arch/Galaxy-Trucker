@@ -19,7 +19,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     private final ObjectOutputStream out;
     private final ObjectInputStream in;
     private final GameClientHandler handler;
-    private final String nickname;
+    private String nickname;
 
     /**
      * Costruttore del client socket.
@@ -73,6 +73,12 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     public String getNickname() {
         return nickname;
     }
+
+    @Override
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
 
 
     /**
