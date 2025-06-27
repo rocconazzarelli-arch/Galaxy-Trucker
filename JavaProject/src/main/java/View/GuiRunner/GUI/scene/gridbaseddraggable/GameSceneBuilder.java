@@ -730,74 +730,6 @@ public class GameSceneBuilder {
         alert.showAndWait();
     }
 
-    public static void startHourglassTimer(Button hourglassButton) {
-        System.out.println("arriva il messaggio che deve ripartire una clessidra");
-        if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
-            return;
-
-        hourglassUsedCount++;
-        hourglassRunning = true;
-
-        Platform.runLater(() -> {
-            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
-            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
-        });
-
-        boolean[] thisTimerActive = {true};
-        runningFlags.forEach(flag -> flag[0] = false);
-        runningFlags.add(thisTimerActive);
-
-        new Thread(() -> {
-            int timeLeft = 5;
-
-            while (timeLeft >= 0) {
-                if (!thisTimerActive[0] || !hourglassRunning) return;
-
-                final int displayTime = timeLeft;
-                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
-
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    return;
-                }
-
-                timeLeft--;
-            }
-
-            if (thisTimerActive[0] && hourglassRunning) {
-                hourglassFinishedCount++;  // aumenta contatore clessidre terminate
-
-                Platform.runLater(() -> {
-                    countdownLabel.setText("⏳ Time is up!");
-
-                    // Solo alla fine della TERZA clessidra termina la fase di building
-                    if (hourglassFinishedCount == 3) {
-                        buildPhaseEnded = true;
-                    }
-
-                    hourglassRunning = false;
-
-                    if (activeTile != null) {
-                        String nickname = guiRef.getConnection().getNickname();
-                        FlowPane playerReserve = playerReserveMap.get(nickname);
-                        reserveTiles.add(activeTile);
-                        playerReserve.getChildren().add(activeTile);
-                        activeTile = null;
-                    }
-
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Clessidra terminata");
-                    alert.setHeaderText("⏳ Tempo scaduto!");
-                    alert.setContentText(hourglassFinishedCount == 3
-                            ? "La fase di costruzione è terminata."
-                            : "Puoi continuare a costruire.");
-                    alert.showAndWait();
-                });
-            }
-        }).start();
-    }
-
     public static List<Player> getPlayers() {
         return players;
     }
@@ -1014,6 +946,84 @@ public class GameSceneBuilder {
 
     public static void rotateTile(ImageTile guiTile) {
         guiTile.setRotate((guiTile.getRotate() + 90) % 360);
+    }
+
+    public static void startHourglassTimer(Button hourglassButton) {
+        System.out.println("[startHourglassTimer] Clessidra locale");
+
+        if (hourglassRunning || hourglassUsedCount >= MAX_HOURGLASS_USES) {
+            System.out.println("⛔ Clessidra già in esecuzione o terminata");
+            return;
+        }
+
+        hourglassUsedCount++;
+        hourglassRunning = true;
+
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+        });
+
+        hourglassButton.setOnAction(e -> {
+            if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                System.out.println("[GUI] Clessidra: invio messaggio al server");
+                guiRef.sendMessageGUI(new FlipHourglassMessage(guiRef.getConnection().getNickname()));
+
+                // Disattiva localmente subito
+                hourglassButton.setDisable(true);
+            }
+        });
+
+
+        startCommonHourglassCountdown();
+    }
+
+    public static void startHourglassTimerFromServer(Button hourglassButton) {
+        System.out.println("⏳ Avvio clessidra da MESSAGGIO SERVER (ignora flag hourglassRunning)");
+
+        hourglassUsedCount++;
+        hourglassRunning = true;
+
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+            countdownLabel.setText("⏳ 90");
+        });
+
+        startCommonHourglassCountdown();
+    }
+
+
+    private static void startCommonHourglassCountdown() {
+        boolean[] thisTimerActive = {true};
+        runningFlags.forEach(flag -> flag[0] = false);
+        runningFlags.add(thisTimerActive);
+
+        new Thread(() -> {
+            int timeLeft = 90;
+            while (timeLeft >= 0) {
+                if (!thisTimerActive[0]) return;
+
+                final int displayTime = timeLeft;
+                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                timeLeft--;
+            }
+
+            if (thisTimerActive[0]) {
+                hourglassFinishedCount++;
+
+                Platform.runLater(() -> {
+                    countdownLabel.setText("⏳ Time is up!");
+                    hourglassRunning = false;
+                });
+            }
+        }).start();
     }
 }
 

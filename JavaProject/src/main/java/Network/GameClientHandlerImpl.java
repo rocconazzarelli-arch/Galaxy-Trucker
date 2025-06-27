@@ -8,6 +8,7 @@ import javafx.application.Platform;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static Message.MessageType.ASK_BATTERY_TILE;
 
@@ -140,7 +141,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myView.startFlightPhase(flightMsg.getPath());
+                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens());
                 break;
 
 
