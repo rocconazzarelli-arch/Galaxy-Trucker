@@ -10,5 +10,6 @@ public enum Color {
     WHITE,      // White color
     LIGHTBLUE,  // Light blue color
     VIOLET,     // Violet color
-    BLUE        // Blue color
+    BLUE  ,      // Blue color
+    RED
 }

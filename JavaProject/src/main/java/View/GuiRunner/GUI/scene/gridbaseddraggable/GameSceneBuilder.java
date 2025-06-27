@@ -2,6 +2,7 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
 import Message.*;
 import Model.*;
+
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
 import javafx.application.Platform;
@@ -19,13 +20,15 @@ import javafx.scene.shape.Rectangle;
 import java.net.URL;
 import java.util.*;
 
+import static javafx.scene.paint.Color.YELLOW;
+
 public class GameSceneBuilder {
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
     private static final int CELL_SIZE = 37;
     private static final Set<ImageTile> lockedTiles = new HashSet<>();
     private static final Set<ImageTile> reserveTiles = new HashSet<>();
-    private static final List<Player> players = new ArrayList<>();
+    private static final List<String> players = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static ImageTile activeTile = null;
     private static final Set<String> forbiddenCells = Set.of(
@@ -52,7 +55,9 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray, String playerColor) {
+
+        List<String>playerString = new ArrayList<>();
 
         guiRef = gui;
 
@@ -372,24 +377,24 @@ public class GameSceneBuilder {
                 };
 
         String currentNickname = gui.getConnection().getNickname();
-        playerArray.sort((p1, p2) -> {
-            if (p1.getNickname().equals(currentNickname)) return -1;
-            if (p2.getNickname().equals(currentNickname)) return 1;
+        playerString.sort((p1, p2) -> {
+            if (p1.equals(currentNickname)) return -1;
+            if (p2.equals(currentNickname)) return 1;
             return 0;
         });
 
         // Mostra solo la board del player corrente
-        Player currentPlayer = null;
+        String currentPlayer = null;
 
-        for (Player p : playerArray) {
-            if (p.getNickname().equals(currentNickname)) {
+        for (String p : playerString) {
+            if (p.equals(currentNickname)) {
                 currentPlayer = p;
                 break;
             }
         }
 
         if (currentPlayer == null) {
-            System.err.println("❌ Player corrente non trovato nella lista playerArray!");
+            System.err.println("❌ Player corrente non trovato nella lista!");
             return new Scene(new VBox(new Label("Errore: player non trovato")), 400, 200);
         }
 
@@ -416,7 +421,7 @@ public class GameSceneBuilder {
         boardPane.getChildren().add(boardImage);
         boardImage.toBack();
 
-        Text label = new Text(currentPlayer.getNickname());
+        Text label = new Text(currentPlayer);
         label.setFill(Color.WHITE);
         label.setStyle("-fx-font-size: 14;");
         AnchorPane.setTopAnchor(label, 3.0);
@@ -439,7 +444,7 @@ public class GameSceneBuilder {
             }
         }
 
-        int i = switch (currentPlayer.getColor()) {
+        int i = switch (playerColor) {
             case "RED" -> 2;
             case "YELLOW" -> 3;
             case "BLUE" -> 0;
@@ -730,7 +735,7 @@ public class GameSceneBuilder {
         alert.showAndWait();
     }
 
-    public static List<Player> getPlayers() {
+    public static List<String> getPlayers() {
         return players;
     }
 
