@@ -55,9 +55,7 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray, String playerColor) {
-
-        List<String>playerString = new ArrayList<>();
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor) {
 
         guiRef = gui;
 
