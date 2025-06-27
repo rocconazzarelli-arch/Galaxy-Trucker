@@ -42,6 +42,7 @@ public class GameSceneBuilder {
     private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
     private static int hourglassFinishedCount = 0;  // conta quante clessidre sono terminate
+    private static final Map<String, AnchorPane> playerBoardMap = new HashMap<>();
 
 
 
@@ -784,22 +785,18 @@ public class GameSceneBuilder {
     }
 
     public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
-        System.out.println("arriva il messaggio di update (quando gli altri aggiungono una tile)");
-        // Trova l'AnchorPane della board del giocatore
-        Optional<Player> player = players.stream()
-                .filter(p -> p.getNickname().equals(nickname))
-                .findFirst();
+        AnchorPane board = playerBoardMap.get(nickname);
+        System.out.println("✅ [update] Sto usando board hash=" + System.identityHashCode(board));
 
-        if (player.isEmpty()) return;
+        if (board == null) {
+            System.err.println("❌ Board GUI non trovata per " + nickname);
+            return;
+        }
 
-        int index = players.indexOf(player.get());
-        if (index < 0 || index >= playerBoards.size()) return;
+        System.out.println("🎯 Board trovata → hash=" + System.identityHashCode(board));
 
-        AnchorPane board = playerBoards.get(index);
-
-        // Crea la tile solo per visualizzazione
-        //Tile tile = TileFactory.createTile(tileToAdd, row, column, null); // <-- usa null
-        //if (tile == null) return;
+        Tile tile = TileFactory.createTile(tileToAdd, row, column, null);
+        if (tile == null) return;
 
         String imagePath = "/Images/Polytechnic/tiles/" + tileToAdd;
         ImageTile guiTile = new ImageTile( imagePath);
@@ -809,13 +806,18 @@ public class GameSceneBuilder {
 
         int x = 14 + (column - 4) * 37;
         int y = 10 + (row - 5) * 37;
+
         guiTile.setLayoutX(x);
         guiTile.setLayoutY(y);
-        guiTile.setDisable(true); // non interattiva
+        guiTile.setDisable(true);
 
         Platform.runLater(() -> {
-            System.out.println("✅ Aggiungo tile a board di " + nickname);
+            System.out.println("🧩 Aggiunta tile: " + tileToAdd + " per " + nickname + " @ " + x + "," + y);
+            System.out.println("🧾 Prima dell'aggiunta: board children = " + board.getChildren().size());
+            guiTile.toFront();
             board.getChildren().add(guiTile);
+            board.requestLayout();
+            System.out.println("🧾 Dopo l'aggiunta: board children = " + board.getChildren().size());
         });
     }
 

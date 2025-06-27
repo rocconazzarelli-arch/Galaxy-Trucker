@@ -225,12 +225,10 @@ public class Gui extends ViewObservable implements View {
 
     @Override
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
-        if (nickname.equals(this.connection.getNickname())) return;
+        //if (nickname.equals(this.connection.getNickname())) return;
 
-        if (!GameSceneBuilder.getPlayerBoardViews().containsKey(nickname)) {
-            System.out.println("⏳ Board per " + nickname + " non ancora inizializzata, update ignorato.");
-            return;
-        }
+        System.out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
+        System.out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
 
         GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
     }
