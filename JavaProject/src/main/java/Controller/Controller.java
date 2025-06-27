@@ -312,7 +312,6 @@ public class Controller implements CardVisitor, Serializable {
 
 
             case PICK_CARD:
-
                 PickCardMessage pickCardMessage = (PickCardMessage) receivedMessage;
                 Player player1 = game.getPlayerByNickname(receivedMessage.getSender());
 
