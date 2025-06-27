@@ -261,7 +261,12 @@ public class GameSceneBuilder {
                                     placedCells.add(key);
                                     //inviare messaggio al model
                                     System.out.println("[GUI] Placed tile: " + tile.getImagePath());
-                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col, placedTile.getNumberOfRotation()));
+
+                                    int logicRow = nearest.row + 5;
+                                    int logicCol = nearest.col + 4;
+                                    String imageId = placedTile.getImagePath().substring(placedTile.getImagePath().lastIndexOf("/") + 1);
+
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), logicRow , logicCol, placedTile.getNumberOfRotation()));
 
 
                                     //Tile logic = placedTile.getLogicTile();
