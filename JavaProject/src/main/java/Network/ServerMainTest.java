@@ -15,12 +15,12 @@ public class ServerMainTest {
     public static void main(String[] args) {
         try {
             // Configura l'indirizzo IP del server
-            String serverIp = "172.20.10.2";
-            String port = "1098";
+            String serverIp = "10.173.216.98";
+            String port = "1099";
             System.setProperty("java.rmi.server.hostname", serverIp);
 
             // Avvia RMI registry sulla porta 1099
-            LocateRegistry.createRegistry(1098);
+            LocateRegistry.createRegistry(1099);
 
             // Crea RoomManager condiviso
             RoomManager roomManager = new RoomManager();

@@ -5,6 +5,7 @@ import Message.FirstPlayerMessage;
 import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
+import Network.Rmi.RmiClientConnection;
 import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.SceneController;
 import View.GuiRunner.GUI.Gui;
@@ -61,7 +62,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         // IP input
         Label ipLabel = createLabel("IP Address:");
         ipField = new TextField();
-        ipField.setPromptText("127.0.0.1");
+        ipField.setPromptText("10.173.216.98");
         ipField.setMaxWidth(300);
         ipField.setStyle("-fx-font-size: 14px;");
 
@@ -164,13 +165,14 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
             ClientConnection connection = ConnectionFactory.createConnection(
                     connectionType, nickname, ip, port, gui, roomName
             );
-            gui.setConnection(connection);
 
+            connection.setNickname(nickname); // <-- FUNZIONA per ogni tipo di connessione ora
+
+            gui.setConnection(connection);
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));
 
             System.out.println("✅ Connessione a " + ip + ":" + port + " con room: " + roomName);
 
-            // Vai subito alla scena della lobby
             SceneController.changeRootPane(observers, confirmRoomButton.getScene(), "LobbyOverview.fxml");
 
         } catch (Exception e) {

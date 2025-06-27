@@ -248,14 +248,15 @@ startNextAdventureCard();
 
             case JOIN_GAME:
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
+                String fullSender = joinMessage.getSender();           // es. "David:GUI"
 
                 if (game.getGameState() != GameState.LOGIN) {
-                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE",
-                            "Cannot join. Current game state: " + game.getGameState()));
+                    this.update(new GenericErrorMessage(fullSender, "Cannot join. Current game state: " + game.getGameState()));
                     break;
                 }
 
                 String nickname = joinMessage.getSender();
+                // Controlli su nickname "pulito"
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
@@ -272,6 +273,9 @@ startNextAdventureCard();
                             "Lobby is already full. Cannot join."));
                     break;
                 }
+
+                // ✅ Solo ora registriamo il client (dopo tutti i controlli)
+                System.out.println("JOIN_GAME ricevuto da " + nickname + " → conn: " + clientConnection);
 
                 try {
                     game.addToLobby(nickname);
@@ -721,6 +725,7 @@ startNextAdventureCard();
                 Tile placedTile1 = null;
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
+                    System.out.println("[Controller] tileImageName: " + tileImageName);
                     if (tileImageName.equals(imageName)) {
                         placedTile1 = t;
                         break;
