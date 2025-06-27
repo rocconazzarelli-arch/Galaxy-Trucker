@@ -1,9 +1,10 @@
 package Model;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class TileFactory {
+public class TileFactory implements Serializable {
     private static final Map<String, Tile> tilePrototypes = new HashMap<>();
 
     static {

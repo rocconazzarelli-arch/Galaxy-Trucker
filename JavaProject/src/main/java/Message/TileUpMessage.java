@@ -3,14 +3,14 @@ package Message;
 import Model.Tile;
 
 public class TileUpMessage extends Message {
-    private final String upTile;
+    private final Tile upTile;
 
-    public TileUpMessage(String sender, String upTile) {
+    public TileUpMessage(String sender, Tile upTile) {
         super(sender, MessageType.TILE_UP);
         this.upTile = upTile;
     }
 
-    public String getUpTile() {
+    public Tile getUpTile() {
         return upTile;
     }
 }

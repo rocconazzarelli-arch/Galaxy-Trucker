@@ -175,7 +175,7 @@ public class Controller implements CardVisitor, Serializable {
         List<Player> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .collect(Collectors.toList());
-        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray(), players, game.getDeck().getGameDeck()));
+        broadcast(new StartFlightPhaseMessage("all",game.getBoard().getPathArray()));
 startNextAdventureCard();
     }
 
@@ -206,7 +206,7 @@ startNextAdventureCard();
 //        System.out.println("[Controller] Messaggio ricevuto: "+ receivedMessage.getType() +
 //                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
 //        System.out.println("[DEBUG][Controller] Ricevuto messaggio: "+ receivedMessage.getType() + " da " + receivedMessage.getSender());
-        System.out.println("OK");
+
         switch (receivedMessage.getType()) {
 
             case MAX_PLAYERS_FOR_GAME:
@@ -247,16 +247,17 @@ startNextAdventureCard();
                 break;
 
             case JOIN_GAME:
+
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
-                String fullSender = joinMessage.getSender();           // es. "David:GUI"
+
 
                 if (game.getGameState() != GameState.LOGIN) {
-                    this.update(new GenericErrorMessage(fullSender, "Cannot join. Current game state: " + game.getGameState()));
+                    this.update(new GenericErrorMessage(joinMessage.getSender() + ":INVALID_STATE",
+                            "Cannot join. Current game state: " + game.getGameState()));
                     break;
                 }
 
                 String nickname = joinMessage.getSender();
-                // Controlli su nickname "pulito"
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
@@ -274,16 +275,13 @@ startNextAdventureCard();
                     break;
                 }
 
-                // ✅ Solo ora registriamo il client (dopo tutti i controlli)
-                System.out.println("JOIN_GAME ricevuto da " + nickname + " → conn: " + clientConnection);
-
                 try {
                     game.addToLobby(nickname);
                     System.out.println("Player " + nickname + " added to the lobby.");
 
                     ArrayList<String> players = new ArrayList<>(game.getLobby());
                     this.broadcast(new ShowLobbyMessage(players));
-                    this.update(new GenericConfirmationMessage(nickname,
+                    this.update(new GenericConfirmationMessage(nickname ,
                             "Added successfully. Current lobby: " + players));
 
                     if (players.size() == 1 && firstPlayerMessagesSent.add(nickname)) {
@@ -461,7 +459,7 @@ startNextAdventureCard();
                         break;
 
                     case PLACE:
-                        currentPlayer.getMyBoard().printPlayerBoard2( this, currentPlayer.getNickname());
+                        currentPlayer.getMyBoard().printPlayerBoard2(currentPlayer.getNickname());
                         this.update(new GenericConfirmationMessage(currentPlayer.getNickname(), "Connectors:"));
                         for (int i = 0; i < currentPlayer.getMyBoard().getNumRows(); i++) {
                             for (int j = 0; j < currentPlayer.getMyBoard().getNumColumns(); j++) {
@@ -540,12 +538,12 @@ startNextAdventureCard();
                 Player playerDone = game.getPlayerByNickname(msg.getSender());
 
                 this.update(new GenericConfirmationMessage(msg.getSender(), "This is your PlayerBoard"));
-                playerDone.getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                playerDone.getMyBoard().printPlayerBoard2( playerDone.getNickname());
 
                 for (Rocket other : game.getRockets()) {
                     if (!other.getRocketPlayer().getNickname().equals(playerDone.getNickname())) {
                         this.update(new GenericConfirmationMessage(msg.getSender(), "This is "+other.getRocketPlayer().getNickname()+" PlayerBoard"));
-                        other.getRocketPlayer().getMyBoard().printPlayerBoard2(this, playerDone.getNickname());
+                        other.getRocketPlayer().getMyBoard().printPlayerBoard2( playerDone.getNickname());
                     }
                 }
 
@@ -595,7 +593,7 @@ startNextAdventureCard();
                 }
 
                 // Showing the card to everyone (con grafica)
-                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard));
+                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
 
                 // Playing the card
                 drawnCard.accept(this, game.getBoard(), this);
@@ -1189,17 +1187,9 @@ startNextAdventureCard();
 
         String cleanNickname = message.getSender();
 
-        if (cleanNickname.contains(":")) {
-            cleanNickname = cleanNickname.split(":")[0];  // rimuove eventuali ":qualcosa"
-        }
+        System.out.println("[DEBUG][Controller] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
 
-        System.out.println("🔎 cleanNickname usato per cercare in connectedClients: " + cleanNickname);
-        System.out.println("🔑 Chiavi attualmente in connectedClients: " + connectedClients.keySet());
-
-        System.out.println("[UPDATE] Nickname richiesto: " + cleanNickname);
-
-        System.out.println("[UPDATE] Update del messaggio " + message.getType() + " al client: " + cleanNickname);
-
+        System.out.println("CleanNickname:" + cleanNickname +"dell'utente");
 
         ClientConnection client = this.connectedClients.get(cleanNickname);
 
@@ -1207,11 +1197,8 @@ startNextAdventureCard();
 
         if (client != null) {
             client.notifyClient(message);
-
-
         } else {
             System.out.println("NO such client registered with the name: " + cleanNickname);
-
         }
 
         //System.out.println("Sent message type: " + message.getType() + " to " + cleanNickname);
@@ -1235,7 +1222,7 @@ startNextAdventureCard();
 
 
 
-
+    //PARTE RMI
     /**
      *
      * @param nickname
@@ -1243,20 +1230,10 @@ startNextAdventureCard();
      * serve a rispondere al client dopo aver elaborato un messaggio.
      */
     public void registerClient(String nickname, ClientConnection clientConnection) {
-        System.out.println("📥 [Controller.registerClient] this: " + this);
-        System.out.println("📥 [Controller.registerClient] Registrazione di: " + nickname);
-        if (nickname.contains(":")) {
-            nickname = nickname.split(":")[0];  // PULIZIA PRIMA del put
-        }
-
-        System.out.println("🆕 Registrazione client con chiave: " + nickname);
         this.connectedClients.put(nickname, clientConnection);
         this.lobby.add(nickname);
-        System.out.println("[REGISTERCLIENT] Client " + nickname + " registered in controller.");
-        System.out.println("[REGISTERCLIENT] Client " + nickname + " with connection: "+ clientConnection);
-        System.out.println("[REGISTERCLIENT]" + connectedClients.keySet());
-
-
+        System.out.println("[Controller] Client " + nickname + " registered in controller.");
+        System.out.println("[Controller] Client " + nickname + " with connection: "+ clientConnection);
     }
 
 

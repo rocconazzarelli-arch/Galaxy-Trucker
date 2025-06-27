@@ -14,7 +14,7 @@ public class WinnerMessage extends Message {
         super(receiverNickname, MessageType.WINNER); //receiver è chi riceve il msg
         this.winnerName = winnerName;
         this.score = score;
-        this.players = players;
+        //this.players = players;
 
     }
     public String getWinnerName() {

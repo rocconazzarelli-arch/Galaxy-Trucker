@@ -4,13 +4,14 @@ package Network;
 import Controller.*;
 import Model.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class RoomManager {
+public class RoomManager implements Serializable {
 
     private static final Map<String, GameRoom> rooms = new ConcurrentHashMap<>();
 
@@ -37,7 +38,7 @@ public class RoomManager {
 
 
     public Controller getControllerByPlayer(String nickname) {
-        String roomName = getRoomNameByPlayer(nickname);
+        String roomName = this.getRoomNameByPlayer(nickname);
         if (roomName != null) {
             GameRoom room = rooms.get(roomName);
             if (room != null) {
@@ -47,7 +48,7 @@ public class RoomManager {
         return null; // Controller not found or player not in any room
     }
 
-    public static String getRoomNameByPlayer(String nickname) {
+    public String getRoomNameByPlayer(String nickname) {
         for (Map.Entry<String, GameRoom> entry : rooms.entrySet()) {
             if (entry.getValue().getRoomMembers().contains(nickname)) {
                 return entry.getKey();
@@ -56,7 +57,7 @@ public class RoomManager {
         return null; // non trovato
     }
 
-    public static GameRoom getRoom(String roomName) {
+    public  GameRoom getRoom(String roomName) {
         return rooms.get(roomName);
     }
 
