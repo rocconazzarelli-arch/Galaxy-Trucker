@@ -25,9 +25,9 @@ public interface View {
     void askNicknameControl();
     void showLoginResponse(boolean validNickname, boolean connectionEstablished);
     void showPlayersList(List<String> players);
-    void askTileDecision(String sender, Tile tile); // PLACE, DISCARD, RESERVE
-    void askTilePlacement(String sender, Tile tile);
-    void updateShip(UpdateShipMessage msg);
+    void askTileDecision(String sender, String tile, int[] connectors); // PLACE, DISCARD, RESERVE
+    void askTilePlacement(String sender, String tile, int[] connectors);
+    void updateShip(String nickname, String[][] updatedMatrix);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
@@ -50,7 +50,7 @@ public interface View {
 
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
-    void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray);
+    void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray);
     void startFlightPhase(String [] pathArray);
     void updateFaceTileLists(String tileToRemove);
     void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);

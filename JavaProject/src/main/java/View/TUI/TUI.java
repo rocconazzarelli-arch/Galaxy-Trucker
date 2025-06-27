@@ -11,14 +11,13 @@ import View.View;
 import java.util.*;
 import java.util.concurrent.BlockingQueue;
 
-import static View.TUI.TuiPrinter.printShipWithSymbols;
 
 public class TUI implements View {
 
     //Output stream
     private final GalaxyTruckersPrintStream out;
     //private Scanner in = new Scanner(System.in);
-    private Tile[][] currentShipGrid;
+    private String[][] currentShipGrid;
     private boolean[][] validPositions;
     private String username;
     private String clientToken;
@@ -28,7 +27,7 @@ public class TUI implements View {
 
 
 
-    public TUI(ClientConnection connection, Tile[][] currentShipGrid, BlockingQueue<String> inputQueue) {
+    public TUI(ClientConnection connection, String[][] currentShipGrid, BlockingQueue<String> inputQueue) {
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
         this.currentShipGrid = currentShipGrid;
@@ -119,11 +118,6 @@ public class TUI implements View {
     public void setConnection(ClientConnection connection)
     {
         this.connection = connection;
-    }
-
-    public void setCurrentShipGrid(Tile[][] currentShipGrid)
-    {
-        this.currentShipGrid = currentShipGrid;
     }
 
     /**
@@ -437,11 +431,11 @@ public class TUI implements View {
 
     //ASK_TILE_DECISION
     @Override
-    public void askTileDecision(String sender, Tile tile) {
+    public void askTileDecision(String sender, String tile, int[] connectors) {
         boolean decisionMade = false;
 
         while (!decisionMade) {
-            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+            out.println(sender + ", you drew the tile: " + tile + ". These are the connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
             out.println("What do you want to do?");
             out.println("1. PLACE");
             out.println("2. DISCARD");
@@ -486,8 +480,8 @@ public class TUI implements View {
 
     //ASK_TILE_PLACEMENT
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
-        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors()));
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
+        out.println(sender + ", where do you want to place the tile: " + tile + ". This are the connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
 
 
         // Ask the user to select a tile (row and column)
@@ -498,8 +492,8 @@ public class TUI implements View {
     }
 
     @Override
-    public void updateShip(UpdateShipMessage msg) {
-        this.currentShipGrid = msg.getShipGrid();
+    public void updateShip(String nickname, String[][] updatedMatrix ) {
+        this.currentShipGrid = updatedMatrix;
         showModelUpdate();
     }
 
@@ -510,7 +504,7 @@ public class TUI implements View {
 
     @Override
     public void showModelUpdate() {
-        printShipWithSymbols(out, currentShipGrid, validPositions);
+        //printShipWithSymbols(out, currentShipGrid, validPositions);
     }
 
     //ASK_PASSENGER_TYPE
@@ -825,7 +819,7 @@ public class TUI implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);

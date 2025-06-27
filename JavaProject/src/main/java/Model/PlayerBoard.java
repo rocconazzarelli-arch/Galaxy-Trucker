@@ -136,7 +136,7 @@ public class PlayerBoard implements Serializable {
         tile.setRow(row);
         tile.setCol(col);
         String pos = row + "," + col;
-        System.out.println("OK2");
+        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
         if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {

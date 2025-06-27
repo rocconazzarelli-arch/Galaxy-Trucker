@@ -117,12 +117,12 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void askTileDecision(String sender, Tile tile) {
+    public void askTileDecision(String sender, String tile, int[] connectors) {
 
     }
 
     @Override
-    public void askTilePlacement(String sender, Tile tile) {
+    public void askTilePlacement(String sender, String tile, int[] connectors) {
 
     }
 
@@ -213,7 +213,7 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<Tile> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
         this.currentPlayers = playerArray;
         Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray));
     }
@@ -325,17 +325,17 @@ public class Gui extends ViewObservable implements View {
     }
 
     @Override
-    public void updateShip(UpdateShipMessage updateShipmsg) {
-        String nickname = updateShipmsg.getNickname();
-        Tile[][] updatedMatrix = updateShipmsg.getShipGrid();
+    public void updateShip(String nickname, String[][] updatedMatrix ) {
 
-        Player player = getPlayerByNickname(nickname);
-        if (player == null) {
-            System.err.println("❌ Player non trovato: " + nickname);
-            return;
-        }
+        //non va bene così
 
-        player.getMyBoard().updateFromMatrix(updatedMatrix);
+//        Player player = getPlayerByNickname(nickname);
+//        if (player == null) {
+//            System.err.println("❌ Player non trovato: " + nickname);
+//            return;
+//        }
+//
+//        player.getMyBoard().updateFromMatrix(updatedMatrix);
 
     }
 

@@ -61,12 +61,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case ASK_TILE_DECISION:
                 AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
-                myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile());
+                myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile(), askTileDecisionMessage.getConnectors());
                 break;
 
             case ASK_TILE_PLACEMENT:
                 AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;
-                myView.askTilePlacement(placementMsg.getSender(), placementMsg.getTile());
+                myView.askTilePlacement(placementMsg.getSender(), placementMsg.getTile(), placementMsg.getConnectors());
                 break;
 
 
@@ -213,7 +213,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                myView.updateShip(UpdateShipmsg);
+                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid());
                 break;
 
             case PRINT_SHIP:

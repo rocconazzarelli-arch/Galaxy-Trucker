@@ -45,7 +45,7 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<Tile> faceDownTiles, List<Player>playerArray) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray) {
 
         // inizializzazione deck locale
         if (internalDeck == null) {
@@ -83,12 +83,9 @@ public class GameSceneBuilder {
             }
         }
 
-        for (Tile imgtile : faceDownTiles) {
-            String filename = imgtile.getImageId();
-            String imagePath = "/Images/Polytechnic/tiles/" + filename;
-            Model.Tile logicTile = TileFactory.createTile(filename, -1, -1, null);
-            if (logicTile == null) continue;
-            ImageTile tile = new ImageTile(imgtile, imagePath);
+        for (String imagename : faceDownTiles) {
+            String imagePath = "/Images/Polytechnic/tiles/" + imagename;
+            ImageTile tile = new ImageTile(imagePath);
             tile.setFitWidth(CELL_SIZE);
             tile.setFitHeight(CELL_SIZE);
 
@@ -106,7 +103,8 @@ public class GameSceneBuilder {
 
                 // Only rotate if it's already placed and locked
                 if (lockedTiles.contains(tile)) {
-                    tile.rotateTile();
+                    rotateTile(tile);
+                    tile.add1Rotation();
                     return;
                 }
 
@@ -141,7 +139,7 @@ public class GameSceneBuilder {
                 gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                 tile.reveal();
-                ImageTile placedTile = new ImageTile(logicTile,imagePath);
+                ImageTile placedTile = new ImageTile(imagePath);
                 placedTile.reveal();
                 placedTile.setFitWidth(CELL_SIZE);
                 placedTile.setFitHeight(CELL_SIZE);
@@ -154,7 +152,8 @@ public class GameSceneBuilder {
                 // Permetti rotazione della tile attiva (prima di essere piazzata)
                 placedTile.setOnMouseClicked(ev -> {
                     if (placedTile.equals(activeTile)) {
-                        placedTile.rotateTile();
+                        rotateTile(placedTile);
+                        placedTile.add1Rotation();
                     }
                 });
 
@@ -261,18 +260,11 @@ public class GameSceneBuilder {
                                     placedCells.add(key);
                                     //inviare messaggio al model
                                     System.out.println("[GUI] Placed tile: " + tile.getImagePath());
-                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col));
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), nearest.row , nearest.col, placedTile.getNumberOfRotation()));
 
-                                    // Già presente ed è corretto:
-                                    gui.sendMessageGUI(new PlacedTileGuiMessage(
-                                            gui.getConnection().getNickname(),
-                                            placedTile.getImagePath(),
-                                            nearest.row,
-                                            nearest.col
-                                    ));
 
-                                    Tile logic = placedTile.getLogicTile();
-                                    int[] connectors = logic.getConnectors();
+                                    //Tile logic = placedTile.getLogicTile();
+                                    //int[] connectors = logic.getConnectors();
 //                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
 //                                    System.out.println("Position on matrix: row=" + (nearest.row + 5) + ", col=" + (nearest.col + 4));
 //                                    System.out.println("Connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
@@ -419,8 +411,8 @@ public class GameSceneBuilder {
                 default -> -1;
             };
 
-            Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
-            ImageTile fixedTile = new ImageTile(logicFixedTile, "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+            //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
+            ImageTile fixedTile = new ImageTile("/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
             fixedTile.reveal();
             fixedTile.setFitWidth(CELL_SIZE);
             fixedTile.setFitHeight(CELL_SIZE);
@@ -468,74 +460,75 @@ public class GameSceneBuilder {
             System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
-            Map<String, Tile> positionMap = new HashMap<>();
+            Map<String, ImageTile> positionMap = new HashMap<>();
             for (ImageTile tile : lockedTiles) {
-                Tile logic = tile.getLogicTile();
-                positionMap.put(logic.getRow() + "," + logic.getCol(), logic);
+                positionMap.put(tile.getRow() + "," + tile.getCol(), tile);
             }
 
             for (ImageTile tile : lockedTiles) {
-                Tile current = tile.getLogicTile();
-                int row = current.getRow();
-                int col = current.getCol();
-                int[] connectors = current.getConnectors();
-                boolean error = false;
+//                Tile current = tile.getLogicTile();
+//                int row = tile.getRow();
+//                int col = tile.getCol();
+//                int[] connectors = tile.getConnectors();
+//                boolean error = false;
+//
+//                Tile left = positionMap.get((row) + "," + (col - 1));
+//                Tile right = positionMap.get((row) + "," + (col + 1));
+//                Tile up = positionMap.get((row - 1) + "," + col);
+//                Tile down = positionMap.get((row + 1) + "," + col);
+//
+//                if (left != null && connectors[0] != left.getConnectors()[2]) {
+//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col - 1) + ")");
+//                    error = true;
+//                }
+//                if (right != null && connectors[2] != right.getConnectors()[0]) {
+//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col + 1) + ")");
+//                    error = true;
+//                }
+//                if (up != null && connectors[1] != up.getConnectors()[3]) {
+//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↑↓ (" + (row - 1) + "," + col + ")");
+//                    error = true;
+//                }
+//                if (down != null && connectors[3] != down.getConnectors()[1]) {
+//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↓↑ (" + (row + 1) + "," + col + ")");
+//                    error = true;
+//                }
+//
+//                if (!error) {
+//                    System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
+//                }
 
-                Tile left = positionMap.get((row) + "," + (col - 1));
-                Tile right = positionMap.get((row) + "," + (col + 1));
-                Tile up = positionMap.get((row - 1) + "," + col);
-                Tile down = positionMap.get((row + 1) + "," + col);
-
-                if (left != null && connectors[0] != left.getConnectors()[2]) {
-                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col - 1) + ")");
-                    error = true;
-                }
-                if (right != null && connectors[2] != right.getConnectors()[0]) {
-                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col + 1) + ")");
-                    error = true;
-                }
-                if (up != null && connectors[1] != up.getConnectors()[3]) {
-                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↑↓ (" + (row - 1) + "," + col + ")");
-                    error = true;
-                }
-                if (down != null && connectors[3] != down.getConnectors()[1]) {
-                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↓↑ (" + (row + 1) + "," + col + ")");
-                    error = true;
-                }
-
-                if (!error) {
-                    System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
-                }
-
-                else {
-                    Platform.runLater(() -> {
-                        // Rimuovi dalla board
-                        AnchorPane board = playerBoards.get(0); // Se hai gestione per più giocatori, cambia dinamicamente
-                        board.getChildren().remove(tile);
-
-                        // Rimuovi da strutture di tracciamento
-                        String key = row + "," + col;
-                        placedCells.remove(key);
-                        lockedTiles.remove(tile);
-
-                        // Ripristina interazioni
-                        tile.setDisable(false);
-                        tile.setOnMouseClicked(ev -> {
-                            if (tile.equals(activeTile)) {
-                                tile.rotateTile();
-                            }
-                        });
-
-                        // Rimetti in riserva
-                        FlowPane reserve = playerReserves.get(0); // anche qui, usa indice giusto se multigiocatore
-                        reserve.getChildren().add(tile);
-                        reserveTiles.add(tile);
-                        setupReserveTileInteraction(tile, reserve, player1ShipCells);
-
-                    });
-                }
+//                else {
+//                    Platform.runLater(() -> {
+//                        // Rimuovi dalla board
+//                        AnchorPane board = playerBoards.get(0); // Se hai gestione per più giocatori, cambia dinamicamente
+//                        board.getChildren().remove(tile);
+//
+//                        // Rimuovi da strutture di tracciamento
+//                        String key = row + "," + col;
+//                        placedCells.remove(key);
+//                        lockedTiles.remove(tile);
+//
+//                        // Ripristina interazioni
+//                        tile.setDisable(false);
+//                        tile.setOnMouseClicked(ev -> {
+//                            if (tile.equals(activeTile)) {
+//                                tile.rotateTile();
+//                            }
+//                        });
+//
+//                        // Rimetti in riserva
+//                        FlowPane reserve = playerReserves.get(0); // anche qui, usa indice giusto se multigiocatore
+//                        reserve.getChildren().add(tile);
+//                        reserveTiles.add(tile);
+//                        setupReserveTileInteraction(tile, reserve, player1ShipCells);
+//
+//                    });
+//                }
 
             }
+
+            //perchè?
             if (hourglassFinishedCount == 2 && !buildPhaseEnded) {
                 startHourglassTimer(hourglassButton);
             }
@@ -591,7 +584,8 @@ public class GameSceneBuilder {
             // Abilita rotazione solo mentre è attiva
             t.setOnMouseClicked(ev -> {
                 if (t.equals(activeTile)) {
-                    t.rotateTile();
+                    rotateTile(t);
+                    t.add1Rotation();
                 }
             });
 
@@ -669,6 +663,7 @@ public class GameSceneBuilder {
 
     //Boolean è true se devo toglierla dalle face down, false s edalle face up
     public static void removeTileFromPool(String imageId) {
+        System.out.println("arriva il messaggio che dovrebbe togliere una tile da face up o face down");
         Platform.runLater(() -> {
             // Rimuovi dal pool grafico, se presente
             for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {
@@ -710,6 +705,7 @@ public class GameSceneBuilder {
     }
 
     public static void startHourglassTimer(Button hourglassButton) {
+        System.out.println("arriva il messaggio che deve ripartire una clessidra");
         if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
             return;
 
@@ -788,6 +784,7 @@ public class GameSceneBuilder {
     }
 
     public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
+        System.out.println("arriva il messaggio di update (quando gli altri aggiungono una tile)");
         // Trova l'AnchorPane della board del giocatore
         Optional<Player> player = players.stream()
                 .filter(p -> p.getNickname().equals(nickname))
@@ -801,11 +798,11 @@ public class GameSceneBuilder {
         AnchorPane board = playerBoards.get(index);
 
         // Crea la tile solo per visualizzazione
-        Tile tile = TileFactory.createTile(tileToAdd, row, column, null); // <-- usa null
-        if (tile == null) return;
+        //Tile tile = TileFactory.createTile(tileToAdd, row, column, null); // <-- usa null
+        //if (tile == null) return;
 
         String imagePath = "/Images/Polytechnic/tiles/" + tileToAdd;
-        ImageTile guiTile = new ImageTile(tile, imagePath);
+        ImageTile guiTile = new ImageTile( imagePath);
         guiTile.reveal();
         guiTile.setFitWidth(37);
         guiTile.setFitHeight(37);
@@ -823,4 +820,7 @@ public class GameSceneBuilder {
     }
 
 
+    public static void rotateTile(ImageTile guiTile) {
+        guiTile.setRotate((guiTile.getRotate() + 90) % 360);
+    }
 }
