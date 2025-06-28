@@ -151,8 +151,8 @@ public class GameSceneBuilder {
 
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
-//                System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
-//                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
+                System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
+                gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                 tile.reveal();
                 ImageTile placedTile = new ImageTile(imagePath);
@@ -162,8 +162,8 @@ public class GameSceneBuilder {
                 activeTile = placedTile;
                 placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
-                //String myNickname = gui.getConnection().getNickname();
-                String myNickname = "Player_RED";
+                String myNickname = gui.getConnection().getNickname();
+//                String myNickname = "Player_RED";
                 AnchorPane targetBoard = playerBoardMap.get(myNickname);
                 targetBoard.getChildren().add(placedTile);
 
@@ -217,8 +217,8 @@ public class GameSceneBuilder {
                         tilePoolPane.getChildren().add(tile);
 
                         //segnalo al controller una nuova tile nelle faceUp
-//                        System.out.println("[GUI] Tile faceUp: " + tile.getImagePath());
-//                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getImagePath()));
+                        System.out.println("[GUI] Tile faceUp: " + tile.getImagePath());
+                        gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
                         activeTile = null;
                     } else if (result.get() == place) {
@@ -283,7 +283,7 @@ public class GameSceneBuilder {
                                     int logicCol = nearest.col + 4;
                                     String imageId = placedTile.getImagePath().substring(placedTile.getImagePath().lastIndexOf("/") + 1);
 
-                                    //gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), logicRow , logicCol, placedTile.getNumberOfRotation()));
+                                    gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), logicRow , logicCol, placedTile.getNumberOfRotation()));
 
 
                                     placedTile.setOnMousePressed(null);
@@ -351,7 +351,7 @@ public class GameSceneBuilder {
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
                 System.out.println("[GUI] messaggio per girare la clessidra");
-                //gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));
+                gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));
                 startHourglassTimer(hourglassButton);
             }
         });
@@ -370,8 +370,8 @@ public class GameSceneBuilder {
                         "GT-new_tiles_16_for web61.jpg"
                 };
 
-        //String currentNickname = gui.getConnection().getNickname();
-        String currentNickname= "Player_RED";
+        String currentNickname = gui.getConnection().getNickname();
+//        String currentNickname= "Player_RED";
         playerString.sort((p1, p2) -> {
             if (p1.equals(currentNickname)) return -1;
             if (p2.equals(currentNickname)) return 1;
@@ -491,10 +491,9 @@ public class GameSceneBuilder {
                 buildPhaseEnded = true; // <--- blocca subito
                 //manda il messaggio finished building che gestisce anche la clessidra
                 internalDeck.initializeGameDeck();
-                //System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
-                //gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
+                System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
+                gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
-            //System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
             Map<String, ImageTile> positionMap = new HashMap<>();
