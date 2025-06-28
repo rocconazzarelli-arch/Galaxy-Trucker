@@ -28,7 +28,7 @@ public interface View {
     void showPlayersList(List<String> players);
     void askTileDecision(String sender, String tile, int[] connectors); // PLACE, DISCARD, RESERVE
     void askTilePlacement(String sender, String tile, int[] connectors);
-    void updateShip(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens);
+    void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);

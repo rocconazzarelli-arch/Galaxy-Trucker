@@ -337,7 +337,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void updateShip(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens) {
         if (flightController != null) {
             Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens));
         }

@@ -64,6 +64,6 @@ public class CentralHousingUnit extends Tile implements Serializable {
 
     @Override
     public String getSymbol() {
-        return "H";  // Symbol for Central Housing Unit
+        return "O";  // Symbol for Central Housing Unit
     }
 }

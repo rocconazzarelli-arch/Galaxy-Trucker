@@ -29,6 +29,7 @@ public class FlightSceneApp extends Application {
         PlayerBoard board1 = new PlayerBoard(p1, null);
         board1.addTileSenzaMessaggi(new Heater(new int[]{0, 3, 3, 0}, 7, 6, board1, "GT-new_tiles_16_for web72.jpg", 1), 7, 6);
         board1.addTileSenzaMessaggi(new Storage(new int[]{1, 0, 0, 0}, 7, 8, board1, "GT-new_tiles_16_for web19.jpg", 2, false), 7, 8);
+        board1.addTileSenzaMessaggi(new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7,7, board1,"GT-new_tiles_16_for web33.jpg"), 7,7);
         matrixMap.put(p1.getNickname(), extractImageMatrix(board1));
         batteriesMap.put(p1.getNickname(), 2);
         cargoMap.put(p1.getNickname(), 5);
@@ -38,7 +39,8 @@ public class FlightSceneApp extends Application {
         // PlayerBoard 2 con Drill e PowerCenter
         PlayerBoard board2 = new PlayerBoard(p2, null);
         board2.addTileSenzaMessaggi(new Drill(new int[]{1, 0, 0, 3}, 6, 7, board2, "GT-new_tiles_16_for web114.jpg", 1), 6, 7);
-        board2.addTileSenzaMessaggi(new PowerCenter(new int[]{3, 0, 0, 0}, 7, 6, board2, "GT-new_tiles_16_for web8.jpg", 2), 7, 6);
+        board2.addTileSenzaMessaggi(new PowerCenter(new int[]{3, 0, 0, 0}, 7, 8, board2, "GT-new_tiles_16_for web8.jpg", 2), 7, 8);
+        board2.addTileSenzaMessaggi(new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7,7, board2,"GT-new_tiles_16_for web34.jpg"), 7,7);
         matrixMap.put(p2.getNickname(), extractImageMatrix(board2));
         batteriesMap.put(p2.getNickname(), 1);
         cargoMap.put(p2.getNickname(), 3);

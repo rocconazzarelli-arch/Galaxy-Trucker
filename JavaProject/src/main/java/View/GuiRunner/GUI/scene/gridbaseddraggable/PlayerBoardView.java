@@ -5,6 +5,7 @@ import Model.PlayerBoard;
 import Model.Tile;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -12,13 +13,13 @@ import java.util.Set;
 public class PlayerBoardView {
     private GridPane gridPane;
     //private PlayerBoard playerBoard;
-    private AnchorPane visualBoard;
+    private Pane visualBoard;
     private Set<String> posVietate;
     private String playerName;
     private String[][] matrix;
 
 
-    public PlayerBoardView(AnchorPane visualBoard, String nickname, String [][]matrix) {
+    public PlayerBoardView(Pane visualBoard, String nickname, String [][]matrix) {
         this.gridPane = new GridPane();
         //this.playerBoard = playerBoard;
         this.visualBoard = visualBoard;
@@ -49,7 +50,7 @@ public class PlayerBoardView {
         return matrix;
     }
 
-    public AnchorPane getVisualBoard() {
+    public Pane getVisualBoard() {
         return visualBoard;
     }
 
@@ -63,7 +64,7 @@ public class PlayerBoardView {
 //        playerBoard.addTile(logicTile, row, col);
     }
 
-    public AnchorPane getBoardPane() {
+    public Pane getBoardPane() {
         return visualBoard;
     }
 }
