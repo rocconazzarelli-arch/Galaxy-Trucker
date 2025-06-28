@@ -43,7 +43,7 @@ public class ImageTile extends ImageView {
         this.numberOfRotation = numberOfRotation;
     }
     public void add1Rotation() {
-        this.numberOfRotation += numberOfRotation;
+        this.numberOfRotation = numberOfRotation+1;
     }
 
 //    public Tile getLogicTile() {

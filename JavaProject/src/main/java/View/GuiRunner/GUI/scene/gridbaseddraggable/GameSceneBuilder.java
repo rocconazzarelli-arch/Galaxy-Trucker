@@ -486,7 +486,7 @@ public class GameSceneBuilder {
                 System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
-            System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
+            //System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
             Map<String, ImageTile> positionMap = new HashMap<>();

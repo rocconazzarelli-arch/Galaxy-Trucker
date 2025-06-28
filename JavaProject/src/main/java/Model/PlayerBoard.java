@@ -157,6 +157,29 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    public void addTileSenzaMessaggi(Tile tile, int row, int col) {
+        tile.setRow(row);
+        tile.setCol(col);
+        String pos = row + "," + col;
+        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
+        if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
+            if (matrixBoard[row][col] == null) {
+                if (!posVietate.contains(pos)) {
+                    matrixBoard[row][col] = tile;
+                    //System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
+                    if(player != null) {
+                        System.out.println("Tile " + tile + " was set in position: " + pos);
+                    }
+                }
+                else {
+                    System.out.println("There's no cell to insert a tile here");
+                }
+            } else {
+                System.out.println("There's already a tile here");
+            }
+        }
+    }
+
 
     // Metodo per contare i connettori aperti
     public int countOpenConnectors() {

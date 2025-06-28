@@ -265,7 +265,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
 
     @Override
-    public void startFlightPhase(String[] pathArray, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens) {
         Platform.runLater(() -> {
             FlightSceneController controller = SceneController.switchToFlightScene( this, players,  matrix,  batteries,  cargo,  passengers,  aliens);
             this.flightController = controller;

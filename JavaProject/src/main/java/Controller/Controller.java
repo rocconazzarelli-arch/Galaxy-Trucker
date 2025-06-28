@@ -165,24 +165,43 @@ public class Controller implements CardVisitor, Serializable {
         }
 
         System.out.println("You can play the first card!");
+
+        //Passare tutte le cose che servono alla flight phase
+        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, Integer> batteriesMap = new HashMap<>();
+        Map<String, Integer> cargoMap = new HashMap<>();
+        Map<String, Integer> passengersMap = new HashMap<>();
+        Map<String, Integer> aliensMap = new HashMap<>();
+
         List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .map(Player::getNickname)
                 .collect(Collectors.toList());
 
-        for(String nickname: connectedClients.keySet()){
-            Player p =game.getPlayerByNickname(nickname);
+        for(String nickname: connectedClients.keySet()) {
+            Player p = game.getPlayerByNickname(nickname);
             //cambio da matrice di tile a matrice di string
             Tile[][] matrix = p.getMyBoard().getMatrixBoard();
-            String[][] idMatrix = new String[matrix.length][matrix[0].length];
-            for (int i = 0; i < matrix.length; i++) {
-                for (int j = 0; j < matrix[i].length; j++) {
-                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+            int numRows = 10;
+            int numCols = 11;
+
+            String[][] idMatrix = new String[numRows][numCols];
+            for (int i = 0; i < numRows; i++) {
+                for (int j = 0; j < numCols; j++) {
+                    if (matrix[i][j] != null) {
+                        idMatrix[i][j] = matrix[i][j].getImageId();
+                    }
                 }
             }
-
-            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, idMatrix, p.getMyBoard().getNumberBatteries(), p.getMyBoard().countTotalCargo()
-                    , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber() ));
+            playerMatrixes.put(nickname, idMatrix);
+            batteriesMap.put(nickname, p.getMyBoard().getNumberBatteries());
+            cargoMap.put(nickname, p.getMyBoard().countTotalCargo());
+            passengersMap.put(nickname, p.getMyBoard().checkPassengersPower());
+            aliensMap.put(nickname, p.getMyBoard().getAlienNumber());
+        }
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
+                    , passengersMap, aliensMap));
         }
         startNextAdventureCard();
     }
@@ -193,24 +212,41 @@ public class Controller implements CardVisitor, Serializable {
         game.getDeck().initializeGameDeck();
 
         System.out.println("You can play the first card!");
+        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, Integer> batteriesMap = new HashMap<>();
+        Map<String, Integer> cargoMap = new HashMap<>();
+        Map<String, Integer> passengersMap = new HashMap<>();
+        Map<String, Integer> aliensMap = new HashMap<>();
+
         List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
                 .map(Player::getNickname)
                 .collect(Collectors.toList());
 
-        for(String nickname: connectedClients.keySet()){
-            Player p =game.getPlayerByNickname(nickname);
+        for(String nickname: connectedClients.keySet()) {
+            Player p = game.getPlayerByNickname(nickname);
             //cambio da matrice di tile a matrice di string
             Tile[][] matrix = p.getMyBoard().getMatrixBoard();
-            String[][] idMatrix = new String[matrix.length][matrix[0].length];
-            for (int i = 0; i < matrix.length; i++) {
-                for (int j = 0; j < matrix[i].length; j++) {
-                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
+            int numRows = 10;
+            int numCols = 10;
+
+            String[][] idMatrix = new String[numRows][numCols];
+            for (int i = 0; i < numRows; i++) {
+                for (int j = 0; j < numCols; j++) {
+                    if (matrix[i][j] != null) {
+                        idMatrix[i][j] = matrix[i][j].getImageId();
+                    }
                 }
             }
-
-            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, idMatrix, p.getMyBoard().getNumberBatteries(), p.getMyBoard().countTotalCargo()
-                    , p.getMyBoard().checkPassengersPower(), p.getMyBoard().getAlienNumber() ));
+            playerMatrixes.put(nickname, idMatrix);
+            batteriesMap.put(nickname, p.getMyBoard().getNumberBatteries());
+            cargoMap.put(nickname, p.getMyBoard().countTotalCargo());
+            passengersMap.put(nickname, p.getMyBoard().checkPassengersPower());
+            aliensMap.put(nickname, p.getMyBoard().getAlienNumber());
+        }
+        for(String nickname: connectedClients.keySet()){
+            update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
+                    , passengersMap, aliensMap));
         }
         startNextAdventureCard();
     }
