@@ -1,7 +1,8 @@
 package Network;
 
-import View.TUI.TUI;
 import View.GuiRunner.GUI.JavaFXGUI;
+import View.TUI.TUI;
+//import View.GuiRunner.GUI.JavaFXGUI;
 
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;

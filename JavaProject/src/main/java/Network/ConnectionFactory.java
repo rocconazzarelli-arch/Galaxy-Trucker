@@ -3,7 +3,7 @@ package Network;
 import Message.JoinGameMessage;
 import Network.Rmi.*;
 import Network.Socket.SocketClient;
-import View.GuiRunner.GUI.Gui;
+//import View.GuiRunner.GUI.Gui;
 import View.TUI.TUI;
 
 import java.io.ObjectInputStream;
@@ -25,13 +25,7 @@ public class ConnectionFactory implements Serializable {
     public ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
 
         // Handler comune per entrambe le connessioni
-        GameClientHandlerImpl handler;
-
-        if (view instanceof TUI) {
-            handler = new GameClientHandlerImpl((TUI) view);
-        } else {
-            handler = new GameClientHandlerImpl((Gui) view);
-        }
+        GameClientHandlerImpl handler = new GameClientHandlerImpl( view);
 
         if (connectionType == 0) {
 

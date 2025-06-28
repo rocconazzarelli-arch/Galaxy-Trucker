@@ -6,20 +6,29 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ApplicationEndGame extends Application {
 
     @Override
     public void start(Stage primaryStage) {
         List<Player> players = initializePlayersWithScores();
-        //prova
+
+        // Stampa i punteggi per debug
         for (Player p : players) {
             System.out.println(p.getNickname() + " score: " + p.getScore());
         }
 
+        // Genera la mappa finalScores a partire dai player
+        Map<String, Double> finalScores = new HashMap<>();
+        for (Player p : players) {
+            finalScores.put(p.getNickname(), p.getScore());
+        }
 
-        Scene scene = EndGameSceneBuilder.createEndGameScene(primaryStage, players);
+        // Crea e mostra la scena finale
+        Scene scene = EndGameSceneBuilder.createEndGameScene(primaryStage, finalScores);
         primaryStage.setTitle("Galaxy Trucker - End Game");
         primaryStage.setScene(scene);
         primaryStage.show();
