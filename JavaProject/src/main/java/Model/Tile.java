@@ -45,7 +45,9 @@ public class Tile implements Serializable {
      */
     public void rotate() {
         int[] connectors = getConnectors();
+        System.out.println("connectors.lenght: " + connectors.length);
         int last = connectors[connectors.length - 1];
+        System.out.println(" int in connectors.lenght: " + last);
         for (int i = connectors.length - 1; i > 0; i--) {
             connectors[i] = connectors[i - 1];
         }

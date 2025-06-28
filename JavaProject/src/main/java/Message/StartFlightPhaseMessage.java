@@ -5,17 +5,18 @@ import Model.Player;
 import View.GuiRunner.GUI.Gui;
 
 import java.util.List;
+import java.util.Map;
 
 public class StartFlightPhaseMessage extends Message {
     private String[] path;
     private List<String> players;
-    private String[][] matrix;
-    private int batteries;
-    private int cargo;
-    private int passengers;
-    private int aliens;
+    private Map<String, String[][]> matrix;
+    private Map<String, Integer> batteries;
+    private Map<String, Integer> cargo;
+    private Map<String, Integer> passengers;
+    private Map<String, Integer> aliens;
 
-    public StartFlightPhaseMessage(String receiver, String[] path, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens
+    public StartFlightPhaseMessage(String receiver, String[] path, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens
     ) {
         super(receiver, MessageType.START_FLIGHT_PHASE);
         this.path = path;
@@ -39,19 +40,19 @@ public class StartFlightPhaseMessage extends Message {
     public List<String> getPlayers() {
         return players;
     }
-    public String[][] getMatrix() {
+    public Map<String, String[][]> getMatrix() {
         return matrix;
     }
-    public int getBatteries() {
+    public Map<String, Integer> getBatteries() {
         return batteries;
     }
-    public int getCargo() {
+    public Map<String, Integer> getCargo() {
         return cargo;
     }
-    public int getPassengers() {
+    public Map<String, Integer> getPassengers() {
         return passengers;
     }
-    public int getAliens() {
+    public Map<String, Integer> getAliens() {
         return aliens;
     }
 }

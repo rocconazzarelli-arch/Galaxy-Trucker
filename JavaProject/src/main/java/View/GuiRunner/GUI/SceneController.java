@@ -19,6 +19,7 @@ import observer.ViewObserver;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Main controller for the GUI scenes.
@@ -58,7 +59,7 @@ public class SceneController extends ViewObservable {
         mainStage.setScene(buildScene);
     }
 
-    public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, String[][] matrix, int batteries, int cargo, int passengers, int aliens)
+    public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens)
     {
         FlightSceneController controller = new FlightSceneController( mainStage,  gui, players, matrix,  batteries,  cargo,  passengers,  aliens);
         Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
