@@ -517,13 +517,13 @@ public class PlayerBoard implements Serializable {
     }
 
     //At the start of the game (to set the attribute)
-    public void setPassengerPower(Controller controller){
+    public void setPassengerPower(){
         int number = 2; //la centralHU ha già i due astronauti
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 Tile tile = matrixBoard[i][j];
                 if (tile instanceof HousingUnit) {
-                    ((HousingUnit) tile).setPassengers(controller);
+                    controller.update(new AskPassengerTypeMessage(this.getPlayer().getNickname(), i, j));
                     number = number +2;
                 }
             }

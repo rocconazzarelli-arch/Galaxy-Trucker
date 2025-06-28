@@ -10,7 +10,9 @@ import View.View;
 import View.GuiRunner.GUI.scene.*;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import observer.ViewObservable;
 
@@ -142,7 +144,6 @@ public class Gui extends ViewObservable implements View, Serializable {
     public void askShowCard(String sender, String cardString, String cardImagePath, int cardID){
         Platform.runLater(() -> {
             GenericSceneController generic = SceneController.getActiveController();
-            System.out.println("Controller attivo: " + (generic != null ? generic.getClass().getName() : "null"));
 
             if (generic instanceof FlightSceneController flightController) {
                 flightController.showCard(cardImagePath, cardID);
@@ -212,7 +213,33 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void askPassengerType(String sender, int row, int col) {
+        Platform.runLater(() -> {
+            // Messaggio al giocatore
+            String message = sender + ", choose the type of passenger to add at (" + row + "," + col + "):";
 
+            // Crea pulsanti
+            ButtonType astronautBtn = new ButtonType("Astronaut");
+            ButtonType brownBtn = new ButtonType("Brown Alien");
+            ButtonType purpleBtn = new ButtonType("Purple Alien");
+
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Passenger Selection");
+            alert.setHeaderText(message);
+            alert.getButtonTypes().setAll(astronautBtn, brownBtn, purpleBtn);
+
+            Optional<ButtonType> result = alert.showAndWait();
+            String choice = "ASTRONAUT"; // default
+
+            if (result.isPresent()) {
+                if (result.get() == brownBtn) {
+                    choice = "BROWN";
+                } else if (result.get() == purpleBtn) {
+                    choice = "PURPLE";
+                }
+            }
+
+            sendMessageGUI(new PassengerTypeStringMessage(getConnection().getNickname(), choice, row, col));
+        });
     }
 
     @Override
@@ -225,14 +252,10 @@ public class Gui extends ViewObservable implements View, Serializable {
     @Override
     public void updateFaceTileLists(String tilePath) {
         String imageId = tilePath.substring(tilePath.lastIndexOf("/") + 1);
-        System.out.println("🔄 [updateFaceTileLists] Tile ricevuta da altro client: " + tilePath);
-
         if (GameSceneBuilder.hasTileInPool(imageId)) {
-            System.out.println("❌ [updateFaceTileLists] Tile già presente, la rimuovo");
             GameSceneBuilder.removeTileFromPool(imageId);
             addedFaceUpTiles.remove(imageId);  // per sicurezza
         } else if (!addedFaceUpTiles.contains(imageId)) {
-            System.out.println("➕ [addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
             GameSceneBuilder.addTileToFaceUp(tilePath);
             addedFaceUpTiles.add(imageId);
         } else {
@@ -286,7 +309,12 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void updatePosition(String[] pathArray){
-        ((FlightSceneController) SceneController.getActiveController()).updateRocketPositions(pathArray);
+        Platform.runLater(() -> {
+            FlightSceneController controller = (FlightSceneController) SceneController.getActiveController();
+            if (controller != null) {
+                controller.updateRocketPositions(pathArray);
+            }
+        });
     }
 
     @Override

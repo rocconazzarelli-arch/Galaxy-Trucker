@@ -453,8 +453,6 @@ public class GameSceneBuilder {
         };
 
         ImageTile fixedTile = new ImageTile( "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
-        String imagePath = "/Images/Polytechnic/tiles/" + fixedTilePaths[i];
-        gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), imagePath, 7 , 7, 0));
 
         fixedTile.reveal();
         fixedTile.setFitWidth(CELL_SIZE);
@@ -697,7 +695,6 @@ public class GameSceneBuilder {
 
     //Boolean è true se devo toglierla dalle face down, false s edalle face up
     public static void removeTileFromPool(String imageId) {
-        System.out.println("arriva il messaggio che dovrebbe togliere una tile da face up o face down");
         Platform.runLater(() -> {
             // Rimuovi dal pool grafico, se presente
             for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {

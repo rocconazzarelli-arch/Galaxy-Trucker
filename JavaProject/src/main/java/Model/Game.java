@@ -388,7 +388,21 @@ public class Game implements Serializable {
         Double score = 0.0;
         PlayerBoard myBoard = new PlayerBoard(null, controller);
         myBoard.setPosVietate(controller.isLearningFlight());
-        myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard, null), 7, 7);
+        //central housing unit
+        String[] fixedTilePaths = {
+                "GT-new_tiles_16_for web33.jpg",
+                "GT-new_tiles_16_for web34.jpg",
+                "GT-new_tiles_16_for web52.jpg",
+                "GT-new_tiles_16_for web61.jpg"
+        };
+        int i = switch (color) {
+            case "RED" -> 2;
+            case "YELLOW" -> 3;
+            case "BLUE" -> 0;
+            case "GREEN" -> 1;
+            default -> -1;
+        };
+        myBoard.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, myBoard, fixedTilePaths[i]), 7, 7);
 
         Rocket myRocket = new Rocket(null);
 

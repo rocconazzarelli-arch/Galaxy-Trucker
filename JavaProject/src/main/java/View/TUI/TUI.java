@@ -323,19 +323,6 @@ public class TUI implements View, Serializable {
 
     }
 
-    public void lobbyJoinResponse(Response response) {
-
-        TuiPrinter.clearConsole(out);
-
-        // Corrected status check: Use response.getStatus() directly
-        if (response.getStatus() == MessageStatus.ERROR) {
-            out.println(response.getMessage()); // Print the error message
-            out.println();
-        } else {
-            out.println("You joined the lobby!\n\nWait for the game to start...\n");
-        }
-
-    }
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
@@ -404,7 +391,7 @@ public class TUI implements View, Serializable {
         TuiPrinter.clearConsole(out);
         this.username = input; // store username!
 
-        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), this.username));
+        sendMessageTUI(new JoinGameMessage(this.username, this.username));
     }
 
 
@@ -537,9 +524,9 @@ public class TUI implements View, Serializable {
         } while (true);
 
         switch (choice) {
-            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
-            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN"));
-            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE"));
+            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT", row, col));
+            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN", row, col));
+            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE", row, col));
         }
     }
 
@@ -1003,7 +990,7 @@ public class TUI implements View, Serializable {
                     out.println("2. Face-up tiles");
                     out.println("3. Your stock");
 
-                    int subChoice = readIntegerNumberFromQueue();  // ✅ sostituito
+                    int subChoice = readIntegerNumberFromQueue();
                     switch (subChoice) {
                         case 1:
                             sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));

@@ -277,10 +277,7 @@ public class Controller implements CardVisitor, Serializable {
 
 
     public void onMessageReceived(Message receivedMessage, ClientConnection clientConnection) throws Exception {
-//        System.out.println("[Controller] Messaggio ricevuto: "+ receivedMessage.getType() +
-//                " da " + (clientConnection != null ? clientConnection.getNickname() : "null"));
-//        System.out.println("[DEBUG][Controller] Ricevuto messaggio: "+ receivedMessage.getType() + " da " + receivedMessage.getSender());
-        System.out.println("OK");
+
         switch (receivedMessage.getType()) {
 
             case MAX_PLAYERS_FOR_GAME:
@@ -322,7 +319,7 @@ public class Controller implements CardVisitor, Serializable {
 
             case JOIN_GAME:
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
-                String fullSender = joinMessage.getSender();           // es. "David:GUI"
+                String fullSender = joinMessage.getSender();
 
                 if (game.getGameState() != GameState.LOGIN) {
                     this.update(new GenericErrorMessage(fullSender, "Cannot join. Current game state: " + game.getGameState()));
@@ -348,7 +345,7 @@ public class Controller implements CardVisitor, Serializable {
                     break;
                 }
 
-                // ✅ Solo ora registriamo il client (dopo tutti i controlli)
+                // registriamo il client (dopo tutti i controlli)
                 System.out.println("JOIN_GAME ricevuto da " + nickname + " → conn: " + clientConnection);
 
                 try {
@@ -391,6 +388,7 @@ public class Controller implements CardVisitor, Serializable {
                 if (card != null) {
                     this.update(new GenericConfirmationMessage(player1.getNickname(), "The card is: " + card));
                 }
+                this.update(new SimulazioneMessage(player1.getNickname(), isLearningFlight));
                 break;
 
 
@@ -802,13 +800,19 @@ public class Controller implements CardVisitor, Serializable {
             case PASSENGER_TYPE_RESPONSE:
                 PassengerTypeStringMessage response1 = (PassengerTypeStringMessage) receivedMessage;
                 String sender2 = response1.getSender();
+                Player sender2Player = game.getPlayerByNickname(sender2);
                 String choice = response1.getChoice();
+                int rw = response1.getRow();
+                int cl = response1.getCol();
 
-                if (pendingPassengerTypeResponses.containsKey(sender2)) {
-                    pendingPassengerTypeResponses.remove(sender2).accept(choice);
-                } else {
-                    this.update(new GenericErrorMessage(sender2,"No pending passenger type response for " + sender2));
+                Tile hu = sender2Player.getMyBoard().getMatrixTile(rw, cl);
+                boolean added = ((HousingUnit)hu).setPassengers(choice);
+
+                if (!added) {
+                    // Se l'aggiunta è fallita, reinvia il messaggio al client
+                    this.update(new AskPassengerTypeMessage(sender2, rw, cl));
                 }
+
                 break;
 
                 //GUI
@@ -976,7 +980,7 @@ public class Controller implements CardVisitor, Serializable {
         PlayerBoard board = player.getMyBoard();
         board.checkBoardConnections();
         board.setNumberBatteries();
-        board.setPassengerPower(this); // va a chiedere anche alieni ecc
+        board.setPassengerPower(); // va a chiedere anche alieni ecc
 
         if(isLearningFlight){
             int numPlayers;
@@ -1026,12 +1030,12 @@ public class Controller implements CardVisitor, Serializable {
     }
 
 
-    public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
-        CompletableFuture<String> future = new CompletableFuture<>();
-        pendingPassengerTypeResponses.put(playerNickname, future::complete);
-        this.update(message);
-        return future;
-    }
+//    public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
+//        CompletableFuture<String> future = new CompletableFuture<>();
+//        pendingPassengerTypeResponses.put(playerNickname, future::complete);
+//        this.update(message);
+//        return future;
+//    }
 
     public CompletableFuture<Boolean> askKeepCargoAsync(String player, AskKeepCargoMessage message) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();
@@ -1328,7 +1332,6 @@ public class Controller implements CardVisitor, Serializable {
 
         ClientConnection client = this.connectedClients.get(cleanNickname);
 
-        System.out.println(client);
 
         if (client != null) {
             client.notifyClient(message);

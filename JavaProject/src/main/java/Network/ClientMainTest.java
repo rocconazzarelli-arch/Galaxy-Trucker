@@ -1,8 +1,8 @@
 package Network;
 
-//import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.Gui;
 import View.TUI.TUI;
-//import View.GuiRunner.GUI.JavaFXGUI;
+import View.GuiRunner.GUI.JavaFXGUI;
 
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
@@ -46,16 +46,16 @@ public class ClientMainTest {
 
     private static void launchGUI() {
         System.out.println("✅ Avvio della GUI...");
-        //JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
+        JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
     }
 
     private synchronized static void launchTUI(Scanner globalScanner) {
         System.out.println("✅ Avvio della TUI...");
 
-        // ✅ Coda condivisa per leggere input asincrono
+        // Coda condivisa per leggere input asincrono
         BlockingQueue<String> inputQueue = new LinkedBlockingQueue<>();
 
-        // ✅ Thread che legge da Scanner globale e riempie la queue
+        // Thread che legge da Scanner globale e riempie la queue
         new Thread(() -> {
             try {
                 while (true) {
@@ -68,7 +68,7 @@ public class ClientMainTest {
             }
         }, "InputReaderThread").start();
 
-        // ✅ Avvia la TUI con la queue
+        // Avvia la TUI con la queue
         ConnectionFactory connectionFactory = new ConnectionFactory();
         TUI tui = new TUI(null, null, inputQueue);
         tui.doConnection(connectionFactory);

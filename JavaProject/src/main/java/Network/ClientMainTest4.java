@@ -10,7 +10,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class ClientMainTest4 {
     public static synchronized void main(String[] args) {
-        // ✅ Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
+        // Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
         Scanner globalScanner = new Scanner(System.in);
         String choice;
 
@@ -36,7 +36,7 @@ public class ClientMainTest4 {
                 launchGUI();
                 break;
             } else if (choice.equals("TUI")) {
-                launchTUI(globalScanner);  // ✅ passa Scanner condiviso
+                launchTUI(globalScanner);  //passa Scanner condiviso
                 break;
             } else {
                 System.out.println("❌ Scelta non valida. Riprova.");
@@ -52,10 +52,10 @@ public class ClientMainTest4 {
     private synchronized static void launchTUI(Scanner globalScanner) {
         System.out.println("✅ Avvio della TUI...");
 
-        // ✅ Coda condivisa per leggere input asincrono
+        // Coda condivisa per leggere input asincrono
         BlockingQueue<String> inputQueue = new LinkedBlockingQueue<>();
 
-        // ✅ Thread che legge da Scanner globale e riempie la queue
+        // Thread che legge da Scanner globale e riempie la queue
         new Thread(() -> {
             try {
                 while (true) {
@@ -68,7 +68,7 @@ public class ClientMainTest4 {
             }
         }, "InputReaderThread").start();
 
-        // ✅ Avvia la TUI con la queue
+        // Avvia la TUI con la queue
         ConnectionFactory connectionFactory = new ConnectionFactory();
         TUI tui = new TUI(null, null, inputQueue);
         tui.doConnection(connectionFactory);
