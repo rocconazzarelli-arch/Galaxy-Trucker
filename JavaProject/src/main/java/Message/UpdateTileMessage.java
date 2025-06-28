@@ -1,7 +1,5 @@
 package Message;
 
-import Model.Tile;
-import Utility.GameConstants;
 
 import java.util.ArrayList;
 import java.util.List;

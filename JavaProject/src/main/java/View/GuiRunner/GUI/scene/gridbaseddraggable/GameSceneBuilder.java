@@ -5,6 +5,8 @@ import Model.*;
 
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.SceneController;
+import View.GuiRunner.GUI.scene.GenericSceneController;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -450,8 +452,8 @@ public class GameSceneBuilder {
             default -> -1;
         };
 
-        //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
         ImageTile fixedTile = new ImageTile( "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+
         fixedTile.reveal();
         fixedTile.setFitWidth(CELL_SIZE);
         fixedTile.setFitHeight(CELL_SIZE);
@@ -461,7 +463,7 @@ public class GameSceneBuilder {
         boardPane.getChildren().add(fixedTile);
         placedCells.add("2,3");
 
-        // 🔸 Aggiunta finale
+// 🔸 Aggiunta finale
         playerColumn.getChildren().addAll(playerReserve, boardPane);
         playerBoardsPane.getChildren().add(playerColumn);
         playerBoardMap.put(currentNickname, boardPane);
@@ -693,8 +695,6 @@ public class GameSceneBuilder {
 
     //Boolean è true se devo toglierla dalle face down, false s edalle face up
     public static void removeTileFromPool(String imageId) {
-
-        System.out.println("arriva il messaggio che dovrebbe togliere una tile da face up o face down");
         Platform.runLater(() -> {
             // Rimuovi dal pool grafico, se presente
             for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {

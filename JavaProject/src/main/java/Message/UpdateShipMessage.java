@@ -1,8 +1,5 @@
 package Message;
 
-import Model.Tile;
-import Utility.GameConstants;
-
 import java.util.List;
 import java.util.Map;
 
@@ -15,8 +12,8 @@ public class UpdateShipMessage extends Message {
     private final Map<String, Integer> aliens;
     private final Map<String, Double> points;
 
-    public UpdateShipMessage(List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
-        super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP);
+    public UpdateShipMessage(String sender, List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
+        super(sender, MessageType.UPDATE_SHIP);
         this.nickname = nickname;
         this.shipGrid = shipGrid;
         this.batteries = batteries;
@@ -25,6 +22,7 @@ public class UpdateShipMessage extends Message {
         this.aliens = aliens;
         this.points = points;
     }
+
 
     public List<String> getNickname() {
         return nickname;

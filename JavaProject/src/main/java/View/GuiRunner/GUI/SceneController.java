@@ -52,6 +52,11 @@ public class SceneController extends ViewObservable {
     public static GenericSceneController getActiveController() {
         return activeController;
     }
+    public static void setActiveController(GenericSceneController controller) {
+        System.out.println("✅ Controller attivo: " + controller.getClass().getSimpleName());
+        activeController = controller;
+    }
+
 
 
     public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
