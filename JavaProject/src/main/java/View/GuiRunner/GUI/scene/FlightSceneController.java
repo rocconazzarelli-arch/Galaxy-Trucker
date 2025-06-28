@@ -20,6 +20,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -43,10 +44,10 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         SceneController.setActiveController(this);
-        String currentNickname = gui.getConnection().getNickname();
-        //String currentNickname= "Alice";
+        //String currentNickname = gui.getConnection().getNickname();
+        String currentNickname= "Alice";
 
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -59,9 +60,14 @@ public class FlightSceneController implements GenericSceneController {
         );
         root.setBackground(new Background(backgroundImage));
 
+        String trackImagePath = isLearningFlight
+                ? "/Images/Polytechnic/gameboardLF.png"
+                : "/Images/GameBoard-FinalScore.png";
+
         ImageView trackImage = new ImageView(
-                new Image(getClass().getResource("/Images/GameBoard-FinalScore.png").toExternalForm())
+                new Image(getClass().getResource(trackImagePath).toExternalForm())
         );
+
         trackImage.setFitWidth(600);
         trackImage.setFitHeight(400);
         trackImage.setPreserveRatio(false);
@@ -69,12 +75,21 @@ public class FlightSceneController implements GenericSceneController {
         Pane overlayPane = new Pane();
         overlayPane.setPrefSize(600, 400);
 
-        double[][] positions = {
-                {440, 82}, {479, 112}, {507, 162}, {502, 218}, {471, 258}, {432, 288}, {392, 307},
-                {345, 316}, {296, 321}, {253, 323}, {205, 314}, {165, 305}, {113, 280}, {79, 253},
-                {54, 207}, {57, 150}, {86, 107}, {130, 74}, {172, 59}, {218, 50}, {262, 42},
-                {308, 43}, {354, 49}, {396, 59}
-        };
+        double[][] positions = isLearningFlight
+                ? new double[][] {
+                {425, 77}, {475, 117}, {500, 192}, {470, 258},
+                {420, 297}, {365, 317}, {310, 327}, {252, 327},
+                {195, 317}, {140, 295}, {90, 255}, {62, 180},
+                {93, 110}, {145, 78}, {200, 55}, {257, 47},
+                {313, 47}, {370, 58}
+        }
+                : new double[][] {
+                {470, 100}, {430, 130}, {390, 160}, {350, 185},
+                {310, 205}, {270, 215}, {230, 220}, {190, 215},
+                {150, 200}, {120, 175}, {100, 145}, {90, 110},
+                {100, 80}, {130, 60}, {170, 45}, {210, 38},
+                {260, 34}, {310, 37}
+    };
 
         for (int i = 0; i < positions.length; i++) {
             Pane slot = new Pane();
@@ -95,9 +110,21 @@ public class FlightSceneController implements GenericSceneController {
 
         Group combinedGroup = new Group(trackImage, overlayPane);
         // Immagine retro mazzo
-        ImageView deckBack = new ImageView(
-                new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
-        );
+        ImageView deckBack;
+        if (isLearningFlight) {
+            // Retro blu delle carte del volo di prova
+            deckBack = new ImageView(
+                    new Image(getClass().getResource("/images/Polytechnic/cards/GT-cards_I_IT_0121.jpg").toExternalForm())
+            );
+        } else {
+            // Retro normale delle carte (deck II, come stai usando ora)
+            deckBack = new ImageView(
+                    new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
+            );
+        }
+        deckBack.setFitHeight(150);
+        deckBack.setPreserveRatio(true);
+
         deckBack.setFitHeight(150);
         deckBack.setPreserveRatio(true);
 
@@ -169,7 +196,7 @@ public class FlightSceneController implements GenericSceneController {
 
         for (String player : players) {
             String[][] playerMatrix = matrix.get(player);
-            StackPane shipPane = createShipPaneFromMatrix(playerMatrix);
+            StackPane shipPane = createShipPaneFromMatrix(playerMatrix, isLearningFlight);
 
             // Crea la view logica + visuale
             PlayerBoardView view = new PlayerBoardView((Pane) shipPane.getChildren().get(1), player, playerMatrix);
@@ -209,7 +236,7 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     public void updateRocketPositions(String[] pathArray) {
-        for (int i = 0; i < rocketSlots.length; i++) {
+        for (int i = 0; i < pathArray.length; i++) {
             Pane slot = rocketSlots[i];
             slot.getChildren().clear();
 
@@ -325,7 +352,7 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    private StackPane createShipPaneFromMatrix(String[][] matrix) {
+    private StackPane createShipPaneFromMatrix(String[][] matrix, boolean isLearningFlight) {
         double tileSize = 40;
         Pane visualLayer = new Pane(); // Dove metti le ImageTile
         visualLayer.setPrefSize(7 * tileSize, 5 * tileSize);
@@ -336,8 +363,13 @@ public class FlightSceneController implements GenericSceneController {
         // Sfondo visivo
         AnchorPane boardBackgroundPane = new AnchorPane();
         boardBackgroundPane.setPrefSize(7 * tileSize, 5 * tileSize);
+
+        String imagePath = isLearningFlight
+                ? "/Images/Polytechnic/cardboard/cardboard-1.jpg"
+                : "/Images/Polytechnic/cardboard/cardboard-1b.jpg";
+
         BackgroundImage boardBackground = new BackgroundImage(
-                new Image(getClass().getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()),
+                new Image(getClass().getResource(imagePath).toExternalForm()),
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER,

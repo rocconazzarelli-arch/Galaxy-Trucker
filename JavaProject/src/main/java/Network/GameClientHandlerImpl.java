@@ -141,7 +141,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens(), flightMsg.getPoints());
+                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens(), flightMsg.getPoints(), flightMsg.isLearningFlight());
                 break;
 
 

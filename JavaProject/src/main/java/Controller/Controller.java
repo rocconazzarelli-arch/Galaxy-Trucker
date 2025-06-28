@@ -201,7 +201,7 @@ public class Controller implements CardVisitor, Serializable {
         }
         for(String nickname: connectedClients.keySet()){
             update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
-                    , passengersMap, aliensMap,pointsMap));
+                    , passengersMap, aliensMap,pointsMap, isLearningFlight));
         }
         startNextAdventureCard();
     }
@@ -248,7 +248,7 @@ public class Controller implements CardVisitor, Serializable {
         }
         for(String nickname: connectedClients.keySet()){
             update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
-                    , passengersMap, aliensMap,pointsMap));
+                    , passengersMap, aliensMap,pointsMap, isLearningFlight));
         }
         startNextAdventureCard();
     }
@@ -1282,7 +1282,7 @@ public class Controller implements CardVisitor, Serializable {
 
     public void calcPoints() {
         int index = 0;
-        int[] arrivalPoints = new int[4]; 
+        int[] arrivalPoints = new int[4];
 
         if (isLearningFlight) {
             arrivalPoints = new int[] {4, 3, 2, 1};
