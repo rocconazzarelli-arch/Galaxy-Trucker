@@ -42,7 +42,7 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens) {
+    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
         String currentNickname = gui.getConnection().getNickname();
         //String currentNickname= "Alice";
 
@@ -185,7 +185,8 @@ public class FlightSceneController implements GenericSceneController {
                     batteries.get(player),
                     cargo.get(player),
                     passengers.get(player),
-                    aliens.get(player)
+                    aliens.get(player),
+                    points.get(player)
             ));
             stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
 
@@ -267,11 +268,11 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens, double points) {
 
-        int reserved = reserve.getChildren().size();
+        double reserved = reserve.getChildren().size() + points;
 
-        return String.format("🔋 %d   📦 %d   👨‍🚀 %d   👽 %d   🧩 %d",
+        return String.format("🔋 %d   📦 %d   👨‍ %d   👽 %d   ⭐ %d",
                 batteries, cargo, passengers, aliens, reserved);
     }
 
@@ -356,7 +357,7 @@ public class FlightSceneController implements GenericSceneController {
 
 
 
-    public void refreshPlayerView(List<String>players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens) {
+    public void refreshPlayerView(List<String>players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
 
         for (String nickname : players) {
             PlayerBoardView view = playerBoardViews.get(nickname);
@@ -385,7 +386,7 @@ public class FlightSceneController implements GenericSceneController {
 
             if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
                 Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
-                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix.get(nickname),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname)));
+                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix.get(nickname),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname), points.get(nickname)));
             }
         }
     }

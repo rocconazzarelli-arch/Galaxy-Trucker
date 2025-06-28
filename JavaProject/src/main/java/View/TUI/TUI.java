@@ -496,7 +496,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens) {
+    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
 //        this.currentShipGrid = updatedMatrix;
 //        showModelUpdate();
     }
@@ -844,7 +844,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens) {
+    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);

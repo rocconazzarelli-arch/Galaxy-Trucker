@@ -172,6 +172,7 @@ public class Controller implements CardVisitor, Serializable {
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
         Map<String, Integer> aliensMap = new HashMap<>();
+        Map<String, Double> pointsMap = new HashMap<>();
 
         List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
@@ -198,10 +199,11 @@ public class Controller implements CardVisitor, Serializable {
             cargoMap.put(nickname, p.getMyBoard().countTotalCargo());
             passengersMap.put(nickname, p.getMyBoard().checkPassengersPower());
             aliensMap.put(nickname, p.getMyBoard().getAlienNumber());
+            pointsMap.put(nickname, p.getScore());
         }
         for(String nickname: connectedClients.keySet()){
             update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
-                    , passengersMap, aliensMap));
+                    , passengersMap, aliensMap,pointsMap));
         }
         startNextAdventureCard();
     }
@@ -217,6 +219,7 @@ public class Controller implements CardVisitor, Serializable {
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
         Map<String, Integer> aliensMap = new HashMap<>();
+        Map<String, Double> pointsMap = new HashMap<>();
 
         List<String> players = game.getRockets().stream()
                 .map(Rocket::getRocketPlayer)
@@ -243,10 +246,11 @@ public class Controller implements CardVisitor, Serializable {
             cargoMap.put(nickname, p.getMyBoard().countTotalCargo());
             passengersMap.put(nickname, p.getMyBoard().checkPassengersPower());
             aliensMap.put(nickname, p.getMyBoard().getAlienNumber());
+            pointsMap.put(nickname, p.getScore());
         }
         for(String nickname: connectedClients.keySet()){
             update(new StartFlightPhaseMessage(nickname, game.getBoard().getPathArray(),players, playerMatrixes, batteriesMap, cargoMap
-                    , passengersMap, aliensMap));
+                    , passengersMap, aliensMap,pointsMap));
         }
         startNextAdventureCard();
     }
@@ -684,6 +688,7 @@ public class Controller implements CardVisitor, Serializable {
                 Map<String, Integer> cargoMap = new HashMap<>();
                 Map<String, Integer> passengersMap = new HashMap<>();
                 Map<String, Integer> aliensMap = new HashMap<>();
+                Map<String, Double> pointsMap = new HashMap<>();
 
                 List<String> players = game.getRockets().stream()
                         .map(Rocket::getRocketPlayer)
@@ -710,9 +715,10 @@ public class Controller implements CardVisitor, Serializable {
                     cargoMap.put(nickname1, p.getMyBoard().countTotalCargo());
                     passengersMap.put(nickname1, p.getMyBoard().checkPassengersPower());
                     aliensMap.put(nickname1, p.getMyBoard().getAlienNumber());
+                    pointsMap.put(nickname1, p.getScore());
                 }
                 for(String nickname1: connectedClients.keySet()){
-                    update(new UpdateShipMessage(players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap));
+                    update(new UpdateShipMessage(players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
                 }
                 break;
 

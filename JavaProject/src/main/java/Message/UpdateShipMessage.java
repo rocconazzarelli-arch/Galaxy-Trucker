@@ -13,8 +13,9 @@ public class UpdateShipMessage extends Message {
     private final Map<String, Integer> cargo;
     private final Map<String, Integer> passengers;
     private final Map<String, Integer> aliens;
+    private final Map<String, Double> points;
 
-    public UpdateShipMessage(List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens) {
+    public UpdateShipMessage(List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
         super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP);
         this.nickname = nickname;
         this.shipGrid = shipGrid;
@@ -22,6 +23,7 @@ public class UpdateShipMessage extends Message {
         this.cargo = cargo;
         this.passengers = passengers;
         this.aliens = aliens;
+        this.points = points;
     }
 
     public List<String> getNickname() {
@@ -41,6 +43,9 @@ public class UpdateShipMessage extends Message {
     }
     public Map<String, Integer> getAliens() {
         return aliens;
+    }
+    public Map<String, Double> getPoints() {
+        return points;
     }
 }
 

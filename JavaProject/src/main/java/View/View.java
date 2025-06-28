@@ -28,7 +28,7 @@ public interface View {
     void showPlayersList(List<String> players);
     void askTileDecision(String sender, String tile, int[] connectors); // PLACE, DISCARD, RESERVE
     void askTilePlacement(String sender, String tile, int[] connectors);
-    void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens);
+    void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
@@ -52,7 +52,7 @@ public interface View {
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor );
-    void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens);
+    void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points);
     void updateFaceTileLists(String tileToRemove);
     void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);
     void startGuiHourglassTimer();
