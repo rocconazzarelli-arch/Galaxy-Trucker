@@ -222,97 +222,108 @@ public class PlayerBoard implements Serializable {
     }
 
     public boolean checkBoardConnections() {
-        for (int i = 0; i < numRows; i++) {
-            for (int j = 0; j < numColumns; j++) {
-                if (matrixBoard[i][j] == null) continue;
+        boolean changed;
+        do {
+            changed = false;
 
-                Tile currentTile = matrixBoard[i][j];
+            for (int i = 0; i < numRows; i++) {
+                for (int j = 0; j < numColumns; j++) {
+                    if (matrixBoard[i][j] == null) continue;
 
-                // Connessione sinistra
-                if (j > 0 && matrixBoard[i][j - 1] != null &&
-                        !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
-                    System.out.println("Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")"));
-                    if (!(i == 7 && j - 1 == 7)) deleteTile(i, j - 1);
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    return checkBoardConnections();
-                }
+                    Tile currentTile = matrixBoard[i][j];
 
-                // Connessione destra
-                if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
-                        !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
-                    System.out.println("Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")"));
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    if (!(i == 7 && j + 1 == 7)) deleteTile(i, j + 1);
-                    return checkBoardConnections();
-                }
+                    // Connessione sinistra
+                    if (j > 0 && matrixBoard[i][j - 1] != null &&
+                            !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
+                        handleInvalidConnection(i, j - 1, i, j, "sinistra");
+                        changed = true;
+                        break;
+                    }
 
-                // Connessione sopra
-                if (i > 0 && matrixBoard[i - 1][j] != null &&
-                        !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
-                    System.out.println("Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")"));
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    if (!(i - 1 == 7 && j == 7)) deleteTile(i - 1, j);
-                    return checkBoardConnections();
-                }
+                    // Connessione destra
+                    if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
+                            !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
+                        handleInvalidConnection(i, j, i, j + 1, "destra");
+                        changed = true;
+                        break;
+                    }
 
-                // Connessione sotto
-                if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
-                        !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
-                    System.out.println("Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")"));
-                    if (!(i + 1 == 7 && j == 7)) deleteTile(i + 1, j);
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    return checkBoardConnections();
-                }
+                    // Connessione sopra
+                    if (i > 0 && matrixBoard[i - 1][j] != null &&
+                            !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
+                        handleInvalidConnection(i, j, i - 1, j, "sopra");
+                        changed = true;
+                        break;
+                    }
 
-                // Drill
-                if (currentTile instanceof Drill) {
-                    int[] dir = ((Drill) currentTile).getDirections();
-                    if ((dir[0] == 1 && j > 0 && matrixBoard[i][j - 1] != null) ||
-                            (dir[1] == 1 && i > 0 && matrixBoard[i - 1][j] != null) ||
-                            (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
-                            (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                        System.out.println("Tile davanti a un drill in (" + i + ", " + j + ")");
-                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un drill in (" + i + ", " + j + ")"));
-                        if (!(i == 7 && j == 7)) deleteTile(i, j);
-                        return checkBoardConnections();
+                    // Connessione sotto
+                    if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
+                            !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
+                        handleInvalidConnection(i + 1, j, i, j, "sotto");
+                        changed = true;
+                        break;
+                    }
+
+                    // Drill
+                    if (currentTile instanceof Drill) {
+                        int[] dir = ((Drill) currentTile).getDirections();
+                        if ((dir[0] == 1 && j > 0 && matrixBoard[i][j - 1] != null) ||
+                                (dir[1] == 1 && i > 0 && matrixBoard[i - 1][j] != null) ||
+                                (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
+                                (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un drill in (" + i + ", " + j + ")"));
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
+                    }
+
+                    // Heater
+                    if (currentTile instanceof Heater) {
+                        int[] dir = ((Heater) currentTile).getDirections();
+                        if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un heater in (" + i + ", " + j + ")"));
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
                     }
                 }
+                if (changed) break;
+            }
 
-                // Heater
-                if (currentTile instanceof Heater) {
-                    int[] dir = ((Heater) currentTile).getDirections();
-                    if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                        System.out.println("Errore heater in (" + i + ", " + j + ")");
-                        controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un heater in (" + i + ", " + j + ")"));
-                        if (!(i == 7 && j == 7)) deleteTile(i, j);
-                        return checkBoardConnections();
+            if (!changed) {
+                boolean[][] connected = new boolean[numRows][numColumns];
+                markConnectedTiles(7, 7, connected);
+                for (int i = 0; i < numRows; i++) {
+                    for (int j = 0; j < numColumns; j++) {
+                        if (matrixBoard[i][j] != null && !connected[i][j] && !(i == 7 && j == 7)) {
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
                     }
+                    if (changed) break;
                 }
             }
-        }
 
-        // Controllo connessioni alla centrale
-        boolean[][] connected = new boolean[numRows][numColumns];
-        markConnectedTiles(7, 7, connected);
+        } while (changed);
 
-        // Rimuovi solo una tile scollegata alla volta
-        for (int i = 0; i < numRows; i++) {
-            for (int j = 0; j < numColumns; j++) {
-                if (matrixBoard[i][j] != null && !connected[i][j]) {
-                    if (i == 7 && j == 7) continue; // non rimuovere la centrale
-                    System.out.println("Tile scollegata in (" + i + ", " + j + "), rimossa");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile scollegata in (" + i + ", " + j + "), rimossa"));
-                    deleteTile(i, j);
-                    return checkBoardConnections();
-                }
-            }
-        }
         return true;
     }
+
+    private void handleInvalidConnection(int i1, int j1, int i2, int j2, String direction) {
+        int dist1 = Math.abs(i1 - 7) + Math.abs(j1 - 7);
+        int dist2 = Math.abs(i2 - 7) + Math.abs(j2 - 7);
+        System.out.println("Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")");
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")"));
+        if (dist1 >= dist2 && !(i1 == 7 && j1 == 7)) {
+            deleteTile(i1, j1);
+        } else if (!(i2 == 7 && j2 == 7)) {
+            deleteTile(i2, j2);
+        }
+    }
+
 
     public boolean matchesConnectorHor(Tile tileleft, Tile tileright) {
         if (tileleft.getConnectors()[2] == tileright.getConnectors()[0] || (tileleft.getConnectors()[2] == 3 && tileright.getConnectors()[0] != 0) ||(tileleft.getConnectors()[2] != 0 && tileright.getConnectors()[0] == 3)) {

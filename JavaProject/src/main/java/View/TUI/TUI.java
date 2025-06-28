@@ -265,6 +265,7 @@ public class TUI implements View, Serializable {
 
         this.sendMessageTUI(new JoinGameMessage(username, roomName));
     }
+
     /**
      * Asks and verify the address
      *
@@ -400,11 +401,10 @@ public class TUI implements View, Serializable {
             }
         } while (input == null || input.trim().isEmpty());
 
-        input = input.trim();
+        String username = input.trim();
         TuiPrinter.clearConsole(out);
-        this.username = input; // store username!
+        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), username));
 
-        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), this.username));
     }
 
 
@@ -834,10 +834,14 @@ public class TUI implements View, Serializable {
 
     @Override
     public void updateFaceTileLists(String tileToRemove) {
+
     }
+
     @Override
-    public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column){
+    public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column)
+    {
     }
+
     @Override
     public void startGuiHourglassTimer(){
         out.println("The hourglass is starting");

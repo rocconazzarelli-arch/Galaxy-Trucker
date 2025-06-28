@@ -7,6 +7,7 @@ import Network.ClientConnection;
 import Message.PingMessage;
 import Network.Rmi.GameServerImpl;
 import Network.Rmi.GameServerInterface;
+import Network.Rmi.RmiClientConnection;
 import View.TUI.TUI;
 
 
@@ -46,27 +47,35 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
                 if (message instanceof JoinGameMessage join) {
 
                     this.roomName = join.getRoomName();
-                    this.nickname = join.getSender();
-
-                    Controller controller;
 
                     if (this.socketServer.roomManager.roomExists(roomName))
                     {
-                         this.socketServer.roomManager.getGameRoom(roomName).addMember(nickname);
-                         controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+                        if(this.socketServer.roomManager.getGameRoom(roomName).checkMember(message.getSender()))
+                        {
+                            String new_username = message.getSender() + "_" + java.util.UUID.randomUUID().toString();
+                            this.nickname = new_username;
+                            message.setUsername(new_username);
+                            this.socketServer.roomManager.getGameRoom(roomName).addMember(new_username);
+                            this.controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+                        }
+                        else
+                        {
+                            this.socketServer.roomManager.getGameRoom(roomName).addMember(nickname);
+                            this.controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+                        }
+
                     }
                     else
                     {
                         this.socketServer.addNewGameRoom(roomName);
                         this.socketServer.roomManager.getGameRoom(roomName).addMember(nickname);
-                        controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
-
+                        this.controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
                     }
 
-                    this.controller = this.socketServer.roomManager.getControllerByPlayer(nickname);
+                    String name = message.getSender();
 
-                    controller.registerClient(nickname, this);
-                    System.out.println("[SocketClientConnection] Registered client: " + nickname);
+                    this.controller.registerClient(name, this);
+                    System.out.println("[SocketClientConnection] Registered client: " + name);
                 }
 
                 System.out.println(message);

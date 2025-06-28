@@ -320,6 +320,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
                 break;
 
+
             case JOIN_GAME:
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
                 String fullSender = joinMessage.getSender();           // es. "David:GUI"
@@ -329,17 +330,20 @@ public class Controller implements CardVisitor, Serializable {
                     break;
                 }
 
+
                 String nickname = joinMessage.getSender();
                 // Controlli su nickname "pulito"
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
                 if (isTaken || !isValid) {
+
                     String reason = isTaken ? "already taken" : "invalid";
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR",
                             String.format("The nickname '%s' is %s.", nickname, reason)));
                     this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
+
                 }
 
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
@@ -391,6 +395,7 @@ public class Controller implements CardVisitor, Serializable {
                 if (card != null) {
                     this.update(new GenericConfirmationMessage(player1.getNickname(), "The card is: " + card));
                 }
+                this.update(new SimulazioneMessage(player1.getNickname(), isLearningFlight));
                 break;
 
 
@@ -452,14 +457,17 @@ public class Controller implements CardVisitor, Serializable {
                     }
                     int index = pickTileMessage.getFaceUpIndex();
                     if(index == -1){
+
                         //Printing the current pile
                         for (int i = 0; i < game.getFaceUpTiles().size(); i++) {
                             Tile tile = game.getFaceUpTiles().get(i);
                             this.update(new GenericConfirmationMessage(player.getNickname(), i + ". " + tile + " [sx, up, dx, down] = " + Arrays.toString(tile.getConnectors())));
                         }
+
                         //Asking to pick a tile
                         this.update(new AskFaceUpIndexMessage(player.getNickname()));
                         return;
+
                     }else if (index < 0 || index >= game.getFaceUpTiles().size()) {
                         this.update(new GenericErrorMessage(player.getNickname(), "Invalid index for face-up tiles."));
                         this.update(new SimulazioneMessage(player.getNickname(), isLearningFlight));
@@ -467,6 +475,9 @@ public class Controller implements CardVisitor, Serializable {
                     }
 
                     drawnTile = game.getFaceUpTiles().remove(index);
+
+                    this.broadcast(new UpdateTileMessage(pickTileMessage.getSender(), drawnTile.getImageId()));
+
                     System.out.println("Tile picked from face-up pile.");
                 }
 
@@ -527,6 +538,7 @@ public class Controller implements CardVisitor, Serializable {
                         game.addToFaceUp(tile);
                         currentPlayer.setTileInHand(null);
                         System.out.println("Tile discarded and added to face-up pile.");
+
                         this.update(new SimulazioneMessage(currentPlayer.getNickname(), isLearningFlight));
                         break;
 
@@ -571,6 +583,8 @@ public class Controller implements CardVisitor, Serializable {
                     break;
                 }
 
+
+
                 int row = placementMessage.getRow();
                 int col = placementMessage.getCol();
                 String pos = row + "," + col;
@@ -588,7 +602,7 @@ public class Controller implements CardVisitor, Serializable {
                 // Check if the cell is already occupied
                 if (placingPlayer.getMyBoard().getMatrixBoard()[row][col] != null) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), "A tile already exists at that position. "));
-                    this.update(new SimulazioneMessage(placingPlayer.getNickname(), isLearningFlight));
+                    this.update(new AskTilePlacementMessage(placingPlayer.getNickname(), tileToPlace.toString(), tileToPlace.getConnectors()));
                     break;
                 }
 
@@ -599,7 +613,7 @@ public class Controller implements CardVisitor, Serializable {
                     Tile tile1 = placingPlayer.getTileInHand();
                     game.addToFaceUp(tile1);
                     placingPlayer.setTileInHand(null); // remove tile from hand
-                   // this.update(new SimulazioneMessage(placingPlayer.getNickname(), isLearningFlight));
+                    this.update(new AskTilePlacementMessage(placingPlayer.getNickname(), tileToPlace.toString(), tileToPlace.getConnectors()));
                     break;
                 }
 
@@ -611,6 +625,8 @@ public class Controller implements CardVisitor, Serializable {
                 tileToPlace.setPlayerBoard(placingPlayer.getMyBoard());
 
                 placingPlayer.setTileInHand(null); // remove tile from hand now that it's placed
+
+
 
                 this.update(new SimulazioneMessage(placingPlayer.getNickname(), isLearningFlight));
 
@@ -851,6 +867,7 @@ public class Controller implements CardVisitor, Serializable {
                         break;
                     }
                 }
+
                 game.getFaceUpTiles().add(placedTile);
 
                 System.out.println("FaceUp after: " + game.getFaceUpTiles().size());
@@ -863,6 +880,10 @@ public class Controller implements CardVisitor, Serializable {
                     }
                 }
                 break;
+
+
+
+
             case PLACED_TILE_GUI:
                 PlacedTileGuiMessage tpm = (PlacedTileGuiMessage) receivedMessage;
                 String imageName = tpm.getPlacedTileId().substring(tpm.getPlacedTileId().lastIndexOf('/') + 1);  // estrae solo il nome del file
@@ -899,6 +920,8 @@ public class Controller implements CardVisitor, Serializable {
                         this.update(new PlayerBoardTileGuiMessage(nickName, tpm.getPlacedTileId(), row1, col1));
                     }
                 }
+
+
                 break;
 
 

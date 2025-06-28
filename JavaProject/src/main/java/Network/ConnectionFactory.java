@@ -22,6 +22,7 @@ public class ConnectionFactory implements Serializable {
     {
 
     }
+
     public ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
 
         // Handler comune per entrambe le connessioni

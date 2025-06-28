@@ -27,7 +27,10 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
 
     }
 
-
+    public void setNickname(String nickname)
+    {
+        this.nickname = nickname;
+    }
 
     /**
      * Metodo che server chiama quando vuole inviare qualcosa al client

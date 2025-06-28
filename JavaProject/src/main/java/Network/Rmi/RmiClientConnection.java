@@ -50,6 +50,12 @@ public class RmiClientConnection implements ClientConnection, Serializable {
     }
 
 
+    public GameClientInterface getConnectionClientStub()
+    {
+        return this.clientStub;
+    }
+
+
     public void sendMessageToServer(Message message){
 
         try
