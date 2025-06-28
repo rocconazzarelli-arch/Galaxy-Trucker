@@ -279,6 +279,7 @@ public class Controller implements CardVisitor, Serializable {
         }
         startNextAdventureCard();
     }
+    //
 
     /**
      *  Method that works when the first player finish his ship and actions
