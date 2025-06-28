@@ -26,6 +26,7 @@ public class UpdateShipMessage extends Message {
         this.points = points;
     }
 
+
     public List<String> getNickname() {
         return nickname;
     }
