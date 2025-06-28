@@ -1197,6 +1197,8 @@ public class Controller implements CardVisitor, Serializable {
                         return askAllPlayersIfTheyWantToRetire(index + 1);
                     });
 
+        }else{
+            return CompletableFuture.completedFuture(null);
         }
     }
 
