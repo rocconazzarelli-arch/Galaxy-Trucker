@@ -59,8 +59,8 @@ public class SceneController extends ViewObservable {
 
 
 
-    public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
-        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor);
+    public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor, boolean isLearningFlight) {
+        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor, isLearningFlight);
         mainStage.setScene(buildScene);
     }
 

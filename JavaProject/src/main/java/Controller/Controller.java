@@ -552,7 +552,6 @@ public class Controller implements CardVisitor, Serializable {
                             }
                         }
                         this.update(new AskTilePlacementMessage(currentPlayer.getNickname(), tile.toString(), tile.getConnectors()));
-                        //this.update(new SimulazioneMessage(currentPlayer.getNickname(), isLearningFlight));
                         break;
                 }
                 break;
@@ -597,7 +596,7 @@ public class Controller implements CardVisitor, Serializable {
                     Tile tile1 = placingPlayer.getTileInHand();
                     game.addToFaceUp(tile1);
                     placingPlayer.setTileInHand(null); // remove tile from hand
-                   // this.update(new SimulazioneMessage(placingPlayer.getNickname(), isLearningFlight));
+                    this.update(new SimulazioneMessage(placingPlayer.getNickname(), isLearningFlight));
                     break;
                 }
 
@@ -1283,7 +1282,7 @@ public class Controller implements CardVisitor, Serializable {
 
     public void calcPoints() {
         int index = 0;
-        int[] arrivalPoints = new int[4];  // Dichiarazione dell'array con 4 elementi
+        int[] arrivalPoints = new int[4]; 
 
         if (isLearningFlight) {
             arrivalPoints = new int[] {4, 3, 2, 1};
@@ -1325,8 +1324,10 @@ public class Controller implements CardVisitor, Serializable {
         if (bestShipPlayer != null) {
             if(isLearningFlight){
                 bestShipPlayer.addScore(2);
+                this.update(new GenericConfirmationMessage(bestShipPlayer.getNickname(), bestShipPlayer.getNickname()+" ha la nave miglione, gli si aggiungono 2 punti"));
             }else{
                 bestShipPlayer.addScore(4);
+                this.update(new GenericConfirmationMessage(bestShipPlayer.getNickname(), bestShipPlayer.getNickname()+" ha la nave miglione, gli si aggiungono 4 punti"));
             }
         }
     }
