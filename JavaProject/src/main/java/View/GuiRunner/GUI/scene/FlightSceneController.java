@@ -109,18 +109,18 @@ public class FlightSceneController implements GenericSceneController {
         drawnCardsBox.setPrefWidth(100);
 
         //manda il messaggio
-        if (players.get(0).equals(currentNickname)) {
-            Platform.runLater(() -> {
-                PopUpManager.showYesNo(
-                        "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
-                        confirmed -> {
-                            if (confirmed) {
-                                gui.sendMessageGUI(new DrawCardMessage(currentNickname));
-                            }
-                        }
-                );
-            });
-        }
+//        if (players.get(0).equals(currentNickname)) {
+//            Platform.runLater(() -> {
+//                PopUpManager.showYesNo(
+//                        "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
+//                        confirmed -> {
+//                            if (confirmed) {
+//                                gui.sendMessageGUI(new DrawCardMessage(currentNickname));
+//                            }
+//                        }
+//                );
+//            });
+//        }
 
 
         HBox gameArea = new HBox(30);

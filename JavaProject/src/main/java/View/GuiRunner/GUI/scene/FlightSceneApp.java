@@ -24,6 +24,7 @@ public class FlightSceneApp extends Application {
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
         Map<String, Integer> aliensMap = new HashMap<>();
+        Map<String, Double> pointsMap = new HashMap<>();
 
         // PlayerBoard 1 con Heater e Storage
         PlayerBoard board1 = new PlayerBoard(p1, null);
@@ -35,6 +36,7 @@ public class FlightSceneApp extends Application {
         cargoMap.put(p1.getNickname(), 5);
         passengersMap.put(p1.getNickname(), 3);
         aliensMap.put(p1.getNickname(), 1);
+        pointsMap.put(p1.getNickname(), 0.0);
 
         // PlayerBoard 2 con Drill e PowerCenter
         PlayerBoard board2 = new PlayerBoard(p2, null);
@@ -46,6 +48,7 @@ public class FlightSceneApp extends Application {
         cargoMap.put(p2.getNickname(), 3);
         passengersMap.put(p2.getNickname(), 2);
         aliensMap.put(p2.getNickname(), 0);
+        pointsMap.put(p2.getNickname(), 0.0);
 
         // Path array per i razzi (colore dei player in posizione pista)
         String[] pathArray = new String[24];
@@ -61,7 +64,8 @@ public class FlightSceneApp extends Application {
                 batteriesMap,
                 cargoMap,
                 passengersMap,
-                aliensMap
+                aliensMap,
+                pointsMap
         );
 
         Scene scene = new Scene(controller.getRoot(), 1300, 700);
