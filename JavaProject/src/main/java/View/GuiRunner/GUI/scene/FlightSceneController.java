@@ -42,9 +42,9 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens) {
-        //String currentNickname = gui.getConnection().getNickname();
-        String currentNickname = "Alice";
+    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+        String currentNickname = gui.getConnection().getNickname();
+        //String currentNickname= "Alice";
 
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -108,6 +108,7 @@ public class FlightSceneController implements GenericSceneController {
         drawnCardsBox.setStyle("-fx-background-color: rgba(0,0,0,0.4); -fx-padding: 5;");
         drawnCardsBox.setPrefWidth(100);
 
+        //manda il messaggio
 //        if (players.get(0).equals(currentNickname)) {
 //            Platform.runLater(() -> {
 //                PopUpManager.showYesNo(
@@ -164,31 +165,17 @@ public class FlightSceneController implements GenericSceneController {
         };
 
 
-
         for (String player : players) {
-            //PlayerBoard board = player.getMyBoard(); // logica già presente
-            AnchorPane boardPane = new AnchorPane();
-            boardPane.setPrefSize(220, 160);
-            BackgroundImage boardBackground = new BackgroundImage(
-                    new Image(getClass().getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()),
-                    BackgroundRepeat.NO_REPEAT,
-                    BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.CENTER,
-                    new BackgroundSize(220, 160, false, false, false, false)
-            );
-            boardPane.setBackground(new Background(boardBackground));
+            String[][] playerMatrix = matrix.get(player);
+            StackPane shipPane = createShipPaneFromMatrix(playerMatrix);
 
             // Crea la view logica + visuale
-            String[][] playerMatrix = matrix.get(player);
-            PlayerBoardView view = new PlayerBoardView(boardPane, player, playerMatrix);
+            PlayerBoardView view = new PlayerBoardView((Pane) shipPane.getChildren().get(1), player, playerMatrix);
             playerBoardViews.put(player, view);
-
-            // Ricostruisci graficamente la board con le tile piazzate
-            populateBoardVisualsFromLogic(view, playerMatrix);
 
             // Label con il nome del giocatore
             Label name = new Label(player);
-            name.setStyle("-fx-text-fill: white; -fx-font-size: 14;");
+            name.setStyle("-fx-text-fill: black; -fx-font-size: 14;");
 
             // Statistiche
             Label stats = new Label(generatePlayerStats(
@@ -198,12 +185,13 @@ public class FlightSceneController implements GenericSceneController {
                     batteries.get(player),
                     cargo.get(player),
                     passengers.get(player),
-                    aliens.get(player)
+                    aliens.get(player),
+                    points.get(player)
             ));
             stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
 
             // Colonna grafica per ogni giocatore
-            VBox playerColumn = new VBox(5, name, boardPane, stats);
+            VBox playerColumn = new VBox(5, name, shipPane, stats);
             playerColumn.setAlignment(Pos.CENTER);
 
             // Aggiungi al contenitore di tutte le board
@@ -280,11 +268,11 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
+    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens, double points) {
 
-        int reserved = reserve.getChildren().size();
+        double reserved = reserve.getChildren().size() + points;
 
-        return String.format("🔋 %d   📦 %d   👨‍🚀 %d   👽 %d   🧩 %d",
+        return String.format("🔋 %d   📦 %d   👨‍ %d   👽 %d   ⭐ %d",
                 batteries, cargo, passengers, aliens, reserved);
     }
 
@@ -310,7 +298,7 @@ public class FlightSceneController implements GenericSceneController {
         popup.show();
     }
 
-    private void populateBoardVisualsFromLogic(PlayerBoardView view, String[][] matrix) {
+    private void populateBoardVisualsFromLogic(Pane container, String[][] matrix) {
 
         for (int row = 0; row < matrix.length; row++) {
             for (int col = 0; col < matrix[0].length; col++) {
@@ -327,48 +315,79 @@ public class FlightSceneController implements GenericSceneController {
                     guiTile.setFitWidth(37);
                     guiTile.setFitHeight(37);
 
-                    int x = 14 + (col - 4) * 37;
-                    int y = 10 + (row - 5) * 37;
+                    int x = 10 + (col - 4) * 37;
+                    int y = 8 + (row - 5) * 37;
 
                     guiTile.setLayoutX(x);
                     guiTile.setLayoutY(y);
                     guiTile.setDisable(true);
 
-                    view.getVisualBoard().getChildren().add(guiTile);
+                    container.getChildren().add(guiTile);
                 }
             }
         }
     }
 
+    private StackPane createShipPaneFromMatrix(String[][] matrix) {
+        double tileSize = 40;
+        Pane visualLayer = new Pane(); // Dove metti le ImageTile
+        visualLayer.setPrefSize(7 * tileSize, 5 * tileSize);
 
-    public void refreshPlayerView(String nickname, String[][] matrix, int batteries, int cargo, int passengers, int aliens) {
-        PlayerBoardView view = playerBoardViews.get(nickname);
-        if (view == null) {
-            System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
-            return;
-        }
+        // Popola con le tile visive
+        populateBoardVisualsFromLogic(visualLayer, matrix);
 
-        AnchorPane visualBoard = view.getVisualBoard();
+        // Sfondo visivo
+        AnchorPane boardBackgroundPane = new AnchorPane();
+        boardBackgroundPane.setPrefSize(7 * tileSize, 5 * tileSize);
+        BackgroundImage boardBackground = new BackgroundImage(
+                new Image(getClass().getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()),
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                new BackgroundSize(7 * tileSize, 5 * tileSize, false, false, false, false)
+        );
+        boardBackgroundPane.setBackground(new Background(boardBackground));
 
-        visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+        StackPane shipStack = new StackPane();
+        shipStack.setPrefSize(7 * tileSize, 5 * tileSize);
+        shipStack.getChildren().addAll(boardBackgroundPane, visualLayer);
+        return shipStack;
+    }
 
-        populateBoardVisualsFromLogic(view, matrix);
 
-        VBox playerColumn = null;
-        for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
-            if (node instanceof VBox column) {
-                for (Node child : column.getChildren()) {
-                    if (child instanceof Label label && label.getText().equals(nickname)) {
-                        playerColumn = column;
-                        break;
+
+
+    public void refreshPlayerView(List<String>players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+
+        for (String nickname : players) {
+            PlayerBoardView view = playerBoardViews.get(nickname);
+            if (view == null) {
+                System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
+                return;
+            }
+
+            Pane visualBoard = view.getVisualBoard();
+
+            visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+
+            populateBoardVisualsFromLogic(visualBoard, matrix.get(nickname));
+
+            VBox playerColumn = null;
+            for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
+                if (node instanceof VBox column) {
+                    for (Node child : column.getChildren()) {
+                        if (child instanceof Label label && label.getText().equals(nickname)) {
+                            playerColumn = column;
+                            break;
+                        }
                     }
                 }
             }
-        }
 
-        if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
-            Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
-            statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix,  batteries,  cargo,  passengers,  aliens));
+            if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
+                Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
+                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix.get(nickname),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname), points.get(nickname)));
+            }
         }
     }
 

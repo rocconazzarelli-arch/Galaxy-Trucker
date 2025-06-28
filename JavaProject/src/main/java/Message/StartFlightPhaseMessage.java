@@ -15,9 +15,9 @@ public class StartFlightPhaseMessage extends Message {
     private Map<String, Integer> cargo;
     private Map<String, Integer> passengers;
     private Map<String, Integer> aliens;
+    private  Map<String, Double> points;
 
-    public StartFlightPhaseMessage(String receiver, String[] path, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens
-    ) {
+    public StartFlightPhaseMessage(String receiver, String[] path, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens , Map<String, Double> points) {
         super(receiver, MessageType.START_FLIGHT_PHASE);
         this.path = path;
         this.players = players;
@@ -26,6 +26,7 @@ public class StartFlightPhaseMessage extends Message {
         this.cargo = cargo;
         this.passengers = passengers;
         this.aliens = aliens;
+        this.points = points;
     }
 
     public String[] getPath() {
@@ -54,5 +55,8 @@ public class StartFlightPhaseMessage extends Message {
     }
     public Map<String, Integer> getAliens() {
         return aliens;
+    }
+    public Map<String, Double> getPoints() {
+        return points;
     }
 }

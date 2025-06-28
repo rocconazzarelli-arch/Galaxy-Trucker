@@ -141,7 +141,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens());
+                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens(), flightMsg.getPoints());
                 break;
 
 
@@ -216,7 +216,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid(), UpdateShipmsg.getBatteries(), UpdateShipmsg.getCargo(), UpdateShipmsg.getPassengers(), UpdateShipmsg.getAliens());
+                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid(), UpdateShipmsg.getBatteries(), UpdateShipmsg.getCargo(), UpdateShipmsg.getPassengers(), UpdateShipmsg.getAliens(), UpdateShipmsg.getPoints());
                 break;
 
             case PRINT_SHIP:

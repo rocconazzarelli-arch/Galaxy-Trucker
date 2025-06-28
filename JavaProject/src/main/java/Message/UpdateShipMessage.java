@@ -3,16 +3,19 @@ package Message;
 import Model.Tile;
 import Utility.GameConstants;
 
+import java.util.List;
+import java.util.Map;
+
 public class UpdateShipMessage extends Message {
-    private final String nickname;
-    private final String[][] shipGrid;
-    private final int batteries;
-    private final int cargo;
-    private final int passengers;
-    private final int aliens;
+    private final List<String> nickname;
+    private final Map<String, String[][]>  shipGrid;
+    private final Map<String, Integer> batteries;
+    private final Map<String, Integer> cargo;
+    private final Map<String, Integer> passengers;
+    private final Map<String, Integer> aliens;
+    private final Map<String, Double> points;
 
-
-    public UpdateShipMessage(String nickname, String[][] shipGrid, int batteries, int cargo, int passengers, int aliens) {
+    public UpdateShipMessage(List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
         super(GameConstants.GOD_NAME, MessageType.UPDATE_SHIP);
         this.nickname = nickname;
         this.shipGrid = shipGrid;
@@ -20,25 +23,29 @@ public class UpdateShipMessage extends Message {
         this.cargo = cargo;
         this.passengers = passengers;
         this.aliens = aliens;
+        this.points = points;
     }
 
-    public String getNickname() {
+    public List<String> getNickname() {
         return nickname;
     }
-    public String[][] getShipGrid() {
+    public Map<String, String[][]>  getShipGrid() {
         return shipGrid;
     }
-    public int getBatteries() {
+    public Map<String, Integer> getBatteries() {
         return batteries;
     }
-    public int getCargo() {
+    public Map<String, Integer> getCargo() {
         return cargo;
     }
-    public int getPassengers() {
+    public Map<String, Integer> getPassengers() {
         return passengers;
     }
-    public int getAliens() {
+    public Map<String, Integer> getAliens() {
         return aliens;
+    }
+    public Map<String, Double> getPoints() {
+        return points;
     }
 }
 
