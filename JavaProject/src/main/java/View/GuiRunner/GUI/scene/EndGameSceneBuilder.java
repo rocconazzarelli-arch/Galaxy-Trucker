@@ -11,16 +11,17 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.util.Map;
 
 public class EndGameSceneBuilder {
 
-    public static Scene createEndGameScene(Stage stage, List<Player> players) {
+    public static Scene createEndGameScene(Stage stage, Map<String, Double> finalScores) {
         VBox root = new VBox();
         root.setAlignment(Pos.CENTER);
 
         // Background image
         BackgroundImage bgImage = new BackgroundImage(
-                new Image(EndGameSceneBuilder.class.getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1300, 700, false, true),
+                new Image(EndGameSceneBuilder.class.getResource("/Images/background_blue.png").toExternalForm(), 1300, 700, false, true),
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER,
@@ -42,15 +43,15 @@ public class EndGameSceneBuilder {
         VBox scoreBox = new VBox(20);
         scoreBox.setAlignment(Pos.CENTER);
 
-        // Ordina i giocatori per punteggio
-        players.sort((p1, p2) -> Double.compare(p2.getScore(), p1.getScore()));
-
-        for (Player player : players) {
-            Label scoreLabel = new Label(player.getNickname() + " - " + player.getScore() + " points");
-            scoreLabel.setFont(Font.font("Orbitron", 24));
-            scoreLabel.setTextFill(Color.DARKBLUE);
-            scoreBox.getChildren().add(scoreLabel);
-        }
+        // Ordina le entry per punteggio decrescente
+        finalScores.entrySet().stream()
+                .sorted((e1, e2) -> Double.compare(e2.getValue(), e1.getValue()))
+                .forEach(entry -> {
+                    Label scoreLabel = new Label(entry.getKey() + ": " + entry.getValue() + " points");
+                    scoreLabel.setFont(Font.font("Orbitron", 24));
+                    scoreLabel.setTextFill(Color.DARKBLUE);
+                    scoreBox.getChildren().add(scoreLabel);
+                });
 
         contentBox.getChildren().addAll(title, scoreBox);
         root.getChildren().add(contentBox);

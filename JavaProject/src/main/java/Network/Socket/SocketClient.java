@@ -102,17 +102,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
 
 
 
-    ////
-    @Override
-    public boolean ping() {
-        try {
-            out.writeObject(new PingMessage());
-            out.flush();
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
-    }
+
 
     @Override
     public String getRoomName() {

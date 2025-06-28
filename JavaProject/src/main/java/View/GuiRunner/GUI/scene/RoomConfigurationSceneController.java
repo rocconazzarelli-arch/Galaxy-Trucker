@@ -39,6 +39,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
     }
 
     public Scene createScene() {
+        SceneController.setActiveController(this);
         // Background
         ImageView background = new ImageView(
                 new Image(RoomConfigurationSceneController.class.getResource("/Images/start_screen.PNG").toExternalForm()));

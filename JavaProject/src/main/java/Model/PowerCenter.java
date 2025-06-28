@@ -52,7 +52,7 @@ public class PowerCenter extends Tile implements Serializable {
 
     @Override
     public String getSymbol() {
-        return "C";  // Symbol for Powercenter tile
+        return "P";  // Symbol for Powercenter tile
     }
 
 }

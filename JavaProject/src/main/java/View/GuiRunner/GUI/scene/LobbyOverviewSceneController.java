@@ -1,8 +1,10 @@
 package View.GuiRunner.GUI.scene;
 
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.SceneController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -12,7 +14,7 @@ import javafx.scene.layout.*;
 import observer.ViewObservable;
 
 import java.util.List;
-public class LobbyOverviewSceneController extends ViewObservable implements  GenericSceneController {
+public class LobbyOverviewSceneController extends ViewObservable implements GenericSceneController {
 
     @FXML
     private VBox lobbyListContainer;
@@ -25,6 +27,8 @@ public class LobbyOverviewSceneController extends ViewObservable implements  Gen
     }
 
     public Scene createScene() {
+        SceneController.setActiveController(this);
+
         // Background
         ImageView background = new ImageView(new Image(
                 LobbyOverviewSceneController.class.getResource("/Images/background_blue.png").toExternalForm()));
@@ -39,11 +43,16 @@ public class LobbyOverviewSceneController extends ViewObservable implements  Gen
         // Centro: ScrollPane con lista giocatori
         lobbyListContainer = new VBox(15);
         lobbyListContainer.setPadding(new Insets(10));
+        lobbyListContainer.setBackground(Background.EMPTY);
 
         ScrollPane scrollPane = new ScrollPane(lobbyListContainer);
         scrollPane.setFitToWidth(true);
-        scrollPane.setStyle("-fx-background-color: transparent;");
-
+        scrollPane.setStyle(
+                "-fx-background-color: transparent; " +
+                        "-fx-background-insets: 0; " +
+                        "-fx-padding: 0; " +
+                        "-fx-control-inner-background: transparent;"
+        );
         // Bottom: pulsante refresh
         refreshButton = new Button("🔁 Aggiorna");
         HBox bottomBox = new HBox(10, refreshButton);
@@ -55,6 +64,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements  Gen
         content.setTop(titleLabel);
         content.setCenter(scrollPane);
         content.setBottom(bottomBox);
+        content.setBackground(Background.EMPTY);
 
         StackPane root = new StackPane(background, content);
 

@@ -35,9 +35,9 @@ public class RmiClientConnection implements ClientConnection, Serializable {
     }
 
     public String getRoomName()
-   {
-       return this.roomName;
-   }
+    {
+        return this.roomName;
+    }
 
     public void setMyServer(GameServerInterface myserver)
     {
@@ -65,16 +65,6 @@ public class RmiClientConnection implements ClientConnection, Serializable {
 
     }
 //
-    @Override
-    public boolean ping() {
-        try {
-            return clientStub.ping();
-        } catch (RemoteException e) {
-            return false;
-        }
-
-    }
-
 
     public void setRmiClient(GameClientImpl client)
     {

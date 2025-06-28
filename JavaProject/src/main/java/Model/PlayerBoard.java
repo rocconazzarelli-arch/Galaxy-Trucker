@@ -157,6 +157,29 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    public void addTileSenzaMessaggi(Tile tile, int row, int col) {
+        tile.setRow(row);
+        tile.setCol(col);
+        String pos = row + "," + col;
+        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
+        if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
+            if (matrixBoard[row][col] == null) {
+                if (!posVietate.contains(pos)) {
+                    matrixBoard[row][col] = tile;
+                    //System.out.println("Tile " + tile + " was set in position: " + row + " and " + col);
+                    if(player != null) {
+                        System.out.println("Tile " + tile + " was set in position: " + pos);
+                    }
+                }
+                else {
+                    System.out.println("There's no cell to insert a tile here");
+                }
+            } else {
+                System.out.println("There's already a tile here");
+            }
+        }
+    }
+
 
     // Metodo per contare i connettori aperti
     public int countOpenConnectors() {
@@ -461,6 +484,19 @@ public class PlayerBoard implements Serializable {
                 .thenApply(v -> futures.stream().mapToDouble(f -> f.join()).sum());
     }
 
+    //ALIENS:
+    public int getAlienNumber(){
+        int alienNumber = 0;
+        for (Tile[] row : getMatrixBoard()) {
+            for (Tile tile : row) {
+                if (tile instanceof HousingUnit unit && unit.hasAlien()) {
+                    alienNumber++;
+                }
+            }
+        }
+        return alienNumber;
+    }
+
     //PASSENGER:
     public int checkPassengersPower(){
         int power = 0;
@@ -481,13 +517,13 @@ public class PlayerBoard implements Serializable {
     }
 
     //At the start of the game (to set the attribute)
-    public void setPassengerPower(Controller controller){
+    public void setPassengerPower(){
         int number = 2; //la centralHU ha già i due astronauti
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 Tile tile = matrixBoard[i][j];
                 if (tile instanceof HousingUnit) {
-                    ((HousingUnit) tile).setPassengers(controller);
+                    controller.update(new AskPassengerTypeMessage(this.getPlayer().getNickname(), i, j));
                     number = number +2;
                 }
             }

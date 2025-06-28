@@ -7,6 +7,7 @@ import Network.*;
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
+import javafx.stage.Stage;
 
 import java.io.Serializable;
 import java.util.*;
@@ -322,19 +323,6 @@ public class TUI implements View, Serializable {
 
     }
 
-    public void lobbyJoinResponse(Response response) {
-
-        TuiPrinter.clearConsole(out);
-
-        // Corrected status check: Use response.getStatus() directly
-        if (response.getStatus() == MessageStatus.ERROR) {
-            out.println(response.getMessage()); // Print the error message
-            out.println();
-        } else {
-            out.println("You joined the lobby!\n\nWait for the game to start...\n");
-        }
-
-    }
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
@@ -403,7 +391,7 @@ public class TUI implements View, Serializable {
         TuiPrinter.clearConsole(out);
         this.username = input; // store username!
 
-        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), this.username));
+        sendMessageTUI(new JoinGameMessage(this.username, this.username));
     }
 
 
@@ -495,7 +483,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void updateShip(String nickname, String[][] updatedMatrix ) {
+    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
 //        this.currentShipGrid = updatedMatrix;
 //        showModelUpdate();
     }
@@ -536,9 +524,9 @@ public class TUI implements View, Serializable {
         } while (true);
 
         switch (choice) {
-            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
-            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN"));
-            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE"));
+            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT", row, col));
+            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN", row, col));
+            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE", row, col));
         }
     }
 
@@ -800,7 +788,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void showWinner(String winnerName, double score, List<Player> players) {
+    public void showWinner(String winnerName, double score, Map<String, Double> finalScores) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
@@ -822,7 +810,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<Player> playerArray) {
+    public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
@@ -843,7 +831,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void startFlightPhase(String [] pathArray) {
+    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FLIGHT PHASE INITIATED!   ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
@@ -981,9 +969,7 @@ public class TUI implements View, Serializable {
     //metodo per simulare i tasti
     @Override
     public void simulateBuildingPhaseActions(boolean isLearningFlight) {
-        boolean buildingPhaseActive = true;
 
-        while (buildingPhaseActive) {
             // Stampa le opzioni che il giocatore può scegliere
             out.println("Choose an action:");
             out.println("1. Pick a tile");
@@ -1004,7 +990,7 @@ public class TUI implements View, Serializable {
                     out.println("2. Face-up tiles");
                     out.println("3. Your stock");
 
-                    int subChoice = readIntegerNumberFromQueue();  // ✅ sostituito
+                    int subChoice = readIntegerNumberFromQueue();
                     switch (subChoice) {
                         case 1:
                             sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));
@@ -1030,7 +1016,6 @@ public class TUI implements View, Serializable {
                     break;
 
                 case 3:
-                    buildingPhaseActive = false;
                     sendMessageTUI(new FinishedBuildingMessage(this.connection.getNickname()));
                     break;
 
@@ -1038,7 +1023,13 @@ public class TUI implements View, Serializable {
                     out.println("Invalid choice. Please select a valid action.");
                     break;
             }
-        }
+
+    }
+
+
+
+    @Override
+    public void addFaceUpTile(String tilePath) {
     }
 
 

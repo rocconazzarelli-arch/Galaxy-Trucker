@@ -20,7 +20,7 @@ public class Pipe extends Tile implements Serializable {
 
     @Override
     public String getSymbol() {
-        return "P";  // Symbol for Pipe tile
+        return "I";  // Symbol for Pipe tile
     }
 
 }

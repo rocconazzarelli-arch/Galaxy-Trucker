@@ -97,6 +97,6 @@ public class Storage extends Tile implements Serializable {
 
     @Override
     public String getSymbol() {
-        return "T";  // Symbol for Storage tile
+        return "C";  // Symbol for Storage tile
     }
 }

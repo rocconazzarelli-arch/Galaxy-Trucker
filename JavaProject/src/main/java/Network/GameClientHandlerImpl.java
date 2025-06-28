@@ -8,6 +8,7 @@ import javafx.application.Platform;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static Message.MessageType.ASK_BATTERY_TILE;
 
@@ -140,14 +141,14 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myView.startFlightPhase(flightMsg.getPath());
+                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens(), flightMsg.getPoints());
                 break;
 
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
                 if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
-                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray());
+                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray(), msg.getColor());
                 }else{ //learning flight
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
@@ -183,6 +184,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case FLIP_HOURGLASS:
+                System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
                 myView.startGuiHourglassTimer();
                 break;
 
@@ -203,7 +205,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getPlayers());
+                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getAllScores());
                 break;
 
             case SHOW_LOBBY :
@@ -214,7 +216,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case UPDATE_SHIP:
                 UpdateShipMessage UpdateShipmsg = (UpdateShipMessage) message;
-                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid());
+                myView.updateShip(UpdateShipmsg.getNickname(), UpdateShipmsg.getShipGrid(), UpdateShipmsg.getBatteries(), UpdateShipmsg.getCargo(), UpdateShipmsg.getPassengers(), UpdateShipmsg.getAliens(), UpdateShipmsg.getPoints());
                 break;
 
             case PRINT_SHIP:
@@ -246,6 +248,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
                 myView.simulateBuildingPhaseActions(simulazioneMessage.getBoolean());
+                break;
+
+
+            case ADD_FACEUP_TILE:
+                AddFaceUpTileMessage msg1 = (AddFaceUpTileMessage) message;
+                myView.addFaceUpTile(msg1.getTilePath());
                 break;
 
 

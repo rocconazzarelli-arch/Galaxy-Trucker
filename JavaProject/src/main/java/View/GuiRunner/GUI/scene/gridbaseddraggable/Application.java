@@ -14,17 +14,17 @@ import java.util.Random;
 
 public class Application extends javafx.application.Application {
     private List<String> faceDownTiles= new ArrayList<>();
-    private List<Player> playerArray= new ArrayList<>();
+    private List<String> playerArray= new ArrayList<>();
 
     @Override
     public void start(Stage primaryStage) {
         initializeFaceDownTiles();
         initializePlayers();
 
-        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray);
+        String playerColor = "BLUE";
+        Scene scene = GameSceneBuilder.createMultiplayerScene(primaryStage, new Gui(null ), faceDownTiles, playerArray, playerColor);
         primaryStage.setTitle("Galaxy Trucker Multiplayer GUI");
         primaryStage.setScene(scene);
-
 
 
 
@@ -41,7 +41,7 @@ public class Application extends javafx.application.Application {
         for (String color : colors) {
             String nickname = "Player_" + color;
             Player player = new Player(nickname, 0.0, color, null, null);
-            playerArray.add(player);
+            playerArray.add(player.getNickname());
         }
     }
 

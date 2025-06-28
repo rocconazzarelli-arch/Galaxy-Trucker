@@ -16,7 +16,7 @@ public class Drill extends Tile implements Serializable {
     private int drillType; // 1 o 2
 
     // Costruttore
-    public Drill(int[] connectors, int row, int column, PlayerBoard playerBoard,String id, int drillType) {
+    public Drill(int[] connectors, int row, int column, PlayerBoard playerBoard, String id, int drillType) {
         super(connectors, row, column, playerBoard,id);
         this.directions = new int[]{0, 1, 0, 0};
         this.drillType = drillType;

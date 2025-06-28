@@ -2,8 +2,11 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
 import Message.*;
 import Model.*;
+
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.SceneController;
+import View.GuiRunner.GUI.scene.GenericSceneController;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -19,15 +22,15 @@ import javafx.scene.shape.Rectangle;
 import java.net.URL;
 import java.util.*;
 
+import static javafx.scene.paint.Color.YELLOW;
+
 public class GameSceneBuilder {
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
     private static final int CELL_SIZE = 37;
     private static final Set<ImageTile> lockedTiles = new HashSet<>();
     private static final Set<ImageTile> reserveTiles = new HashSet<>();
-    private static final List<FlowPane> playerReserves = new ArrayList<>();
-    private static final List<AnchorPane> playerBoards = new ArrayList<>();
-    private static final List<Player> players = new ArrayList<>();
+    private static final List<String> players = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static ImageTile activeTile = null;
     private static final Set<String> forbiddenCells = Set.of(
@@ -43,10 +46,20 @@ public class GameSceneBuilder {
     private static List<boolean[]> runningFlags = new ArrayList<>();
     private static int hourglassFinishedCount = 0;  // conta quante clessidre sono terminate
     private static final Map<String, AnchorPane> playerBoardMap = new HashMap<>();
+    private static List<CellPosition> player1ShipCells = new ArrayList<>();
+    private static Gui guiRef;
+    private static final Map<String, FlowPane> playerReserveMap = new HashMap<>();
+    private static Button hourglassButtonRef;
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<Player>playerArray) {
+
+
+
+
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor) {
+
+        guiRef = gui;
 
         // inizializzazione deck locale
         if (internalDeck == null) {
@@ -68,9 +81,12 @@ public class GameSceneBuilder {
         tilePoolPane.setPrefWrapLength(1000);
         tilePoolPane.setPrefHeight(280);
         tilePoolPane.setStyle("-fx-background-color: rgba(46,46,46,0.8); -fx-border-color: white;");
+        Platform.runLater(() -> {
+            System.out.println("📦 Created tilePoolPane hash: " + System.identityHashCode(tilePoolPane));
+            addTileToFaceUp("/Images/Polytechnic/tiles/GT-new_tiles_16_for web99.jpg");
+        });
 
 
-        List<CellPosition> player1ShipCells = new ArrayList<>();
         int gridOffsetX = 14;
         int gridOffsetY = 10;
         for (int row = 0; row < 5; row++) {
@@ -147,7 +163,8 @@ public class GameSceneBuilder {
                 activeTile = placedTile;
                 placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
-                AnchorPane targetBoard = playerBoards.get(0);
+                String myNickname = guiRef.getConnection().getNickname();
+                AnchorPane targetBoard = playerBoardMap.get(myNickname);
                 targetBoard.getChildren().add(placedTile);
 
                 // Permetti rotazione della tile attiva (prima di essere piazzata)
@@ -172,7 +189,7 @@ public class GameSceneBuilder {
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.isPresent()) {
                     if (result.get() == reserve) {
-                        FlowPane playerReserve = playerReserves.get(0); // oppure usa l'indice del giocatore attivo
+                        FlowPane playerReserve = playerReserveMap.get(guiRef.getConnection().getNickname());
                         if (playerReserve.getChildren().size() < 2) {
                             //activeTile = null;
                             //placedTile.setDisable(true);
@@ -334,12 +351,13 @@ public class GameSceneBuilder {
 
         Button hourglassButton = new Button("⏳ Hourglass");
         hourglassButton.setStyle("-fx-font-size: 16; -fx-background-color: #F57C00; -fx-text-fill: white;");
+        hourglassButtonRef = hourglassButton;
 
-        hourglassButton.setOnAction(e -> { if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
-            System.out.println("[GUI] messaggio per girare la clessidra");
-            gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));}});
+
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                System.out.println("[GUI] messaggio per girare la clessidra");
+                gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));
                 startHourglassTimer(hourglassButton);
             }
         });
@@ -359,92 +377,100 @@ public class GameSceneBuilder {
                 };
 
         String currentNickname = gui.getConnection().getNickname();
-        playerArray.sort((p1, p2) -> {
-            if (p1.getNickname().equals(currentNickname)) return -1;
-            if (p2.getNickname().equals(currentNickname)) return 1;
+        playerString.sort((p1, p2) -> {
+            if (p1.equals(currentNickname)) return -1;
+            if (p2.equals(currentNickname)) return 1;
             return 0;
         });
 
-        for (Player player : playerArray) {
-            VBox playerColumn = new VBox(5); // riserva sopra, board sotto
-            playerColumn.setStyle("-fx-alignment: center;");
+        // Mostra solo la board del player corrente
+        String currentPlayer = null;
 
-            // 🔸 Riserva personale del giocatore i
-            FlowPane playerReserve = new FlowPane(5, 5);
-            playerReserve.setPrefWrapLength(80);
-            playerReserve.setPrefHeight(60);
-            playerReserve.setStyle("-fx-background-color: rgba(128,0,128,0.3); -fx-border-color: purple; -fx-border-width: 2;");
-            playerReserves.add(playerReserve); // salva nella lista globale
-
-            // 🔸 Board personale
-            AnchorPane boardPane = new AnchorPane();
-            boardPane.setPrefSize(220, 160);
-            boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
-
-            Text label = new Text(player.getNickname());
-            label.setFill(Color.WHITE);
-            label.setStyle("-fx-font-size: 14;");
-            AnchorPane.setTopAnchor(label, 3.0);
-            AnchorPane.setLeftAnchor(label, 3.0);
-            boardPane.getChildren().add(label);
-
-            ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()));
-            boardImage.setFitWidth(285);
-            boardImage.setFitHeight(205);
-            AnchorPane.setTopAnchor(boardImage, 0.0);
-            AnchorPane.setLeftAnchor(boardImage, 0.0);
-            AnchorPane.setBottomAnchor(boardImage, 0.0);
-            AnchorPane.setRightAnchor(boardImage, 0.0);
-            boardPane.getChildren().add(boardImage);
-
-            for (CellPosition cell : player1ShipCells) {
-                Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
-                rect.setLayoutX(cell.x);
-                rect.setLayoutY(cell.y);
-                rect.setFill(Color.TRANSPARENT);
-                rect.setStroke(Color.WHITE);
-                boardPane.getChildren().add(rect);
+        for (String p : playerString) {
+            if (p.equals(currentNickname)) {
+                currentPlayer = p;
+                break;
             }
-
-            int centerX = gridOffsetX + 3 * CELL_SIZE;
-            int centerY = gridOffsetY + 2 * CELL_SIZE;
-
-            int i = switch (player.getColor()) {
-                case "RED" -> 2;
-                case "YELLOW" -> 3;
-                case "BLUE" -> 0;
-                case "GREEN" -> 1;
-                default -> -1;
-            };
-
-            //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
-            ImageTile fixedTile = new ImageTile("/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
-            fixedTile.reveal();
-            fixedTile.setFitWidth(CELL_SIZE);
-            fixedTile.setFitHeight(CELL_SIZE);
-            fixedTile.setLayoutX(centerX);
-            fixedTile.setLayoutY(centerY);
-            fixedTile.setDisable(true);
-            boardPane.getChildren().add(fixedTile);
-            placedCells.add("2,3");
-
-            // 🔹 Colonna finale (riserva + board)
-            playerColumn.getChildren().addAll(playerReserve, boardPane);
-            playerBoardsPane.getChildren().add(playerColumn);
-            playerBoards.add(boardPane);
-
-            //Controller dummyController = new Controller(); // usa il vero controller se disponibile
-            //PlayerBoard playerBoardLogic = new PlayerBoard(player, dummyController);
-            //playerBoardLogic.setPosVietate(false);
-
-            //player.setMyBoard(playerBoardLogic);
-            players.add(player); // usa il player originale, non una copia
-
-           // playerBoardViews.put(player.getNickname(), new PlayerBoardView(playerBoardLogic, boardPane));
-            //playerBoardLogic.addTile(logicFixedTile, 2 + 5, 3 + 4);
-
-
         }
+
+        if (currentPlayer == null) {
+            System.err.println("❌ Player corrente non trovato nella lista!");
+            return new Scene(new VBox(new Label("Errore: player non trovato")), 400, 200);
+        }
+
+        VBox playerColumn = new VBox(5);
+        playerColumn.setStyle("-fx-alignment: center;");
+
+        FlowPane playerReserve = new FlowPane(5, 5);
+        playerReserve.setPrefWrapLength(80);
+        playerReserve.setPrefHeight(60);
+        playerReserve.setStyle("-fx-background-color: rgba(128,0,128,0.3); -fx-border-color: purple; -fx-border-width: 2;");
+        playerReserveMap.put(currentNickname, playerReserve);
+
+        AnchorPane boardPane = new AnchorPane();
+        boardPane.setPrefSize(260, 200);
+        boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
+
+        ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()));
+        boardImage.setFitWidth(285);
+        boardImage.setFitHeight(205);
+        AnchorPane.setTopAnchor(boardImage, 0.0);
+        AnchorPane.setLeftAnchor(boardImage, 0.0);
+        AnchorPane.setBottomAnchor(boardImage, 0.0);
+        AnchorPane.setRightAnchor(boardImage, 0.0);
+        boardPane.getChildren().add(boardImage);
+        boardImage.toBack();
+
+        Text label = new Text(currentPlayer);
+        label.setFill(Color.WHITE);
+        label.setStyle("-fx-font-size: 14;");
+        AnchorPane.setTopAnchor(label, 3.0);
+        AnchorPane.setLeftAnchor(label, 3.0);
+        boardPane.getChildren().add(label);
+
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 7; col++) {
+                String key = row + "," + col;
+                if (!forbiddenCells.contains(key)) {
+                    int x = gridOffsetX + col * CELL_SIZE;
+                    int y = gridOffsetY + row * CELL_SIZE;
+                    Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+                    rect.setLayoutX(x);
+                    rect.setLayoutY(y);
+                    rect.setFill(Color.TRANSPARENT);
+                    rect.setStroke(Color.WHITE);
+                    boardPane.getChildren().add(rect);
+                }
+            }
+        }
+
+        int i = switch (playerColor) {
+            case "RED" -> 2;
+            case "YELLOW" -> 3;
+            case "BLUE" -> 0;
+            case "GREEN" -> 1;
+            default -> -1;
+        };
+
+        ImageTile fixedTile = new ImageTile( "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+
+        fixedTile.reveal();
+        fixedTile.setFitWidth(CELL_SIZE);
+        fixedTile.setFitHeight(CELL_SIZE);
+        fixedTile.setLayoutX(gridOffsetX + 3 * CELL_SIZE);
+        fixedTile.setLayoutY(gridOffsetY + 2 * CELL_SIZE);
+        fixedTile.setDisable(true);
+        boardPane.getChildren().add(fixedTile);
+        placedCells.add("2,3");
+
+// 🔸 Aggiunta finale
+        playerColumn.getChildren().addAll(playerReserve, boardPane);
+        playerBoardsPane.getChildren().add(playerColumn);
+        playerBoardMap.put(currentNickname, boardPane);
+        players.add(currentPlayer);
+        playerBoardMap.put(currentNickname, boardPane);
+        System.out.println("✅ [put] Salvo SOLO la board di " + currentNickname + " → hash=" + System.identityHashCode(boardPane));
+
 
         checkBoardButton.setOnAction(e -> {
             if (lockedTiles.isEmpty()) {
@@ -463,7 +489,7 @@ public class GameSceneBuilder {
                 System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
-            System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
+            //System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
             Map<String, ImageTile> positionMap = new HashMap<>();
@@ -583,7 +609,7 @@ public class GameSceneBuilder {
             }
 
             reserve.getChildren().remove(t);
-            playerBoards.get(0).getChildren().add(t);
+            playerBoardMap.get(guiRef.getConnection().getNickname()).getChildren().add(t);
             t.setDisable(false);
             activeTile = t;
 
@@ -669,7 +695,6 @@ public class GameSceneBuilder {
 
     //Boolean è true se devo toglierla dalle face down, false s edalle face up
     public static void removeTileFromPool(String imageId) {
-        System.out.println("arriva il messaggio che dovrebbe togliere una tile da face up o face down");
         Platform.runLater(() -> {
             // Rimuovi dal pool grafico, se presente
             for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {
@@ -710,74 +735,7 @@ public class GameSceneBuilder {
         alert.showAndWait();
     }
 
-    public static void startHourglassTimer(Button hourglassButton) {
-        System.out.println("arriva il messaggio che deve ripartire una clessidra");
-        if (hourglassUsedCount >= MAX_HOURGLASS_USES || hourglassRunning)
-            return;
-
-        hourglassUsedCount++;
-        hourglassRunning = true;
-
-        Platform.runLater(() -> {
-            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
-            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
-        });
-
-        boolean[] thisTimerActive = {true};
-        runningFlags.forEach(flag -> flag[0] = false);
-        runningFlags.add(thisTimerActive);
-
-        new Thread(() -> {
-            int timeLeft = 5;
-
-            while (timeLeft >= 0) {
-                if (!thisTimerActive[0] || !hourglassRunning) return;
-
-                final int displayTime = timeLeft;
-                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
-
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    return;
-                }
-
-                timeLeft--;
-            }
-
-            if (thisTimerActive[0] && hourglassRunning) {
-                hourglassFinishedCount++;  // aumenta contatore clessidre terminate
-
-                Platform.runLater(() -> {
-                    countdownLabel.setText("⏳ Time is up!");
-
-                    // Solo alla fine della TERZA clessidra termina la fase di building
-                    if (hourglassFinishedCount == 3) {
-                        buildPhaseEnded = true;
-                    }
-
-                    hourglassRunning = false;
-
-                    if (activeTile != null) {
-                        FlowPane playerReserve = playerReserves.get(0);
-                        reserveTiles.add(activeTile);
-                        playerReserve.getChildren().add(activeTile);
-                        activeTile = null;
-                    }
-
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Clessidra terminata");
-                    alert.setHeaderText("⏳ Tempo scaduto!");
-                    alert.setContentText(hourglassFinishedCount == 3
-                            ? "La fase di costruzione è terminata."
-                            : "Puoi continuare a costruire.");
-                    alert.showAndWait();
-                });
-            }
-        }).start();
-    }
-
-    public static List<Player> getPlayers() {
+    public static List<String> getPlayers() {
         return players;
     }
 
@@ -826,9 +784,251 @@ public class GameSceneBuilder {
         });
     }
 
+    public static void addTileToFaceUp(String tilePath) {
+        String imageId = tilePath.substring(tilePath.lastIndexOf('/') + 1);
+        if (hasTileInPool(imageId)) {
+            System.out.println("⛔ Tile già nella tile pool → skip");
+            return;
+        }
+        Platform.runLater(() -> {
+            System.out.println("➕ [addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
+
+            Tile logicTile = TileFactory.createTile(imageId, -1, -1, null);
+            if (logicTile == null) {
+                System.err.println("❌ [addTileToFaceUp] Impossibile creare Tile logica per " + imageId);
+                return;
+            }
+
+            ImageTile tile = new ImageTile( tilePath);
+            tile.reveal(); // mostra faccia visibile
+            tile.setFitWidth(37);
+            tile.setFitHeight(37);
+
+            tile.setOnMouseClicked(e -> {
+                if (buildPhaseEnded) return;
+
+                if (activeTile != null) {
+                    Alert warn = new Alert(Alert.AlertType.WARNING);
+                    warn.setTitle("Already selected tile");
+                    warn.setHeaderText("You already have a tile selected.");
+                    warn.setContentText("Place or discard it before selecting another.");
+                    warn.showAndWait();
+                    return;
+                }
+
+                // Rimuovi la tile attuale dalla tilePoolPane
+                tilePoolPane.getChildren().remove(tile);
+
+                // Invia messaggio al controller → farà rimuovere anche negli altri client
+                guiRef.sendMessageGUI(new TileDrawnMessage(guiRef.getConnection().getNickname(), tile.getImagePath()));
+
+                // Crea una nuova istanza logica e grafica
+                ImageTile newTile = new ImageTile( tile.getImagePath());
+                newTile.reveal();
+                newTile.setFitWidth(CELL_SIZE);
+                newTile.setFitHeight(CELL_SIZE);
+                newTile.setLayoutX(300);
+                newTile.setLayoutY(200);
+                newTile.setDisable(false);
+                activeTile = newTile;
+
+                // Aggiungi alla propria board
+                AnchorPane myBoard = playerBoardMap.get(guiRef.getConnection().getNickname());
+                myBoard.getChildren().add(newTile);
+
+                // Abilita rotazione
+                newTile.setOnMouseClicked(ev -> {
+                    if (newTile.equals(activeTile)) {
+                        rotateTile(newTile);
+                        newTile.add1Rotation();
+                    }
+                });
+
+                // Abilita drag & drop
+                setupTileDragAndDrop(newTile, imageId);
+
+                System.out.println("🟦 Tile face-up selezionata e aggiunta alla board");
+            });
+
+
+            tilePoolPane.getChildren().add(tile);
+            System.out.println("✅ [addTileToFaceUp] Tile aggiunta graficamente a tilePoolPane: " + imageId);
+            System.out.println("📦 tilePoolPane hash: " + System.identityHashCode(tilePoolPane));
+        });
+    }
+
+    private static void setupTileDragAndDrop(ImageTile tile, String imageId) {
+        final double[] mouseOffsetX = new double[1];
+        final double[] mouseOffsetY = new double[1];
+        final boolean[] isDragging = {false};
+
+        tile.setOnMousePressed(e -> {
+            if (tile.isDisabled()) return;
+            mouseOffsetX[0] = e.getSceneX() - tile.getLayoutX();
+            mouseOffsetY[0] = e.getSceneY() - tile.getLayoutY();
+            isDragging[0] = false;
+        });
+
+        tile.setOnMouseDragged(e -> {
+            if (tile.isDisabled()) return;
+            tile.setLayoutX(e.getSceneX() - mouseOffsetX[0]);
+            tile.setLayoutY(e.getSceneY() - mouseOffsetY[0]);
+            isDragging[0] = true;
+        });
+
+        tile.setOnMouseReleased(e -> {
+            if (tile.isDisabled() || !isDragging[0]) return;
+
+            CellPosition nearest = null;
+            double minDist = Double.MAX_VALUE;
+            for (CellPosition cell : player1ShipCells) {
+                String key = cell.row + "," + cell.col;
+                if (placedCells.contains(key)) continue;
+
+                boolean adjacent = placedCells.contains((cell.row - 1) + "," + cell.col) ||
+                        placedCells.contains((cell.row + 1) + "," + cell.col) ||
+                        placedCells.contains(cell.row + "," + (cell.col - 1)) ||
+                        placedCells.contains(cell.row + "," + (cell.col + 1));
+                if (!placedCells.isEmpty() && !adjacent) continue;
+
+                double dx = tile.getLayoutX() - cell.x;
+                double dy = tile.getLayoutY() - cell.y;
+                double dist = dx * dx + dy * dy;
+                if (dist < minDist) {
+                    minDist = dist;
+                    nearest = cell;
+                }
+            }
+
+            if (nearest != null) {
+                String key = nearest.row + "," + nearest.col;
+                double dx = tile.getLayoutX() - nearest.x;
+                double dy = tile.getLayoutY() - nearest.y;
+                double snapThreshold = CELL_SIZE / 2.0;
+
+                boolean closeEnough = Math.sqrt(dx * dx + dy * dy) < snapThreshold;
+
+                if (closeEnough && !placedCells.contains(key)) {
+                    tile.setLayoutX(nearest.x);
+                    tile.setLayoutY(nearest.y);
+                    placedCells.add(key);
+
+                    tile.setOnMousePressed(null);
+                    tile.setOnMouseDragged(null);
+                    tile.setOnMouseReleased(null);
+                    tile.setOnScroll(null);
+                    tile.setOnMouseClicked(null);
+                    tile.setDisable(true);
+                    lockedTiles.add(tile);
+                    activeTile = null;
+
+                    guiRef.sendMessageGUI(new PlacedTileGuiMessage(
+                            guiRef.getConnection().getNickname(),
+                            imageId,
+                            nearest.row + 5,
+                            nearest.col + 4, tile.getNumberOfRotation()
+                    ));
+                }
+            }
+        });
+    }
+
+
+    public static boolean hasTileInPool(String imageId) {
+        for (Node node : tilePoolPane.getChildren()) {
+            if (node instanceof ImageTile tile) {
+                if (tile.getImagePath().endsWith(imageId)) return true;
+            }
+        }
+        return false;
+    }
+
+    public static Button getHourglassButton() {
+        return hourglassButtonRef;
+    }
+
+
 
     public static void rotateTile(ImageTile guiTile) {
         guiTile.setRotate((guiTile.getRotate() + 90) % 360);
+    }
+
+    public static void startHourglassTimer(Button hourglassButton) {
+        System.out.println("[startHourglassTimer] Clessidra locale");
+
+        if (hourglassRunning || hourglassUsedCount >= MAX_HOURGLASS_USES) {
+            System.out.println("⛔ Clessidra già in esecuzione o terminata");
+            return;
+        }
+
+        hourglassUsedCount++;
+        hourglassRunning = true;
+
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+        });
+
+        hourglassButton.setOnAction(e -> {
+            if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
+                System.out.println("[GUI] Clessidra: invio messaggio al server");
+                guiRef.sendMessageGUI(new FlipHourglassMessage(guiRef.getConnection().getNickname()));
+
+                // Disattiva localmente subito
+                hourglassButton.setDisable(true);
+            }
+        });
+
+
+        startCommonHourglassCountdown();
+    }
+
+    public static void startHourglassTimerFromServer(Button hourglassButton) {
+        System.out.println("⏳ Avvio clessidra da MESSAGGIO SERVER (ignora flag hourglassRunning)");
+
+        hourglassUsedCount++;
+        hourglassRunning = true;
+
+        Platform.runLater(() -> {
+            hourglassButton.setText("⏳ Hourglass (" + (MAX_HOURGLASS_USES - hourglassUsedCount) + ")");
+            hourglassButton.setDisable(hourglassUsedCount >= MAX_HOURGLASS_USES);
+            countdownLabel.setText("⏳ 90");
+        });
+
+        startCommonHourglassCountdown();
+    }
+
+
+    private static void startCommonHourglassCountdown() {
+        boolean[] thisTimerActive = {true};
+        runningFlags.forEach(flag -> flag[0] = false);
+        runningFlags.add(thisTimerActive);
+
+        new Thread(() -> {
+            int timeLeft = 90;
+            while (timeLeft >= 0) {
+                if (!thisTimerActive[0]) return;
+
+                final int displayTime = timeLeft;
+                Platform.runLater(() -> countdownLabel.setText("⏳ " + displayTime));
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                timeLeft--;
+            }
+
+            if (thisTimerActive[0]) {
+                hourglassFinishedCount++;
+
+                Platform.runLater(() -> {
+                    countdownLabel.setText("⏳ Time is up!");
+                    hourglassRunning = false;
+                });
+            }
+        }).start();
     }
 }
 
