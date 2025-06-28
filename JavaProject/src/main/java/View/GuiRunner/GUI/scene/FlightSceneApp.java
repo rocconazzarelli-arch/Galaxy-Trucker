@@ -50,10 +50,19 @@ public class FlightSceneApp extends Application {
         aliensMap.put(p2.getNickname(), 0);
         pointsMap.put(p2.getNickname(), 0.0);
 
+        boolean isLearningFlight = true;
+
         // Path array per i razzi (colore dei player in posizione pista)
-        String[] pathArray = new String[24];
+        String[] pathArray;
+        if (isLearningFlight) {
+            pathArray = new String[18];
+        }else{
+            pathArray = new String[24];
+        }
+
         pathArray[0] = "RED";
         pathArray[2] = "BLUE";
+
 
         // Creazione controller
         FlightSceneController controller = new FlightSceneController(
@@ -65,7 +74,7 @@ public class FlightSceneApp extends Application {
                 cargoMap,
                 passengersMap,
                 aliensMap,
-                pointsMap
+                pointsMap, isLearningFlight
         );
 
         Scene scene = new Scene(controller.getRoot(), 1300, 700);
