@@ -1184,11 +1184,12 @@ public class Controller implements CardVisitor, Serializable {
         if (index >= rockets.size()) return CompletableFuture.completedFuture(null);
 
         Player player = rockets.get(index).getRocketPlayer();
-        if(offlinePlayers.contains(player)){
-            askAllPlayersIfTheyWantToRetire(index + 1);
-        }
+        if(!this.eliminatedPlayers.contains(player)){
+            if(offlinePlayers.contains(player)){
+                askAllPlayersIfTheyWantToRetire(index + 1);
+            }
 
-        return this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
+            return this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
                     .thenCompose(answer -> {
                         if (answer) {
                             eliminatedPlayer(player);
@@ -1196,7 +1197,9 @@ public class Controller implements CardVisitor, Serializable {
                         return askAllPlayersIfTheyWantToRetire(index + 1);
                     });
 
+        }
     }
+
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");
         broadcast (new GenericConfirmationMessage(player.getNickname(), player.getNickname() + " is eliminated from the game."));
