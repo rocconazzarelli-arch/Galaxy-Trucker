@@ -79,8 +79,6 @@ public class LobbyOverviewSceneController extends ViewObservable implements Gene
 
 
     public void updateSingleLobbyPlayers(List<String> players) {
-        System.out.println("⚠️ updateSingleLobbyPlayers chiamato con: " + players);
-
         Platform.runLater(() -> {
             lobbyListContainer.getChildren().clear();
 

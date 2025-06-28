@@ -21,7 +21,7 @@ public class EndGameSceneBuilder {
 
         // Background image
         BackgroundImage bgImage = new BackgroundImage(
-                new Image(EndGameSceneBuilder.class.getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1300, 700, false, true),
+                new Image(EndGameSceneBuilder.class.getResource("/Images/background_blue.png").toExternalForm(), 1300, 700, false, true),
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER,
@@ -47,7 +47,7 @@ public class EndGameSceneBuilder {
         finalScores.entrySet().stream()
                 .sorted((e1, e2) -> Double.compare(e2.getValue(), e1.getValue()))
                 .forEach(entry -> {
-                    Label scoreLabel = new Label(entry.getKey() + " - " + entry.getValue() + " points");
+                    Label scoreLabel = new Label(entry.getKey() + ": " + entry.getValue() + " points");
                     scoreLabel.setFont(Font.font("Orbitron", 24));
                     scoreLabel.setTextFill(Color.DARKBLUE);
                     scoreBox.getChildren().add(scoreLabel);

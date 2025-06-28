@@ -663,6 +663,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case DRAW_CARD:
+                System.out.println("Ricevuto DRAW_CARD");
                 Player p2 = game.getPlayerByNickname(receivedMessage.getSender());
 
                 if (game.getGameState() != GameState.FLIGHT) {
@@ -672,70 +673,72 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 //After the first card, we check these every time
-                if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight){
+                if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight || game.getDeck().getGameDeck().size() < 8 && isLearningFlight){
                     checkPlayersToEliminate();
-                    askAllPlayersIfTheyWantToRetire(0);
-                }else if(game.getDeck().getGameDeck().size() < 8 && isLearningFlight){
-                    checkPlayersToEliminate();
-                    askAllPlayersIfTheyWantToRetire(0);
-                }
+                    System.out.println("sto per chiedere chi vuole ritirarsi");
+                    askAllPlayersIfTheyWantToRetire(0).thenRun(() -> {
+                        System.out.println("chiesto");
+                        drawAndPlayCard(p2);
+                    });
+                }else {
+                    Card drawnCard = game.getDeck().drawCard();
 
-                Card drawnCard = game.getDeck().drawCard();
-
-                if ((game.getDeck().getGameDeck().isEmpty()) || (drawnCard == null)) {
+                    if ((game.getDeck().getGameDeck().isEmpty()) || (drawnCard == null)) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
                     endGame();
                     break;
-                }
-                if (game.getRockets().isEmpty()) {
+                    }
+                    if (game.getRockets().isEmpty()) {
                     this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"All players were eliminated."));
                     endGame();
                     break;
-                }
+                    }
 
-                // Showing the card to everyone (con grafica)
-                this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
+                    // Showing the card to everyone (con grafica)
+                    this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
 
-                // Playing the card
-                drawnCard.accept(this, game.getBoard(), this);
-                //Passare tutte le cose che servono alla flight phase
-                Map<String, String[][]> playerMatrixes = new HashMap<>();
-                Map<String, Integer> batteriesMap = new HashMap<>();
-                Map<String, Integer> cargoMap = new HashMap<>();
-                Map<String, Integer> passengersMap = new HashMap<>();
-                Map<String, Integer> aliensMap = new HashMap<>();
-                Map<String, Double> pointsMap = new HashMap<>();
+                    // Playing the card
+                    drawnCard.accept(this, game.getBoard(), this);
+                    //Passare tutte le cose che servono alla flight phase
+                    Map<String, String[][]> playerMatrixes = new HashMap<>();
+                    Map<String, Integer> batteriesMap = new HashMap<>();
+                    Map<String, Integer> cargoMap = new HashMap<>();
+                    Map<String, Integer> passengersMap = new HashMap<>();
+                    Map<String, Integer> aliensMap = new HashMap<>();
+                    Map<String, Double> pointsMap = new HashMap<>();
 
-                List<String> players = game.getRockets().stream()
+                    List<String> players = game.getRockets().stream()
                         .map(Rocket::getRocketPlayer)
                         .map(Player::getNickname)
                         .collect(Collectors.toList());
 
-                for(String nickname1: connectedClients.keySet()) {
-                    Player p = game.getPlayerByNickname(nickname1);
-                    //cambio da matrice di tile a matrice di string
-                    Tile[][] matrix = p.getMyBoard().getMatrixBoard();
-                    int numRows = 10;
-                    int numCols = 11;
+                    for(String nickname1: connectedClients.keySet()) {
+                        Player p = game.getPlayerByNickname(nickname1);
+                        //cambio da matrice di tile a matrice di string
+                        Tile[][] matrix = p.getMyBoard().getMatrixBoard();
+                        int numRows = 10;
+                        int numCols = 11;
 
-                    String[][] idMatrix = new String[numRows][numCols];
-                    for (int i = 0; i < numRows; i++) {
-                        for (int j = 0; j < numCols; j++) {
-                            if (matrix[i][j] != null) {
+                        String[][] idMatrix = new String[numRows][numCols];
+                        for (int i = 0; i < numRows; i++) {
+                            for (int j = 0; j < numCols; j++) {
+                                if (matrix[i][j] != null) {
                                 idMatrix[i][j] = matrix[i][j].getImageId();
+                                }
                             }
                         }
+                        playerMatrixes.put(nickname1, idMatrix);
+                        batteriesMap.put(nickname1, p.getMyBoard().getNumberBatteries());
+                        cargoMap.put(nickname1, p.getMyBoard().countTotalCargo());
+                        passengersMap.put(nickname1, p.getMyBoard().checkPassengersPower());
+                        aliensMap.put(nickname1, p.getMyBoard().getAlienNumber());
+                        pointsMap.put(nickname1, p.getScore());
                     }
-                    playerMatrixes.put(nickname1, idMatrix);
-                    batteriesMap.put(nickname1, p.getMyBoard().getNumberBatteries());
-                    cargoMap.put(nickname1, p.getMyBoard().countTotalCargo());
-                    passengersMap.put(nickname1, p.getMyBoard().checkPassengersPower());
-                    aliensMap.put(nickname1, p.getMyBoard().getAlienNumber());
-                    pointsMap.put(nickname1, p.getScore());
-                }
-                for(String nickname1: connectedClients.keySet()){
+                    for(String nickname1: connectedClients.keySet()){
                     update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
+                    }
                 }
+
                 break;
 
             case BOOLEAN_RESPONSE:
@@ -943,6 +946,66 @@ public class Controller implements CardVisitor, Serializable {
         }
     }
 
+    private void drawAndPlayCard(Player p2) {
+        Card drawnCard = game.getDeck().drawCard();
+
+        if ((game.getDeck().getGameDeck().isEmpty()) || (drawnCard == null)) {
+            this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"No more cards to draw."));
+            endGame();
+            return;
+        }
+        if (game.getRockets().isEmpty()) {
+            this.broadcast(new GenericConfirmationMessage(p2.getNickname(),"All players were eliminated."));
+            endGame();
+            return;
+        }
+
+        // Showing the card to everyone (con grafica)
+        this.broadcast(new AskShowCardMessage(p2.getNickname(), drawnCard.toString(), drawnCard.getImagePath(), drawnCard.getCardId()));
+
+        // Playing the card
+        drawnCard.accept(this, game.getBoard(), this);
+        //Passare tutte le cose che servono alla flight phase
+        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, Integer> batteriesMap = new HashMap<>();
+        Map<String, Integer> cargoMap = new HashMap<>();
+        Map<String, Integer> passengersMap = new HashMap<>();
+        Map<String, Integer> aliensMap = new HashMap<>();
+        Map<String, Double> pointsMap = new HashMap<>();
+
+        List<String> players = game.getRockets().stream()
+                .map(Rocket::getRocketPlayer)
+                .map(Player::getNickname)
+                .collect(Collectors.toList());
+
+        for(String nickname1: connectedClients.keySet()) {
+            Player p = game.getPlayerByNickname(nickname1);
+            //cambio da matrice di tile a matrice di string
+            Tile[][] matrix = p.getMyBoard().getMatrixBoard();
+            int numRows = 10;
+            int numCols = 11;
+
+            String[][] idMatrix = new String[numRows][numCols];
+            for (int i = 0; i < numRows; i++) {
+                for (int j = 0; j < numCols; j++) {
+                    if (matrix[i][j] != null) {
+                        idMatrix[i][j] = matrix[i][j].getImageId();
+                    }
+                }
+            }
+            playerMatrixes.put(nickname1, idMatrix);
+            batteriesMap.put(nickname1, p.getMyBoard().getNumberBatteries());
+            cargoMap.put(nickname1, p.getMyBoard().countTotalCargo());
+            passengersMap.put(nickname1, p.getMyBoard().checkPassengersPower());
+            aliensMap.put(nickname1, p.getMyBoard().getAlienNumber());
+            pointsMap.put(nickname1, p.getScore());
+        }
+        for(String nickname1: connectedClients.keySet()){
+            update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
+        }
+    }
+
+
     //metodo da usare per ogni giocatore che finisce la playerBoard
     // o per tutti quelli che non l'hanno finita quando finisce il timer (poi capire in che ordine)
     public void preparePlayerForGame(Player player) {
@@ -1117,22 +1180,23 @@ public class Controller implements CardVisitor, Serializable {
         }
     }
 
-    public void askAllPlayersIfTheyWantToRetire(int index) {
+    public CompletableFuture<Void> askAllPlayersIfTheyWantToRetire(int index) {
         List<Rocket> rockets = game.getRockets();
-        if (index >= rockets.size()) return;
+        if (index >= rockets.size()) return CompletableFuture.completedFuture(null);
 
         Player player = rockets.get(index).getRocketPlayer();
         if(offlinePlayers.contains(player)){
             askAllPlayersIfTheyWantToRetire(index + 1);
-        }else{
-            this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
-                    .thenAccept(answer -> {
+        }
+
+        return this.askPlayerAsync(player.getNickname(), new AskRetireMessage(player.getNickname()))
+                    .thenCompose(answer -> {
                         if (answer) {
                             eliminatedPlayer(player);
                         }
-                        askAllPlayersIfTheyWantToRetire(index + 1);  // CHIAMA IL PROSSIMO
+                        return askAllPlayersIfTheyWantToRetire(index + 1);
                     });
-        }
+
     }
     public void eliminatedPlayer(Player player) {
         System.out.println(player.getNickname() + " is eliminated from the game.");
