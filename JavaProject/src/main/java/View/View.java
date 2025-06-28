@@ -47,7 +47,7 @@ public interface View {
     void updatePosition(String[] pathArray);
     void showModelUpdate();
     void showFirstPlayerMessage(String message);
-    void showWinner(String winnerName, double score, List<Player> players);
+    void showWinner(String winnerName, double score, Map<String, Double> finalScores);
 
     void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);

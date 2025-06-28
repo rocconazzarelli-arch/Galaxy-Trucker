@@ -205,7 +205,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case WINNER:
                 WinnerMessage Winnermsg = (WinnerMessage) message;
-                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getPlayers());
+                myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getAllScores());
                 break;
 
             case SHOW_LOBBY :

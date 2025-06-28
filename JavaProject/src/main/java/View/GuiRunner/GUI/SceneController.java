@@ -86,8 +86,8 @@ public class SceneController extends ViewObservable {
         controller.updateRocketPositions(pathArray);
     } **/
 
-    public static void switchToEndGameScene(Gui gui, List<Player> players) {
-        Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, players);
+    public static void switchToEndGameScene(Gui gui, Map<String, Double> finalScores) {
+        Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, finalScores);
         mainStage.setScene(endScene);
     }
 

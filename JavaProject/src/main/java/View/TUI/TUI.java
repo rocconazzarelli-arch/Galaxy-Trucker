@@ -801,7 +801,7 @@ public class TUI implements View, Serializable {
     }
 
     @Override
-    public void showWinner(String winnerName, double score, List<Player> players) {
+    public void showWinner(String winnerName, double score, Map<String, Double> finalScores) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
@@ -982,9 +982,7 @@ public class TUI implements View, Serializable {
     //metodo per simulare i tasti
     @Override
     public void simulateBuildingPhaseActions(boolean isLearningFlight) {
-        boolean buildingPhaseActive = true;
 
-        while (buildingPhaseActive) {
             // Stampa le opzioni che il giocatore può scegliere
             out.println("Choose an action:");
             out.println("1. Pick a tile");
@@ -1031,7 +1029,6 @@ public class TUI implements View, Serializable {
                     break;
 
                 case 3:
-                    buildingPhaseActive = false;
                     sendMessageTUI(new FinishedBuildingMessage(this.connection.getNickname()));
                     break;
 
@@ -1039,12 +1036,15 @@ public class TUI implements View, Serializable {
                     out.println("Invalid choice. Please select a valid action.");
                     break;
             }
-        }
+
     }
+
+
 
     @Override
     public void addFaceUpTile(String tilePath) {
     }
+
 
 
 }

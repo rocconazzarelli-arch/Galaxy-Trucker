@@ -296,8 +296,8 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void showWinner(String winnerName, double score, List<Player> players) {
-        Platform.runLater(() -> SceneController.switchToEndGameScene(this, players));
+    public void showWinner(String winnerName, double score, Map<String, Double> finalScores)  {
+        Platform.runLater(() -> SceneController.switchToEndGameScene(this, finalScores));
 
     }
 
