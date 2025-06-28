@@ -57,7 +57,7 @@ public class GameSceneBuilder {
 
 
 
-    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor) {
+    public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
 
         guiRef = gui;
 
@@ -89,16 +89,16 @@ public class GameSceneBuilder {
 
         int gridOffsetX = 14;
         int gridOffsetY = 10;
-        for (int row = 0; row < 5; row++) {
-            for (int col = 0; col < 7; col++) {
-                String key = row + "," + col;
-                if (!forbiddenCells.contains(key)) {
-                    int x = gridOffsetX + col * CELL_SIZE;
-                    int y = gridOffsetY + row * CELL_SIZE;
-                    player1ShipCells.add(new CellPosition(row, col, x, y));
-                }
-            }
-        }
+//        for (int row = 0; row < 5; row++) {
+//            for (int col = 0; col < 7; col++) {
+//                String key = row + "," + col;
+//                if (!forbiddenCells.contains(key)) {
+//                    int x = gridOffsetX + col * CELL_SIZE;
+//                    int y = gridOffsetY + row * CELL_SIZE;
+//                    player1ShipCells.add(new CellPosition(row, col, x, y));
+//                }
+//            }
+//        }
 
         for (String imagename : faceDownTiles) {
             String imagePath = "/Images/Polytechnic/tiles/" + imagename;
@@ -151,7 +151,6 @@ public class GameSceneBuilder {
 
                 tilePoolPane.getChildren().remove(tile);
                 //aggiorno faceDown nel controller
-                //DOMANDA: tile.getlogictile passa l'oggetto tile giusto?
                 System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
                 gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
@@ -163,7 +162,8 @@ public class GameSceneBuilder {
                 activeTile = placedTile;
                 placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
-                String myNickname = guiRef.getConnection().getNickname();
+                String myNickname = gui.getConnection().getNickname();
+//                String myNickname = "Player_RED";
                 AnchorPane targetBoard = playerBoardMap.get(myNickname);
                 targetBoard.getChildren().add(placedTile);
 
@@ -286,12 +286,6 @@ public class GameSceneBuilder {
                                     gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), placedTile.getImagePath(), logicRow , logicCol, placedTile.getNumberOfRotation()));
 
 
-                                    //Tile logic = placedTile.getLogicTile();
-                                    //int[] connectors = logic.getConnectors();
-//                                    System.out.println("Placed tile: " + logic.getClass().getSimpleName());
-//                                    System.out.println("Position on matrix: row=" + (nearest.row + 5) + ", col=" + (nearest.col + 4));
-//                                    System.out.println("Connectors [sx, up, dx, down] = " + Arrays.toString(connectors));
-
                                     placedTile.setOnMousePressed(null);
                                     placedTile.setOnMouseDragged(null);
                                     placedTile.setOnMouseReleased(null);
@@ -363,7 +357,7 @@ public class GameSceneBuilder {
         });
 
 
-        Button checkBoardButton = new Button("Check Board");
+        Button checkBoardButton = new Button("Finished Building");
                 checkBoardButton.setStyle("-fx-font-size: 16; -fx-background-color: #558B2F; -fx-text-fill: white;");
 
                 HBox playerBoardsPane = new HBox(10);
@@ -377,6 +371,7 @@ public class GameSceneBuilder {
                 };
 
         String currentNickname = gui.getConnection().getNickname();
+//        String currentNickname= "Player_RED";
         playerString.sort((p1, p2) -> {
             if (p1.equals(currentNickname)) return -1;
             if (p2.equals(currentNickname)) return 1;
@@ -411,7 +406,10 @@ public class GameSceneBuilder {
         boardPane.setPrefSize(260, 200);
         boardPane.setStyle("-fx-background-color: #444444; -fx-border-color: white;");
 
-        ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/cardboard/cardboard-1b.jpg").toExternalForm()));
+        String boardImagePath = isLearningFlight
+                ? "/Images/Polytechnic/cardboard/cardboard-1.jpg"
+                : "/Images/Polytechnic/cardboard/cardboard-1b.jpg";
+        ImageView boardImage = new ImageView(new Image(GameSceneBuilder.class.getResource(boardImagePath).toExternalForm()));
         boardImage.setFitWidth(285);
         boardImage.setFitHeight(205);
         AnchorPane.setTopAnchor(boardImage, 0.0);
@@ -428,21 +426,28 @@ public class GameSceneBuilder {
         AnchorPane.setLeftAnchor(label, 3.0);
         boardPane.getChildren().add(label);
 
-        for (int row = 0; row < 5; row++) {
-            for (int col = 0; col < 7; col++) {
-                String key = row + "," + col;
-                if (!forbiddenCells.contains(key)) {
-                    int x = gridOffsetX + col * CELL_SIZE;
-                    int y = gridOffsetY + row * CELL_SIZE;
-                    Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
-                    rect.setLayoutX(x);
-                    rect.setLayoutY(y);
-                    rect.setFill(Color.TRANSPARENT);
-                    rect.setStroke(Color.WHITE);
-                    boardPane.getChildren().add(rect);
-                }
-            }
+        //Grid delle tile (sopra l'immagine)new CellPosition
+        if (isLearningFlight) {
+            addLearningBoardCells(gridOffsetX, gridOffsetY, boardPane);
+        } else {
+            addStandardBoardCells(gridOffsetX, gridOffsetY, boardPane);
         }
+
+//        for (int row = 0; row < 5; row++) {
+//            for (int col = 0; col < 7; col++) {
+//                String key = row + "," + col;
+//                if (!forbiddenCells.contains(key)) {
+//                    int x = gridOffsetX + col * CELL_SIZE;
+//                    int y = gridOffsetY + row * CELL_SIZE;
+//                    Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+//                    rect.setLayoutX(x);
+//                    rect.setLayoutY(y);
+//                    rect.setFill(Color.TRANSPARENT);
+//                    rect.setStroke(Color.WHITE);
+//                    boardPane.getChildren().add(rect);
+//                }
+//            }
+//        }
 
         int i = switch (playerColor) {
             case "RED" -> 2;
@@ -489,7 +494,6 @@ public class GameSceneBuilder {
                 System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
-            //System.out.println("\n🧩 Verifica connessioni tra tile piazzate:");
 
             // Crea mappa da coordinate (row,col) alla tile
             Map<String, ImageTile> positionMap = new HashMap<>();
@@ -562,19 +566,30 @@ public class GameSceneBuilder {
 
             //perchè?
             if (hourglassFinishedCount == 2 && !buildPhaseEnded) {
-                startHourglassTimer(hourglassButton);
+                if (!isLearningFlight) {
+                    startHourglassTimer(hourglassButton);
+                }
             }
         });
 
-        HBox buttonRow = new HBox(20, peekCardButton, hourglassButton, checkBoardButton);
+        HBox buttonRow = new HBox(20);
         buttonRow.setStyle("-fx-alignment: center;");
+        if (!isLearningFlight) {
+            buttonRow.getChildren().addAll(peekCardButton, hourglassButton);
+        }
+        buttonRow.getChildren().add(checkBoardButton);
 
 
         countdownLabel.setStyle("-fx-font-size: 18; -fx-text-fill: white;");
-        HBox topRow = new HBox(20, tilePoolPane, countdownLabel);
+        HBox topRow = new HBox(20);
         topRow.setStyle("-fx-alignment: center;");
+        topRow.getChildren().add(tilePoolPane);
+        if (!isLearningFlight) {
+            topRow.getChildren().add(countdownLabel);
+        }
 
 
+        //va bene?
         root.getChildren().addAll(topRow, playerBoardsPane, buttonRow);
 
 
@@ -583,7 +598,9 @@ public class GameSceneBuilder {
         stage.setScene(scene);
 
         stage.show();
-        startHourglassTimer(hourglassButton);
+        if (!isLearningFlight) {
+            startHourglassTimer(hourglassButton);
+        }
         return scene;
     }
 
@@ -706,6 +723,53 @@ public class GameSceneBuilder {
                 }
             }
         });
+    }
+
+    private static void addStandardBoardCells(int offsetX, int offsetY, AnchorPane boardPane) {
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 7; col++) {
+                String key = row + "," + col;
+                if (!forbiddenCells.contains(key)) {
+                    int x = offsetX + col * CELL_SIZE;
+                    int y = offsetY + row * CELL_SIZE;
+
+                    Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+                    rect.setLayoutX(x);
+                    rect.setLayoutY(y);
+                    rect.setFill(Color.TRANSPARENT);
+                    rect.setStroke(Color.WHITE);
+                    boardPane.getChildren().add(rect);
+
+                    player1ShipCells.add(new CellPosition(row, col, x, y));
+                }
+            }
+        }
+    }
+
+    private static void addLearningBoardCells(int offsetX, int offsetY, AnchorPane boardPane) {
+        int[][] validCells = {
+                {0, 3},
+                {1, 2}, {1, 3}, {1, 4},
+                {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5},
+                {3, 1}, {3, 2}, {3, 3}, {3, 4}, {3, 5},
+                {4, 1}, {4, 2}, {4, 4}, {4, 5},
+        };
+
+        for (int[] pos : validCells) {
+            int row = pos[0];
+            int col = pos[1];
+            int x = offsetX + col * CELL_SIZE;
+            int y = offsetY + row * CELL_SIZE;
+
+            Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
+            rect.setLayoutX(x);
+            rect.setLayoutY(y);
+            rect.setFill(Color.TRANSPARENT);
+            rect.setStroke(Color.WHITE);
+            boardPane.getChildren().add(rect);
+
+            player1ShipCells.add(new CellPosition(row, col, x, y));
+        }
     }
 
     private static void showCardPreview(Card card) {
