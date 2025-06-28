@@ -718,7 +718,7 @@ public class Controller implements CardVisitor, Serializable {
                     pointsMap.put(nickname1, p.getScore());
                 }
                 for(String nickname1: connectedClients.keySet()){
-                    update(new UpdateShipMessage(players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
+                    update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
                 }
                 break;
 
@@ -801,14 +801,8 @@ public class Controller implements CardVisitor, Serializable {
 
                 System.out.println("[CONTROLLER] il giocatore " + mesg.getSender() + "ha pescato la tile " + tileDrawn);
 
-                System.out.println("Tiles before: " + game.getFaceDownTiles().size());
-                System.out.println("FaceUp before: " + game.getFaceUpTiles().size());
-
                 game.getFaceDownTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
                 game.getFaceUpTiles().removeIf(t -> t.getImageId().equals(tileDrawn));
-
-                System.out.println("FaceDown after: " + game.getFaceDownTiles().size());
-                System.out.println("FaceUp after: " + game.getFaceUpTiles().size());
 
                 // manda messaggio gui
                 for (String nickName : connectedClients.keySet()){
@@ -823,7 +817,6 @@ public class Controller implements CardVisitor, Serializable {
                 String tileUp = up.substring(up.lastIndexOf('/') + 1);
 
                 System.out.println("[CONTROLLER] il giocatore " + messg.getSender() + "ha aggiunto a faceUp la tile" + tileUp);
-                System.out.println("FaceUp before: " + game.getFaceUpTiles().size());
 
                 Tile placedTile = null;
                 for (Tile t : game.getAllTiles()) {
@@ -834,8 +827,6 @@ public class Controller implements CardVisitor, Serializable {
                     }
                 }
                 game.getFaceUpTiles().add(placedTile);
-
-                System.out.println("FaceUp after: " + game.getFaceUpTiles().size());
 
 
                 // manda messaggio gui
@@ -1353,8 +1344,6 @@ public class Controller implements CardVisitor, Serializable {
      * serve a rispondere al client dopo aver elaborato un messaggio.
      */
     public void registerClient(String nickname, ClientConnection clientConnection) {
-        System.out.println("📥 [Controller.registerClient] this: " + this);
-        System.out.println("📥 [Controller.registerClient] Registrazione di: " + nickname);
         if (nickname.contains(":")) {
             nickname = nickname.split(":")[0];  // PULIZIA PRIMA del put
         }
@@ -1362,10 +1351,6 @@ public class Controller implements CardVisitor, Serializable {
         System.out.println("🆕 Registrazione client con chiave: " + nickname);
         this.connectedClients.put(nickname, clientConnection);
         this.lobby.add(nickname);
-        System.out.println("[REGISTERCLIENT] Client " + nickname + " registered in controller.");
-        System.out.println("[REGISTERCLIENT] Client " + nickname + " with connection: "+ clientConnection);
-        System.out.println("[REGISTERCLIENT]" + connectedClients.keySet());
-
 
     }
 

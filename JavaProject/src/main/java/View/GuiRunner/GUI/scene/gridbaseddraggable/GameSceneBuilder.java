@@ -5,6 +5,8 @@ import Model.*;
 
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.SceneController;
+import View.GuiRunner.GUI.scene.GenericSceneController;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -449,8 +451,11 @@ public class GameSceneBuilder {
             case "GREEN" -> 1;
             default -> -1;
         };
-        //Model.Tile logicFixedTile = TileFactory.createTile(fixedTilePaths[i], 2, 3, null);
+
         ImageTile fixedTile = new ImageTile( "/Images/Polytechnic/tiles/" + fixedTilePaths[i]);
+        String imagePath = "/Images/Polytechnic/tiles/" + fixedTilePaths[i];
+        gui.sendMessageGUI(new PlacedTileGuiMessage(gui.getConnection().getNickname(), imagePath, 7 , 7, 0));
+
         fixedTile.reveal();
         fixedTile.setFitWidth(CELL_SIZE);
         fixedTile.setFitHeight(CELL_SIZE);

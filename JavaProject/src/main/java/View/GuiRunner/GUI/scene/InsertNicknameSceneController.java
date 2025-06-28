@@ -4,6 +4,7 @@ import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.SceneController;
 import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -18,7 +19,7 @@ import javafx.util.StringConverter;
 import javafx.util.converter.DefaultStringConverter;
 import observer.ViewObservable;
 
-public class InsertNicknameSceneController extends ViewObservable {
+public class InsertNicknameSceneController extends ViewObservable implements GenericSceneController {
 
     private TextField nicknameField;
     private Label charCountLabel;
@@ -34,6 +35,7 @@ public class InsertNicknameSceneController extends ViewObservable {
     }
 
     public Scene createScene() {
+        SceneController.setActiveController(this);
         // Background
         ImageView background = new ImageView(new Image(StartScreenController.class.getResource("/Images/start_screen.PNG").toExternalForm()));
         background.setFitWidth(1477);

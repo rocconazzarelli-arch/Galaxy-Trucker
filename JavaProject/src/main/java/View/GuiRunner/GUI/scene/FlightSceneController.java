@@ -5,6 +5,7 @@ import Message.DrawCardMessage;
 import Model.*;
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.PopUpManager;
+import View.GuiRunner.GUI.SceneController;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.ImageTile;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.PlayerBoardView;
@@ -43,6 +44,7 @@ public class FlightSceneController implements GenericSceneController {
     private Gui gui;
 
     public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+        SceneController.setActiveController(this);
         String currentNickname = gui.getConnection().getNickname();
         //String currentNickname= "Alice";
 
@@ -251,11 +253,6 @@ public class FlightSceneController implements GenericSceneController {
         PopUpManager.showYesNo(question, callback);
     }
 
-    @Override
-    public void setGui(Gui gui) {
-        this.gui = gui;
-
-    }
 
     private static class CellPosition {
         int row, col, x, y;
@@ -272,7 +269,7 @@ public class FlightSceneController implements GenericSceneController {
 
         double reserved = reserve.getChildren().size() + points;
 
-        return String.format("🔋 %d   📦 %d   👨‍ %d   👽 %d   ⭐ %d",
+        return String.format("🔋 %d   📦 %d   👨‍ %d   👽 %d   ⭐ %.1f",
                 batteries, cargo, passengers, aliens, reserved);
     }
 
