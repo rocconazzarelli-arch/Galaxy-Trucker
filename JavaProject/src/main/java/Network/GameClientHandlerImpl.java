@@ -12,20 +12,37 @@ import java.util.Arrays;
 
 import static Message.MessageType.ASK_BATTERY_TILE;
 
+/**
+ * Implementation of the {@link GameClientHandler} interface that processes all incoming messages from the server.
+ *
+ * This class acts as the main entry point on the client side for handling messages received over the network,
+ * either via RMI or socket. Each message is delegated to the appropriate method on the {@link View} instance,
+ * which could be a TUI or GUI, depending on the client configuration.
+ */
 
-public class GameClientHandlerImpl implements GameClientHandler, Serializable {
+    public class GameClientHandlerImpl implements GameClientHandler, Serializable {
     private final View myView;
 
-
+    /**
+     * Constructs a GameClientHandlerImpl.
+     *
+     * @param view the view instance (TUI or GUI) used to display prompts and updates to the player
+     */
     public GameClientHandlerImpl (View view) {
         this.myView = view;
     }
 
 
+    /**
+     * Processes the received message and calls the appropriate method on the View.
+     * The handling logic is based on the {@link MessageType} of the received message.
+     *
+     * @param message the message received from the server
+     */
+
     @Override
     public void handleMessage(Message message) {
 
-//        System.out.println("[DEBUG][ClientHandler] Message received : " + message.getType());
 
         switch (message.getType()) {
 
@@ -38,7 +55,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case ASK_CARGO_TILE:
                 AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;
-                myView.askCargoPlacement(cargoMsg.getSender(),cargoMsg.getCargoType());
+                myView.askCargoPlacement(cargoMsg.getSender(), cargoMsg.getCargoType());
                 break;
 
             case ASK_PASSENGER_TILE:
@@ -46,7 +63,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.askPassengerTile(passMsg.getSender());
                 break;
 
-            case ASK_MAX_PLAYER :
+            case ASK_MAX_PLAYER:
                 AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
                 myView.askPlayersNumber();
                 break;
@@ -62,7 +79,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case ASK_TILE_DECISION:
                 System.out.println("Arrivo handler");
-                AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage)message;
+                AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage) message;
                 myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile(), askTileDecisionMessage.getConnectors());
                 break;
 
@@ -91,7 +108,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
 
-                //Yes/NO messages
+            //Yes/NO messages
 
             case ASK_EXPLORE:
 
@@ -127,7 +144,6 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.askUseBatteryHeater(heaterMsg.getSender());
                 break;
 
-                //UPDATE Messages
             case ASK_DRAW_CARD:
 
                 AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;
@@ -141,15 +157,15 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_FLIGHT_PHASE:
                 StartFlightPhaseMessage flightMsg = (StartFlightPhaseMessage) message;
-                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(),flightMsg.getMatrix(),flightMsg.getBatteries(),flightMsg.getCargo(),flightMsg.getPassengers(),flightMsg.getAliens(), flightMsg.getPoints(), flightMsg.isLearningFlight());
+                myView.startFlightPhase(flightMsg.getPath(), flightMsg.getPlayers(), flightMsg.getMatrix(), flightMsg.getBatteries(), flightMsg.getCargo(), flightMsg.getPassengers(), flightMsg.getAliens(), flightMsg.getPoints(), flightMsg.isLearningFlight());
                 break;
 
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
+                if (msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
                     myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray(), msg.getColor());
-                }else{ //learning flight
+                } else {
                     System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
                 }
                 break;
@@ -158,10 +174,10 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.updateFaceTileLists(updateMsg.getTileToRemove());
                 break;
             /**
-            case UPDATE_PLAYERBOARD:
-                PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
-                myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
-                break; **/
+             case UPDATE_PLAYERBOARD:
+             PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
+             myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
+             break; **/
 
             case UPDATE_PLAYERBOARD:
                 PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
@@ -198,7 +214,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 //
                 break;
 
-            case FIRST_PLAYER_MESSAGE :
+            case FIRST_PLAYER_MESSAGE:
                 FirstPlayerMessage Firstmsg = (FirstPlayerMessage) message;
                 myView.firstPlayerCommunication(Firstmsg.getSender());
                 break;
@@ -208,9 +224,9 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.showWinner(Winnermsg.getWinnerName(), Winnermsg.getScore(), Winnermsg.getAllScores());
                 break;
 
-            case SHOW_LOBBY :
+            case SHOW_LOBBY:
                 ShowLobbyMessage Lobbymsg = (ShowLobbyMessage) message;
-                ArrayList<String> lobby= Lobbymsg.getLobbyPlayers();
+                ArrayList<String> lobby = Lobbymsg.getLobbyPlayers();
                 myView.playersLobbyUpdate(lobby);
                 break;
 
@@ -229,25 +245,22 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.updatePosition(UpdatePosMsg.getPath());
                 break;
 
-                //Messaggi in forse
-
-            case ASK_RE_ENTER_GAME :
+            case ASK_RE_ENTER_GAME:
                 AskReEnterGameMessage ReEntermsg = (AskReEnterGameMessage) message;
                 myView.askReEnterGame(ReEntermsg.getSender());
                 break;
 
-            case GENERIC_CONFIRMATION :
+            case GENERIC_CONFIRMATION:
                 GenericConfirmationMessage confirmationMsg = (GenericConfirmationMessage) message;
                 myView.genericConfirmation(confirmationMsg.isGui(), confirmationMsg.getConfirmationMessage());
                 break;
 
-            case GENERIC_ERROR :
+            case GENERIC_ERROR:
                 GenericErrorMessage errorMsg = (GenericErrorMessage) message;
                 myView.genericError(errorMsg.isGui(), errorMsg.getErrorMessage());
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
-                //
-                //Messaggi per simulazione
+
             case SIMULAZIONE:
                 SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
                 myView.simulateBuildingPhaseActions(simulazioneMessage.getBoolean());
@@ -258,16 +271,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 AddFaceUpTileMessage msg1 = (AddFaceUpTileMessage) message;
                 myView.addFaceUpTile(msg1.getTilePath());
                 break;
-
-
         }
-
-
-
-
     }
-
-
-
 }
 

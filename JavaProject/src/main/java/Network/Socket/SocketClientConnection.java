@@ -13,10 +13,12 @@ import View.TUI.TUI;
 import java.io.*;
 import java.net.Socket;
 
+
 /**
- *Riceve i messaggi dal controller con notifyClient e li manda al client
+ * Represents the server-side connection with a single client in a socket-based setup.
+ * This class receives messages from the client, registers the player, and forwards messages to the game controller.
+ * It also allows the controller to send messages back to the client using `notifyClient`.
  */
-//
 public class SocketClientConnection extends Thread  implements ClientConnection, Serializable{
     private Socket socket;
     private ObjectInputStream in;
@@ -26,6 +28,15 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
     private SocketServerManager socketServer;
     private String roomName;
 
+    /**
+     * Constructs a new SocketClientConnection and sets up input/output streams for communication.
+     *
+     * @param socket        the client's socket
+     * @param controller    the game controller (initially may be null, assigned after join)
+     * @param socketServer  the reference to the socket server manager
+     * @throws IOException if stream creation fails
+     */
+
     public SocketClientConnection(Socket socket, Controller controller, SocketServerManager socketServer) throws IOException {
         this.socket = socket;
         this.out = new ObjectOutputStream(socket.getOutputStream());
@@ -33,9 +44,12 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         this.in = new ObjectInputStream(socket.getInputStream());
         this.socketServer = socketServer;
     }
-    //
 
-
+    /**
+     * Main loop that listens for incoming messages from the client.
+     * It handles player registration via JoinGameMessage, and delegates all messages to the controller.
+     */
+    @Override
     public void run() {
         try {
             while (true) {
@@ -77,14 +91,23 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         }
     }
 
+    /**
+     * Not used on the server side. Clients do not send messages using this method.
+     *
+     * @param message ignored
+     */
 
     @Override
     public void sendMessageToServer(Message message) {
         // not used for server-side connection
     }
 
-
-
+    /**
+     * Sends a message to the connected client.
+     * Called by the controller when it needs to notify the client.
+     *
+     * @param message the message to send
+     */
     @Override
 
     public void notifyClient(Message message) {
@@ -99,38 +122,42 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         }
     }
 
-
+    /** Sets the player's nickname */
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
 
+    /** Sets the room name */
     public void setRoomName(String roomName) {
         this.roomName = roomName;
     }
 
+    /** Sets the controller instance */
     public void setController(Controller controller) {
         this.controller = controller;
     }
 
-
+    /** Returns the room name */
     public String getRoomName() {
         return roomName;
     }
 
+    /** Returns the controller handling this client */
     public Controller getController() {
         return controller;
     }
 
-
+    /** Returns the nickname of the connected client */
     public String getNickname() {
         return nickname;
     }
 
-
+    /** Returns the reference to the socket server manager */
     public SocketServerManager getServer() {
         return socketServer;
     }
 
+    /** Returns the socket used by this connection */
     public Socket getSocket() {
         return this.socket;
     }
