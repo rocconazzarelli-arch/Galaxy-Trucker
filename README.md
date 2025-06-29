@@ -44,6 +44,7 @@ I test unitari presenti nella directory `test/` coprono:
 | **JavaFX**      | Libreria grafica per la GUI |
 | **JUnit**       | Framework di testing |
 | **Draw.io**    | Generatore di diagrammi UML |
+| **sequencediagram.org** | Generatore di diagrammi UML |
 ---
 
 ## ✨ Funzionalità
