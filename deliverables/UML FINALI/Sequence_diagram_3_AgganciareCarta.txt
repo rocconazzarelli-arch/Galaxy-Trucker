@@ -1,0 +1,66 @@
+@startuml
+
+actor Client
+participant View
+participant Controller
+participant Player
+participant PlayerBoard
+participant Timer
+
+'--- LOOP PRINCIPALE: la tile è in mano ---
+loop Finché tile in mano e tempo non scaduto
+
+    Controller -> View: AskTileDecisionMessage(tile)
+    View -> Client: Mostra opzioni (1: Riserva, 2: Posiziona)
+    Client -> View: Sceglie opzione
+    View -> Controller: TileDecisionResponseMessage(nickname, choice)
+
+    alt choice == Riserva
+
+        alt Riserva piena
+            Controller -> View: GenericErrorMessage("Riserva piena. Scegli un'altra azione.")
+        else
+            Controller -> Player: addToReserve(tile)
+            Controller -> Player: setTileInHand(null)
+            break
+        end
+
+    else choice == Posiziona sulla board
+
+        '--- LOOP INTERNO: finché la posizione non è valida ---
+        loop Finché la tile non è validamente piazzata
+
+            Controller -> View: AskTilePlacementMessage()
+            Client -> View: Seleziona posizione e rotazione
+            View -> Controller: TilePlacementResponseMessage(row, col, rotation)
+
+            Controller -> PlayerBoard: canPlaceTile(tile, row, col)
+
+            alt Posizione valida
+                Controller -> PlayerBoard: addTile(tile, row, col)
+                Controller -> Player: setTileInHand(null)
+                Controller -> View: Conferma piazzamento
+                break
+            else
+                Controller -> View: GenericErrorMessage("Posizione non valida. Riprova.")
+            end
+
+        end
+
+    end
+
+end
+
+'--- TIMEOUT ---
+alt Tempo scaduto e tile ancora in mano
+    Timer -> Controller: Timeout
+    Controller -> Player: discard tile
+    Controller -> View: Messaggio di scarto automatico
+end
+
+@enduml
+
+
+
+
+
