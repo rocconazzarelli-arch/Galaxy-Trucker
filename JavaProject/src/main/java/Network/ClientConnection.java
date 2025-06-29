@@ -44,7 +44,5 @@ public interface ClientConnection extends Serializable {
      */
     void setNickname(String nickname);
 
-/**
- *
- */
+
 }

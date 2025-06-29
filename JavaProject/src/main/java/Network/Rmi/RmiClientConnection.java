@@ -17,7 +17,7 @@ import View.*;
  *
  */
 public class RmiClientConnection implements ClientConnection, Serializable {
-//
+
     private GameServerInterface myserver;
     private GameClientInterface clientStub;
     private String nickname;

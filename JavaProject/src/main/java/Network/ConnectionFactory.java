@@ -14,7 +14,7 @@ import java.rmi.Naming;
 /**
  * class that creates a {@link ClientConnection} based on the desired connection type (Socket or RMI).
  */
-//
+
 public class ConnectionFactory implements Serializable {
 
     /**

@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * - A {@link Controller} associated with the game logic
  * - A list of nicknames representing the players in the room
  */
-//
+
 public class GameRoom implements Serializable {
 
         private final String roomName;

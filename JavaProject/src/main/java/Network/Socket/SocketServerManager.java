@@ -19,7 +19,7 @@ import java.util.Map;
  * Also provides access to the RoomManager, which handles game rooms and their controllers.
  */
 public class SocketServerManager extends Thread implements Serializable {
-
+//
     private int port;
     private Map<String, SocketClientConnection> clients;
     public final RoomManager roomManager;

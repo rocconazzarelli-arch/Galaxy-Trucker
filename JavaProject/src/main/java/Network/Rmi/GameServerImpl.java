@@ -19,7 +19,7 @@ import java.rmi.server.UnicastRemoteObject;
  **/
 
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
-//
+
     public final RoomManager roomManager;
 
     /**

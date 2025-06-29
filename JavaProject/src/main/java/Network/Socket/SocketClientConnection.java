@@ -30,7 +30,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
     private String nickname;
     private SocketServerManager socketServer;
     private String roomName;
-    //private View view;
+
 
     /**
      * Constructs a new SocketClientConnection and sets up input/output streams for communication.

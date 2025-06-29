@@ -26,7 +26,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     private final GameClientHandler handler;
     private String nickname;
     private String roomName;
-    //private View view;
+
 
     /**
      * Constructs a SocketClient that connects to the server at the given address and port.

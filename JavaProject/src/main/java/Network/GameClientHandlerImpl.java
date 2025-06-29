@@ -19,7 +19,7 @@ import static Message.MessageType.ASK_BATTERY_TILE;
  * either via RMI or socket. Each message is delegated to the appropriate method on the {@link View} instance,
  * which could be a TUI or GUI, depending on the client configuration.
  */
-//
+
     public class GameClientHandlerImpl implements GameClientHandler, Serializable {
     private final View myView;
 
