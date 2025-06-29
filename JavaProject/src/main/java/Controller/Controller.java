@@ -1147,7 +1147,6 @@ public class Controller implements CardVisitor, Serializable {
         return future;
     }
 
-
     /**
      * Asynchronously asks the player whether to keep a cargo and returns their yes/no response.
      *
