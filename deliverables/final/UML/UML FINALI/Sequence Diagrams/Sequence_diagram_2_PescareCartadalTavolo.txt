@@ -1,0 +1,46 @@
+@startuml
+
+actor Client
+participant View
+participant Controller
+participant TileDeck
+participant Player
+participant PlayerBoard
+participant TilePool
+participant "ALL Clients"
+
+loop [Finché il tempo non è scaduto e ci sono tile disponibili]
+
+    Client -> View: Clic su tile coperta
+    View -> Controller: PickTileMessage(nickname)
+    Controller -> TileDeck: drawTile()
+    TileDeck --> Controller: tile
+    Controller -> Player: setTileInHand(tile)
+    Controller -> View: YouDrewATileMessage(tile)
+    Controller -> View: AskTileDecisionMessage(tile)
+
+    Client -> View: Sceglie opzione (1=Scopri, 2=Riserva, 3=Piazza)
+    View -> Controller: TileDecisionResponseMessage(nickname, choice)
+
+    alt choice == 1 (Scopri)
+        Controller -> TilePool: addToFaceUpTiles(tile)
+        Controller -> Player: setTileInHand(null)
+        Controller -> "ALL Clients": TileUpMessage(tile)
+
+    else choice == 2 (Riserva)
+        alt Riserva piena
+            Controller -> View: Errore ("Riserva piena")
+        else
+            Controller -> Player: aggiungi a riserva
+            Controller -> Player: setTileInHand(null)
+        end
+
+    else choice == 3 (Piazza sulla board)
+        Controller -> View: AskTilePlacementMessage()
+        Client -> View: Inserisce riga, colonna, rotazione
+        View -> Controller: TilePlacementResponseMessage(row, col, rotation)
+        Controller -> PlayerBoard: canPlaceTile(tile, row, col)
+    end
+
+end
+@enduml

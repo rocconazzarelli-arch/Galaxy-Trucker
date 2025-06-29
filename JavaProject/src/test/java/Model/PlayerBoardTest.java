@@ -158,7 +158,7 @@ public class PlayerBoardTest extends TestCase {
 
         List<Integer> load = new ArrayList<>(Arrays.asList(4, 3, 1));
 
-        playerBoard.addStorage(load,new Controller());
+        playerBoard.addStorage(load);
         controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice",8,8), null);
         controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
@@ -190,7 +190,7 @@ public class PlayerBoardTest extends TestCase {
         Tile tile3= new Storage(new int[]{1, 2, 3, 2}, -1, -1, playerBoard,null, 2,  false );
         playerBoard.addTile(tile3, 7, 8);
 
-        playerBoard.addStorage(load, new Controller());
+        playerBoard.addStorage(load);
     }
     /**
      * Test that verifies the addition of cargo to the playerboard
@@ -213,8 +213,8 @@ public class PlayerBoardTest extends TestCase {
         playerBoard.addTile(tile5, 8, 7);
 
         List<Integer> load1 = new ArrayList<>(Arrays.asList(1,1,1));
-        playerBoard.addStorage(load1, new Controller() );
-        playerBoard.addStorage(load, new Controller());
+        playerBoard.addStorage(load1 );
+        playerBoard.addStorage(load);
     }
     /**
      * This test verifies that the tile hit is actually removed, unless it is protected by a shield
@@ -277,12 +277,12 @@ public class PlayerBoardTest extends TestCase {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE,controller);
         // Alien addon marrone accanto all’altra housing
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
+        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN, controller);
 
         // PowerCenter
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
@@ -386,12 +386,12 @@ public class PlayerBoardTest extends TestCase {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
         // Alien addon marrone accanto all’altra housing
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
+        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN, new Controller());
 
         // PowerCenter
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);

@@ -49,7 +49,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         // VBox centrale
         VBox contentBox = new VBox(20);
         contentBox.setMaxWidth(900);
-        contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.65);");
+        contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.35);");
         contentBox.setPadding(new Insets(30));
         contentBox.setLayoutY(30);
         contentBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
@@ -69,7 +69,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         // Port input
         Label portLabel = createLabel("Port:");
         portField = new TextField();
-        portField.setPromptText("1099");
+        portField.setPromptText("2728");
         portField.setMaxWidth(300);
         portField.setStyle("-fx-font-size: 14px;");
 
@@ -77,7 +77,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         Label connLabel = createLabel("Connection Type:");
         connectionTypeChoiceBox = new ChoiceBox<>();
         connectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
-        connectionTypeChoiceBox.setValue("RMI");
+        connectionTypeChoiceBox.setValue("Socket");
         connectionTypeChoiceBox.setMaxWidth(300);
         connectionTypeChoiceBox.setStyle("-fx-font-size: 14px;");
 

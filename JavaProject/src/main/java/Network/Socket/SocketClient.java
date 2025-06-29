@@ -11,10 +11,14 @@ import java.io.*;
 import java.net.Socket;
 import View.*;
 
+
 /**
- * SocketClient gestisce la comunicazione lato client verso il server socket.
- * Implementa ClientConnection per permettere alla TUI di inviare messaggi in modo uniforme (come con RMI).
+ * SocketClient manages client-side communication over a socket connection.
+ * <p>
+ * It implements {@link ClientConnection} so that the TUI or GUI can send messages
+ * in a unified way, regardless of whether the communication is via socket or RMI.
  */
+
 public class SocketClient implements ClientConnection, Runnable, Serializable {
     private Socket socket;
     private final ObjectOutputStream out;
@@ -25,10 +29,10 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     //private View view;
 
     /**
-     * Costruttore del client socket.
-     * Si connette al server, apre i flussi di input/output e avvia il thread di ascolto.
-     */
-//
+     * Constructs a SocketClient that connects to the server at the given address and port.
+     * It initializes the I/O streams and starts a background thread to listen for incoming messages.
+     *
+     **/
     public SocketClient(String address, int port, GameClientHandler handler, String nickname, String roomName) throws IOException {
         this.nickname = nickname;
         this.handler = handler;
@@ -42,18 +46,12 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
 
     }
 
-   /*
-    public View getView()
-    {
-        return this.view;
-    }
-
-    */
-
-
     /**
-     Invia un messaggio serializzato al server.
-     **/
+     * Sends a serialized message to the server.
+     *
+     * @param message the message to send
+     */
+
     //@Override
     public void sendMessageToServer(Message message) {
         try {
@@ -65,8 +63,12 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     }
 
     /**
-     * Riceve un messaggio dal server e lo inoltra all'handler (GameClientHandlerImpl).
+     * This method is unused in the socket-based implementation.
+     * The socket client receives messages through the `run()` method.
+     *
+     * @param message the message (ignored)
      */
+
     @Override
     public void notifyClient(Message message) {
 
@@ -75,23 +77,28 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     }
 
     /**
-     * Restituisce il nickname del client.
+     * Returns the nickname associated with this client.
+     *
+     * @return the client's nickname
      */
     @Override
     public String getNickname() {
         return nickname;
     }
 
+    /**
+     * Sets the nickname for this client.
+     *
+     * @param nickname the nickname to set
+     */
     @Override
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
 
-
-
     /**
-     * Thread che ascolta continuamente i messaggi dal server.
-     * Ogni messaggio ricevuto viene gestito dall'handler.
+     * Continuously listens for incoming messages from the server.
+     * Each message is delegated to the {@link GameClientHandler}.
      */
     @Override
     public void run() {
@@ -107,8 +114,12 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         }
     }
 
-
-
+    /**
+     * Returns the room name associated with the client.
+     * Not used in the socket implementation, so returns an empty string.
+     *
+     * @return an empty string
+     */
     @Override
     public String getRoomName() {
         return "";

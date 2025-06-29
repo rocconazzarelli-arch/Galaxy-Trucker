@@ -21,15 +21,15 @@ public class ServerMainTest {
         try {
             // Configura l'indirizzo IP del server
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Inserisci l'indirizzo IP del server (es. 172.20.10.12): ");
+            System.out.print("Inserisci l'indirizzo IP del server (es. 172.20.10.2): ");
             String serverIp = scanner.nextLine();
-            String port = "1099";
-            int socketPort = 2728;
+            String port = "1098";
+            int socketPort = 2727;
             System.setProperty("java.rmi.server.hostname", serverIp);
 
 
             // Avvia RMI registry sulla porta 1099
-            LocateRegistry.createRegistry(1099);
+            LocateRegistry.createRegistry(1098);
 
             // Crea RoomManager condiviso
             RoomManager roomManager = new RoomManager();

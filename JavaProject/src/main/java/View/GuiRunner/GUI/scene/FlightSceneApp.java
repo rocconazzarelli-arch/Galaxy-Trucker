@@ -17,7 +17,7 @@ public class FlightSceneApp extends Application {
         List<String> players = new ArrayList<>(List.of(p1.getNickname(), p2.getNickname()));
 
         // Mappa delle matrici immagine per ciascun giocatore
-        Map<String, String[][]> matrixMap = new HashMap<>();
+        Map<String, TileInfo[][]> matrixMap = new HashMap<>();
 
         // Mappa delle statistiche
         Map<String, Integer> batteriesMap = new HashMap<>();
@@ -50,10 +50,22 @@ public class FlightSceneApp extends Application {
         aliensMap.put(p2.getNickname(), 0);
         pointsMap.put(p2.getNickname(), 0.0);
 
+        boolean isLearningFlight = true;
+
         // Path array per i razzi (colore dei player in posizione pista)
-        String[] pathArray = new String[24];
-        pathArray[0] = "RED";
-        pathArray[2] = "BLUE";
+        String[] pathArray;
+        if (isLearningFlight) {
+            pathArray = new String[18];
+        }else{
+            pathArray = new String[24];
+        }
+
+        for (int i = 0; i < pathArray.length; i++) {
+            pathArray[i] = "RED";
+        }
+//        pathArray[0] = "RED";
+//        pathArray[2] = "BLUE";
+
 
         // Creazione controller
         FlightSceneController controller = new FlightSceneController(
@@ -65,7 +77,7 @@ public class FlightSceneApp extends Application {
                 cargoMap,
                 passengersMap,
                 aliensMap,
-                pointsMap
+                pointsMap, isLearningFlight
         );
 
         Scene scene = new Scene(controller.getRoot(), 1300, 700);
@@ -81,14 +93,16 @@ public class FlightSceneApp extends Application {
         launch(args);
     }
 
-    private String[][] extractImageMatrix(PlayerBoard board) {
+    private TileInfo[][] extractImageMatrix(PlayerBoard board) {
         Tile[][] matrix = board.getMatrixBoard();
-        String[][] idMatrix = new String[matrix.length][matrix[0].length];
+        TileInfo[][] idMatrix = new TileInfo[matrix.length][matrix[0].length];
         for (int i = 0; i < matrix.length; i++) {
             for (int j = 0; j < matrix[i].length; j++) {
                 if(matrix[i][j] != null){
-                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
-
+                    idMatrix[i][j] = new TileInfo(
+                            matrix[i][j].getImageId(),
+                            matrix[i][j].getRotations()
+                    );
                 }
             }
         }

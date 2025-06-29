@@ -9,10 +9,11 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 ---
 ### Componenti del Gruppo
 
- - David Gadiaga
- - Nicholas Grasselli
- - Anita Grossi
- - Rocco Nazzarelli
+- [David Gadiaga](https://github.com/DavidGadiaga)
+- [Nicholas Grasselli](https://github.com/nicolasgrasselli)
+- [Anita Grossi](https://github.com/anitagrossi)
+- [Rocco Nazzarelli](https://github.com/RoccoNazzarelliPolimi)
+
 
 ---
 
@@ -20,8 +21,10 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 
 ### UML
 Di seguito vengono riportati alcuni dei diagrammi uml più significativi
- - [UML INIZIALI](deliverables/UML%20INIZIALI)
- - [UML FINALI](deliverables/UML%20FINALI)
+ - [UML INIZIALI](deliverables/final/UML/UML%20INIZIALI)
+ - [UML FINALI](deliverables/final/UML/UML%20FINALI)
+
+
 
 ### JavaDoc
 La maggior parte delle classi e dei metodi sono stati commentati e descritti seguendo lo standard Java con JavaDoc. La documentazione è disponibile su report JavaDoc.
@@ -42,6 +45,7 @@ I test unitari presenti nella directory `test/` coprono:
 | **JavaFX**      | Libreria grafica per la GUI |
 | **JUnit**       | Framework di testing |
 | **Draw.io**    | Generatore di diagrammi UML |
+| **sequencediagram.org** | Generatore di diagrammi UML |
 ---
 
 ## ✨ Funzionalità
@@ -50,7 +54,7 @@ I test unitari presenti nella directory `test/` coprono:
 - ✔️ Regole complete del gioco Galaxy Trucker
 - ✔️ Interfaccia CLI
 - ✔️ Interfaccia GUI
-- ✔️ Comunicazione via Socket
+- ✔️ Comunicazione via Socket e RMI
 
 ### 🧠 Funzionalità Avanzate (2FA)
 - 💬 **Volo di prova**:  avviodel gioco con regole diversificate

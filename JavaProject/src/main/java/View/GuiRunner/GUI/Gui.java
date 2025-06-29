@@ -23,6 +23,8 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.*;
 
+import static View.GuiRunner.GUI.PopUpManager.showToast;
+
 //import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
 public class Gui extends ViewObservable implements View, Serializable {
@@ -115,10 +117,6 @@ public class Gui extends ViewObservable implements View, Serializable {
         );
     }
 
-    @Override
-    public void showGenericMessage(String genericMessage) {
-
-    }
 
     @Override
     public void showPlayersList(List<String> players) {
@@ -252,7 +250,14 @@ public class Gui extends ViewObservable implements View, Serializable {
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         this.currentPlayers = playerArray;
-        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray,  playerColor));
+        boolean isLearningFlight;
+        if(hourglassTime !=0) {
+            isLearningFlight = false;
+        }else {
+            isLearningFlight = true;
+        }
+        Platform.runLater(() -> SceneController.switchToBuildScene(this, faceDownTiles, playerArray,  playerColor, isLearningFlight));
+
 
     }
 
@@ -295,9 +300,9 @@ public class Gui extends ViewObservable implements View, Serializable {
 
 
     @Override
-    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         Platform.runLater(() -> {
-            FlightSceneController controller = SceneController.switchToFlightScene( this, players,  matrix,  batteries,  cargo,  passengers,  aliens, points);
+            FlightSceneController controller = SceneController.switchToFlightScene( this, players,  matrix,  batteries,  cargo,  passengers,  aliens, points,  isLearningFlight);
             this.flightController = controller;
             controller.updateRocketPositions(pathArray);
         });
@@ -372,7 +377,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
+    public void updateShip(List<String> nickname, Map<String, TileInfo[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
         if (flightController != null) {
             Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens, points));
         }
@@ -422,6 +427,40 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
 
+    @Override
+    public void genericConfirmation(boolean gui, String message){
+        if (!gui) return;
+        Platform.runLater(() -> {
+            Object controller = SceneController.getActiveController();
 
+            if (controller instanceof GameSceneBuilder) {
+                ((GameSceneBuilder) controller).showConfirmation(message);
+            } else if (controller instanceof FlightSceneController) {
+                ((FlightSceneController) controller).showConfirmation(message);
+            } else if (controller instanceof EndGameSceneBuilder) {
+                ((EndGameSceneBuilder) controller).showConfirmation(message);
+            } else {
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+            }
+        });
+    }
+
+    @Override
+    public void genericError(boolean gui, String message){
+        if (!gui) return;
+        Platform.runLater(() -> {
+            Object controller = SceneController.getActiveController();
+
+            if (controller instanceof GameSceneBuilder) {
+                ((GameSceneBuilder) controller).showConfirmation(message);
+            } else if (controller instanceof FlightSceneController) {
+                ((FlightSceneController) controller).showConfirmation(message);
+            } else if (controller instanceof EndGameSceneBuilder) {
+                ((EndGameSceneBuilder) controller).showConfirmation(message);
+            } else {
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+            }
+        });
+    }
 
 }

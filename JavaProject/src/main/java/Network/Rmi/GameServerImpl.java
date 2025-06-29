@@ -10,36 +10,36 @@ import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
+/**
+ * RMI-based implementation of the game server.
+ * <p>
+ * This class is bound to the RMI registry and exposed to clients, allowing them to send messages to the server
+ * and register their remote client interface (for receiving messages).
+ * <p>
+ **/
+
 public class GameServerImpl extends UnicastRemoteObject implements GameServerInterface, Serializable {
 
     public final RoomManager roomManager;
+
+    /**
+     * Constructs the RMI game server with the given RoomManager
+     * @param roomManager the room manager that handles game rooms and controllers
+     * @throws RemoteException if the export of the remote object fails
+     */
 
     public GameServerImpl(RoomManager roomManager) throws RemoteException {
         super();
         this.roomManager = roomManager;
     }
 
-
-    public void addNewGameRoom(String gameRoom)
-    {
-        this.roomManager.addGameRoom(gameRoom);
-    }
-
     /**
-     * Non più utilizzato in modalità multi-partita.
-     */
-    @Override
-    public void registerClient(String nickname, ClientConnection connection) throws Exception {
-        throw new UnsupportedOperationException("Use joinRoom instead of registerClient for multi-game support.");
-    }
-
-    public RoomManager getRoomManager()
-    {
-        return this.roomManager;
-    }
-
-    /**
-     * Permette al client di entrare in una stanza (game room).
+     * Adds the given client to an existing room and registers it with the room's controller.
+     *
+     * @param client   the RMI client connection
+     * @param username the nickname of the client
+     * @param roomName the name of the room to join
+     * @throws Exception if registration fails
      */
     public void joinRoom(ClientConnection client, String username, String roomName) throws Exception {
 
@@ -47,15 +47,20 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
 
         Controller controller = room.getController();
 
-        // Registrazione del client all'interno della stanza
         controller.registerClient(((RmiClientConnection) client).getNickname(), (RmiClientConnection) client);
 
         System.out.println("[Server] " + username + " joined room '" + roomName + "'");
     }
 
     /**
-     * Invia il messaggio al controller corretto in base alla stanza.
+     * Receives a message from the client and forwards it to the appropriate controller based on the room.
+     * If the room doesn't exist and the message is a {@link JoinGameMessage}, a new room is created.
+     *
+     * @param message the message sent by the client
+     * @param clientConnection the connection from which the message originates
+     * @throws Exception if message delivery fails
      */
+
     @Override
     public void sendMessageToController(Message message, ClientConnection clientConnection) throws Exception {
 
@@ -110,15 +115,4 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
             }
     }
 
-    /**
-     * Invia un messaggio a tutti i client della stanza specificata.
-     */
-
-    /**
-     * Metodo non più valido in modalità multi-stanza.
-     */
-    @Override
-    public Controller getController() {
-        throw new UnsupportedOperationException("Not available in multi-game mode. Use RoomManager to access controllers.");
-    }
 }

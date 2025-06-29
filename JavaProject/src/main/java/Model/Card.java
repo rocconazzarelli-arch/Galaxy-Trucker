@@ -5,31 +5,35 @@ import Controller.*;
 import java.io.Serializable;
 import java.util.List;
 
-// Classe astratta che rappresenta una carta evento del gioco.
-// Ogni carta ha un mazzo di provenienza, un valore in crediti, un numero di passi, un livello e uno stato di accessibilità.
+
+
+/**
+ * Class that represents an adventure card in the game, each card is from a deck, a value, number of steps
+ * a level and a state of accessibility
+ */
 public class Card implements Serializable {
-    // COdice identificativo della carta
+
     protected int cardId;
-    // Mazzo da cui la carta proviene
+
     private Deck deck;
-    // Crediti assegnati al giocatore che supera o esplora questa carta
+
     public int credit;
-    // Numero di passi che il razzo compie in avanti quando la carta viene giocata
+
     public int steps;
-    // Livello della carta (può rappresentare la difficoltà o la fase del gioco)
+
     public int cardLevel;
-    // Indica se la carta è accessibile in base allo stato del gioco
+
     public boolean isAccessible;
 
 
     /**
-     * Costruttore principale della carta.
+     * Main constructor of the card
      * @param deck Mazzo di provenienza
      * @param credit Crediti guadagnabili
      * @param steps Numero di passi da compiere
      * @param cardLevel Livello della carta
      */
-    // costruttore completo con parametri
+
     public Card(Deck deck, int credit, int steps, int cardLevel, int cardId) {
         this.deck = deck;
         this.credit = credit;
@@ -39,55 +43,99 @@ public class Card implements Serializable {
         this.cardId = cardId;
     }
 
-    public Card(List<Card> gameDeck) {
-    }
 
-    public Card(Deck deck, int credit, int steps) {
-    }
-
-
-    // metodi getter e setter
+    /**
+     * Getter for the level of the card
+     * @return level of the card
+     */
     public int getLevel() {
         return this.cardLevel;
     }
+
+    /**
+     * Getter for the id of the card
+     * @return id of the card
+     */
 
     public int getCardId() {
         return this.cardId;
     }
 
+    /**
+     * Deck belonging to the card
+     * @return deck associated to the card
+     */
+
     public Deck getDeck() {
         return deck;
     }
+
+    /**
+     * Setter for the deck associated with the card
+     * @param deck
+     */
 
     public void setDeck(Deck deck) {
         this.deck = deck;
     }
 
+    /**
+     * Getter for the credit of the card
+     * @return credit of the card
+     */
+
     public int getCredit() {
         return credit;
     }
+
+    /**
+     * Setter for the credit of the card
+     * @param credit sets the value of the card
+     */
 
     public void setCredit(int credit) {
         this.credit = credit;
     }
 
+    /**
+     * Return the steps associated to the card, some cards has a num of steps either for penalty or other purposes
+     * @return steps of the card
+     */
+
     public int getSteps() {
         return steps;
     }
 
+    /**
+     * Setter of the steps of a card
+     * @param steps of the card
+     */
     public void setSteps(int steps) {
         this.steps = steps;
     }
+
+    /**
+     * Boolean for setting the card accessible during some phases of the game
+     * @return true if accessible
+     */
 
     public boolean isAccessible() {
         return isAccessible;
     }
 
+    /**
+     * Setter for the card to make them accessible
+     * @param accessible
+     */
+
     public void setAccessible(boolean accessible) {
         this.isAccessible = accessible;
     }
 
-    //manca case 9
+    /**
+     * Path of the images of the game, for GUI
+     * @return path depending on the switch
+     */
     public String getImagePath() {
         return switch (cardId) {
             case 1 -> "GT-cards_I_IT_01.jpg";
@@ -133,6 +181,11 @@ public class Card implements Serializable {
             default -> null;
         };
     }
+
+    /**
+     * Getter of the card name of the game, with the level I or II
+     * @return Card with level
+     */
 
 
     public String getCardName() {
@@ -182,13 +235,13 @@ public class Card implements Serializable {
     }
 
     /**
-     * Metodo da sovrascrivere nelle sottoclassi per implementare il pattern Visitor.
-     * Permette al visitor di eseguire operazioni specifiche su una determinata carta.
-     * @param visitor Visitor che visita la carta
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Method to overwrite in the subclasses for implement the pattern visitor
+     * it allows the visitor to execute specific operation on a certain card
+     * @param visitor Visitor that visits the card
+     * @param gameboard gameboard of the game
+     * @param controller the game controller
      */
-    //VISITOR
+
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller){
     }
 

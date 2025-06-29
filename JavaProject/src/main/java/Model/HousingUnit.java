@@ -123,13 +123,15 @@ public class HousingUnit extends Tile implements Serializable {
     }
 
     // Rimuove un astronauta se presente, altrimenti un alieno, in caso di epidemia
-    public void epidemicAstronauts() {
+    public void epidemicAstronauts(Controller controller) {
         if (numAstronauts>0) {
             numAstronauts -= 1;
             System.out.println("1 astronaut eliminated from "+ row + " " + column);
+            controller.update(new GenericConfirmationMessage(this.getPlayerBoard().getPlayer().getNickname(), true,"1 astronaut eliminated from "+ row + " " + column));
         } else if(alien!=null) {
             alien=null;
             System.out.println("1 alien eliminated from "+ row + " " + column);
+            controller.update(new GenericConfirmationMessage(this.getPlayerBoard().getPlayer().getNickname(), true,"1 alien eliminated from "+ row + " " + column));
         } else{
             System.out.println("No passengers in this housing unit");
         }
@@ -141,7 +143,7 @@ public class HousingUnit extends Tile implements Serializable {
     }
 
     // Aggiunge un alieno di un colore specifico se è presente un modulo compatibile; restituisce true se l'operazione riesce
-    public boolean addAlien(AlienColor color) {
+    public boolean addAlien(AlienColor color, Controller controller) {
         List<AlienColor> colors = checkAlienAddOn(); // Trova il colore dell'Add-On adiacente
 
         for (AlienColor col: colors) {
@@ -150,18 +152,19 @@ public class HousingUnit extends Tile implements Serializable {
                 return true;
             }
         }
+        controller.update(new GenericConfirmationMessage(this.getPlayerBoard().getPlayer().getNickname(), true,"No " + color + " alien add on"));
         System.out.println("No " + color + " alien add on");
         return false;
     }
     //Chiede al giocatore che tipo di passeggero aggiungere (alieno o astronauti) in questa tile
-    public boolean setPassengers(String choice) {
+    public boolean setPassengers(String choice, Controller controller) {
 
             boolean added = false;
 
             if (choice.equalsIgnoreCase("BROWN")) {
-                added = addAlien(AlienColor.BROWN);
+                added = addAlien(AlienColor.BROWN, controller);
             } else if (choice.equalsIgnoreCase("PURPLE")) {
-                added = addAlien(AlienColor.PURPLE);
+                added = addAlien(AlienColor.PURPLE, controller);
             } else {
                 addAstronauts();
                 added = true;

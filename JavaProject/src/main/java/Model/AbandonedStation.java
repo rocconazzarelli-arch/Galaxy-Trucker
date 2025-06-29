@@ -79,7 +79,7 @@ public class AbandonedStation extends Card implements Serializable {
                             if (response) {
                                 // Player accepted so apply effects and move on
                                 gameBoard.movePlayer(rocket, -steps);
-                                player.getMyBoard().addStorage(rewardLoad, controller);
+                                player.getMyBoard().addStorage(rewardLoad);
                                 controller.startNextAdventureCard();
                             } else {
                                 // Player declined so continue with next
@@ -89,6 +89,7 @@ public class AbandonedStation extends Card implements Serializable {
             }
         } else {
             // Not eligible so move to the next rocket
+            controller.update(new GenericConfirmationMessage(player.getNickname(),true, "You don't have enough passengers"));
             processExploreSequentially(rockets, index + 1, gameBoard, controller);
         }
     }

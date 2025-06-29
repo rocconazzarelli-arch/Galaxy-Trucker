@@ -1,9 +1,6 @@
 package View.GuiRunner.GUI;
 
-import Model.Card;
-import Model.Deck;
-import Model.Player;
-import Model.Tile;
+import Model.*;
 import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
@@ -59,14 +56,14 @@ public class SceneController extends ViewObservable {
 
 
 
-    public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
-        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor);
+    public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor, boolean isLearningFlight) {
+        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor, isLearningFlight);
         mainStage.setScene(buildScene);
     }
 
-    public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points)
+    public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight)
     {
-        FlightSceneController controller = new FlightSceneController( mainStage,  gui, players, matrix,  batteries,  cargo,  passengers,  aliens, points);
+        FlightSceneController controller = new FlightSceneController( mainStage,  gui, players, matrix,  batteries,  cargo,  passengers,  aliens, points,  isLearningFlight);
         Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
         mainStage.setScene(flightScene);
         activeScene = flightScene;
