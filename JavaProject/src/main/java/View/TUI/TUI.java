@@ -4,12 +4,16 @@ import Message.*;
 import Model.*;
 import Controller.*;
 import Network.*;
+import Network.Rmi.GameServerImpl;
+import Network.Rmi.RmiClientConnection;
+import Network.Socket.SocketClientConnection;
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.View;
 import javafx.stage.Stage;
 
 import java.io.Serializable;
+import java.rmi.RemoteException;
 import java.util.*;
 import java.util.concurrent.BlockingQueue;
 
@@ -100,7 +104,7 @@ public class TUI implements View, Serializable {
 
 
     // Start the TUI and handle connection info
-    public void startViewAndConnection(ConnectionFactory connectionFactory) {
+    public void startViewAndConnection(ConnectionFactory connectionFactory) throws RemoteException {
 
         String galaxyTruckerLogo =
                 "          ____     __       _           __       __      __  __    __       \n" +
@@ -192,6 +196,16 @@ public class TUI implements View, Serializable {
 
 
 
+     /**
+     * Notifies the user that the maximum number of players has been reached in the game room.
+     * Typically called when a player attempts to join a full game.
+     *
+     * @param message the message to display to the user, explaining that the room is full
+     */
+    @Override
+    public void maxPlayerReached(String message) {
+        System.out.println(message);
+    }
 
 
     /*
@@ -200,7 +214,7 @@ public class TUI implements View, Serializable {
     /**
      * Create connection!!
      */
-    public void doConnection(ConnectionFactory connectionFactory) {
+    public void doConnection(ConnectionFactory connectionFactory) throws RemoteException {
 
         boolean validConnection = false;
         boolean firstError = true;
@@ -240,6 +254,8 @@ public class TUI implements View, Serializable {
 
         int port = askPort(connection);
         out.println("\nServer Port: " + port);
+
+
 
         boolean createRoom = askIfCreateGameRoom();
 

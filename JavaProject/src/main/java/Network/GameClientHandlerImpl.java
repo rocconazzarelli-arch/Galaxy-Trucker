@@ -5,7 +5,6 @@ import View.GuiRunner.GUI.Gui;
 import View.TUI.*;
 import View.View;
 import javafx.application.Platform;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -179,7 +178,9 @@ import static Message.MessageType.ASK_BATTERY_TILE;
              myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
              break; **/
 
-
+            case MAXPLAYERREACHED:
+                myView.setNicknameConnection(((NewNicknameUpdate)message).getNew_username());
+                break;
 
             case NEWNICKNAME:
                 myView.setNicknameConnection(((NewNicknameUpdate)message).getNew_username());

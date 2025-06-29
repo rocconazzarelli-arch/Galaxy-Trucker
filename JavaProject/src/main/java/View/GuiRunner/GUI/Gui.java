@@ -4,6 +4,9 @@ import Controller.Controller;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
+import Network.GameRoom;
+import Network.Rmi.RmiClientConnection;
+import Network.Socket.SocketClientConnection;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.TUI.GalaxyTruckersPrintStream;
 import View.View;
@@ -17,6 +20,7 @@ import javafx.stage.Stage;
 import observer.ViewObservable;
 
 import java.io.Serializable;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +37,15 @@ public class Gui extends ViewObservable implements View, Serializable {
     private List<String> currentPlayers;
     private FlightSceneController flightController;
     private static final Set<String> addedFaceUpTiles = new HashSet<>();
+
+
+    @Override
+    public void maxPlayerReached(String message)
+    {
+        Platform.runLater(() -> {
+            PopUpManager.showTextPopup(message);
+        });
+    }
 
     @Override
     public void setNicknameConnection(String new_nickname)

@@ -1,6 +1,7 @@
 package View;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,7 @@ import javafx.stage.Stage;
 public interface View {
 
 
+    void maxPlayerReached(String message);
     void setNicknameConnection(String new_nickname);
     String askNickname() throws IOException;
     void firstPlayerCommunication(String firstPlayer);

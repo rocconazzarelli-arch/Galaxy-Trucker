@@ -10,6 +10,7 @@ public enum MessageType {
     PICK_CARD, //
     NEWNICKNAME,
     PICK_TILE, //
+    MAXPLAYERREACHED,
     PLACE_TILE, //
     ASK_TILE_DECISION, //
     TILE_DECISION, //
