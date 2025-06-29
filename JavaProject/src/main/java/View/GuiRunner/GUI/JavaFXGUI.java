@@ -9,32 +9,40 @@ import javafx.stage.Stage;
 
 import static View.GuiRunner.GUI.SceneController.setMainStage;
 
-
+/**
+ * Main JavaFX application class that initializes the GUI and displays the start screen.
+ */
 public class JavaFXGUI extends Application {
 
     private Gui gui;
 
+    /**
+     * Entry point of the JavaFX application.
+     * Sets up the main stage, initializes the GUI, and loads the start screen scene.
+     *
+     * @param stage the primary stage for this application
+     */
     @Override
     public void start(Stage stage) {
-        // 1. Creo la GUI
         this.gui = new Gui(null);
 
-        // 2. Setto lo stage principale nel controller delle scene
         setMainStage(stage);
 
-        // 3. Creo manualmente il controller della start screen
         StartScreenController controller = new StartScreenController();
         controller.setGui(gui);
 
-        // 4. Creo la scena direttamente in Java
         Scene scene = controller.createScene();
 
-        // 5. Imposto la scena sullo stage
         stage.setScene(scene);
-        stage.setFullScreen(true);  // se vuoi fullscreen
+        stage.setFullScreen(true);
         stage.show();
     }
 
+    /**
+     * Launches the JavaFX application.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         launch(args);
     }
