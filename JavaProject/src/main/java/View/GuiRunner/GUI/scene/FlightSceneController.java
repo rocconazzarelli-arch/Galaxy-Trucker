@@ -420,6 +420,15 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
+    //Generic confirmation/error message
+    public void showConfirmation(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, false));
+    }
+
+    public void showError(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, true));
+    }
+
 }
 
 

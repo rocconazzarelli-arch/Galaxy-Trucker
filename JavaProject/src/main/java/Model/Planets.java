@@ -61,7 +61,7 @@ public class Planets extends Card implements Serializable {
                             }else{
                                 controller.askPlanetChoiceAsync(player.getNickname(), new AskWhichPlanetMessage(player.getNickname(), availablePlanets, cargo))
                                         .thenAccept(whichPlanet -> {
-                                            player.getMyBoard().addStorage(planetCargo.get(whichPlanet), controller);
+                                            player.getMyBoard().addStorage(planetCargo.get(whichPlanet));
                                             planetCargo.remove(whichPlanet);
                                             gameBoard.movePlayer(rocket, -steps);
                                             processPlayer(rockets, index + 1, gameBoard, controller);

@@ -62,6 +62,8 @@ public interface View {
     void simulateBuildingPhaseActions(boolean isLearningFlight);
 
     void addFaceUpTile(String tilePath);
+    void genericConfirmation(boolean gui, String message);
+    void genericError(boolean gui, String message);
 }
 
 

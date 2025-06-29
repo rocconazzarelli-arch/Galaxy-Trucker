@@ -411,7 +411,7 @@ public class Game implements Serializable {
         myRocket.setRocketPlayer(player);
         myBoard.setPlayer(player);
 
-        controller.update(new GenericConfirmationMessage(nickname, "Your color is " + color));
+        controller.update(new GenericConfirmationMessage(nickname, true,"Your color is " + color));
 
         // Add the newly created player to the players list
         players.add(player);

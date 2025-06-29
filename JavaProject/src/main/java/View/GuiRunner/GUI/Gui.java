@@ -23,6 +23,8 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.*;
 
+import static View.GuiRunner.GUI.PopUpManager.showToast;
+
 //import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
 public class Gui extends ViewObservable implements View, Serializable {
@@ -422,6 +424,40 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
 
+    @Override
+    public void genericConfirmation(boolean gui, String message){
+        if (!gui) return;
+        Platform.runLater(() -> {
+            Object controller = SceneController.getActiveController();
 
+            if (controller instanceof GameSceneBuilder) {
+                ((GameSceneBuilder) controller).showConfirmation(message);
+            } else if (controller instanceof FlightSceneController) {
+                ((FlightSceneController) controller).showConfirmation(message);
+            } else if (controller instanceof EndGameSceneBuilder) {
+                ((EndGameSceneBuilder) controller).showConfirmation(message);
+            } else {
+                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+            }
+        });
+    }
+
+    @Override
+    public void genericError(boolean gui, String message){
+        if (!gui) return;
+        Platform.runLater(() -> {
+            Object controller = SceneController.getActiveController();
+
+            if (controller instanceof GameSceneBuilder) {
+                ((GameSceneBuilder) controller).showConfirmation(message);
+            } else if (controller instanceof FlightSceneController) {
+                ((FlightSceneController) controller).showConfirmation(message);
+            } else if (controller instanceof EndGameSceneBuilder) {
+                ((EndGameSceneBuilder) controller).showConfirmation(message);
+            } else {
+                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+            }
+        });
+    }
 
 }

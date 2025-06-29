@@ -101,7 +101,7 @@ public class Gameboard implements Serializable {
 
 
 
-        controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), "Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
+        controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), false,"Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
 
         controller.broadcast(new UpdateRocketPositionsMessage(rocket.getRocketPlayer().getNickname(), pathArray));
     }
@@ -146,7 +146,7 @@ public class Gameboard implements Serializable {
         sb.append("]");
         System.out.println("]");
 
-        controller.broadcast(new GenericConfirmationMessage(null, sb.toString()));
+        controller.broadcast(new GenericConfirmationMessage(null, false,sb.toString()));
     }
 
 
@@ -227,7 +227,7 @@ public class Gameboard implements Serializable {
 
         if(timerRunning == true) {
             System.out.println("Timer is already running");
-            controller.update(new GenericConfirmationMessage(player.getNickname(), "Timer is already running"));
+            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Timer is already running"));
 
             return;
         }
@@ -238,13 +238,13 @@ public class Gameboard implements Serializable {
         }
 
         if (hourglassFlip == MAX_FLIPS - 1 && !player.hasCompletedAssembly()) {
-            controller.update(new GenericConfirmationMessage(player.getNickname(), "Only who has finished the spacecraft can flip the final hourglass!"));
+            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Only who has finished the ship can flip the final hourglass!"));
             return;
         }
         hourglassFlip++;
         timerRunning = true;
         System.out.println("Hourglass flipped by " +player.getNickname());
-        controller.broadcast(new GenericConfirmationMessage(player.getNickname(),  player.getNickname() + " is attempting to flip the hourglass. Current flips: " + hourglassFlip));
+        controller.broadcast(new GenericConfirmationMessage(player.getNickname(),  false,player.getNickname() + " is attempting to flip the hourglass. Current flips: " + hourglassFlip));
 
         startHourglass();
     }
@@ -262,7 +262,7 @@ public class Gameboard implements Serializable {
             hourglassFlip++;
             timerRunning = true;
             System.out.println("Hourglass flipped by " + player.getNickname());
-            controller.broadcast(new GenericConfirmationMessage(player.getNickname(), player.getNickname() + " flipped the hourglass. Current flips: " + hourglassFlip));
+            controller.broadcast(new GenericConfirmationMessage(player.getNickname(), false,player.getNickname() + " flipped the hourglass. Current flips: " + hourglassFlip));
 
             startHourglass();
         };
@@ -289,7 +289,7 @@ public class Gameboard implements Serializable {
                 for (int i = 90; i > 0; i--) {
                     if (i % 10 == 0 || i <= 3) {
                         System.out.println("Seconds remaining: " + i);
-                        controller.broadcast(new GenericConfirmationMessage("all", "Seconds remaining: " + i));
+                        controller.broadcast(new GenericConfirmationMessage("all", false,"Seconds remaining: " + i));
                     }
                     Thread.sleep(1000);
                 }

@@ -1,5 +1,8 @@
 package Model;
 
+import Controller.Controller;
+import Message.GenericConfirmationMessage;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;

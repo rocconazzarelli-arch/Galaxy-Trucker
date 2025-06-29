@@ -947,6 +947,15 @@ public class TUI implements View, Serializable {
 
 
     @Override
+    public void genericConfirmation(boolean gui, String message){
+        out.println(message);
+    }
+    @Override
+    public void genericError(boolean gui, String message){
+        out.println("[ERROR] " + message);
+    }
+
+    @Override
     public void showGenericMessage(String message) {
         System.out.println(message);
     }

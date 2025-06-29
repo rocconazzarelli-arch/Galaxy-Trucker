@@ -1,5 +1,8 @@
 package Model;
 
+import Controller.Controller;
+import Message.GenericConfirmationMessage;
+
 import java.io.Serializable;
 
 // Tile centrale abitativa che ospita astronauti.
@@ -53,9 +56,10 @@ public class CentralHousingUnit extends Tile implements Serializable {
      * Simula la perdita di 1 astronauta a causa di un'epidemia.
      * Stampa un messaggio di conferma o avviso se non ci sono astronauti.
      */
-    public void epidemicAstronauts() {
+    public void epidemicAstronauts( Controller controller) {
         if (numAstronauts>0) {
             numAstronauts -= 1;
+            controller.update(new GenericConfirmationMessage(this.getPlayerBoard().getPlayer().getNickname(),true,"1 astronaut eliminated from "+ row + " " + column) );
             System.out.println("1 astronaut eliminated from "+ row + " " + column);
         } else{
             System.out.println("No passengers in this housing unit");

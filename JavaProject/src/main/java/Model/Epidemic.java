@@ -23,10 +23,10 @@ public class Epidemic extends Card implements Serializable {
                         for (Tile cabin : connectedCabins) {
                             if (matrixBoard[i][j].equals(cabin)){
                                 if(cabin instanceof HousingUnit) {
-                                    ((HousingUnit)matrixBoard[i][j]).epidemicAstronauts();
+                                    ((HousingUnit)matrixBoard[i][j]).epidemicAstronauts(controller);
                                 }
                                 else if (cabin instanceof CentralHousingUnit) {
-                                    ((CentralHousingUnit)matrixBoard[i][j]).epidemicAstronauts();
+                                    ((CentralHousingUnit)matrixBoard[i][j]).epidemicAstronauts(controller);
                                 }
                             }
                         }

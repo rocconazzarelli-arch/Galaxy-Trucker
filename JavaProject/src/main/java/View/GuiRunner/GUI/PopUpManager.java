@@ -1,6 +1,9 @@
 package View.GuiRunner.GUI;
 
 import Model.Card;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -8,11 +11,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import javafx.scene.image.Image;
+import javafx.util.Duration;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -209,5 +215,33 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    public static void showToast(Pane parent, String message, boolean isError) {
+        Label toastLabel = new Label(message);
+        toastLabel.setStyle(
+                "-fx-background-color: " + (isError ? "#cc0000" : "#008000") + ";" +
+                        "-fx-text-fill: white; " +
+                        "-fx-padding: 8px; " +
+                        "-fx-font-size: 14px; " +
+                        "-fx-background-radius: 5px;"
+        );
+
+        toastLabel.setOpacity(0);
+        StackPane.setAlignment(toastLabel, javafx.geometry.Pos.BOTTOM_CENTER);
+        parent.getChildren().add(toastLabel);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.5), toastLabel);
+        fadeIn.setFromValue(0);
+        fadeIn.setToValue(1);
+
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
+
+        FadeTransition fadeOut = new FadeTransition(Duration.seconds(1), toastLabel);
+        fadeOut.setFromValue(1);
+        fadeOut.setToValue(0);
+
+        SequentialTransition seq = new SequentialTransition(fadeIn, pause, fadeOut);
+        seq.setOnFinished(e -> parent.getChildren().remove(toastLabel));
+        seq.play();
+    }
 
 }

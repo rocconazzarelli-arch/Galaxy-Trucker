@@ -1,6 +1,8 @@
 package View.GuiRunner.GUI.scene;
 
 import Model.Player;
+import View.GuiRunner.GUI.PopUpManager;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -14,10 +16,18 @@ import java.util.List;
 import java.util.Map;
 
 public class EndGameSceneBuilder {
+    private static Pane root;
+
+    public static void setRoot(Pane r) {
+        root = r;
+    }
 
     public static Scene createEndGameScene(Stage stage, Map<String, Double> finalScores) {
         VBox root = new VBox();
         root.setAlignment(Pos.CENTER);
+
+        StackPane root1 = new StackPane(root);
+        setRoot(root1);
 
         // Background image
         BackgroundImage bgImage = new BackgroundImage(
@@ -56,11 +66,19 @@ public class EndGameSceneBuilder {
         contentBox.getChildren().addAll(title, scoreBox);
         root.getChildren().add(contentBox);
 
-        Scene scene = new Scene(root, 1300, 700);
+        Scene scene = new Scene(root1, 1300, 700);
         stage.setScene(scene);
         stage.show();
 
         return scene;
+    }
+    //Generic confirmation/error message
+    public void showConfirmation(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, false));
+    }
+
+    public void showError(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, true));
     }
 }
 

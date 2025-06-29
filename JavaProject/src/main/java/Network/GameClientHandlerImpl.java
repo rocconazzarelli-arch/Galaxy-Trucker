@@ -237,10 +237,13 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 break;
 
             case GENERIC_CONFIRMATION :
-                System.out.println(((GenericConfirmationMessage) message).getConfirmationMessage());
+                GenericConfirmationMessage confirmationMsg = (GenericConfirmationMessage) message;
+                myView.genericConfirmation(confirmationMsg.isGui(), confirmationMsg.getConfirmationMessage());
                 break;
 
             case GENERIC_ERROR :
+                GenericErrorMessage errorMsg = (GenericErrorMessage) message;
+                myView.genericError(errorMsg.isGui(), errorMsg.getErrorMessage());
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
                 //

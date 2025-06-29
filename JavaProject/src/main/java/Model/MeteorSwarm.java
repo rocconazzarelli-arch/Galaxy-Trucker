@@ -44,12 +44,12 @@ public class MeteorSwarm extends Card implements Serializable {
             int size = pair.first;
             int direction = pair.second;
             System.out.println("The meteorite has size: "+ size + " and direction: "+ direction);
-            controller.broadcast(new GenericConfirmationMessage("all", "The meteorite has size: "+ size + " and direction: "+ direction));
+            controller.broadcast(new GenericConfirmationMessage("all", false,"The meteorite has size: "+ size + " and direction: "+ direction));
             int dice1 = new Random().nextInt(6) + 1;
             int dice2 = new Random().nextInt(6) + 1;
             int dice = dice1 + dice2;
             System.out.println("The number rolled is: "+ dice);
-            controller.broadcast(new GenericConfirmationMessage("all", "The number rolled is: "+ dice));
+            controller.broadcast(new GenericConfirmationMessage("all", false,"The number rolled is: "+ dice));
 
             for (Rocket rocket : rocketsArray) {
                 rocket.getRocketPlayer().getMyBoard().meteorShoot(size, direction, dice, controller);

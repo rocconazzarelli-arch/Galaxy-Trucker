@@ -5,6 +5,7 @@ import Model.*;
 
 import Controller.Controller;
 import View.GuiRunner.GUI.Gui;
+import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.SceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import javafx.application.Platform;
@@ -50,11 +51,12 @@ public class GameSceneBuilder {
     private static Gui guiRef;
     private static final Map<String, FlowPane> playerReserveMap = new HashMap<>();
     private static Button hourglassButtonRef;
+    private static StackPane root;
 
 
-
-
-
+    public static void setRoot(StackPane r){
+    root = r;
+    }
 
 
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
@@ -69,6 +71,9 @@ public class GameSceneBuilder {
 
         VBox root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
+
+        StackPane root1 = new StackPane(root);
+        setRoot(root1);
 
         BackgroundImage backgroundImage = new BackgroundImage(
                 new Image(GameSceneBuilder.class.getResource("/Images/Polytechnic/background.jpg").toExternalForm(), 1500, 1500, false, true),
@@ -594,7 +599,7 @@ public class GameSceneBuilder {
 
 
 
-        Scene scene = new Scene(root, 1300, 700);
+        Scene scene = new Scene(root1, 1300, 700);
         stage.setScene(scene);
 
         stage.show();
@@ -1094,5 +1099,15 @@ public class GameSceneBuilder {
             }
         }).start();
     }
+
+    //Generic Confirmation/error Message
+    public void showConfirmation(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, false));
+    }
+
+    public void showError(String message){
+        Platform.runLater(() -> PopUpManager.showToast(root, message, true));
+    }
+
 }
 

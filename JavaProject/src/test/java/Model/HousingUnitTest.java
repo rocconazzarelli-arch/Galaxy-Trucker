@@ -32,7 +32,7 @@ public class HousingUnitTest {
         HousingUnit unit = createEmptyUnit();
         Alien alien = new Alien(unit, AlienColor.BROWN);
         unit.setAlienAddOnTrue();
-        unit.addAlien(AlienColor.BROWN);
+        unit.addAlien(AlienColor.BROWN,new Controller());
         assertTrue(unit.hasAlien());
         assertEquals(AlienColor.BROWN, unit.getAlienColor());
 
@@ -45,23 +45,24 @@ public class HousingUnitTest {
     @Test
     public void testEpidemicAstronauts() {
         HousingUnit unit = createEmptyUnit();
+        Controller controller = new Controller();
 
         // Caso con astronauti
         unit.addAstronauts();
-        unit.epidemicAstronauts();
+        unit.epidemicAstronauts(controller);
         assertEquals(1, unit.countPassengers());
 
-        unit.epidemicAstronauts();
+        unit.epidemicAstronauts(controller);
         assertEquals(0, unit.countPassengers());
 
         // Caso con alieno
-        unit.addAlien(AlienColor.BROWN);
+        unit.addAlien(AlienColor.BROWN, new Controller());
         assertTrue(unit.hasAlien());
-        unit.epidemicAstronauts();
+        unit.epidemicAstronauts(controller);
         assertFalse(unit.hasAlien());
 
         // Caso senza passeggeri
-        unit.epidemicAstronauts();
+        unit.epidemicAstronauts(controller);
     }
     private HousingUnit createEmptyUnit() {
         Controller controller = new Controller();

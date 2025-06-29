@@ -1,5 +1,6 @@
 package Model;
 
+import Controller.Controller;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -46,11 +47,13 @@ class CentralHousingUnitTest {
         // Inizializzo una CentralHousingUnit con 2 astronauti
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
+        Controller controller = new Controller();
+
         // Verifica che inizialmente ci siano 2 astronauti
         assertEquals(2, centralHousingUnit.countPassengers());
 
         // Simula un'epidemia che rimuove un astronauta
-        centralHousingUnit.epidemicAstronauts();
+        centralHousingUnit.epidemicAstronauts(controller);
 
         // Verifica che un astronauta sia stato rimosso e il messaggio venga stampato
         assertEquals(1, centralHousingUnit.countPassengers());
@@ -60,6 +63,7 @@ class CentralHousingUnitTest {
     public void testEpidemicAstronauts_Failure() {
         // Inizializzo una CentralHousingUnit con 2 astronauti
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
+        Controller controller = new Controller();
 
         // Rimuovo entrambi gli astronauti
         centralHousingUnit.removeAstronauts();
@@ -69,7 +73,7 @@ class CentralHousingUnitTest {
         assertEquals(0, centralHousingUnit.countPassengers());
 
         // Provo a rimuovere un astronauta a causa di un'epidemia
-        centralHousingUnit.epidemicAstronauts();
+        centralHousingUnit.epidemicAstronauts(controller);
 
         // Verifica che non siano stati rimossi astronauti e il messaggio di errore venga stampato
         assertEquals(0, centralHousingUnit.countPassengers());
