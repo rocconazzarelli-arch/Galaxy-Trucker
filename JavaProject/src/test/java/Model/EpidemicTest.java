@@ -47,7 +47,7 @@ class EpidemicTest {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE, new Controller());
 
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         System.out.println("Current passengers: "+ board.checkPassengersPower()); //4
@@ -70,7 +70,7 @@ class EpidemicTest {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE, new Controller());
         board.addTile(new Pipe(new int[]{3,3,3,3}, 7, 6, board,null), 7, 6);
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 5, board,null), 7, 5);
         ((HousingUnit)board.getMatrixBoard()[7][5]).addAstronauts();
@@ -98,7 +98,7 @@ class EpidemicTest {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 8, board,null), 7, 8);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 9, board,null, AlienColor.PURPLE), 7, 9);
         ((HousingUnit)board.getMatrixBoard()[7][8]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][8]).addAlien(AlienColor.PURPLE, new Controller());
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 6, board,null), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[7][6]).addAstronauts();
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 7, board,null), 6, 7);
