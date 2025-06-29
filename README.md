@@ -32,8 +32,8 @@ La maggior parte delle classi e dei metodi sono stati commentati e descritti seg
 
 ### 📊 Line Coverage Report
 I test unitari presenti nella directory `test/` coprono:
-- ✅ x% del **Model**
-- ✅ x% della copertura complessiva del codice
+- ✅ 89% del **Model**
+- ✅ 44% della copertura complessiva del codice
 
 ---
 
