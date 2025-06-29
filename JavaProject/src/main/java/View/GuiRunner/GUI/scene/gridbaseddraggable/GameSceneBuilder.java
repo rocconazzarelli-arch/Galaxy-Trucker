@@ -25,6 +25,12 @@ import java.util.*;
 
 import static javafx.scene.paint.Color.YELLOW;
 
+/**
+ * GameSceneBuilder manages the graphical setup and logic for the multiplayer building phase
+ * in the Galaxy Trucker game using JavaFX. It handles the player boards, tile pool, tile
+ * placement and reserve interactions, hourglass timer, and deck peeking system.
+ * This class is static and centrally coordinates the GUI scene for the construction phase.
+ */
 public class GameSceneBuilder {
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
@@ -53,17 +59,31 @@ public class GameSceneBuilder {
     private static Button hourglassButtonRef;
     private static StackPane root;
 
-
+    /**
+     * Sets the root StackPane node used in the scene, for popups and overlay UI.
+     *
+     * @param r the StackPane to use as the scene root
+     */
     public static void setRoot(StackPane r){
     root = r;
     }
 
-
+    /**
+     * Creates the main multiplayer game scene for the building phase.
+     * Initializes player board, tile pool, reserve, deck buttons, and hourglass.
+     *
+     * @param stage the JavaFX stage where the scene is displayed
+     * @param gui the GUI controller reference
+     * @param faceDownTiles list of filenames of the initial face-down tiles
+     * @param playerString list of all player nicknames
+     * @param playerColor color assigned to the current player
+     * @param isLearningFlight true if the game is in tutorial/learning mode
+     * @return a fully constructed JavaFX Scene
+     */
     public static Scene createMultiplayerScene(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
 
         guiRef = gui;
 
-        // inizializzazione deck locale
         if (internalDeck == null) {
             internalDeck = new Deck();
             internalDeck.create4SubDecks();
@@ -94,16 +114,6 @@ public class GameSceneBuilder {
 
         int gridOffsetX = 14;
         int gridOffsetY = 10;
-//        for (int row = 0; row < 5; row++) {
-//            for (int col = 0; col < 7; col++) {
-//                String key = row + "," + col;
-//                if (!forbiddenCells.contains(key)) {
-//                    int x = gridOffsetX + col * CELL_SIZE;
-//                    int y = gridOffsetY + row * CELL_SIZE;
-//                    player1ShipCells.add(new CellPosition(row, col, x, y));
-//                }
-//            }
-//        }
 
         for (String imagename : faceDownTiles) {
             String imagePath = "/Images/Polytechnic/tiles/" + imagename;
@@ -123,7 +133,7 @@ public class GameSceneBuilder {
                     return;
                 }
 
-                // Only rotate if it's already placed and locked
+
                 if (lockedTiles.contains(tile)) {
                     rotateTile(tile);
                     tile.add1Rotation();
@@ -142,7 +152,7 @@ public class GameSceneBuilder {
                         warn.showAndWait();
                         return;
                     }
-                    // If it was already snapped into a cell but not fully locked, lock it now
+
                     activeTile.setOnMousePressed(null);
                     activeTile.setOnMouseDragged(null);
                     activeTile.setOnMouseReleased(null);
@@ -155,7 +165,7 @@ public class GameSceneBuilder {
                 }
 
                 tilePoolPane.getChildren().remove(tile);
-                //aggiorno faceDown nel controller
+
                 System.out.println("[GUI] Tile Removed: " + tile.getImagePath());
                 gui.sendMessageGUI(new TileDrawnMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
@@ -165,14 +175,14 @@ public class GameSceneBuilder {
                 placedTile.setFitWidth(CELL_SIZE);
                 placedTile.setFitHeight(CELL_SIZE);
                 activeTile = placedTile;
-                placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
+                placedTile.setLayoutX(300);
                 placedTile.setLayoutY(200);
                 String myNickname = gui.getConnection().getNickname();
 //                String myNickname = "Player_RED";
                 AnchorPane targetBoard = playerBoardMap.get(myNickname);
                 targetBoard.getChildren().add(placedTile);
 
-                // Permetti rotazione della tile attiva (prima di essere piazzata)
+
                 placedTile.setOnMouseClicked(ev -> {
                     if (placedTile.equals(activeTile)) {
                         rotateTile(placedTile);
@@ -217,11 +227,11 @@ public class GameSceneBuilder {
                         }
 
                     } else if (result.get() == cancel) {
-                        // Torna alla tile pool
+
                         targetBoard.getChildren().remove(placedTile);
                         tilePoolPane.getChildren().add(tile);
 
-                        //segnalo al controller una nuova tile nelle faceUp
+
                         System.out.println("[GUI] Tile faceUp: " + tile.getImagePath());
                         gui.sendMessageGUI(new TileUpMessage(gui.getConnection().getNickname(), tile.getImagePath()));
 
@@ -383,7 +393,7 @@ public class GameSceneBuilder {
             return 0;
         });
 
-        // Mostra solo la board del player corrente
+
         String currentPlayer = null;
 
         for (String p : playerString) {
@@ -431,28 +441,12 @@ public class GameSceneBuilder {
         AnchorPane.setLeftAnchor(label, 3.0);
         boardPane.getChildren().add(label);
 
-        //Grid delle tile (sopra l'immagine)new CellPosition
         if (isLearningFlight) {
             addLearningBoardCells(gridOffsetX, gridOffsetY, boardPane);
         } else {
             addStandardBoardCells(gridOffsetX, gridOffsetY, boardPane);
         }
 
-//        for (int row = 0; row < 5; row++) {
-//            for (int col = 0; col < 7; col++) {
-//                String key = row + "," + col;
-//                if (!forbiddenCells.contains(key)) {
-//                    int x = gridOffsetX + col * CELL_SIZE;
-//                    int y = gridOffsetY + row * CELL_SIZE;
-//                    Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
-//                    rect.setLayoutX(x);
-//                    rect.setLayoutY(y);
-//                    rect.setFill(Color.TRANSPARENT);
-//                    rect.setStroke(Color.WHITE);
-//                    boardPane.getChildren().add(rect);
-//                }
-//            }
-//        }
 
         int i = switch (playerColor) {
             case "RED" -> 2;
@@ -473,7 +467,6 @@ public class GameSceneBuilder {
         boardPane.getChildren().add(fixedTile);
         placedCells.add("2,3");
 
-// 🔸 Aggiunta finale
         playerColumn.getChildren().addAll(playerReserve, boardPane);
         playerBoardsPane.getChildren().add(playerColumn);
         playerBoardMap.put(currentNickname, boardPane);
@@ -500,76 +493,17 @@ public class GameSceneBuilder {
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
             }
 
-            // Crea mappa da coordinate (row,col) alla tile
+
             Map<String, ImageTile> positionMap = new HashMap<>();
             for (ImageTile tile : lockedTiles) {
                 positionMap.put(tile.getRow() + "," + tile.getCol(), tile);
             }
 
             for (ImageTile tile : lockedTiles) {
-//                Tile current = tile.getLogicTile();
-//                int row = tile.getRow();
-//                int col = tile.getCol();
-//                int[] connectors = tile.getConnectors();
-//                boolean error = false;
-//
-//                Tile left = positionMap.get((row) + "," + (col - 1));
-//                Tile right = positionMap.get((row) + "," + (col + 1));
-//                Tile up = positionMap.get((row - 1) + "," + col);
-//                Tile down = positionMap.get((row + 1) + "," + col);
-//
-//                if (left != null && connectors[0] != left.getConnectors()[2]) {
-//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col - 1) + ")");
-//                    error = true;
-//                }
-//                if (right != null && connectors[2] != right.getConnectors()[0]) {
-//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ←→ (" + row + "," + (col + 1) + ")");
-//                    error = true;
-//                }
-//                if (up != null && connectors[1] != up.getConnectors()[3]) {
-//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↑↓ (" + (row - 1) + "," + col + ")");
-//                    error = true;
-//                }
-//                if (down != null && connectors[3] != down.getConnectors()[1]) {
-//                    System.out.println("❌ Connessione errata tra (" + row + "," + col + ") ↓↑ (" + (row + 1) + "," + col + ")");
-//                    error = true;
-//                }
-//
-//                if (!error) {
-//                    System.out.println("✅ Tile in (" + row + "," + col + ") è connessa correttamente.");
-//                }
-
-//                else {
-//                    Platform.runLater(() -> {
-//                        // Rimuovi dalla board
-//                        AnchorPane board = playerBoards.get(0); // Se hai gestione per più giocatori, cambia dinamicamente
-//                        board.getChildren().remove(tile);
-//
-//                        // Rimuovi da strutture di tracciamento
-//                        String key = row + "," + col;
-//                        placedCells.remove(key);
-//                        lockedTiles.remove(tile);
-//
-//                        // Ripristina interazioni
-//                        tile.setDisable(false);
-//                        tile.setOnMouseClicked(ev -> {
-//                            if (tile.equals(activeTile)) {
-//                                tile.rotateTile();
-//                            }
-//                        });
-//
-//                        // Rimetti in riserva
-//                        FlowPane reserve = playerReserves.get(0); // anche qui, usa indice giusto se multigiocatore
-//                        reserve.getChildren().add(tile);
-//                        reserveTiles.add(tile);
-//                        setupReserveTileInteraction(tile, reserve, player1ShipCells);
-//
-//                    });
-//                }
 
             }
 
-            //perchè?
+
             if (hourglassFinishedCount == 2 && !buildPhaseEnded) {
                 if (!isLearningFlight) {
                     startHourglassTimer(hourglassButton);
@@ -594,7 +528,7 @@ public class GameSceneBuilder {
         }
 
 
-        //va bene?
+
         root.getChildren().addAll(topRow, playerBoardsPane, buttonRow);
 
 
@@ -609,6 +543,15 @@ public class GameSceneBuilder {
         return scene;
     }
 
+    /**
+     * Handles interactions for a tile taken from reserve. Allows placing it on the board
+     * through drag-and-drop and validates adjacency and placement rules. Once placed,
+     * the tile becomes locked.
+     *
+     * @param t the tile taken from reserve
+     * @param reserve the reserve panel where the tile came from
+     * @param shipCells the list of valid positions on the player's board
+     */
     private static void setupReserveTileInteraction(ImageTile t, FlowPane reserve, List<CellPosition> shipCells) {
         t.setOnMouseClicked(e -> {
 
@@ -635,7 +578,7 @@ public class GameSceneBuilder {
             t.setDisable(false);
             activeTile = t;
 
-            // Abilita rotazione solo mentre è attiva
+
             t.setOnMouseClicked(ev -> {
                 if (t.equals(activeTile)) {
                     rotateTile(t);
@@ -714,8 +657,12 @@ public class GameSceneBuilder {
             });
         });
     }
+    /**
+     * Removes a tile from the graphical tile pool, if present.
+     *
+     * @param imageId the filename (ending) of the tile to remove
+     */
 
-    //Boolean è true se devo toglierla dalle face down, false s edalle face up
     public static void removeTileFromPool(String imageId) {
         Platform.runLater(() -> {
             // Rimuovi dal pool grafico, se presente
@@ -730,6 +677,14 @@ public class GameSceneBuilder {
         });
     }
 
+    /**
+     * Adds all valid cells to the board for the standard game mode.
+     * Draws rectangles on the board and registers their positions.
+     *
+     * @param offsetX horizontal pixel offset
+     * @param offsetY vertical pixel offset
+     * @param boardPane the AnchorPane to draw cells on
+     */
     private static void addStandardBoardCells(int offsetX, int offsetY, AnchorPane boardPane) {
         for (int row = 0; row < 5; row++) {
             for (int col = 0; col < 7; col++) {
@@ -750,6 +705,14 @@ public class GameSceneBuilder {
             }
         }
     }
+    /**
+     * Adds all valid cells to the board for learning mode.
+     * These are a subset of the full board cells used in tutorials.
+     *
+     * @param offsetX horizontal pixel offset
+     * @param offsetY vertical pixel offset
+     * @param boardPane the AnchorPane to draw cells on
+     */
 
     private static void addLearningBoardCells(int offsetX, int offsetY, AnchorPane boardPane) {
         int[][] validCells = {
@@ -776,6 +739,12 @@ public class GameSceneBuilder {
             player1ShipCells.add(new CellPosition(row, col, x, y));
         }
     }
+    /**
+     * Displays a popup with the preview image of a card.
+     * If the card image is not found, shows an error popup instead.
+     *
+     * @param card the card to preview
+     */
 
     private static void showCardPreview(Card card) {
         Stage popup = new Stage();
@@ -796,6 +765,12 @@ public class GameSceneBuilder {
         popup.show();
     }
 
+    /**
+     * Shows an informational alert popup with the given title and message.
+     *
+     * @param title the popup window title
+     * @param message the text content to display
+     */
     private static void showInfoPopup(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
@@ -804,10 +779,20 @@ public class GameSceneBuilder {
         alert.showAndWait();
     }
 
+    /**
+     * Returns the list of current players added to the game.
+     *
+     * @return a list of player nicknames
+     */
     public static List<String> getPlayers() {
         return players;
     }
 
+    /**
+     * Returns a mapping from player nicknames to their board views.
+     *
+     * @return map of player names to PlayerBoardView instances
+     */
     public static Map<String, PlayerBoardView> getPlayerBoardViews() {
         return playerBoardViews;
     }
@@ -869,7 +854,7 @@ public class GameSceneBuilder {
             }
 
             ImageTile tile = new ImageTile( "/Images/Polytechnic/tiles/" +tilePath);
-            tile.reveal(); // mostra faccia visibile
+            tile.reveal();
             tile.setFitWidth(37);
             tile.setFitHeight(37);
 
@@ -885,13 +870,13 @@ public class GameSceneBuilder {
                     return;
                 }
 
-                // Rimuovi la tile attuale dalla tilePoolPane
+
                 tilePoolPane.getChildren().remove(tile);
 
-                // Invia messaggio al controller → farà rimuovere anche negli altri client
+
                 guiRef.sendMessageGUI(new TileDrawnMessage(guiRef.getConnection().getNickname(), tile.getImagePath()));
 
-                // Crea una nuova istanza logica e grafica
+
                 ImageTile newTile = new ImageTile( tile.getImagePath());
                 newTile.reveal();
                 newTile.setFitWidth(CELL_SIZE);
@@ -913,7 +898,7 @@ public class GameSceneBuilder {
                     }
                 });
 
-                // Abilita drag & drop
+
                 setupTileDragAndDrop(newTile, imageId);
 
                 System.out.println("🟦 Tile face-up selezionata e aggiunta alla board");
