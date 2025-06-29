@@ -54,7 +54,7 @@ I test unitari presenti nella directory `test/` coprono:
 - ✔️ Regole complete del gioco Galaxy Trucker
 - ✔️ Interfaccia CLI
 - ✔️ Interfaccia GUI
-- ✔️ Comunicazione via Socket
+- ✔️ Comunicazione via Socket e RMI
 
 ### 🧠 Funzionalità Avanzate (2FA)
 - 💬 **Volo di prova**:  avviodel gioco con regole diversificate
