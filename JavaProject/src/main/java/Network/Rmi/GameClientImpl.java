@@ -36,7 +36,7 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
 
     }
 
-    @Override
+
     public void setNickname(String nickname)
     {
         this.nickname = nickname;
