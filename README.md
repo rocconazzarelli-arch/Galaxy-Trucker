@@ -20,8 +20,9 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 
 ### UML
 Di seguito vengono riportati alcuni dei diagrammi uml più significativi
- - [UML INIZIALI](deliverables/final/UML/UML%INIZIALI) 
- - [UML FINALI](deliverables/final/UML/UML%FINALI)
+ - [UML INIZIALI](deliverables/final/UML/UML_INIZIALI)  
+ - [UML FINALI](deliverables/final/UML/UML_FINALI)
+
 
 ### JavaDoc
 La maggior parte delle classi e dei metodi sono stati commentati e descritti seguendo lo standard Java con JavaDoc. La documentazione è disponibile su report JavaDoc.
