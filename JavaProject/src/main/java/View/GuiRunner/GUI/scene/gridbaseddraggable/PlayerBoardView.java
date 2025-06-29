@@ -1,28 +1,32 @@
 package View.GuiRunner.GUI.scene.gridbaseddraggable;
 
-import Model.Player;
-import Model.PlayerBoard;
-import Model.Tile;
 import Model.TileInfo;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Represents the visual and logical structure of a player's board.
+ * Holds a matrix of tiles and a pane for rendering the ship.
+ */
 public class PlayerBoardView {
     private GridPane gridPane;
-    //private PlayerBoard playerBoard;
     private Pane visualBoard;
     private Set<String> posVietate;
     private String playerName;
     private TileInfo[][] matrix;
 
-
+    /**
+     * Constructs a PlayerBoardView with a visual pane, player name, and tile matrix.
+     *
+     * @param visualBoard the pane where tiles are displayed
+     * @param nickname the name of the player
+     * @param matrix the logical structure of the player's ship
+     */
     public PlayerBoardView(Pane visualBoard, String nickname, TileInfo[][]matrix) {
         this.gridPane = new GridPane();
-        //this.playerBoard = playerBoard;
         this.visualBoard = visualBoard;
         this.posVietate = new HashSet<>(Set.of(
                 "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
@@ -35,38 +39,23 @@ public class PlayerBoardView {
         gridPane.setVgap(5);
     }
 
-    public GridPane getGridPane() {
-        return gridPane;
-    }
-
-//    public PlayerBoard getPlayerBoard() {
-//        return playerBoard;
-//    }
-
-    public void updateMatrix(TileInfo [][]matrix) {
-        this.matrix = matrix;
-    }
-
+    /**
+     * Returns the matrix of tiles representing the player's ship.
+     *
+     * @return the tile matrix
+     */
     public TileInfo[][] getMatrix() {
         return matrix;
     }
 
+    /**
+     * Returns the visual pane where the ship is rendered.
+     *
+     * @return the JavaFX Pane for this board
+     */
     public Pane getVisualBoard() {
         return visualBoard;
     }
 
-    public void placeTile(ImageTile imageTile, int row, int col) {
-//        gridPane.add(imageTile, col, row); // JavaFX usa col, row
-//        Tile logicTile = imageTile.getLogicTile();
-//        logicTile.setRow(row);
-//        logicTile.setCol(col);
-//        logicTile.setPlayerBoard(playerBoard);
-//
-//        playerBoard.addTile(logicTile, row, col);
-    }
-
-    public Pane getBoardPane() {
-        return visualBoard;
-    }
 }
 
