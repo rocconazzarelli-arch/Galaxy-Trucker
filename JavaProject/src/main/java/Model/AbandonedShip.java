@@ -83,7 +83,7 @@ public class AbandonedShip extends Card implements Serializable {
                         });
             }
         } else {
-            // Not enough passengers, notify and skip
+
             controller.update(new GenericConfirmationMessage(player.getNickname(),
                     true,"You don't have enough passengers to explore the abandoned ship."));
             processRocketSequentially(rockets, index + 1, gameBoard, controller);
