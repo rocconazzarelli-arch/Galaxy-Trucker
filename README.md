@@ -62,7 +62,7 @@ I test unitari presenti nella directory `test/` coprono:
 
 ---
 
-## 🚀 Come Eseguire il Progetto
+## Come Eseguire il Progetto
 
 
 🟢 Avvio del Server
