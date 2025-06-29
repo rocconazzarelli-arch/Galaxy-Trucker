@@ -1,19 +1,17 @@
 <component name="ArtifactManager">
   <artifact type="jar" name="ServerMain.jar">
-    <output-path>$PROJECT_DIR$/deliverables/final/jar</output-path>
-    <root id="archive" name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.jar">
-      <element id="module-output" name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/jfx.incubator.input.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.swing.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.media.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.fxml.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.web.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.base.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.graphics.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/jdk.jsobject.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx.controls.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/jfx.incubator.richtext.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$USER_HOME$/Desktop/javafx-sdk-24.0.1/lib/javafx-swt.jar" path-in-jar="/" />
+    <output-path>$PROJECT_DIR$/deliverables/jar</output-path>
+    <root id="archive" name="PSP28.jar">
+      <element id="module-output" name="PSP28" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/controlsfx/controlsfx/11.1.1/controlsfx-11.1.1.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-graphics/17.0.6/javafx-graphics-17.0.6.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-graphics/17.0.6/javafx-graphics-17.0.6-win.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-base/17.0.6/javafx-base-17.0.6-win.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-fxml/17.0.6/javafx-fxml-17.0.6.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-controls/17.0.6/javafx-controls-17.0.6.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-fxml/17.0.6/javafx-fxml-17.0.6-win.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-controls/17.0.6/javafx-controls-17.0.6-win.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/openjfx/javafx-base/17.0.6/javafx-base-17.0.6.jar" path-in-jar="/" />
     </root>
   </artifact>
 </component>

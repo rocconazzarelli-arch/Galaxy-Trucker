@@ -133,7 +133,7 @@ public class TUI implements View, Serializable {
      *
      * @param connectionFactory the factory used to create client connections
      */
-    public void startViewAndConnection(ConnectionFactory connectionFactory) {
+    public void startViewAndConnection(ConnectionFactory connectionFactory) throws RemoteException {
 
         String galaxyTruckerLogo =
                 "          ____     __       _           __       __      __  __    __       \n" +

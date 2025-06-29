@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="ServerMain.jar" />
+    </artifacts-to-build>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="test" />
+    <list default="true" id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="test">
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/ClientMain_jar.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/ServerMain_jar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/ServerMain_jar.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaProject/src/main/java/View/TUI/TUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaProject/src/main/java/View/TUI/TUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -35,12 +49,12 @@
     &quot;assignee&quot;: &quot;anitagrossi&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/RoccoNazzarelliPolimi/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga.git&quot;,
-    &quot;accountId&quot;: &quot;6a321639-12ea-4a1b-ade8-0a1dcf8418ad&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/RoccoNazzarelliPolimi/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga.git",
+    "accountId": "b515f847-3ea8-4362-a41d-8f4c7df0a7e2"
   }
-}</component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -60,166 +74,167 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Application.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ApplicationEndGame.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ApplicationLobbyOverview.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientMain.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientMainTest (1).executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientMainTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientMainTest2.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientMainTest3.executor&quot;: &quot;Run&quot;,
-    &quot;Application.FlightSceneApp.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HelloController.executor&quot;: &quot;Run&quot;,
-    &quot;Application.JavaFXGUI (1).executor&quot;: &quot;Run&quot;,
-    &quot;Application.JavaFXGUI.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ServerMain.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ServerMainTest (1).executor&quot;: &quot;Run&quot;,
-    &quot;Application.ServerMainTest.executor&quot;: &quot;Run&quot;,
-    &quot;Application.View.GuiRunner.GUI.JavaFXGUI (1).executor&quot;: &quot;Run&quot;,
-    &quot;Application.View.GuiRunner.GUI.JavaFXGUI.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;JUnit.AbandonedShipTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.AbandonedShipTest.testAbandonedShip.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AbandonedShipTest.testAbandonedShipWithCompletableFuture.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AbandonedShipTest.testPlayerExploresAbandonedShip.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AbandonedShipTestMockito.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AbandonedStationTest.testAbandonedStation.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ActionTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.AlienAddOnTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.AlienTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.CardTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.CentralHousingUnitTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.CentralHousingUnitTest.removeAstronauts_Failure.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CombatZoneTest.playCardTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CombatZoneTest.playCardTest_1player.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.ControllerTest.testCheckPlayersToEliminate.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testDRAWCARD.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testLoginOfFourPlayers.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testOptionalFlipHourglass.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testPickTileFromDeck.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testPickTileFromFaceUp.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testPickTileFromStock.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testPlaceTileSuccessfully.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testRotateTileInHand.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testStartBuildPhase.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testStartFlightPhase_preparePlayerForGame.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testTileDecision_Discard.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testTileDecision_PLACE.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ControllerTest.testTileDecision_RESERVE.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DeckTest.createSubDecksANDShuffle.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DeckTest.drawCard.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DeckTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.DrillTest (1).executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.DrillTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type1_nonUpDirection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type1_upDirection (1).executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type1_upDirection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_noBatteryUse.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_useBattery.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type2_upDirection_noBatteryUse.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testGetPowerAsync_type2_upDirection_useBattery.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DrillTest.testRotate_directionArrayChangesCorrectly.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.EpidemicTest.playCardTest_2Connected.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.EpidemicTest.playCardTest_2Connected_Alien.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.EpidemicTest.playCardTest_2PairsConnected.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.EpidemicTest.playCardTest_4ConnectedToCHU.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.drawTileFromFaceDown.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.getAvailableColors.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.initializeGameBoard.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.isNicknameTaken.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.isValidNickname.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.newPlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.testAddFromLobbyToGame.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.testAddFromLobbyToGame_LobbyNotFull.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.testGetPlayerByNickname_Found.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameTest.testGetPlayerByNickname_NotFound.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testDeletePlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testMovePlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testMovePlayerPositive.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testOptionalFlipByPlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testOrderPlayer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testStartFirstHourglass.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GameboardTest.testStartHourglass.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.HeaterTest.testGetHeaterTypeAndDirections.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetPowerAsync_type1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetPowerAsync_type1_nonUpDirection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetPowerAsync_type1_upDirection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetPowerAsync_type2_noBatteryUse.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetPowerAsync_type2_useBattery.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testGetSymbol.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HeaterTest.testRotateDirection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HousingUnitTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.HousingUnitTest.testAddAndRemoveAlien.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.HousingUnitTest.testEpidemicAstronauts.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MeteorSwarmTest.playCardTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OpenSpaceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OpenSpaceTest.playCardTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PipeTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.PiratesTest.playCardTest_immediateDefeat.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PiratesTest.playCardTest_losing.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlanetsTest.playCardTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayCardVisitorTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.PlayerBoardTest.testAddTile.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTest.testCheckBoardConnections.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTest.testCheckCabinConnection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTest.testCheckStorage1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTest.testCountOpenConnectors.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testCheckBoardConnections.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testCheckCabinConnection.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testCountOpenConnectors.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testMeteorShoot.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testShoot.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testcheckStorage.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testcheckStorage2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerBoardTestTest.testcheckStorage3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PlayerTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.PowerCenterTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.RocketTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.ShieldTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.SlaversTest.playCard.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SlaversTest.playCard_loserAndWinnerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SmugglersTest.playCard_loserAndWinnerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SmugglersTest.playCard_winningTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StardustTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.StardustTest.testPlayCardMovesRocketsAndSendsMessages.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StorageTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.StorageTest.testAddCargo.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StorageTest.testCheckCapacity.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StorageTest.testCheckRed.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StorageTest.testCheckTotalValue.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StorageTest.testRemoveCargo.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TileFactoryTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.TileTest.executor&quot;: &quot;Coverage&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/anitagrossi/IdeaProjects/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Application.executor": "Run",
+    "Application.ApplicationEndGame.executor": "Run",
+    "Application.ApplicationLobbyOverview.executor": "Run",
+    "Application.ClientMain.executor": "Run",
+    "Application.ClientMainTest (1).executor": "Run",
+    "Application.ClientMainTest.executor": "Run",
+    "Application.ClientMainTest2.executor": "Run",
+    "Application.ClientMainTest3.executor": "Run",
+    "Application.FlightSceneApp.executor": "Run",
+    "Application.HelloApplication.executor": "Run",
+    "Application.HelloController.executor": "Run",
+    "Application.JavaFXGUI (1).executor": "Run",
+    "Application.JavaFXGUI.executor": "Run",
+    "Application.ServerMain.executor": "Run",
+    "Application.ServerMainTest (1).executor": "Run",
+    "Application.ServerMainTest.executor": "Run",
+    "Application.View.GuiRunner.GUI.JavaFXGUI (1).executor": "Run",
+    "Application.View.GuiRunner.GUI.JavaFXGUI.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AbandonedShipTest.executor": "Coverage",
+    "JUnit.AbandonedShipTest.testAbandonedShip.executor": "Run",
+    "JUnit.AbandonedShipTest.testAbandonedShipWithCompletableFuture.executor": "Run",
+    "JUnit.AbandonedShipTest.testPlayerExploresAbandonedShip.executor": "Run",
+    "JUnit.AbandonedShipTestMockito.executor": "Run",
+    "JUnit.AbandonedStationTest.testAbandonedStation.executor": "Run",
+    "JUnit.ActionTest.executor": "Coverage",
+    "JUnit.AlienAddOnTest.executor": "Coverage",
+    "JUnit.AlienTest.executor": "Coverage",
+    "JUnit.All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.executor": "Coverage",
+    "JUnit.CardTest.executor": "Coverage",
+    "JUnit.CentralHousingUnitTest.executor": "Coverage",
+    "JUnit.CentralHousingUnitTest.removeAstronauts_Failure.executor": "Run",
+    "JUnit.CombatZoneTest.playCardTest.executor": "Run",
+    "JUnit.CombatZoneTest.playCardTest_1player.executor": "Run",
+    "JUnit.ControllerTest.executor": "Coverage",
+    "JUnit.ControllerTest.testCheckPlayersToEliminate.executor": "Run",
+    "JUnit.ControllerTest.testDRAWCARD.executor": "Run",
+    "JUnit.ControllerTest.testLoginOfFourPlayers.executor": "Run",
+    "JUnit.ControllerTest.testOptionalFlipHourglass.executor": "Run",
+    "JUnit.ControllerTest.testPickTileFromDeck.executor": "Run",
+    "JUnit.ControllerTest.testPickTileFromFaceUp.executor": "Run",
+    "JUnit.ControllerTest.testPickTileFromStock.executor": "Run",
+    "JUnit.ControllerTest.testPlaceTileSuccessfully.executor": "Run",
+    "JUnit.ControllerTest.testRotateTileInHand.executor": "Run",
+    "JUnit.ControllerTest.testStartBuildPhase.executor": "Run",
+    "JUnit.ControllerTest.testStartFlightPhase_preparePlayerForGame.executor": "Run",
+    "JUnit.ControllerTest.testTileDecision_Discard.executor": "Run",
+    "JUnit.ControllerTest.testTileDecision_PLACE.executor": "Run",
+    "JUnit.ControllerTest.testTileDecision_RESERVE.executor": "Run",
+    "JUnit.DeckTest.createSubDecksANDShuffle.executor": "Run",
+    "JUnit.DeckTest.drawCard.executor": "Run",
+    "JUnit.DeckTest.executor": "Coverage",
+    "JUnit.DrillTest (1).executor": "Coverage",
+    "JUnit.DrillTest.executor": "Coverage",
+    "JUnit.DrillTest.testGetPowerAsync_type1_nonUpDirection.executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type1_upDirection (1).executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type1_upDirection.executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_noBatteryUse.executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_useBattery.executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type2_upDirection_noBatteryUse.executor": "Run",
+    "JUnit.DrillTest.testGetPowerAsync_type2_upDirection_useBattery.executor": "Run",
+    "JUnit.DrillTest.testRotate_directionArrayChangesCorrectly.executor": "Run",
+    "JUnit.EpidemicTest.playCardTest_2Connected.executor": "Run",
+    "JUnit.EpidemicTest.playCardTest_2Connected_Alien.executor": "Run",
+    "JUnit.EpidemicTest.playCardTest_2PairsConnected.executor": "Run",
+    "JUnit.EpidemicTest.playCardTest_4ConnectedToCHU.executor": "Run",
+    "JUnit.GameTest.drawTileFromFaceDown.executor": "Run",
+    "JUnit.GameTest.getAvailableColors.executor": "Run",
+    "JUnit.GameTest.initializeGameBoard.executor": "Run",
+    "JUnit.GameTest.isNicknameTaken.executor": "Run",
+    "JUnit.GameTest.isValidNickname.executor": "Run",
+    "JUnit.GameTest.newPlayer.executor": "Run",
+    "JUnit.GameTest.testAddFromLobbyToGame.executor": "Run",
+    "JUnit.GameTest.testAddFromLobbyToGame_LobbyNotFull.executor": "Run",
+    "JUnit.GameTest.testGetPlayerByNickname_Found.executor": "Run",
+    "JUnit.GameTest.testGetPlayerByNickname_NotFound.executor": "Run",
+    "JUnit.GameboardTest.testDeletePlayer.executor": "Run",
+    "JUnit.GameboardTest.testMovePlayer.executor": "Run",
+    "JUnit.GameboardTest.testMovePlayerPositive.executor": "Run",
+    "JUnit.GameboardTest.testOptionalFlipByPlayer.executor": "Run",
+    "JUnit.GameboardTest.testOrderPlayer.executor": "Run",
+    "JUnit.GameboardTest.testStartFirstHourglass.executor": "Run",
+    "JUnit.GameboardTest.testStartHourglass.executor": "Run",
+    "JUnit.HeaterTest.executor": "Coverage",
+    "JUnit.HeaterTest.testGetHeaterTypeAndDirections.executor": "Run",
+    "JUnit.HeaterTest.testGetPowerAsync_type1.executor": "Run",
+    "JUnit.HeaterTest.testGetPowerAsync_type1_nonUpDirection.executor": "Run",
+    "JUnit.HeaterTest.testGetPowerAsync_type1_upDirection.executor": "Run",
+    "JUnit.HeaterTest.testGetPowerAsync_type2_noBatteryUse.executor": "Run",
+    "JUnit.HeaterTest.testGetPowerAsync_type2_useBattery.executor": "Run",
+    "JUnit.HeaterTest.testGetSymbol.executor": "Run",
+    "JUnit.HeaterTest.testRotateDirection.executor": "Run",
+    "JUnit.HousingUnitTest.executor": "Coverage",
+    "JUnit.HousingUnitTest.testAddAndRemoveAlien.executor": "Run",
+    "JUnit.HousingUnitTest.testEpidemicAstronauts.executor": "Run",
+    "JUnit.MeteorSwarmTest.playCardTest.executor": "Run",
+    "JUnit.OpenSpaceTest.executor": "Run",
+    "JUnit.OpenSpaceTest.playCardTest.executor": "Run",
+    "JUnit.PipeTest.executor": "Coverage",
+    "JUnit.PiratesTest.playCardTest_immediateDefeat.executor": "Run",
+    "JUnit.PiratesTest.playCardTest_losing.executor": "Run",
+    "JUnit.PlanetsTest.playCardTest.executor": "Run",
+    "JUnit.PlayCardVisitorTest.executor": "Coverage",
+    "JUnit.PlayerBoardTest.testAddTile.executor": "Run",
+    "JUnit.PlayerBoardTest.testCheckBoardConnections.executor": "Run",
+    "JUnit.PlayerBoardTest.testCheckCabinConnection.executor": "Run",
+    "JUnit.PlayerBoardTest.testCheckStorage1.executor": "Run",
+    "JUnit.PlayerBoardTest.testCountOpenConnectors.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testCheckBoardConnections.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testCheckCabinConnection.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testCountOpenConnectors.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testMeteorShoot.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testShoot.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testcheckStorage.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testcheckStorage2.executor": "Run",
+    "JUnit.PlayerBoardTestTest.testcheckStorage3.executor": "Run",
+    "JUnit.PlayerTest.executor": "Coverage",
+    "JUnit.PowerCenterTest.executor": "Coverage",
+    "JUnit.RocketTest.executor": "Coverage",
+    "JUnit.ShieldTest.executor": "Coverage",
+    "JUnit.SlaversTest.playCard.executor": "Run",
+    "JUnit.SlaversTest.playCard_loserAndWinnerTest.executor": "Run",
+    "JUnit.SmugglersTest.playCard_loserAndWinnerTest.executor": "Run",
+    "JUnit.SmugglersTest.playCard_winningTest.executor": "Run",
+    "JUnit.StardustTest.executor": "Coverage",
+    "JUnit.StardustTest.testPlayCardMovesRocketsAndSendsMessages.executor": "Run",
+    "JUnit.StorageTest.executor": "Coverage",
+    "JUnit.StorageTest.testAddCargo.executor": "Run",
+    "JUnit.StorageTest.testCheckCapacity.executor": "Run",
+    "JUnit.StorageTest.testCheckRed.executor": "Run",
+    "JUnit.StorageTest.testCheckTotalValue.executor": "Run",
+    "JUnit.StorageTest.testRemoveCargo.executor": "Run",
+    "JUnit.TileFactoryTest.executor": "Coverage",
+    "JUnit.TileTest.executor": "Coverage",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/david/java projects/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga1/deliverables/jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "MavenSettings",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
@@ -228,11 +243,11 @@
       <recent name="" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\david\java projects\ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga1\JavaProject" />
       <recent name="$PROJECT_DIR$/deliverables/final/jar" />
       <recent name="$PROJECT_DIR$/deliverables/final" />
       <recent name="$PROJECT_DIR$/JavaProject/src/main/resources/Images/Polytechnic" />
       <recent name="$PROJECT_DIR$/deliverables" />
-      <recent name="$PROJECT_DIR$/JavaProject/src/main/resources/Style" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />
@@ -355,11 +370,12 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.25410.28" />
-        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-IU-251.25410.28" />
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.22855.74" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.22855.74" />
       </set>
     </attachedChunks>
   </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="" />
@@ -401,6 +417,7 @@
       <workItem from="1751201078181" duration="26583000" />
       <workItem from="1751229839698" duration="17000" />
       <workItem from="1751229858832" duration="909000" />
+      <workItem from="1751232932000" duration="246000" />
     </task>
     <task id="LOCAL-00130" summary="lobby senza room">
       <option name="closed" value="true" />
