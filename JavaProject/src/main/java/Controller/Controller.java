@@ -188,7 +188,7 @@ public class Controller implements CardVisitor, Serializable {
          * Assigning each player each a matrix of their ship, various characters of the game and starting the adventure
          * card from the first player.
          */
-        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, TileInfo[][]> playerMatrixes = new HashMap<>();
         Map<String, Integer> batteriesMap = new HashMap<>();
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
@@ -207,11 +207,13 @@ public class Controller implements CardVisitor, Serializable {
             int numRows = 10;
             int numCols = 11;
 
-            String[][] idMatrix = new String[numRows][numCols];
+            TileInfo[][] idMatrix = new TileInfo[numRows][numCols];
             for (int i = 0; i < numRows; i++) {
                 for (int j = 0; j < numCols; j++) {
                     if (matrix[i][j] != null) {
-                        idMatrix[i][j] = matrix[i][j].getImageId();
+                        String id = matrix[i][j].getImageId();
+                        int rotations = matrix[i][j].getRotations();
+                        idMatrix[i][j] = new TileInfo(id, rotations);
                     }
                 }
             }
@@ -239,7 +241,7 @@ public class Controller implements CardVisitor, Serializable {
         game.getDeck().initializeGameDeck();
 
         System.out.println("You can play the first card!");
-        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, TileInfo[][]> playerMatrixes = new HashMap<>();
         Map<String, Integer> batteriesMap = new HashMap<>();
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
@@ -258,11 +260,13 @@ public class Controller implements CardVisitor, Serializable {
             int numRows = 10;
             int numCols = 10;
 
-            String[][] idMatrix = new String[numRows][numCols];
+            TileInfo[][] idMatrix = new TileInfo[numRows][numCols];
             for (int i = 0; i < numRows; i++) {
                 for (int j = 0; j < numCols; j++) {
                     if (matrix[i][j] != null) {
-                        idMatrix[i][j] = matrix[i][j].getImageId();
+                        String id = matrix[i][j].getImageId();
+                        int rotations = matrix[i][j].getRotations();
+                        idMatrix[i][j] = new TileInfo(id, rotations);
                     }
                 }
             }
@@ -741,7 +745,7 @@ public class Controller implements CardVisitor, Serializable {
 
                     drawnCard.accept(this, game.getBoard(), this);
 
-                    Map<String, String[][]> playerMatrixes = new HashMap<>();
+                    Map<String, TileInfo[][]> playerMatrixes = new HashMap<>();
                     Map<String, Integer> batteriesMap = new HashMap<>();
                     Map<String, Integer> cargoMap = new HashMap<>();
                     Map<String, Integer> passengersMap = new HashMap<>();
@@ -760,11 +764,13 @@ public class Controller implements CardVisitor, Serializable {
                         int numRows = 10;
                         int numCols = 11;
 
-                        String[][] idMatrix = new String[numRows][numCols];
+                        TileInfo[][] idMatrix = new TileInfo[numRows][numCols];
                         for (int i = 0; i < numRows; i++) {
                             for (int j = 0; j < numCols; j++) {
                                 if (matrix[i][j] != null) {
-                                idMatrix[i][j] = matrix[i][j].getImageId();
+                                    String id = matrix[i][j].getImageId();
+                                    int rotations = matrix[i][j].getRotations();
+                                    idMatrix[i][j] = new TileInfo(id, rotations);
                                 }
                             }
                         }
@@ -1017,7 +1023,7 @@ public class Controller implements CardVisitor, Serializable {
 
         drawnCard.accept(this, game.getBoard(), this);
 
-        Map<String, String[][]> playerMatrixes = new HashMap<>();
+        Map<String, TileInfo[][]> playerMatrixes = new HashMap<>();
         Map<String, Integer> batteriesMap = new HashMap<>();
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
@@ -1036,11 +1042,13 @@ public class Controller implements CardVisitor, Serializable {
             int numRows = 10;
             int numCols = 11;
 
-            String[][] idMatrix = new String[numRows][numCols];
+            TileInfo[][] idMatrix = new TileInfo[numRows][numCols];
             for (int i = 0; i < numRows; i++) {
                 for (int j = 0; j < numCols; j++) {
                     if (matrix[i][j] != null) {
-                        idMatrix[i][j] = matrix[i][j].getImageId();
+                        String id = matrix[i][j].getImageId();
+                        int rotations = matrix[i][j].getRotations(); // o getRotation(), come hai definito tu
+                        idMatrix[i][j] = new TileInfo(id, rotations);
                     }
                 }
             }

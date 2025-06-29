@@ -691,7 +691,7 @@ public class PlayerBoard implements Serializable {
                             if (storage.checkCapacity() > 0) {
                                 if (storage.addCargo(cargo)) {
                                     System.out.println("Cargo placed in " + row + "," + col);
-                                    controller.update(new GenericConfirmationMessage(playerName, true,"Cargo placed in " + row + "," + col));
+                                    controller.update(new GenericConfirmationMessage(playerName, false,"Cargo placed in " + row + "," + col));
                                     load.remove(0);
                                     addStorage(load); //starting again with the next cargo
                                     return;
@@ -736,7 +736,7 @@ public class PlayerBoard implements Serializable {
                                         if (storage.checkCapacity() > 0) {
                                             if (storage.addCargo(cargo)) {
                                                 System.out.println("Cargo placed in " + row + "," + col);
-                                                controller.update(new GenericConfirmationMessage(playerName, true,"Cargo placed in " + row + "," + col));
+                                                controller.update(new GenericConfirmationMessage(playerName, false,"Cargo placed in " + row + "," + col));
                                                 load.remove(0);
                                                 addStorage(load); //starting again with the next cargo
                                                 return;

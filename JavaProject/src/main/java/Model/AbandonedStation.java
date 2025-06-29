@@ -89,6 +89,7 @@ public class AbandonedStation extends Card implements Serializable {
             }
         } else {
             // Not eligible so move to the next rocket
+            controller.update(new GenericConfirmationMessage(player.getNickname(),true, "You don't have enough passengers"));
             processExploreSequentially(rockets, index + 1, gameBoard, controller);
         }
     }

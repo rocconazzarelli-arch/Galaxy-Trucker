@@ -4,9 +4,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
-import Controller.Controller;
-import Message.UpdateShipMessage;
 import Model.*;
 import View.GuiRunner.GUI.Gui;
 import javafx.stage.Stage;
@@ -28,7 +25,7 @@ public interface View {
     void showPlayersList(List<String> players);
     void askTileDecision(String sender, String tile, int[] connectors); // PLACE, DISCARD, RESERVE
     void askTilePlacement(String sender, String tile, int[] connectors);
-    void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points);
+    void updateShip(List<String> nickname, Map<String, TileInfo[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points);
     void printShipRepresentation(String shipRepresentation);
     void askPassengerType(String sender, int row, int col);
     void askDrawCard(String sender);
@@ -51,7 +48,7 @@ public interface View {
 
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor );
-    void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight);
+    void startFlightPhase(String[] pathArray, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight);
     void updateFaceTileLists(String tileToRemove);
     void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column);
     void startGuiHourglassTimer();

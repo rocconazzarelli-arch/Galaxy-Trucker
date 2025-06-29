@@ -3,6 +3,7 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 import Model.Player;
 import Model.PlayerBoard;
 import Model.Tile;
+import Model.TileInfo;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -16,10 +17,10 @@ public class PlayerBoardView {
     private Pane visualBoard;
     private Set<String> posVietate;
     private String playerName;
-    private String[][] matrix;
+    private TileInfo[][] matrix;
 
 
-    public PlayerBoardView(Pane visualBoard, String nickname, String [][]matrix) {
+    public PlayerBoardView(Pane visualBoard, String nickname, TileInfo[][]matrix) {
         this.gridPane = new GridPane();
         //this.playerBoard = playerBoard;
         this.visualBoard = visualBoard;
@@ -42,11 +43,11 @@ public class PlayerBoardView {
 //        return playerBoard;
 //    }
 
-    public void updateMatrix(String [][]matrix) {
+    public void updateMatrix(TileInfo [][]matrix) {
         this.matrix = matrix;
     }
 
-    public String[][] getMatrix() {
+    public TileInfo[][] getMatrix() {
         return matrix;
     }
 

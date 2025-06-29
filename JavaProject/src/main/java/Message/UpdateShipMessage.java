@@ -1,18 +1,20 @@
 package Message;
 
+import Model.TileInfo;
+
 import java.util.List;
 import java.util.Map;
 
 public class UpdateShipMessage extends Message {
     private final List<String> nickname;
-    private final Map<String, String[][]>  shipGrid;
+    private final Map<String, TileInfo[][]>  shipGrid;
     private final Map<String, Integer> batteries;
     private final Map<String, Integer> cargo;
     private final Map<String, Integer> passengers;
     private final Map<String, Integer> aliens;
     private final Map<String, Double> points;
 
-    public UpdateShipMessage(String sender, List<String> nickname, Map<String, String[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
+    public UpdateShipMessage(String sender, List<String> nickname, Map<String, TileInfo[][]>  shipGrid, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
         super(sender, MessageType.UPDATE_SHIP);
         this.nickname = nickname;
         this.shipGrid = shipGrid;
@@ -27,7 +29,7 @@ public class UpdateShipMessage extends Message {
     public List<String> getNickname() {
         return nickname;
     }
-    public Map<String, String[][]>  getShipGrid() {
+    public Map<String, TileInfo[][]>  getShipGrid() {
         return shipGrid;
     }
     public Map<String, Integer> getBatteries() {

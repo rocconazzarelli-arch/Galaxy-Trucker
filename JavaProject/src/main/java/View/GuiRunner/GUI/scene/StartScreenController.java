@@ -56,7 +56,7 @@ public class StartScreenController extends ViewObservable implements GenericScen
         StackPane root = new StackPane();
         root.getChildren().addAll(backgroundImage, anchorPane);
 
-        return new Scene(root, 1280, 888); // puoi cambiare le dimensioni se necessario
+        return new Scene(root, 1477, 930);
     }
 
     private void onPlayButtonClick(ActionEvent event) {

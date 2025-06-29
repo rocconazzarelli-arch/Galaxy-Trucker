@@ -20,6 +20,8 @@ public class Tile implements Serializable {
     //Name of the tile
     public String id;
 
+    public int rotations;
+
     // Costruttore della tile: inizializza connettori, posizione e plancia associata
     public Tile(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
         this.connectors = connectors;
@@ -27,6 +29,7 @@ public class Tile implements Serializable {
         this.column = column;
         this.playerBoard = playerBoard;
         this.id= id;
+        this.rotations = 0;
     }
 
     // Restituisce l'array dei connettori della tile
@@ -38,6 +41,10 @@ public class Tile implements Serializable {
         return id;
     }
 
+
+    public int getRotations() {
+        return rotations;
+    }
 
     /**
      * Ruota la tile verso destra, aggiornando l'array dei connettori.
@@ -52,6 +59,7 @@ public class Tile implements Serializable {
             connectors[i] = connectors[i - 1];
         }
         connectors[0] = last;
+        this.rotations++;
     }
 
 

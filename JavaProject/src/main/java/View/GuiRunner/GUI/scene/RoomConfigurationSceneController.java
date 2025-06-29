@@ -49,7 +49,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         // VBox centrale
         VBox contentBox = new VBox(20);
         contentBox.setMaxWidth(900);
-        contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.65);");
+        contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.35);");
         contentBox.setPadding(new Insets(30));
         contentBox.setLayoutY(30);
         contentBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
