@@ -6,6 +6,7 @@ public class Message implements Serializable {
     private String sender;
     private final MessageType messageType;
 
+
     /**
      * Constructor for abstract class Message.
      * @param sender is the sender of the message.

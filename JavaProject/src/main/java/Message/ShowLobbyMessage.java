@@ -19,6 +19,7 @@ public class ShowLobbyMessage extends Message {
         this.numOfPlayers = players.size();
     }
 
+
     /**
      * Getter method to return the currently connected players.
      * @return the players.

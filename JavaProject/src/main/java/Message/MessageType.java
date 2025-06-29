@@ -1,5 +1,8 @@
 package Message;
 
+/**
+ * enumerarion for the different types of messages
+ */
 public enum MessageType {
     MAX_PLAYERS_FOR_GAME,
     USER_INFO,
