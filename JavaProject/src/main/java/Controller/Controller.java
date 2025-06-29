@@ -354,7 +354,7 @@ public class Controller implements CardVisitor, Serializable {
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
-                if ( isTaken || !isValid) {
+                if (!isValid) {
 
                     String reason = isValid ? "already taken" : "invalid";
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR",
@@ -366,6 +366,7 @@ public class Controller implements CardVisitor, Serializable {
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL", false,
                             "Lobby is already full. Cannot join."));
+                    this.update(new MaxPlayerReached(nickname, "Max number of player reached for this lobby!!"));
                     break;
                 }
 

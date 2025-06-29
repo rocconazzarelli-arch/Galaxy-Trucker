@@ -34,7 +34,6 @@ public class ServerMainTest {
             // Crea RoomManager condiviso
             RoomManager roomManager = new RoomManager();
 
-
             // Crea il server RMI e lo registra nel registry
             GameServerImpl rmiServer = new GameServerImpl(roomManager);
             Naming.rebind("//" + serverIp + ":" + port + "/GameServer", rmiServer);

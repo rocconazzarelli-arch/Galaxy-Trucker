@@ -5,15 +5,19 @@ import Message.*;
 //import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Message.PingMessage;
+import Network.GameRoom;
 import Network.Rmi.GameClientInterface;
 import Network.Rmi.GameServerImpl;
 import Network.Rmi.GameServerInterface;
 import Network.Rmi.RmiClientConnection;
+import Network.RoomManager;
 import View.TUI.TUI;
 
 
 import java.io.*;
 import java.net.Socket;
+import java.util.Map;
+
 import View.*;
 
 
@@ -180,5 +184,10 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
     public Socket getSocket() {
         return this.socket;
     }
+
+    public Map<String, GameRoom> getRooms() {
+        return RoomManager.getRooms();
+    }
+
 
 }

@@ -9,6 +9,8 @@ import Network.RoomManager;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * RMI-based implementation of the game server.
@@ -113,6 +115,11 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
                 System.out.println("[Server] Errore nella gestione del messaggio in room " + roomName + ": " + e.getMessage());
                 e.printStackTrace();
             }
+    }
+
+    @Override
+    public Map<String, GameRoom> getRooms() {
+        return RoomManager.getRooms();
     }
 
 }

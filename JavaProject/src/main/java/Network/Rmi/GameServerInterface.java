@@ -4,11 +4,15 @@ package Network.Rmi;
 import Controller.Controller;
 import Message.Message;
 import Network.ClientConnection;
+import Network.GameRoom;
 import Network.RoomManager;
 
 import java.io.Serializable;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  *  Remote interface for the RMI-based game server.
@@ -30,5 +34,17 @@ public interface GameServerInterface extends Remote, Serializable {
      */
 
     void sendMessageToController(Message message, ClientConnection clientConnection) throws Exception;
+
+    /**
+     * Retrieves a map of all active game rooms currently managed by the server.
+     * Each entry maps a room name (as a String) to its corresponding {@link GameRoom} instance,
+     * which contains information about the players and state of the game in that room.
+     *
+     * This method is primarily intended for administrative or debug purposes,
+     * and may be used to monitor or list existing game rooms.
+     *
+     * @return a map where the keys are room names and the values are GameRoom objects
+     */
+    public Map<String, GameRoom> getRooms() throws RemoteException;;
 
 }

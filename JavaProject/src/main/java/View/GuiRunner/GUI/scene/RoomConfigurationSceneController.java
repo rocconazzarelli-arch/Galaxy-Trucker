@@ -17,6 +17,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import observer.ViewObservable;
 
+import java.io.Serializable;
+import java.net.URL;
+import java.rmi.RemoteException;
+import java.util.Optional;
+import java.util.ResourceBundle;
 
 /**
  * Controller for the room configuration scene.
@@ -123,31 +128,32 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
      * @param actionEvent the button click event
      */
     public void onConfirmRoom(ActionEvent actionEvent) {
-        String nickname = AppState.getNickname();
-        if (nickname == null || nickname.isEmpty()) {
-            showAlert("Nickname non valido. Torna indietro e inseriscilo.");
-            return;
-        }
 
-        String ip = ipField.getText().trim();
-        String portText = portField.getText().trim();
-        String protocol = connectionTypeChoiceBox.getValue();
-        boolean isTrialMode = trialModeCheckBox.isSelected();
+          String nickname = AppState.getNickname();
+          if (nickname == null || nickname.isEmpty()) {
+              showAlert("Nickname non valido. Torna indietro e inseriscilo.");
+              return;
+          }
 
-        if (ip.isEmpty() || portText.isEmpty()) {
-            showAlert("IP e porta sono obbligatori.");
-            return;
-        }
+          String ip = ipField.getText().trim();
+          String portText = portField.getText().trim();
+          String protocol = connectionTypeChoiceBox.getValue();
+          boolean isTrialMode = trialModeCheckBox.isSelected();
 
-        int port;
-        try {
-            port = Integer.parseInt(portText);
-        } catch (NumberFormatException e) {
-            showAlert("La porta deve essere un numero valido.");
-            return;
-        }
+          if (ip.isEmpty() || portText.isEmpty()) {
+              showAlert("IP e porta sono obbligatori.");
+              return;
+          }
 
-        int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
+          int port;
+          try {
+              port = Integer.parseInt(portText);
+          } catch (NumberFormatException e) {
+              showAlert("La porta deve essere un numero valido.");
+              return;
+          }
+
+          int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
 
         PopUpManager.showYesNo(
                 "Do you want to create a new room?",

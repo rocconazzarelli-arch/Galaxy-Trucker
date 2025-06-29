@@ -4,12 +4,13 @@ import View.GuiRunner.GUI.JavaFXGUI;
 import View.TUI.TUI;
 import View.GuiRunner.GUI.JavaFXGUI;
 
+import java.rmi.RemoteException;
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class ClientMainTest2 {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
         // ✅ Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
         Scanner globalScanner = new Scanner(System.in);
         String choice;
@@ -49,7 +50,7 @@ public class ClientMainTest2 {
         JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
     }
 
-    private static void launchTUI(Scanner globalScanner) {
+    private static void launchTUI(Scanner globalScanner) throws RemoteException {
         System.out.println("✅ Avvio della TUI...");
 
         // Coda condivisa per leggere input asincrono

@@ -120,4 +120,17 @@ public class RoomManager implements Serializable {
         return roomMap;
     }
 
+
+    /**
+     * Returns a map of all active game rooms currently managed by the server.
+     * The keys in the map are the names of the rooms, and the values are the corresponding {@link GameRoom} objects.
+     * This map is shared across all threads and is used to keep track of the current state of each room.
+     *
+     * Note: The returned map is the actual internal map, so modifications to it may affect the internal state.
+     *
+     * @return a map containing all room names and their corresponding GameRoom instances
+     */
+    public static Map<String, GameRoom> getRooms() {
+        return rooms;
+    }
 }
