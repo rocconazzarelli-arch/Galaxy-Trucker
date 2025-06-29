@@ -1,0 +1,24 @@
+<changelist name="Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]" date="1750838401292" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 25/06/25, 10:00 [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]/Gui.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/JavaFXGUI.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/JavaFXGUI.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]/JavaFXGUI.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/PopUpManager.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/PopUpManager.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]/PopUpManager.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_10_00_[Changes]/SceneController.class" />
+  </binary>
+</changelist>

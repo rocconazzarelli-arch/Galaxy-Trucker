@@ -1,0 +1,44 @@
+<changelist name="Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]" date="1751226718598" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 29/06/25, 21:51 [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/FlightSceneController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Message/MessageType.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Message/MessageType.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/MessageType.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/Gui.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="deliverables/final/jar/ServerMain.jar" />
+    <option name="AFTER_PATH" value="deliverables/final/jar/ServerMain.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/ServerMain.jar" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/FlightSceneController$CellPosition.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/PopUpManager.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/PopUpManager.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/PopUpManager.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="deliverables/final/jar/ClientMain.jar" />
+    <option name="AFTER_PATH" value="deliverables/final/jar/ClientMain.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/ClientMain.jar" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_21_51_[Changes]/SceneController.class" />
+  </binary>
+</changelist>

@@ -1,0 +1,67 @@
+Index: Model/src/main/java/Message/GenericConfirmationMessage.java
+===================================================================
+diff --git a/Model/src/main/java/Message/GenericConfirmationMessage.java b/Model/src/main/java/Message/GenericConfirmationMessage.java
+deleted file mode 100644
+--- a/Model/src/main/java/Message/GenericConfirmationMessage.java	(revision 995c526b68eb2122754fdb02d03b245d3be29591)
++++ /dev/null	(revision 995c526b68eb2122754fdb02d03b245d3be29591)
+@@ -1,19 +0,0 @@
+-package Message;
+-
+-public class GenericConfirmationMessage extends Message {
+-    private final String confirmationMessage;
+-
+-    public GenericConfirmationMessage(String sender, String confirmationMessage) {
+-        super(sender, MessageType.GENERIC_CONFIRMATION);
+-        this.confirmationMessage = confirmationMessage;
+-    }
+-
+-    public String getConfirmationMessage() {
+-        return confirmationMessage;
+-    }
+-
+-    @Override
+-    public MessageType getType() {
+-        return MessageType.GENERIC_CONFIRMATION;
+-    }
+-}
+Index: Model/src/main/java/RMI/GameClientHandlerImpl.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package RMI;\nimport Message.MessageType;\nimport Message.StartBuildPhaseMessage;\nimport Message.StartFlightPhaseMessage;\nimport Message.AskTileDecisionMessage;\nimport Message.AskTilePlacementMessage;\nimport Message.AskDrawCardMessage;\nimport Message.AskExploreMessage;\nimport Message.AskWhichPlanetMessage;\nimport Message.AskCargoPlacementMessage;\nimport Message.AskBatteryTileMessage;\nimport Message.AskPassengerTileMessage;\nimport Message.AskUseBatteryShieldMessage;\nimport Message.AskUseBatteryDrillMessage;\nimport Message.AskUseBatteryHeaterMessage;\nimport Message.AskPassengerTypeMessage;\nimport Message.PassengerTypeStringMessage;\nimport Message.TilePlacementResponseMessage;\nimport Message.StartBuildPhaseMessage;\nimport Message.GenericModelChangeMessage;\nimport Message.AskMaxPlayersMessage;\nimport Message.AskColorMessage;\nimport Message.WinnerMessage;\nimport Message.ShowLobbyMessage;\nimport Message.AskReEnterGameMessage;\nimport Message.FirstPlayerMessage;\nimport Message.GenericConfirmationMessage;\nimport Message.GenericErrorMessage;\n\n\n\nimport static Message.MessageType.*;\n\n\nimport Message.Message;\n\npublic class GameClientHandlerImpl implements GameClientHandler {\n\n    @Override\n    public void handleMessage(Message message) {\n        System.out.println(\"[DEBUG][ClientHandler] Ricevuto messaggio: \" + message.getType());\n\n\n        switch (message.getType()) {\n\n\n            case ASK_TILE_DECISION -> {\n                AskTileDecisionMessage tileDecisionMsg = (AskTileDecisionMessage) message;\n                System.out.println(\"Player \" + tileDecisionMsg.getSender() +\n                        \", do you want to PLACE, DISCARD, or RESERVE this tile: \" +\n                        tileDecisionMsg.getTile());\n            }\n\n            case ASK_TILE_PLACEMENT -> {\n                AskTilePlacementMessage placementMsg = (AskTilePlacementMessage) message;\n                System.out.println(\"Player \" + placementMsg.getSender() +\n                        \", choose where to place the tile: \" + placementMsg.getTile());\n            }\n\n            case TILE_PLACEMENT -> {\n                TilePlacementResponseMessage tileResp = (TilePlacementResponseMessage) message;\n                System.out.println(\"Player \" + tileResp.getSender() + \" chose to place a tile at: (\" + tileResp.getRow() + \", \" + tileResp.getCol() + \")\");\n            }\n\n            case ASK_DRAW_CARD -> {\n                AskDrawCardMessage drawMsg = (AskDrawCardMessage) message;\n                System.out.println(\"Player \" + drawMsg.getSender() + \", draw the next adventure card.\");\n            }\n\n            case ASK_EXPLORE -> {\n                AskExploreMessage exploreMsg = (AskExploreMessage) message;\n                System.out.println(\"Player \" + exploreMsg.getSender() +\n                        \", do you want to explore?\");\n            }\n\n            case ASK_WHICH_PLANET -> {\n                AskWhichPlanetMessage whichPlanetMsg = (AskWhichPlanetMessage) message;\n                System.out.println(\"Player \" + whichPlanetMsg.getSender() +\n                        \", choose a planet to explore from: \" + whichPlanetMsg.getAvailablePlanets());\n            }\n\n            case ASK_CARGO_TILE -> {\n                AskCargoPlacementMessage cargoMsg = (AskCargoPlacementMessage) message;\n                System.out.println(\"Player \" + cargoMsg.getSender() + \", choose where to place cargo value: \" + cargoMsg.getCargoType());\n            }\n\n            case ASK_BATTERY_TILE -> {\n                AskBatteryTileMessage batteryMsg = (AskBatteryTileMessage) message;\n                System.out.println(\"Player \" + batteryMsg.getSender() + \", choose the tile from which to remove a battery.\");\n            }\n\n            case ASK_PASSENGER_TILE -> {\n                AskPassengerTileMessage passMsg = (AskPassengerTileMessage) message;\n                System.out.println(\"Player \" + passMsg.getSender() +\n                        \", choose a tile to remove a passenger from.\");\n            }\n\n            case ASK_USE_BATTERY_SHIELD -> {\n                AskUseBatteryShieldMessage shieldMsg = (AskUseBatteryShieldMessage) message;\n                System.out.println(\"Player \" + shieldMsg.getSender() + \", do you want to use a battery to activate your shield from direction \" + shieldMsg.getDirection() + \"?\");\n            }\n\n            case ASK_USE_BATTERY_DRILL -> {\n                AskUseBatteryDrillMessage drillMsg = (AskUseBatteryDrillMessage) message;\n                System.out.println(\"Player \" + drillMsg.getSender() + \", do you want to use a battery to power the drill?\");\n            }\n\n            case ASK_USE_BATTERY_HEATER -> {\n                AskUseBatteryHeaterMessage heaterMsg = (AskUseBatteryHeaterMessage) message;\n                System.out.println(\"Player \" + heaterMsg.getSender() + \", do you want to use a battery to power the heater?\");\n            }\n\n            case START_FLIGHT_PHASE -> {\n                System.out.println(\"Flight Phase Started !\");\n            }\n\n            case ASK_PASSENGER_TYPE -> {\n                AskPassengerTypeMessage askMsg = (AskPassengerTypeMessage) message;\n                System.out.println(\"Player \" + askMsg.getSender() + \", choose a passenger type: ASTRONAUTS, BROWN, or PURPLE.\");\n            }\n\n            case PASSENGER_TYPE_RESPONSE -> {\n                PassengerTypeStringMessage reply = (PassengerTypeStringMessage) message;\n                System.out.println(\"Player \" + reply.getSender() + \" chose passenger type: \" + reply.getChoice());\n            }\n\n            case START_BUILD_PHASE -> {\n                StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;\n                System.out.println(\" Build phase started! Hourglass time: \" + msg.getHourglassTime() + \"s, max flips: \" + msg.getMaxFlips());\n            }\n\n            case GENERIC_MODEL_CHANGE -> {\n                System.out.println(\" Model updated. Refresh your view.\");\n            }\n\n            case ASK_MAX_PLAYERS -> {\n                AskMaxPlayersMessage msg = (AskMaxPlayersMessage) message;\n                System.out.println(\" \" + msg.getSender() + \": How many players should join the game?\");\n            }\n\n            case ASK_COLOR -> {\n                AskColorMessage msg = (AskColorMessage) message;\n                System.out.println(\" \" + msg.getSender() + \": Choose a color among: \" + msg.getAvailableColors());\n            }\n\n            case WINNER -> {\n                WinnerMessage msg = (WinnerMessage) message;\n                System.out.println(\" Game Over! The winner is \" + msg.getWinnerName() + \" with \" + msg.getScore() + \" points!\");\n            }\n\n            case SHOW_LOBBY -> {\n                ShowLobbyMessage msg = (ShowLobbyMessage) message;\n                System.out.println(\" Current Lobby: \" + msg.getLobbyPlayers());\n            }\n\n            case ASK_RE_ENTER_GAME -> {\n                AskReEnterGameMessage msg = (AskReEnterGameMessage) message;\n                System.out.println(\" \" + msg.getPlayerNickname() + \", do you want to re-enter the game?\");\n            }\n\n            case FIRST_PLAYER_MESSAGE -> {\n                FirstPlayerMessage msg = (FirstPlayerMessage) message;\n                System.out.println(\" \" + msg.getMessage());\n            }\n\n            case GENERIC_CONFIRMATION -> {\n                System.out.println(\"[CONFIRMATION] \" + ((GenericConfirmationMessage) message).getConfirmationMessage());\n\n            }\n            case GENERIC_ERROR -> {\n                System.out.println(\"[ERROR] \" + message.getSender() + \": \" + ((GenericErrorMessage) message).getPayload());\n            }\n\n\n            default -> {\n            }\n        }\n\n\n\n\n        }\n\n\n\n    }\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/Model/src/main/java/RMI/GameClientHandlerImpl.java b/Model/src/main/java/RMI/GameClientHandlerImpl.java
+--- a/Model/src/main/java/RMI/GameClientHandlerImpl.java	(revision 995c526b68eb2122754fdb02d03b245d3be29591)
++++ b/Model/src/main/java/RMI/GameClientHandlerImpl.java	(date 1746809623493)
+@@ -1,7 +1,5 @@
+ package RMI;
+-import Message.MessageType;
+ import Message.StartBuildPhaseMessage;
+-import Message.StartFlightPhaseMessage;
+ import Message.AskTileDecisionMessage;
+ import Message.AskTilePlacementMessage;
+ import Message.AskDrawCardMessage;
+@@ -16,22 +14,15 @@
+ import Message.AskPassengerTypeMessage;
+ import Message.PassengerTypeStringMessage;
+ import Message.TilePlacementResponseMessage;
+-import Message.StartBuildPhaseMessage;
+-import Message.GenericModelChangeMessage;
+ import Message.AskMaxPlayersMessage;
+ import Message.AskColorMessage;
+ import Message.WinnerMessage;
+ import Message.ShowLobbyMessage;
+ import Message.AskReEnterGameMessage;
+ import Message.FirstPlayerMessage;
+-import Message.GenericConfirmationMessage;
+ import Message.GenericErrorMessage;
+ 
+ 
+-
+-import static Message.MessageType.*;
+-
+-
+ import Message.Message;
+ 
+ public class GameClientHandlerImpl implements GameClientHandler {

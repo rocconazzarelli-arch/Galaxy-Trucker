@@ -1,0 +1,69 @@
+<changelist name="Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]" date="1750863264929" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 25/06/25, 16:54 [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/FlightSceneController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/Gui.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/LobbyOverviewSceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/LobbyOverviewSceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/LobbyOverviewSceneController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/Controller.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest3.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest3.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/ClientMainTest3.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/MeteorSwarm.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/MeteorSwarm.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/MeteorSwarm.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest2.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest2.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/ClientMainTest2.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Message/UpdateShipMessage.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Message/UpdateShipMessage.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/UpdateShipMessage.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientMainTest.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/ClientMainTest.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/TUI/TUI.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/TUI/TUI.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/TUI.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/FlightSceneController$CellPosition.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/PlayerBoard.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/PlayerBoard.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/PlayerBoard.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ServerMainTest.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ServerMainTest.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_25_06_25,_16_54_[Changes]/ServerMainTest.class" />
+  </binary>
+</changelist>

@@ -1,0 +1,47 @@
+<changelist name="Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]" date="1751042093843" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 27/06/25, 18:34 [Changes]" />
+  <binary>
+    <option name="AFTER_PATH" value="deliverables/ClientMain.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/ClientMain.jar" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller$1.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller$1.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/Controller$1.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Controller/Controller.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/Controller.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Socket/SocketClient.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Socket/SocketClient.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/SocketClient.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientConnection.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ClientConnection.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/ClientConnection.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Rmi/RmiClientConnection.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Rmi/RmiClientConnection.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/RmiClientConnection.class" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value="deliverables/ServerMain.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/ServerMain.jar" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ServerMainTest.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/ServerMainTest.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/ServerMainTest.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Socket/SocketClientConnection.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Network/Socket/SocketClientConnection.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_27_06_25,_18_34_[Changes]/SocketClientConnection.class" />
+  </binary>
+</changelist>

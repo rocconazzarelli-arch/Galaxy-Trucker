@@ -1,0 +1,256 @@
+Index: JavaProject/pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <groupId>it.polimi.ingsw</groupId>\n  <artifactId>PSP000</artifactId>\n  <version>1.0-SNAPSHOT</version>\n  <name>Galaxy Trucker</name>\n\n  <properties>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    <junit.version>5.10.2</junit.version>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>org.openjfx</groupId>\n      <artifactId>javafx-controls</artifactId>\n      <version>17.0.6</version>\n    </dependency>\n    <dependency>\n      <groupId>org.openjfx</groupId>\n      <artifactId>javafx-fxml</artifactId>\n      <version>17.0.6</version>\n    </dependency>\n    <dependency>\n      <groupId>org.controlsfx</groupId>\n      <artifactId>controlsfx</artifactId>\n      <version>11.1.1</version> <!-- Stable version available on Maven Central -->\n    </dependency>\n    <dependency>\n      <groupId>org.junit.jupiter</groupId>\n      <artifactId>junit-jupiter-api</artifactId>\n      <version>${junit.version}</version>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.junit.jupiter</groupId>\n      <artifactId>junit-jupiter-engine</artifactId>\n      <version>${junit.version}</version>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.openjfx</groupId>\n      <artifactId>javafx-graphics</artifactId>\n      <version>17.0.6</version>\n    </dependency>\n    <dependency>\n      <groupId>org.openjfx</groupId>\n      <artifactId>javafx-base</artifactId>\n      <version>17.0.6</version>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <version>3.13.0</version>\n        <configuration>\n          <source>23</source>\n          <target>23</target>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.openjfx</groupId>\n        <artifactId>javafx-maven-plugin</artifactId>\n        <version>0.0.8</version>\n        <executions>\n          <execution>\n            <!-- Default configuration for running with: mvn clean javafx:run -->\n            <id>default-cli</id>\n            <configuration>\n              <mainClass>View.GuiRunner.GUI.JavaFXGUI</mainClass>\n              <launcher>app</launcher>\n              <jlinkZipName>app</jlinkZipName>\n              <jlinkImageName>app</jlinkImageName>\n              <noManPages>true</noManPages>\n              <stripDebug>true</stripDebug>\n              <noHeaderFiles>true</noHeaderFiles>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n    </plugins>\n  </build>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/JavaProject/pom.xml b/JavaProject/pom.xml
+--- a/JavaProject/pom.xml	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ b/JavaProject/pom.xml	(date 1750700341573)
+@@ -55,6 +55,9 @@
+   </dependencies>
+ 
+   <build>
++    <sourceDirectory>src/main/java</sourceDirectory>
++    <testSourceDirectory>src/test/java</testSourceDirectory>
++
+     <plugins>
+       <plugin>
+         <groupId>org.apache.maven.plugins</groupId>
+Index: JavaProject/src/test/java/View/TUI/TUITest.java
+===================================================================
+diff --git a/JavaProject/src/test/java/View/TUI/TUITest.java b/JavaProject/src/test/java/View/TUI/TUITest.java
+deleted file mode 100644
+--- a/JavaProject/src/test/java/View/TUI/TUITest.java	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ /dev/null	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
+@@ -1,12 +0,0 @@
+-package View.TUI;
+-
+-import junit.framework.TestCase;
+-
+-public class TUITest extends TestCase {
+-
+-    public void genericTestTUI()
+-    {
+-
+-    }
+-
+-}
+\ No newline at end of file
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"ProjectModuleManager\">\n    <modules>\n      <module fileurl=\"file://$PROJECT_DIR$/.idea/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.iml\" filepath=\"$PROJECT_DIR$/.idea/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.iml\" />\n    </modules>\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+--- a/.idea/modules.xml	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ b/.idea/modules.xml	(date 1750700452793)
+@@ -2,6 +2,7 @@
+ <project version="4">
+   <component name="ProjectModuleManager">
+     <modules>
++      <module fileurl="file://$PROJECT_DIR$/Model/Model.iml" filepath="$PROJECT_DIR$/Model/Model.iml" />
+       <module fileurl="file://$PROJECT_DIR$/.idea/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.iml" filepath="$PROJECT_DIR$/.idea/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.iml" />
+     </modules>
+   </component>
+Index: JavaProject/src/test/java/Model/AbandonedShipTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package Model;\n\nimport Controller.Controller;\nimport Message.*;\nimport org.junit.jupiter.api.Test;\n\nclass AbandonedShipTest {\n\n    @Test\n    public void testAbandonedShip() throws Exception {\n        Game game = new Game(2, null, null);\n        Controller controller = new Controller(game);\n        game.newPlayer(\"Alice\");\n        game.newPlayer(\"Bob\");\n        game.initializeGameBoard();\n        game.initializeDeck();\n        game.getBoard().setController(controller);\n        setShip(game, 0);//bob\n        setShip(game, 1);//alice\n        //game.getPlayers().get(0).getRocketPlayer().getMyBoard().tryRemovePassengerAt(7, 7);\n        controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());\n        controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());\n        Card card= new AbandonedShip(null, 3, 1,1, 2);\n        card.accept(controller, game.getBoard(), controller);\n\n        controller.onMessageReceived(new BooleanResponseMessage(\"Alice\", true), null);\n        controller.onMessageReceived(new TileToDeleteFromResponse(\"Alice\", 8, 7), null);\n        controller.onMessageReceived(new TileToDeleteFromResponse(\"Alice\", 8, 7), null);\n\n    }\n\n    public void setShip(Game game, int index){\n        // Prendiamo la PlayerBoard di Bob\n        PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();\n\n        // Aggiungiamo due SHIELD (coprono i 4 lati)\n        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board), 6, 8); // sopra\n        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board), 8, 5); // sotto\n        board.getMatrixBoard()[8][5].rotate();\n        board.getMatrixBoard()[8][5].rotate();\n        // Heater\n        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, 1), 9, 4);\n        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board, 1), 9, 5);\n        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board, 1), 9, 6);\n        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, 1), 9, 8);\n        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, 1), 9, 9);\n        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board, 1), 9, 10);\n\n        // Drill\n        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board, 1), 7, 4);\n        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board, 1), 6, 5);\n        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board, 1), 5, 6);\n        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board, 2), 6, 7);\n        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board, 1), 5, 8);\n        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, 1), 6, 9);\n        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board, 1), 7, 10);\n\n        // Storage generali\n        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, 3, false), 8, 9);\n        // Storage per rossi\n        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board, 1, true), 8, 8);\n        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board, 1, true), 7, 5);\n\n        // HousingUnit con 2 astronauti\n        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);\n        ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();\n\n        // Alien addon viola accanto alla housing\n        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board), 7, 9);\n        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board, AlienColor.PURPLE), 7, 8);\n        ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();\n        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);\n        // Alien addon marrone accanto all’altra housing\n        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board), 6, 6);\n        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board, AlienColor.BROWN), 7, 6);\n        ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();\n        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);\n\n        // PowerCenter\n        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board, 2), 8, 4);\n        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, 3), 8, 6);\n        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);\n\n        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + \": \uD83D\uDE80 Nave completata!\");\n    }\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/JavaProject/src/test/java/Model/AbandonedShipTest.java b/JavaProject/src/test/java/Model/AbandonedShipTest.java
+--- a/JavaProject/src/test/java/Model/AbandonedShipTest.java	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ b/JavaProject/src/test/java/Model/AbandonedShipTest.java	(date 1750697258355)
+@@ -20,7 +20,7 @@
+         //game.getPlayers().get(0).getRocketPlayer().getMyBoard().tryRemovePassengerAt(7, 7);
+         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
+         controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());
+-        Card card= new AbandonedShip(null, 3, 1,1, 2);
++        Card card= new AbandonedShip(null, 3, 1,1, 30,2);
+         card.accept(controller, game.getBoard(), controller);
+ 
+         controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
+@@ -34,52 +34,52 @@
+         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
+ 
+         // Aggiungiamo due SHIELD (coprono i 4 lati)
+-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board), 6, 8); // sopra
+-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board), 8, 5); // sotto
++        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board, null), 6, 8); // sopra
++        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
+         board.getMatrixBoard()[8][5].rotate();
+         board.getMatrixBoard()[8][5].rotate();
+         // Heater
+-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, 1), 9, 4);
+-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board, 1), 9, 5);
+-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board, 1), 9, 6);
+-        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, 1), 9, 8);
+-        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, 1), 9, 9);
+-        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board, 1), 9, 10);
++        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 4, board, null,1), 9, 4);
++        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 5, board,null, 1), 9, 5);
++        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 6, board,null, 1), 9, 6);
++        board.addTile(new Heater(new int[]{0,3,3,0}, 9, 8, board, null,1), 9, 8);
++        board.addTile(new Heater(new int[]{3,3,3,0}, 9, 9, board, null,1), 9, 9);
++        board.addTile(new Heater(new int[]{3,3,0,0}, 9, 10, board,null, 1), 9, 10);
+ 
+         // Drill
+-        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board, 1), 7, 4);
+-        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board, 1), 6, 5);
+-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board, 1), 5, 6);
+-        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board, 2), 6, 7);
+-        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board, 1), 5, 8);
+-        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, 1), 6, 9);
+-        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board, 1), 7, 10);
++        board.addTile(new Drill(new int[]{0,0,3,3}, 7, 4, board,null, 1), 7, 4);
++        board.addTile(new Drill(new int[]{0,0,3,3}, 6, 5, board,null, 1), 6, 5);
++        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 6, board,null, 1), 5, 6);
++        board.addTile(new Drill(new int[]{3,0,3,3}, 6, 7, board,null, 2), 6, 7);
++        board.addTile(new Drill(new int[]{0,0,0,3}, 5, 8, board,null, 1), 5, 8);
++        board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board, null,1), 6, 9);
++        board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
+ 
+         // Storage generali
+-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, 3, false), 8, 9);
++        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board, null,3, false), 8, 9);
+         // Storage per rossi
+-        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board, 1, true), 8, 8);
+-        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board, 1, true), 7, 5);
++        board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
++        board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
+ 
+         // HousingUnit con 2 astronauti
+-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board), 8, 7);
++        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
+         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
+ 
+         // Alien addon viola accanto alla housing
+-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board), 7, 9);
+-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board, AlienColor.PURPLE), 7, 8);
++        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
++        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
+         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
+         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
+         // Alien addon marrone accanto all’altra housing
+-        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board), 6, 6);
+-        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board, AlienColor.BROWN), 7, 6);
++        board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
++        board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
+         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
+         ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
+ 
+         // PowerCenter
+-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board, 2), 8, 4);
+-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, 3), 8, 6);
+-        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board, 2), 8, 10);
++        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
++        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board, null,3), 8, 6);
++        board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
+ 
+         System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
+     }
+Index: Model/Model.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<module version=\"4\">\n  <component name=\"AdditionalModuleElements\">\n    <content url=\"file://$MODULE_DIR$/../JavaProject\" dumb=\"true\">\n      <sourceFolder url=\"file://$MODULE_DIR$/../JavaProject/src/main/resources\" type=\"java-resource\" />\n    </content>\n  </component>\n</module>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/Model/Model.iml b/Model/Model.iml
+--- a/Model/Model.iml	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ b/Model/Model.iml	(date 1750700462149)
+@@ -2,6 +2,7 @@
+ <module version="4">
+   <component name="AdditionalModuleElements">
+     <content url="file://$MODULE_DIR$/../JavaProject" dumb="true">
++      <sourceFolder url="file://$MODULE_DIR$/../JavaProject/src/test/java" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/../JavaProject/src/main/resources" type="java-resource" />
+     </content>
+   </component>
+Index: JavaProject/src/test/java/Model/DrillTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package Model;\n\nimport Controller.*;\nimport Message.BooleanResponseMessage;\nimport Message.TileToDeleteFromResponse;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.concurrent.CompletableFuture;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass DrillTest {\n\n    @Test\n    public void testGetPowerAsync_type1_upDirection() {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n\n        // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);\n\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        future.thenAccept(power -> assertEquals(1.0, power));\n    }\n\n    @Test\n    public void testGetPowerAsync_type1_nonUpDirection() {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n        // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);\n        drill.rotate();\n\n        //Verifing that the drill is rotated\n        assertEquals(0, drill.getDirections()[1]);\n\n        // Chiama getPowerAsync e verifica che la potenza sia 0.5\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        future.thenAccept(power -> assertEquals(0.5, power));\n    }\n\n    @Test\n    public void testGetPowerAsync_type2_upDirection_useBattery() throws Exception {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);\n        //Adding two batteries\n        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);\n        playerBoard.setNumberBatteries();\n\n        // Chiama getPowerAsync e verifica che la potenza sia 2.0\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        controller.onMessageReceived(new BooleanResponseMessage(\"Bob\", true), null);\n        controller.onMessageReceived(new TileToDeleteFromResponse(\"Bob\", 6, 6), null);\n        future.thenAccept(power -> System.out.println(\"Power calculated: \" + power));\n    }\n\n    @Test\n    public void testGetPowerAsync_type2_upDirection_noBatteryUse() throws Exception {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);\n        //Adding two batteries\n        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);\n        playerBoard.setNumberBatteries();\n\n        // Chiama getPowerAsync e verifica che la potenza sia 0.0\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        controller.onMessageReceived(new BooleanResponseMessage(\"Bob\", false), null);\n        future.thenAccept(power -> System.out.println(\"Power calculated: \" + power));\n    }\n\n    @Test\n    public void testGetPowerAsync_type2_nonUpDirection_useBattery() throws Exception {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);\n        drill.rotate();\n        //Verifing that the drill is rotated\n        assertEquals(0, drill.getDirections()[1]);\n        //Adding two batteries\n        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);\n        playerBoard.setNumberBatteries();\n\n        // Chiama getPowerAsync e verifica che la potenza sia 1.0\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        controller.onMessageReceived(new BooleanResponseMessage(\"Bob\", true), null);\n        controller.onMessageReceived(new TileToDeleteFromResponse(\"Bob\", 6, 6), null);\n        future.thenAccept(power -> System.out.println(\"Power calculated: \" + power));\n    }\n\n    @Test\n    public void testGetPowerAsync_type2_nonUpDirection_noBatteryUse() throws Exception {\n        Controller controller= new Controller(new Game(2, null, null));\n        Player player= new Player(\"Bob\", 0.0, \"BLUE\",null, new Rocket(null));\n        PlayerBoard playerBoard= new PlayerBoard(player, controller);\n        player.setMyBoard(playerBoard);\n        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)\n        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);\n        drill.rotate();\n        //Verifing that the drill is rotated\n        assertEquals(0, drill.getDirections()[1]);\n        //Adding two batteries\n        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);\n        playerBoard.setNumberBatteries();\n\n        // Chiama getPowerAsync e verifica che la potenza sia 0.0\n        CompletableFuture<Double> future = drill.getPowerAsync(controller);\n        controller.onMessageReceived(new BooleanResponseMessage(\"Bob\", false), null);\n        controller.onMessageReceived(new TileToDeleteFromResponse(\"Bob\", 6, 6), null);\n        future.thenAccept(power -> System.out.println(\"Power calculated: \" + power));\n    }\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/JavaProject/src/test/java/Model/DrillTest.java b/JavaProject/src/test/java/Model/DrillTest.java
+--- a/JavaProject/src/test/java/Model/DrillTest.java	(revision 3617fdff1c91a19aa323c297086e87e6b6399b5a)
++++ b/JavaProject/src/test/java/Model/DrillTest.java	(date 1750696783890)
+@@ -19,7 +19,7 @@
+         player.setMyBoard(playerBoard);
+ 
+         // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
+ 
+         CompletableFuture<Double> future = drill.getPowerAsync(controller);
+         future.thenAccept(power -> assertEquals(1.0, power));
+@@ -32,7 +32,7 @@
+         PlayerBoard playerBoard= new PlayerBoard(player, controller);
+         player.setMyBoard(playerBoard);
+         // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 1);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
+         drill.rotate();
+ 
+         //Verifing that the drill is rotated
+@@ -50,9 +50,9 @@
+         PlayerBoard playerBoard= new PlayerBoard(player, controller);
+         player.setMyBoard(playerBoard);
+         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
+         //Adding two batteries
+-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
++        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
+         playerBoard.setNumberBatteries();
+ 
+         // Chiama getPowerAsync e verifica che la potenza sia 2.0
+@@ -69,9 +69,9 @@
+         PlayerBoard playerBoard= new PlayerBoard(player, controller);
+         player.setMyBoard(playerBoard);
+         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
+         //Adding two batteries
+-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
++        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
+         playerBoard.setNumberBatteries();
+ 
+         // Chiama getPowerAsync e verifica che la potenza sia 0.0
+@@ -87,12 +87,12 @@
+         PlayerBoard playerBoard= new PlayerBoard(player, controller);
+         player.setMyBoard(playerBoard);
+         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
+         drill.rotate();
+         //Verifing that the drill is rotated
+         assertEquals(0, drill.getDirections()[1]);
+         //Adding two batteries
+-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
++        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
+         playerBoard.setNumberBatteries();
+ 
+         // Chiama getPowerAsync e verifica che la potenza sia 1.0
+@@ -109,12 +109,12 @@
+         PlayerBoard playerBoard= new PlayerBoard(player, controller);
+         player.setMyBoard(playerBoard);
+         // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+-        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, 2);
++        Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
+         drill.rotate();
+         //Verifing that the drill is rotated
+         assertEquals(0, drill.getDirections()[1]);
+         //Adding two batteries
+-        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, 2), 6, 6);
++        playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
+         playerBoard.setNumberBatteries();
+ 
+         // Chiama getPowerAsync e verifica che la potenza sia 0.0

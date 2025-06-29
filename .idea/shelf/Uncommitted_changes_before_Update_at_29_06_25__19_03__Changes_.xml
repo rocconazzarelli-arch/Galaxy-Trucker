@@ -1,0 +1,44 @@
+<changelist name="Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]" date="1751216988713" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 29/06/25, 19:03 [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/FlightSceneController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/Gui.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/Gui.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/Game.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/Game.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/Game.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/Gameboard.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/Gameboard.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/Gameboard.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/SceneController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/SceneController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/AbandonedStation.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/Model/AbandonedStation.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/AbandonedStation.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/FlightSceneController$CellPosition.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/FlightSceneController$CellPosition.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/gridbaseddraggable/GameSceneBuilder.class" />
+    <option name="AFTER_PATH" value="out/production/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1/View/GuiRunner/GUI/scene/gridbaseddraggable/GameSceneBuilder.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_29_06_25,_19_03_[Changes]/GameSceneBuilder.class" />
+  </binary>
+</changelist>

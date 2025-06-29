@@ -1,0 +1,1156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="test" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="module" />
+      <option value="repository" />
+    </option>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="JUnit5 Test Class" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;anitagrossi&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RoccoNazzarelliPolimi/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga.git&quot;,
+    &quot;accountId&quot;: &quot;6a321639-12ea-4a1b-ade8-0a1dcf8418ad&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="customMavenHome" value="/opt/homebrew/Cellar/maven/X.Y.Z/libexec" />
+        <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2uta0y8EcOW3Sm0eyzFw4chb5qk" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Application.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ApplicationEndGame.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ApplicationLobbyOverview.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientMain.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientMainTest (1).executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientMainTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientMainTest2.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientMainTest3.executor&quot;: &quot;Run&quot;,
+    &quot;Application.FlightSceneApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.HelloController.executor&quot;: &quot;Run&quot;,
+    &quot;Application.JavaFXGUI (1).executor&quot;: &quot;Run&quot;,
+    &quot;Application.JavaFXGUI.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ServerMain.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ServerMainTest (1).executor&quot;: &quot;Run&quot;,
+    &quot;Application.ServerMainTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.View.GuiRunner.GUI.JavaFXGUI (1).executor&quot;: &quot;Run&quot;,
+    &quot;Application.View.GuiRunner.GUI.JavaFXGUI.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;JUnit.AbandonedShipTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.AbandonedShipTest.testAbandonedShip.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AbandonedShipTest.testAbandonedShipWithCompletableFuture.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AbandonedShipTest.testPlayerExploresAbandonedShip.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AbandonedShipTestMockito.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AbandonedStationTest.testAbandonedStation.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ActionTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.AlienAddOnTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.AlienTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.CardTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.CentralHousingUnitTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.CentralHousingUnitTest.removeAstronauts_Failure.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CombatZoneTest.playCardTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CombatZoneTest.playCardTest_1player.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.ControllerTest.testCheckPlayersToEliminate.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testDRAWCARD.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testLoginOfFourPlayers.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testOptionalFlipHourglass.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testPickTileFromDeck.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testPickTileFromFaceUp.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testPickTileFromStock.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testPlaceTileSuccessfully.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testRotateTileInHand.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testStartBuildPhase.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testStartFlightPhase_preparePlayerForGame.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testTileDecision_Discard.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testTileDecision_PLACE.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ControllerTest.testTileDecision_RESERVE.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DeckTest.createSubDecksANDShuffle.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DeckTest.drawCard.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DeckTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.DrillTest (1).executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.DrillTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type1_nonUpDirection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type1_upDirection (1).executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type1_upDirection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_noBatteryUse.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type2_nonUpDirection_useBattery.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type2_upDirection_noBatteryUse.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testGetPowerAsync_type2_upDirection_useBattery.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.DrillTest.testRotate_directionArrayChangesCorrectly.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EpidemicTest.playCardTest_2Connected.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EpidemicTest.playCardTest_2Connected_Alien.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EpidemicTest.playCardTest_2PairsConnected.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EpidemicTest.playCardTest_4ConnectedToCHU.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.drawTileFromFaceDown.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.getAvailableColors.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.initializeGameBoard.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.isNicknameTaken.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.isValidNickname.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.newPlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.testAddFromLobbyToGame.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.testAddFromLobbyToGame_LobbyNotFull.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.testGetPlayerByNickname_Found.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameTest.testGetPlayerByNickname_NotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testDeletePlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testMovePlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testMovePlayerPositive.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testOptionalFlipByPlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testOrderPlayer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testStartFirstHourglass.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GameboardTest.testStartHourglass.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.HeaterTest.testGetHeaterTypeAndDirections.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetPowerAsync_type1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetPowerAsync_type1_nonUpDirection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetPowerAsync_type1_upDirection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetPowerAsync_type2_noBatteryUse.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetPowerAsync_type2_useBattery.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testGetSymbol.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HeaterTest.testRotateDirection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HousingUnitTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.HousingUnitTest.testAddAndRemoveAlien.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.HousingUnitTest.testEpidemicAstronauts.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.MeteorSwarmTest.playCardTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OpenSpaceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OpenSpaceTest.playCardTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PipeTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.PiratesTest.playCardTest_immediateDefeat.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PiratesTest.playCardTest_losing.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlanetsTest.playCardTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayCardVisitorTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.PlayerBoardTest.testAddTile.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTest.testCheckBoardConnections.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTest.testCheckCabinConnection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTest.testCheckStorage1.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTest.testCountOpenConnectors.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testCheckBoardConnections.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testCheckCabinConnection.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testCountOpenConnectors.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testMeteorShoot.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testShoot.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testcheckStorage.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testcheckStorage2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerBoardTestTest.testcheckStorage3.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PlayerTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.PowerCenterTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.RocketTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.ShieldTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.SlaversTest.playCard.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SlaversTest.playCard_loserAndWinnerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SmugglersTest.playCard_loserAndWinnerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SmugglersTest.playCard_winningTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StardustTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.StardustTest.testPlayCardMovesRocketsAndSendsMessages.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StorageTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.StorageTest.testAddCargo.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StorageTest.testCheckCapacity.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StorageTest.testCheckRed.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StorageTest.testCheckTotalValue.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StorageTest.testRemoveCargo.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TileFactoryTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.TileTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/anitagrossi/IdeaProjects/ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/deliverables/final/jar" />
+      <recent name="$PROJECT_DIR$/deliverables/final" />
+      <recent name="$PROJECT_DIR$/JavaProject/src/main/resources/Images/Polytechnic" />
+      <recent name="$PROJECT_DIR$/deliverables" />
+      <recent name="$PROJECT_DIR$/JavaProject/src/main/resources/Style" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="Model" />
+      <recent name="Controller" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.FlightSceneApp">
+    <configuration name="ApplicationLobbyOverview" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="View.GuiRunner.GUI.scene.ApplicationLobbyOverview" />
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:$USER_HOME$/Desktop/Uni/javafx-sdk-24.0.1/lib&quot; --add-modules javafx.controls,javafx.fxml" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="View.GuiRunner.GUI.scene.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClientMainTest" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Network.ClientMainTest" />
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="Network.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClientMainTest2" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Network.ClientMainTest2" />
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="Network.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="FlightSceneApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="View.GuiRunner.GUI.scene.FlightSceneApp" />
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:$USER_HOME$/Desktop/Uni/javafx-sdk-24.0.1/lib&quot; --add-modules javafx.controls,javafx.fxml" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="View.GuiRunner.GUI.scene.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ServerMainTest" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Network.ServerMainTest" />
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="Network.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AbandonedShipTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="Model.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="Model" />
+      <option name="MAIN_CLASS_NAME" value="Model.AbandonedShipTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.ClientMainTest" />
+      <item itemvalue="Application.ServerMainTest" />
+      <item itemvalue="Application.FlightSceneApp" />
+      <item itemvalue="Application.ApplicationLobbyOverview" />
+      <item itemvalue="Application.ClientMainTest2" />
+      <item itemvalue="JUnit.AbandonedShipTest" />
+      <item itemvalue="JUnit.All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1" />
+        <item itemvalue="JUnit.AbandonedShipTest" />
+        <item itemvalue="Application.FlightSceneApp" />
+        <item itemvalue="Application.ClientMainTest2" />
+        <item itemvalue="Application.ApplicationLobbyOverview" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.25410.28" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-IU-251.25410.28" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="" />
+      <created>1743070104234</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1743070104234</updated>
+      <workItem from="1743070105392" duration="34000" />
+      <workItem from="1743070145738" duration="120602000" />
+      <workItem from="1745070049141" duration="38952000" />
+      <workItem from="1745846197244" duration="167481000" />
+      <workItem from="1747071783754" duration="4261000" />
+      <workItem from="1747130922474" duration="19279000" />
+      <workItem from="1747475352449" duration="335000" />
+      <workItem from="1747657099382" duration="35424000" />
+      <workItem from="1747755279106" duration="13344000" />
+      <workItem from="1748020079179" duration="13170000" />
+      <workItem from="1748335838670" duration="6553000" />
+      <workItem from="1748706343052" duration="6278000" />
+      <workItem from="1748783711665" duration="10294000" />
+      <workItem from="1748853500822" duration="4398000" />
+      <workItem from="1748946145693" duration="304000" />
+      <workItem from="1748946502662" duration="172000" />
+      <workItem from="1748946971387" duration="1552000" />
+      <workItem from="1748962897599" duration="224000" />
+      <workItem from="1749031802043" duration="18408000" />
+      <workItem from="1749739894342" duration="6725000" />
+      <workItem from="1749975117157" duration="8153000" />
+      <workItem from="1750253607571" duration="2969000" />
+      <workItem from="1750342036325" duration="169000" />
+      <workItem from="1750342270068" duration="244000" />
+      <workItem from="1750426745860" duration="50502000" />
+      <workItem from="1750688393157" duration="98000" />
+      <workItem from="1750688526644" duration="22699000" />
+      <workItem from="1750769459567" duration="13000000" />
+      <workItem from="1750784289595" duration="412000" />
+      <workItem from="1750784722801" duration="11374000" />
+      <workItem from="1750838385295" duration="153482000" />
+      <workItem from="1751201078181" duration="26583000" />
+      <workItem from="1751229839698" duration="17000" />
+      <workItem from="1751229858832" duration="909000" />
+    </task>
+    <task id="LOCAL-00130" summary="lobby senza room">
+      <option name="closed" value="true" />
+      <created>1750868086700</created>
+      <option name="number" value="00130" />
+      <option name="presentableId" value="LOCAL-00130" />
+      <option name="project" value="LOCAL" />
+      <updated>1750868086701</updated>
+    </task>
+    <task id="LOCAL-00131" summary="messaggio un po messi a posto">
+      <option name="closed" value="true" />
+      <created>1750937258391</created>
+      <option name="number" value="00131" />
+      <option name="presentableId" value="LOCAL-00131" />
+      <option name="project" value="LOCAL" />
+      <updated>1750937258391</updated>
+    </task>
+    <task id="LOCAL-00132" summary="messaggio un po messi a posto">
+      <option name="closed" value="true" />
+      <created>1750937816042</created>
+      <option name="number" value="00132" />
+      <option name="presentableId" value="LOCAL-00132" />
+      <option name="project" value="LOCAL" />
+      <updated>1750937816042</updated>
+    </task>
+    <task id="LOCAL-00133" summary="scene iniziali">
+      <option name="closed" value="true" />
+      <created>1750960610670</created>
+      <option name="number" value="00133" />
+      <option name="presentableId" value="LOCAL-00133" />
+      <option name="project" value="LOCAL" />
+      <updated>1750960610670</updated>
+    </task>
+    <task id="LOCAL-00134" summary="scene iniziali">
+      <option name="closed" value="true" />
+      <created>1750960624110</created>
+      <option name="number" value="00134" />
+      <option name="presentableId" value="LOCAL-00134" />
+      <option name="project" value="LOCAL" />
+      <updated>1750960624111</updated>
+    </task>
+    <task id="LOCAL-00135" summary="cambiati messaggi in classi semplici">
+      <option name="closed" value="true" />
+      <created>1751021666348</created>
+      <option name="number" value="00135" />
+      <option name="presentableId" value="LOCAL-00135" />
+      <option name="project" value="LOCAL" />
+      <updated>1751021666348</updated>
+    </task>
+    <task id="LOCAL-00136" summary="Serializable">
+      <option name="closed" value="true" />
+      <created>1751023395597</created>
+      <option name="number" value="00136" />
+      <option name="presentableId" value="LOCAL-00136" />
+      <option name="project" value="LOCAL" />
+      <updated>1751023395597</updated>
+    </task>
+    <task id="LOCAL-00137" summary="Serializable">
+      <option name="closed" value="true" />
+      <created>1751024243210</created>
+      <option name="number" value="00137" />
+      <option name="presentableId" value="LOCAL-00137" />
+      <option name="project" value="LOCAL" />
+      <updated>1751024243210</updated>
+    </task>
+    <task id="LOCAL-00138" summary="Serializable">
+      <option name="closed" value="true" />
+      <created>1751024470971</created>
+      <option name="number" value="00138" />
+      <option name="presentableId" value="LOCAL-00138" />
+      <option name="project" value="LOCAL" />
+      <updated>1751024470971</updated>
+    </task>
+    <task id="LOCAL-00139" summary="Serializable">
+      <option name="closed" value="true" />
+      <created>1751025211732</created>
+      <option name="number" value="00139" />
+      <option name="presentableId" value="LOCAL-00139" />
+      <option name="project" value="LOCAL" />
+      <updated>1751025211732</updated>
+    </task>
+    <task id="LOCAL-00140" summary="Messo a posto">
+      <option name="closed" value="true" />
+      <created>1751033673507</created>
+      <option name="number" value="00140" />
+      <option name="presentableId" value="LOCAL-00140" />
+      <option name="project" value="LOCAL" />
+      <updated>1751033673507</updated>
+    </task>
+    <task id="LOCAL-00141" summary="Messo a posto">
+      <option name="closed" value="true" />
+      <created>1751033876618</created>
+      <option name="number" value="00141" />
+      <option name="presentableId" value="LOCAL-00141" />
+      <option name="project" value="LOCAL" />
+      <updated>1751033876618</updated>
+    </task>
+    <task id="LOCAL-00142" summary="Messo a posto">
+      <option name="closed" value="true" />
+      <created>1751034032447</created>
+      <option name="number" value="00142" />
+      <option name="presentableId" value="LOCAL-00142" />
+      <option name="project" value="LOCAL" />
+      <updated>1751034032447</updated>
+    </task>
+    <task id="LOCAL-00143" summary="FlightPhase">
+      <option name="closed" value="true" />
+      <created>1751047512284</created>
+      <option name="number" value="00143" />
+      <option name="presentableId" value="LOCAL-00143" />
+      <option name="project" value="LOCAL" />
+      <updated>1751047512284</updated>
+    </task>
+    <task id="LOCAL-00144" summary="FlightPhase">
+      <option name="closed" value="true" />
+      <created>1751047532441</created>
+      <option name="number" value="00144" />
+      <option name="presentableId" value="LOCAL-00144" />
+      <option name="project" value="LOCAL" />
+      <updated>1751047532441</updated>
+    </task>
+    <task id="LOCAL-00145" summary="FlightPhase">
+      <option name="closed" value="true" />
+      <created>1751048396094</created>
+      <option name="number" value="00145" />
+      <option name="presentableId" value="LOCAL-00145" />
+      <option name="project" value="LOCAL" />
+      <updated>1751048396094</updated>
+    </task>
+    <task id="LOCAL-00146" summary="FlightPhase">
+      <option name="closed" value="true" />
+      <created>1751049896321</created>
+      <option name="number" value="00146" />
+      <option name="presentableId" value="LOCAL-00146" />
+      <option name="project" value="LOCAL" />
+      <updated>1751049896321</updated>
+    </task>
+    <task id="LOCAL-00147" summary="buildphase">
+      <option name="closed" value="true" />
+      <created>1751051440882</created>
+      <option name="number" value="00147" />
+      <option name="presentableId" value="LOCAL-00147" />
+      <option name="project" value="LOCAL" />
+      <updated>1751051440882</updated>
+    </task>
+    <task id="LOCAL-00148" summary="buildphase">
+      <option name="closed" value="true" />
+      <created>1751051798602</created>
+      <option name="number" value="00148" />
+      <option name="presentableId" value="LOCAL-00148" />
+      <option name="project" value="LOCAL" />
+      <updated>1751051798602</updated>
+    </task>
+    <task id="LOCAL-00149" summary="buildphase 1">
+      <option name="closed" value="true" />
+      <created>1751051963333</created>
+      <option name="number" value="00149" />
+      <option name="presentableId" value="LOCAL-00149" />
+      <option name="project" value="LOCAL" />
+      <updated>1751051963333</updated>
+    </task>
+    <task id="LOCAL-00150" summary="buildphase 2">
+      <option name="closed" value="true" />
+      <created>1751052450880</created>
+      <option name="number" value="00150" />
+      <option name="presentableId" value="LOCAL-00150" />
+      <option name="project" value="LOCAL" />
+      <updated>1751052450881</updated>
+    </task>
+    <task id="LOCAL-00151" summary="flight scene quasi a posto&#10;(pusho perchè ora devo cambaire la dimensione delle cose e ho paura venga un casino)">
+      <option name="closed" value="true" />
+      <created>1751107196928</created>
+      <option name="number" value="00151" />
+      <option name="presentableId" value="LOCAL-00151" />
+      <option name="project" value="LOCAL" />
+      <updated>1751107196928</updated>
+    </task>
+    <task id="LOCAL-00152" summary="a posto">
+      <option name="closed" value="true" />
+      <created>1751111340072</created>
+      <option name="number" value="00152" />
+      <option name="presentableId" value="LOCAL-00152" />
+      <option name="project" value="LOCAL" />
+      <updated>1751111340072</updated>
+    </task>
+    <task id="LOCAL-00153" summary="a posto">
+      <option name="closed" value="true" />
+      <created>1751112209587</created>
+      <option name="number" value="00153" />
+      <option name="presentableId" value="LOCAL-00153" />
+      <option name="project" value="LOCAL" />
+      <updated>1751112209587</updated>
+    </task>
+    <task id="LOCAL-00154" summary="a posto">
+      <option name="closed" value="true" />
+      <created>1751112321176</created>
+      <option name="number" value="00154" />
+      <option name="presentableId" value="LOCAL-00154" />
+      <option name="project" value="LOCAL" />
+      <updated>1751112321176</updated>
+    </task>
+    <task id="LOCAL-00155" summary="push">
+      <option name="closed" value="true" />
+      <created>1751117281967</created>
+      <option name="number" value="00155" />
+      <option name="presentableId" value="LOCAL-00155" />
+      <option name="project" value="LOCAL" />
+      <updated>1751117281967</updated>
+    </task>
+    <task id="LOCAL-00156" summary="push">
+      <option name="closed" value="true" />
+      <created>1751117712861</created>
+      <option name="number" value="00156" />
+      <option name="presentableId" value="LOCAL-00156" />
+      <option name="project" value="LOCAL" />
+      <updated>1751117712861</updated>
+    </task>
+    <task id="LOCAL-00157" summary="push tutto">
+      <option name="closed" value="true" />
+      <created>1751127988649</created>
+      <option name="number" value="00157" />
+      <option name="presentableId" value="LOCAL-00157" />
+      <option name="project" value="LOCAL" />
+      <updated>1751127988649</updated>
+    </task>
+    <task id="LOCAL-00158" summary="push finale">
+      <option name="closed" value="true" />
+      <created>1751129978890</created>
+      <option name="number" value="00158" />
+      <option name="presentableId" value="LOCAL-00158" />
+      <option name="project" value="LOCAL" />
+      <updated>1751129978890</updated>
+    </task>
+    <task id="LOCAL-00159" summary="volo di prova in building phase">
+      <option name="closed" value="true" />
+      <created>1751145466111</created>
+      <option name="number" value="00159" />
+      <option name="presentableId" value="LOCAL-00159" />
+      <option name="project" value="LOCAL" />
+      <updated>1751145466111</updated>
+    </task>
+    <task id="LOCAL-00160" summary="volo di prova in building phase">
+      <option name="closed" value="true" />
+      <created>1751145600586</created>
+      <option name="number" value="00160" />
+      <option name="presentableId" value="LOCAL-00160" />
+      <option name="project" value="LOCAL" />
+      <updated>1751145600586</updated>
+    </task>
+    <task id="LOCAL-00161" summary="volo di prova in flight phase">
+      <option name="closed" value="true" />
+      <created>1751150288070</created>
+      <option name="number" value="00161" />
+      <option name="presentableId" value="LOCAL-00161" />
+      <option name="project" value="LOCAL" />
+      <updated>1751150288070</updated>
+    </task>
+    <task id="LOCAL-00162" summary="messo a posto">
+      <option name="closed" value="true" />
+      <created>1751151175524</created>
+      <option name="number" value="00162" />
+      <option name="presentableId" value="LOCAL-00162" />
+      <option name="project" value="LOCAL" />
+      <updated>1751151175524</updated>
+    </task>
+    <task id="LOCAL-00163" summary="messo a posto">
+      <option name="closed" value="true" />
+      <created>1751151200725</created>
+      <option name="number" value="00163" />
+      <option name="presentableId" value="LOCAL-00163" />
+      <option name="project" value="LOCAL" />
+      <updated>1751151200725</updated>
+    </task>
+    <task id="LOCAL-00164" summary="messaggi">
+      <option name="closed" value="true" />
+      <created>1751194146389</created>
+      <option name="number" value="00164" />
+      <option name="presentableId" value="LOCAL-00164" />
+      <option name="project" value="LOCAL" />
+      <updated>1751194146389</updated>
+    </task>
+    <task id="LOCAL-00165" summary="messaggi">
+      <option name="closed" value="true" />
+      <created>1751194763846</created>
+      <option name="number" value="00165" />
+      <option name="presentableId" value="LOCAL-00165" />
+      <option name="project" value="LOCAL" />
+      <updated>1751194763846</updated>
+    </task>
+    <task id="LOCAL-00166" summary="messaggi">
+      <option name="closed" value="true" />
+      <created>1751194797833</created>
+      <option name="number" value="00166" />
+      <option name="presentableId" value="LOCAL-00166" />
+      <option name="project" value="LOCAL" />
+      <updated>1751194797833</updated>
+    </task>
+    <task id="LOCAL-00167" summary="messaggi tileUP">
+      <option name="closed" value="true" />
+      <created>1751200393413</created>
+      <option name="number" value="00167" />
+      <option name="presentableId" value="LOCAL-00167" />
+      <option name="project" value="LOCAL" />
+      <updated>1751200393413</updated>
+    </task>
+    <task id="LOCAL-00168" summary="ignore">
+      <option name="closed" value="true" />
+      <created>1751204147272</created>
+      <option name="number" value="00168" />
+      <option name="presentableId" value="LOCAL-00168" />
+      <option name="project" value="LOCAL" />
+      <updated>1751204147272</updated>
+    </task>
+    <task id="LOCAL-00169" summary="messaggi e tile girate">
+      <option name="closed" value="true" />
+      <created>1751211339311</created>
+      <option name="number" value="00169" />
+      <option name="presentableId" value="LOCAL-00169" />
+      <option name="project" value="LOCAL" />
+      <updated>1751211339311</updated>
+    </task>
+    <task id="LOCAL-00170" summary="playerboard e controller">
+      <option name="closed" value="true" />
+      <created>1751216629498</created>
+      <option name="number" value="00170" />
+      <option name="presentableId" value="LOCAL-00170" />
+      <option name="project" value="LOCAL" />
+      <updated>1751216629498</updated>
+    </task>
+    <task id="LOCAL-00171" summary="playerboard e controller">
+      <option name="closed" value="true" />
+      <created>1751217194564</created>
+      <option name="number" value="00171" />
+      <option name="presentableId" value="LOCAL-00171" />
+      <option name="project" value="LOCAL" />
+      <updated>1751217194564</updated>
+    </task>
+    <task id="LOCAL-00172" summary="flight rotate">
+      <option name="closed" value="true" />
+      <created>1751217515207</created>
+      <option name="number" value="00172" />
+      <option name="presentableId" value="LOCAL-00172" />
+      <option name="project" value="LOCAL" />
+      <updated>1751217515207</updated>
+    </task>
+    <task id="LOCAL-00173" summary="flight">
+      <option name="closed" value="true" />
+      <created>1751220862195</created>
+      <option name="number" value="00173" />
+      <option name="presentableId" value="LOCAL-00173" />
+      <option name="project" value="LOCAL" />
+      <updated>1751220862195</updated>
+    </task>
+    <task id="LOCAL-00174" summary="flight">
+      <option name="closed" value="true" />
+      <created>1751224915280</created>
+      <option name="number" value="00174" />
+      <option name="presentableId" value="LOCAL-00174" />
+      <option name="project" value="LOCAL" />
+      <updated>1751224915280</updated>
+    </task>
+    <task id="LOCAL-00175" summary="flight">
+      <option name="closed" value="true" />
+      <created>1751224946171</created>
+      <option name="number" value="00175" />
+      <option name="presentableId" value="LOCAL-00175" />
+      <option name="project" value="LOCAL" />
+      <updated>1751224946172</updated>
+    </task>
+    <task id="LOCAL-00176" summary="tutto">
+      <option name="closed" value="true" />
+      <created>1751226758237</created>
+      <option name="number" value="00176" />
+      <option name="presentableId" value="LOCAL-00176" />
+      <option name="project" value="LOCAL" />
+      <updated>1751226758237</updated>
+    </task>
+    <task id="LOCAL-00177" summary="test">
+      <option name="closed" value="true" />
+      <created>1751227028631</created>
+      <option name="number" value="00177" />
+      <option name="presentableId" value="LOCAL-00177" />
+      <option name="project" value="LOCAL" />
+      <updated>1751227028631</updated>
+    </task>
+    <task id="LOCAL-00178" summary="test">
+      <option name="closed" value="true" />
+      <created>1751227610842</created>
+      <option name="number" value="00178" />
+      <option name="presentableId" value="LOCAL-00178" />
+      <option name="project" value="LOCAL" />
+      <updated>1751227610842</updated>
+    </task>
+    <option name="localTasksCounter" value="179" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="7756d6b2-510f-4697-a032-38752f5dcfec" value="TOOL_WINDOW" />
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="7756d6b2-510f-4697-a032-38752f5dcfec">
+          <value>
+            <State />
+          </value>
+        </entry>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="scene iniziali" />
+    <MESSAGE value="cambiati messaggi in classi semplici" />
+    <MESSAGE value="Serializable" />
+    <MESSAGE value="Messo a posto" />
+    <MESSAGE value="FlightPhase" />
+    <MESSAGE value="buildphase" />
+    <MESSAGE value="buildphase 1" />
+    <MESSAGE value="buildphase 2" />
+    <MESSAGE value="flight scene quasi a posto&#10;(pusho perchè ora devo cambaire la dimensione delle cose e ho paura venga un casino)" />
+    <MESSAGE value="a posto" />
+    <MESSAGE value="push" />
+    <MESSAGE value="push tutto" />
+    <MESSAGE value="push finale" />
+    <MESSAGE value="volo di prova in building phase" />
+    <MESSAGE value="volo di prova in flight phase" />
+    <MESSAGE value="messo a posto" />
+    <MESSAGE value="messaggi" />
+    <MESSAGE value="messaggi tileUP" />
+    <MESSAGE value="ignore" />
+    <MESSAGE value="messaggi e tile girate" />
+    <MESSAGE value="playerboard e controller" />
+    <MESSAGE value="flight rotate" />
+    <MESSAGE value="flight" />
+    <MESSAGE value="tutto" />
+    <MESSAGE value="test" />
+    <option name="LAST_COMMIT_MESSAGE" value="test" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/RMI/ClientMain.java</url>
+          <line>23</line>
+          <properties class="RMI.ClientMain">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Controller/ControllerTest.java</url>
+          <line>18</line>
+          <properties class="Controller.ControllerTest" method="testStartBuildPhase">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/DrillTest.java</url>
+          <line>46</line>
+          <properties class="Model.DrillTest" method="testGetPowerAsync_type2_upDirection_useBattery">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/DrillTest.java</url>
+          <line>108</line>
+          <properties class="Model.DrillTest" method="testGetPowerAsync_type2_nonUpDirection_noBatteryUse">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/PiratesTest.java</url>
+          <line>12</line>
+          <properties class="Model.PiratesTest" method="playCardTest_immediateDefeat">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/GameboardTest.java</url>
+          <line>152</line>
+          <properties class="Model.GameboardTest" method="testOptionalFlipByPlayer">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/PlayerBoardTest.java</url>
+          <line>14</line>
+          <properties class="Model.PlayerBoardTest" method="testAddTile">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>1469</line>
+          <properties class="Controller.Controller">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="32" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/Card.java</url>
+          <line>138</line>
+          <properties class="Model.Card" method="getImagePath">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/HousingUnitTest.java</url>
+          <line>45</line>
+          <properties class="Model.HousingUnitTest" method="testEpidemicAstronauts">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/HeaterTest.java</url>
+          <line>66</line>
+          <properties class="Model.HeaterTest" method="testRotateDirection">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="41" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/Game.java</url>
+          <line>554</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>321</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>339</line>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/RMI/ClientMain.java</url>
+          <line>22</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/AbandonedStationTest.java</url>
+          <line>16</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/GameboardTest.java</url>
+          <line>153</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/OpenSpaceTest.java</url>
+          <line>15</line>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/PlayerBoard.java</url>
+          <line>635</line>
+          <option name="timeStamp" value="21" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Network/ConnectionFactory.java</url>
+          <line>58</line>
+          <option name="timeStamp" value="22" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>305</line>
+          <option name="timeStamp" value="23" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Network/Rmi/GameClientImpl.java</url>
+          <line>54</line>
+          <option name="timeStamp" value="24" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>1478</line>
+          <option name="timeStamp" value="27" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/View/GUI/JavaFXGUI.java</url>
+          <line>12</line>
+          <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/PlayerBoard.java</url>
+          <line>1403</line>
+          <option name="timeStamp" value="30" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/PlayerBoard.java</url>
+          <line>64</line>
+          <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Model/Gameboard.java</url>
+          <line>153</line>
+          <option name="timeStamp" value="34" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>1685</line>
+          <option name="timeStamp" value="35" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Controller/Controller.java</url>
+          <line>435</line>
+          <option name="timeStamp" value="36" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/GUI/scene/gridbaseddraggable/GameSceneBuilder.java</url>
+          <line>470</line>
+          <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/test/java/Model/DrillTest.java</url>
+          <line>11</line>
+          <option name="timeStamp" value="39" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/GUI/JavaFXGUI.java</url>
+          <line>22</line>
+          <option name="timeStamp" value="42" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/GUI/scene/FlightSceneController.java</url>
+          <line>313</line>
+          <option name="timeStamp" value="43" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/GUI/scene/gridbaseddraggable/Application.java</url>
+          <line>40</line>
+          <option name="timeStamp" value="44" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/View/GuiRunner/GUI/scene/gridbaseddraggable/GameSceneBuilder.java</url>
+          <line>870</line>
+          <option name="timeStamp" value="45" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-field">
+          <url>file://$PROJECT_DIR$/JavaProject/src/main/java/Message/AskTilePlacementMessage.java</url>
+          <line>12</line>
+          <properties field="tile" class="Message.AskTilePlacementMessage" />
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/git_ignore$ShieldTest.ic" NAME="ShieldTest Coverage Results" MODIFIED="1750787539346" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$PlayCardVisitorTest.ic" NAME="PlayCardVisitorTest Coverage Results" MODIFIED="1750792474868" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$PlayerTest.ic" NAME="PlayerTest Coverage Results" MODIFIED="1750792396408" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$PipeTest.ic" NAME="PipeTest Coverage Results" MODIFIED="1750792563438" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$TileFactoryTest.ic" NAME="TileFactoryTest Coverage Results" MODIFIED="1750785858602" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$CentralHousingUnitTest.ic" NAME="CentralHousingUnitTest Coverage Results" MODIFIED="1750794353464" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$TileTest.ic" NAME="TileTest Coverage Results" MODIFIED="1750785424435" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$All_in_ing_sw_2025_Nazzarelli_Grossi_Grasselli_Gadiaga_v1_1.ic" NAME="All in ing-sw-2025-Nazzarelli-Grossi-Grasselli-Gadiaga v1.1 Coverage Results" MODIFIED="1751227278839" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/git_ignore$HeaterTest.ic" NAME="HeaterTest Coverage Results" MODIFIED="1750794039037" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$CardTest.ic" NAME="CardTest Coverage Results" MODIFIED="1750794526263" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$AbandonedShipTest.ic" NAME="AbandonedShipTest Coverage Results" MODIFIED="1750845626322" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$HousingUnitTest.ic" NAME="HousingUnitTest Coverage Results" MODIFIED="1750793839086" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$ControllerTest.ic" NAME="ControllerTest Coverage Results" MODIFIED="1750796270771" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Controller.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$ActionTest.ic" NAME="ActionTest Coverage Results" MODIFIED="1750794739191" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$DeckTest.ic" NAME="DeckTest Coverage Results" MODIFIED="1750794264714" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$AlienAddOnTest.ic" NAME="AlienAddOnTest Coverage Results" MODIFIED="1750794617785" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$PowerCenterTest.ic" NAME="PowerCenterTest Coverage Results" MODIFIED="1750792130296" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$StardustTest.ic" NAME="StardustTest Coverage Results" MODIFIED="1750787414404" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$AlienTest.ic" NAME="AlienTest Coverage Results" MODIFIED="1750845643336" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$StorageTest.ic" NAME="StorageTest Coverage Results" MODIFIED="1750785668840" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$RocketTest.ic" NAME="RocketTest Coverage Results" MODIFIED="1750787710992" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$DrillTest__1_.ic" NAME="DrillTest (1) Coverage Results" MODIFIED="1750774994698" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/git_ignore$DrillTest.ic" NAME="DrillTest Coverage Results" MODIFIED="1750794124945" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>Model.*</FILTER>
+    </SUITE>
+  </component>
+</project>

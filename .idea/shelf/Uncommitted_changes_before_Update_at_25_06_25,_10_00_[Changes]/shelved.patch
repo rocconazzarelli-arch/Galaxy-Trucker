@@ -1,0 +1,19 @@
+Index: JavaProject/src/main/java/Network/ServerMainTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package Network;\n\n\nimport Network.RoomManager;\nimport Controller.Controller;\nimport Model.*;\nimport Network.Rmi.GameServerImpl;\nimport Network.Socket.SocketServerManager;\n\nimport java.rmi.Naming;\nimport java.rmi.registry.LocateRegistry;\n\n/**\n * Server che supporta sia client RMI che Socket.\n * Deve essere eseguito sul computer che funge da host della partita.\n */\n//\npublic class ServerMainTest {\n//\n    public static void main(String[] args) {\n        try {\n\n            // Configura l'indirizzo IP del server\n            String serverIp = \"172.20.10.3\";\n            String port = \"1099\";\n            System.setProperty(\"java.rmi.server.hostname\", serverIp);\n\n\n            // Avvia RMI registry sulla porta 1099\n            LocateRegistry.createRegistry(1099);\n\n\n            // Creare una roomManager unica\n            RoomManager roomManager;\n            roomManager = new RoomManager();\n\n\n            // Inizializza model e controller\n              Game game = new Game(0, null, null);\n              Controller controller = new Controller(game);\n              game.setController(controller);\n              game.setGameState(GameState.LOGIN);\n\n\n            // Avvia server RMI (binding al registry)\n            GameServerImpl rmiServer = new GameServerImpl(null, null, roomManager);\n            Naming.rebind(\"//\" + serverIp + \":\" + port + \"/GameServer\", rmiServer);\n            System.out.println(\"[RMI] Server attivo su: \" + serverIp + \":\" + port + \"/GameServer\");\n\n            // **AVVIA SERVER SOCKET**\n            int socketPort = 2727; // stessa porta che usa il client socket\n            SocketServerManager socketServer = new SocketServerManager(socketPort, roomManager);\n            socketServer.start();  // avvia l'ascolto del server socket\n            System.out.println(\"[Socket] Server attivo su porta: \" + socketPort);\n\n\n            // Ora il server rimane attivo per entrambe le connessioni\n\n\n        } catch (Exception e) {\n            System.err.println(\"Errore avvio server: \" + e.getMessage());\n            e.printStackTrace();\n        }\n    }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/JavaProject/src/main/java/Network/ServerMainTest.java b/JavaProject/src/main/java/Network/ServerMainTest.java
+--- a/JavaProject/src/main/java/Network/ServerMainTest.java	(revision 34a515e1ba04b5e6028e1c710a95d5916156b9d0)
++++ b/JavaProject/src/main/java/Network/ServerMainTest.java	(date 1750799970328)
+@@ -21,7 +21,7 @@
+         try {
+ 
+             // Configura l'indirizzo IP del server
+-            String serverIp = "172.20.10.3";
++            String serverIp = "172.20.10.2";
+             String port = "1099";
+             System.setProperty("java.rmi.server.hostname", serverIp);
+ 
