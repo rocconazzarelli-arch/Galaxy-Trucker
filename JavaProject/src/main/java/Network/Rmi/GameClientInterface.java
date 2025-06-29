@@ -24,4 +24,5 @@ public interface GameClientInterface extends Remote, Serializable {
      * @throws RemoteException if the communication with the client fails
      */
     void notify(Message message) throws RemoteException;
+    void setNickname(String nickname) throws RemoteException;
 }

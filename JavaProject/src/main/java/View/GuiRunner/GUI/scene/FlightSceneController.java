@@ -46,8 +46,8 @@ public class FlightSceneController implements GenericSceneController {
 
     public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         SceneController.setActiveController(this);
-        //String currentNickname = gui.getConnection().getNickname();
-        String currentNickname= "Alice";
+        String currentNickname = gui.getConnection().getNickname();
+        //String currentNickname= "Alice";
 
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -234,14 +234,10 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     public void updateRocketPositions(String[] pathArray) {
-        System.out.println("updateRocketPositions in Flight SceneController è partito");
         Platform.runLater(() -> {
             for (int i = 0; i < pathArray.length; i++) {
                 Pane slot = rocketSlots[i];
-                if (slot != null) {
-                    slot.getChildren().clear();
-                }
-
+                slot.getChildren().clear();
 
                 if (pathArray[i] != null) {
                     String color = pathArray[i].toLowerCase();
@@ -267,7 +263,7 @@ public class FlightSceneController implements GenericSceneController {
             Image image = new Image(getClass().getResourceAsStream(fullPath));
             cardImageView.setImage(image);
 
-            // ✨ ANIMAZIONE: fade-in
+            // ANIMAZIONE: fade-in
             cardImageView.setOpacity(0);
             javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(javafx.util.Duration.millis(500), cardImageView);
             ft.setFromValue(0);
@@ -407,6 +403,7 @@ public class FlightSceneController implements GenericSceneController {
                 Pane visualBoard = view.getVisualBoard();
 
                 visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+                System.out.println("Rimosse tutte le tile");
 
                 populateBoardVisualsFromLogic(visualBoard, matrix.get(nickname));
 
