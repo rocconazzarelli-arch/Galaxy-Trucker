@@ -178,7 +178,7 @@ public class Controller implements CardVisitor, Serializable {
         for(Player p : incompletes){
             preparePlayerForGame(p);
             System.out.println(p.getNickname() + " didn't complete their ship. Player put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation());
-            update(new GenericConfirmationMessage(p.getNickname(), "You didn't complete your ship. Ypu wll be put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation()));
+            update(new GenericConfirmationMessage(p.getNickname(), true,"You didn't complete your ship. Ypu wll be put in the Gameboard randomly at position: "+ p.getMyRocket().getBoardLocation()));
         }
 
         System.out.println("You can play the first card!");
@@ -1147,20 +1147,6 @@ public class Controller implements CardVisitor, Serializable {
         return future;
     }
 
-    /**
-     * Asynchronously asks the player to choose the type of passenger to board and returns the choice.
-     *
-     * @param playerNickname the nickname of the player to ask.
-     * @param message the message prompting the player for a passenger type.
-     * @return a that completes with the chosen passenger type.
-     */
-
-//    public CompletableFuture<String> askPassengerTypeAsync(String playerNickname, AskPassengerTypeMessage message) {
-//        CompletableFuture<String> future = new CompletableFuture<>();
-//        pendingPassengerTypeResponses.put(playerNickname, future::complete);
-//        this.update(message);
-//        return future;
-//    }
 
     /**
      * Asynchronously asks the player whether to keep a cargo and returns their yes/no response.
