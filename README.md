@@ -20,7 +20,7 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 
 ### UML
 Di seguito vengono riportati alcuni dei diagrammi uml più significativi
- - [UML INIZIALI](deliverables/final/UML/UML_INIZIALI)  
+ - [UML INIZIALI](deliverables/final/UML/UML%25INIZIALI)
  - [UML FINALI](deliverables/final/UML/UML_FINALI)
 
 
