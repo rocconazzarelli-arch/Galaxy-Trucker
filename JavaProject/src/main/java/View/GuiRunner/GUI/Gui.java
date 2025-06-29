@@ -120,15 +120,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     }
 
-    @Override
-    /**
-     * Handles the result of the login attempt.
-     *
-     * @param validNickname true if the nickname was accepted
-     * @param connectionEstablished true if the connection to the server was successful
-     */
-    public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
-    }
+
 
     @Override
     /**
@@ -163,21 +155,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
 
-    @Override
-    /**
-     * Displays the full list of players (e.g. in lobby or in-game).
-     *
-     * @param players list of player nicknames
-     */
-    public void showPlayersList(List<String> players) {}
 
-    @Override
-    /**
-     * Displays the final or current scoreboard.
-     *
-     * @param scoreBoardMap map of players and their scores
-     */
-    public void showScoreBoard(Map<String, Integer> scoreBoardMap) {}
 
     /**
      * Asks the player what to do with a drawn tile (e.g., place, reserve, discard).
@@ -444,13 +422,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
 
-    /**
-     * Called when the game model is updated (not yet implemented).
-     */
-    @Override
-    public void showModelUpdate() {
 
-    }
 
     /**
      * Asks the player if they want to re-enter an ongoing game (not yet implemented).
@@ -473,15 +445,6 @@ public class Gui extends ViewObservable implements View, Serializable {
                 controller.updateRocketPositions(pathArray);
             }
         });
-    }
-
-    /**
-     * Shows a message to the first player (not implemented).
-     *
-     * @param message the message to display
-     */
-    @Override
-    public void showFirstPlayerMessage(String message) {
     }
 
     /**
