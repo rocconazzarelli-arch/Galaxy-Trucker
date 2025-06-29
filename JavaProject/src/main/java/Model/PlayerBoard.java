@@ -9,40 +9,55 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-// Classe che rappresenta la plancia personale di un giocatore.
-// Gestisce la matrice di tile della nave, passeggeri, batterie, scorte iniziali, costruzione, punteggi, e logiche di difesa e attacco.
-
+/**
+ * Represents a player's personal game board.
+ * <p>
+ * This class manages the spaceship layout as a 2D grid of tiles, as well as player-specific
+ * game elements such as passengers, batteries, reserved tiles, ship construction rules, and
+ * attack/defense logic during gameplay.
+ */
 public class PlayerBoard implements Serializable {
-    // Numero di righe della plancia
+
+    // Total number of rows in the board grid
     private int numRows;
+    // Minimum number of rows required to build a valid ship
     private int minRows;
 
-    // Numero di colonne della plancia
+    // Minimum number of columns required to build a valid ship
     private int numColumns;
+    // Total number of columns in the board grid
     private int minColumns;
 
-    //PosVietate
+    // Set of forbidden positions (e.g., used to limit where tiles can be placed)
     private Set<String> posVietate;
 
-    // Matrice che rappresenta la disposizione delle tile del giocatore
+    // 2D array that holds the placed tiles, representing the spaceship
     private Tile[][] matrixBoard;
 
-    // Giocatore proprietario della plancia
+    // Reference to the player who owns this board
     private Player player;
 
-    // Potenza totale fornita dai passeggeri (astronauti e alieni)
+    // Total power contributed by the crew on this board (astronauts and aliens)
     private int passengersPower;
 
-    // Numero di batterie attualmente disponibili
+    // Current number of available batteries on the ship
     private int numberBatteries;
 
-    // Array di tile riservate inizialmente dal giocatore (massimo 2)
+    // Array holding up to 2 tiles the player reserved at the beginning
     private Tile[] stockInitialArray;
 
     //Controller
     private Controller controller;
 
-    // Costruttore
+
+    /**
+     * Creates a new PlayerBoard for the given player.
+     * Initializes the board dimensions, tile grid, reserved tiles,
+     * and sets up the initial game state for passengers and batteries.
+     *
+     * @param player the player who owns this board
+     * @param controller the main game controller
+     */
     public PlayerBoard(Player player, Controller controller) {
         this.numRows = 10;
         this.minRows= 5;
@@ -57,25 +72,55 @@ public class PlayerBoard implements Serializable {
         setPosVietate(false);
     }
 
-
+    /**
+     * Updates the controller reference for this board.
+     * This may be needed during reconnection or re-initialization.
+     *
+     * @param controller the new game controller
+     */
     public void setController(Controller controller) {
         this.controller = controller;
     }
+
+    /**
+     * returns the controller
+     * @return controller
+     */
     public Controller getController(){
         return this.controller;
     }
 
+    /**
+     * @return the total number of rows in the board grid
+     */
     public int getNumRows() {
         return numRows;
     }
+
+    /**
+     * @return the total number of columns in the board grid
+     */
     public int getNumColumns() {
         return numColumns;
     }
 
+    /**
+     * Returns the tile placed at the given position in the board.
+     *
+     * @param row the row index
+     * @param column the column index
+     * @return the Tile object at that position, or null if empty
+     */
     public Tile getMatrixTile(int row, int column) {
         return matrixBoard[row][column];
     }
 
+    /**
+     * Sets up the forbidden positions on the board based on the game mode.
+     * Some positions are blocked for ship construction to guide players during the learning mode.
+     *
+     * @param isLearningFlight true if the game is in learning mode, false otherwise
+     */
     public void setPosVietate(boolean isLearningFlight){
         if(isLearningFlight){
             posVietate = new HashSet<>(List.of(
@@ -89,6 +134,14 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    /**
+     * Prints a visual representation of the player's board to the system console.
+     * - Shows "_" for empty cells
+     * - First letter of each tile class for placed tiles
+     * - Blank space for forbidden positions
+     *
+     * Used mainly for debugging or console-based display.
+     */
     public void printGameBoard() {
         for (int i = minRows; i < numRows; i++) {
             for (int j = minColumns; j < numColumns; j++) {
@@ -105,6 +158,13 @@ public class PlayerBoard implements Serializable {
             System.out.println();
         }
     }
+
+    /**
+     * Builds a string representation of the player’s board and sends it to the given player via the controller.
+     * The board is formatted similarly to printGameBoard(), but returned as a message rather than printed.
+     *
+     * @param recipientNickname the nickname of the player who should receive the board view
+     */
     public void printPlayerBoard2( String recipientNickname) {
         StringBuilder shipRepresentation = new StringBuilder();
 
@@ -123,17 +183,27 @@ public class PlayerBoard implements Serializable {
             shipRepresentation.append("\n");
         }
 
-        // Invia il messaggio con la rappresentazione della nave al giocatore
         this.controller.update(new PrintShipMessage(recipientNickname, shipRepresentation.toString()));
     }
 
-
+    /**
+     * Assigns the player that owns this board.
+     *
+     * @param player the Player object to associate with this board
+     */
     public void setPlayer (Player player) {
         this.player = player;
     }
 
 
-    // Metodo per aggiungere una tessera
+    /**
+     * Places a tile on the board at the specified coordinates, if the cell is valid and empty.
+     * Also sends a message to the player through the controller if successful or if there's an error.
+     *
+     * @param tile  the tile to be placed
+     * @param row   the row on the board
+     * @param col   the column on the board
+     */
     public void addTile(Tile tile, int row, int col) {
         tile.setRow(row);
         tile.setCol(col);
@@ -159,6 +229,14 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    /**
+     * Same as {@code addTile}, but does not send any messages through the controller.
+     * Only logs the placement or issues to the console. Used internally when messages aren't needed.
+     *
+     * @param tile  the tile to be placed
+     * @param row   the row on the board
+     * @param col   the column on the board
+     */
     public void addTileSenzaMessaggi(Tile tile, int row, int col) {
         tile.setRow(row);
         tile.setCol(col);
@@ -183,7 +261,12 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    // Metodo per contare i connettori aperti
+    /**
+     * Counts the total number of open connectors (non-matching connectors) on the player board.
+     * A connector is considered open if it doesn't connect to another tile in the adjacent cell.
+     *
+     * @return the number of open connectors currently on the board
+     */
     public int countOpenConnectors() {
         int openConnectors = 0;
         for (int i = 0; i < numRows; i++) {
@@ -223,99 +306,125 @@ public class PlayerBoard implements Serializable {
         return openConnectors;
     }
 
+    /**
+     * Checks if all tiles on the board are valid and correctly connected.
+     *
+     * It verifies:
+     * - if connectors between adjacent tiles match
+     * - if drills are not blocked by another tile in front of them
+     * - if heaters are pointing downward into empty space
+     * - if every tile is connected to the central housing unit
+     *
+     * If a tile is incorrect, it gets removed (unless it's the central unit), and the check restarts.
+     *
+     * @return true if the board is valid, false otherwise
+     */
     public boolean checkBoardConnections() {
-        for (int i = 0; i < numRows; i++) {
-            for (int j = 0; j < numColumns; j++) {
-                if (matrixBoard[i][j] == null) continue;
+        boolean changed;
+        do {
+            changed = false;
 
-                Tile currentTile = matrixBoard[i][j];
+            for (int i = 0; i < numRows; i++) {
+                for (int j = 0; j < numColumns; j++) {
+                    if (matrixBoard[i][j] == null) continue;
 
-                // Connessione sinistra
-                if (j > 0 && matrixBoard[i][j - 1] != null &&
-                        !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
-                    System.out.println("Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Errore connessione sinistra tra (" + i + "," + (j - 1) + ") e (" + i + "," + j + ")"));
-                    if (!(i == 7 && j - 1 == 7)) deleteTile(i, j - 1);
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    return checkBoardConnections();
-                }
+                    Tile currentTile = matrixBoard[i][j];
 
-                // Connessione destra
-                if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
-                        !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
-                    System.out.println("Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Errore connessione destra tra (" + i + "," + j + ") e (" + i + "," + (j + 1) + ")"));
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    if (!(i == 7 && j + 1 == 7)) deleteTile(i, j + 1);
-                    return checkBoardConnections();
-                }
+                    if (j > 0 && matrixBoard[i][j - 1] != null &&
+                            !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
+                        handleInvalidConnection(i, j - 1, i, j, "sinistra");
+                        changed = true;
+                        break;
+                    }
 
-                // Connessione sopra
-                if (i > 0 && matrixBoard[i - 1][j] != null &&
-                        !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
-                    System.out.println("Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Errore connessione sopra tra (" + i + "," + j + ") e (" + (i - 1) + "," + j + ")"));
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    if (!(i - 1 == 7 && j == 7)) deleteTile(i - 1, j);
-                    return checkBoardConnections();
-                }
+                    if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
+                            !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
+                        handleInvalidConnection(i, j, i, j + 1, "destra");
+                        changed = true;
+                        break;
+                    }
 
-                // Connessione sotto
-                if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
-                        !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
-                    System.out.println("Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Errore connessione sotto tra (" + (i + 1) + "," + j + ") e (" + i + "," + j + ")"));
-                    if (!(i + 1 == 7 && j == 7)) deleteTile(i + 1, j);
-                    if (!(i == 7 && j == 7)) deleteTile(i, j);
-                    return checkBoardConnections();
-                }
+                    if (i > 0 && matrixBoard[i - 1][j] != null &&
+                            !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
+                        handleInvalidConnection(i, j, i - 1, j, "sopra");
+                        changed = true;
+                        break;
+                    }
 
-                // Drill
-                if (currentTile instanceof Drill) {
-                    int[] dir = ((Drill) currentTile).getDirections();
-                    if ((dir[0] == 1 && j > 0 && matrixBoard[i][j - 1] != null) ||
-                            (dir[1] == 1 && i > 0 && matrixBoard[i - 1][j] != null) ||
-                            (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
-                            (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                        System.out.println("Tile davanti a un drill in (" + i + ", " + j + ")");
-                        controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile davanti a un drill in (" + i + ", " + j + ")"));
-                        if (!(i == 7 && j == 7)) deleteTile(i, j);
-                        return checkBoardConnections();
+                    if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
+                            !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
+                        handleInvalidConnection(i + 1, j, i, j, "sotto");
+                        changed = true;
+                        break;
+                    }
+
+                    if (currentTile instanceof Drill) {
+                        int[] dir = ((Drill) currentTile).getDirections();
+                        if ((dir[0] == 1 && j > 0 && matrixBoard[i][j - 1] != null) ||
+                                (dir[1] == 1 && i > 0 && matrixBoard[i - 1][j] != null) ||
+                                (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
+                                (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un drill in (" + i + ", " + j + ")"));
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
+                    }
+
+                    if (currentTile instanceof Heater) {
+                        int[] dir = ((Heater) currentTile).getDirections();
+                        if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile davanti a un heater in (" + i + ", " + j + ")"));
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
                     }
                 }
+                if (changed) break;
+            }
 
-                // Heater
-                if (currentTile instanceof Heater) {
-                    int[] dir = ((Heater) currentTile).getDirections();
-                    if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                        System.out.println("Errore heater in (" + i + ", " + j + ")");
-                        controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile davanti a un heater in (" + i + ", " + j + ")"));
-                        if (!(i == 7 && j == 7)) deleteTile(i, j);
-                        return checkBoardConnections();
+            if (!changed) {
+                boolean[][] connected = new boolean[numRows][numColumns];
+                markConnectedTiles(7, 7, connected);
+                for (int i = 0; i < numRows; i++) {
+                    for (int j = 0; j < numColumns; j++) {
+                        if (matrixBoard[i][j] != null && !connected[i][j] && !(i == 7 && j == 7)) {
+                            deleteTile(i, j);
+                            changed = true;
+                            break;
+                        }
                     }
+                    if (changed) break;
                 }
             }
-        }
 
-        // Controllo connessioni alla centrale
-        boolean[][] connected = new boolean[numRows][numColumns];
-        markConnectedTiles(7, 7, connected);
+        } while (changed);
 
-        // Rimuovi solo una tile scollegata alla volta
-        for (int i = 0; i < numRows; i++) {
-            for (int j = 0; j < numColumns; j++) {
-                if (matrixBoard[i][j] != null && !connected[i][j]) {
-                    if (i == 7 && j == 7) continue; // non rimuovere la centrale
-                    System.out.println("Tile scollegata in (" + i + ", " + j + "), rimossa");
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile scollegata in (" + i + ", " + j + "), rimossa"));
-                    deleteTile(i, j);
-                    return checkBoardConnections();
-                }
-            }
-        }
         return true;
     }
 
+    private void handleInvalidConnection(int i1, int j1, int i2, int j2, String direction) {
+        int dist1 = Math.abs(i1 - 7) + Math.abs(j1 - 7);
+        int dist2 = Math.abs(i2 - 7) + Math.abs(j2 - 7);
+        System.out.println("Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")");
+        controller.update(new GenericConfirmationMessage(player.getNickname(), "Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")"));
+        if (dist1 >= dist2 && !(i1 == 7 && j1 == 7)) {
+            deleteTile(i1, j1);
+        } else if (!(i2 == 7 && j2 == 7)) {
+            deleteTile(i2, j2);
+        }
+    }
+
+
+    /**
+     * Verifies whether the horizontal connectors between two adjacent tiles match.
+     * The method checks the right side of the left tile and the left side of the right tile.
+     *
+     * @param tileleft the tile on the left
+     * @param tileright the tile on the right
+     * @return true if the horizontal connectors are compatible
+     */
     public boolean matchesConnectorHor(Tile tileleft, Tile tileright) {
         if (tileleft.getConnectors()[2] == tileright.getConnectors()[0] || (tileleft.getConnectors()[2] == 3 && tileright.getConnectors()[0] != 0) ||(tileleft.getConnectors()[2] != 0 && tileright.getConnectors()[0] == 3)) {
             return true;
@@ -324,7 +433,14 @@ public class PlayerBoard implements Serializable {
         }
     }
 
-
+    /**
+     * Verifies whether the vertical connectors between two adjacent tiles match.
+     * The method checks the top side of the bottom tile and the bottom side of the top tile.
+     *
+     * @param tiledown the tile below
+     * @param tileup the tile above
+     * @return true if the vertical connectors are compatible
+     */
     public boolean matchesConnectorVer(Tile tiledown, Tile tileup) {
         if (tiledown.getConnectors()[1] == tileup.getConnectors()[3] || (tiledown.getConnectors()[1] == 3 && tileup.getConnectors()[3] != 0) || (tiledown.getConnectors()[1] != 0 && tileup.getConnectors()[3] == 3)) {
             return true;
@@ -333,7 +449,19 @@ public class PlayerBoard implements Serializable {
         }
     }
 
-
+    /**
+     * Recursively marks all tiles that are correctly connected to the central housing unit.
+     * Starting from a given tile, this method checks each adjacent tile:
+     * - If the connection is valid, it continues the marking.
+     * - If the connection is invalid, it deletes the tile immediately.
+     *
+     * This method is used to identify which tiles are part of a valid network connected to the ship core.
+     *
+     * @param i the row index of the current tile
+     * @param j the column index of the current tile
+     * @param connected a matrix tracking which tiles are connected
+     * @return the updated connected matrix after the traversal
+     */
     private boolean[][] markConnectedTiles(int i, int j, boolean[][] connected) {
 
         if (i < 0 || i >= numRows || j < 0 || j >= numColumns) return connected;
@@ -342,7 +470,6 @@ public class PlayerBoard implements Serializable {
         connected[i][j] = true;
         Tile current = matrixBoard[i][j];
 
-        // sinistra
         if (j > 0 && matrixBoard[i][j - 1] != null) {
             Tile left = matrixBoard[i][j - 1];
             if (matchesConnectorHor(left, current)) {
@@ -352,7 +479,6 @@ public class PlayerBoard implements Serializable {
             }
         }
 
-        // destra
         if (j < numColumns - 1 && matrixBoard[i][j + 1] != null) {
             Tile right = matrixBoard[i][j + 1];
             if (matchesConnectorHor(current, right)) {
@@ -362,7 +488,6 @@ public class PlayerBoard implements Serializable {
             }
         }
 
-        // sopra
         if (i > 0 && matrixBoard[i - 1][j] != null) {
             Tile up = matrixBoard[i - 1][j];
             if (matchesConnectorVer(current, up)) {
@@ -372,7 +497,6 @@ public class PlayerBoard implements Serializable {
             }
         }
 
-        // sotto
         if (i < numRows - 1 && matrixBoard[i + 1][j] != null) {
             Tile down = matrixBoard[i + 1][j];
             if (matchesConnectorVer(down, current)) {
@@ -386,7 +510,20 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    // Metodo che elimina una tile quando non è connessa bene
+    /**
+     * Deletes a tile at the given coordinates, and updates the internal state of the board.
+     * This method is called when a tile is either disconnected, invalid, or removed by game events.
+     *
+     * It also handles side effects like:
+     * - removing passengers if it's a HousingUnit or AlienAddOn
+     * - reducing battery count if it's a PowerCenter
+     * - decreasing player score (except during the learning flight)
+     *
+     * Finally, it prints the updated board and re-checks all connections.
+     *
+     * @param row the row index of the tile to delete
+     * @param col the column index of the tile to delete
+     */
     public void deleteTile(int row, int col) {
         if (matrixBoard[row][col] == null) return;
 
@@ -418,9 +555,17 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    //FIREPOWER:
-    //Check the fire power of the playerBoard
-    //attenzione a quando bisogna vedere se uno vuole usare le batterie o no e bisogna fare scegliere ai giocatori in ordine
+    /**
+     * Asynchronously calculates the firepower of this player board.
+     * It adds:
+     * - +1 or +2 for each Drill (depending on battery usage, handled asynchronously)
+     * - +2 for each purple alien in a HousingUnit
+     *
+     * The result is returned as a future once all drill-related decisions are completed.
+     *
+     * @param controller the controller managing player interactions
+     * @return a CompletableFuture containing the total firepower
+     */
     public CompletableFuture<Double> checkFirePowerAsync(Controller controller) {
         CompletableFuture<Double> resultFuture = new CompletableFuture<>();
         double[] power = {0};
@@ -446,6 +591,18 @@ public class PlayerBoard implements Serializable {
 
         return resultFuture;
     }
+
+    /**
+     * Recursively processes the list of Drill tiles to calculate their total power.
+     * For each drill, the controller asks whether the player wants to use a battery if needed.
+     * Once all drills are processed, the total firepower is returned via the resultFuture.
+     *
+     * @param drills the list of drills on the board
+     * @param controller the controller handling async interactions
+     * @param index the current drill being processed
+     * @param power an array wrapping the cumulative power (used for mutation inside async chain)
+     * @param resultFuture the CompletableFuture that will eventually hold the total power
+     */
     private void processDrillPowerRecursiveAsync(List<Drill> drills, Controller controller, int index, double[] power, CompletableFuture<Double> resultFuture) {
         if (index >= drills.size()) {
             resultFuture.complete(power[0]);
@@ -459,7 +616,16 @@ public class PlayerBoard implements Serializable {
         });
     }
 
-    //HEATER:
+    /**
+     * Asynchronously calculates the total movement power available from Heaters and brown aliens.
+     * Each Heater might use a battery (if required), so this method waits for all decisions asynchronously.
+     * Brown aliens add 2 to the total power. All other tiles contribute 0.
+     *
+     * The method combines all partial results and returns the total as a CompletableFuture.
+     *
+     * @param controller the controller managing player input
+     * @return a CompletableFuture with the total heater power for this player board
+     */
     public CompletableFuture<Double> checkHeaterPowerAsync(Controller controller) {
         List<CompletableFuture<Double>> futures = new ArrayList<>();
 
@@ -472,21 +638,23 @@ public class PlayerBoard implements Serializable {
                 } else if (tile instanceof HousingUnit &&
                         ((HousingUnit) tile).getAlien() != null &&
                         ((HousingUnit) tile).getAlienColor() == AlienColor.BROWN) {
-                    // Alieno marrone aggiunge 2
                     futures.add(CompletableFuture.completedFuture(2.0));
                 } else {
-                    // Altro => aggiunge 0
                     futures.add(CompletableFuture.completedFuture(0.0));
                 }
             }
         }
 
-        // Combina tutte le future → quando tutte completate, somma i risultati
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenApply(v -> futures.stream().mapToDouble(f -> f.join()).sum());
     }
 
-    //ALIENS:
+    /**
+     * Counts the number of aliens currently present in this player’s ship.
+     * Only tiles of type HousingUnit are considered, and only if they contain an alien.
+     *
+     * @return the number of aliens onboard
+     */
     public int getAlienNumber(){
         int alienNumber = 0;
         for (Tile[] row : getMatrixBoard()) {
@@ -499,7 +667,12 @@ public class PlayerBoard implements Serializable {
         return alienNumber;
     }
 
-    //PASSENGER:
+    /**
+     * Calculates the total passenger power on the board.
+     * This includes astronauts (worth 1 each) and aliens (worth 2).
+     *
+     * @return the total passenger power currently on the board
+     */
     public int checkPassengersPower(){
         int power = 0;
         for (int i = 0; i < this.numRows; i++) {
@@ -514,13 +687,21 @@ public class PlayerBoard implements Serializable {
         return power;
     }
 
+    /**
+     * Updates the internal passengersPower attribute to match the current state of the board.
+     * This is useful after changes like removal or addition of astronauts/aliens.
+     */
     public void resetPassengers() {
         this.passengersPower = checkPassengersPower();
     }
 
-    //At the start of the game (to set the attribute)
+    /**
+     * Initializes the passengerPower attribute at the beginning of the game.
+     * Assumes the central housing unit starts with 2 astronauts, then asks the player
+     * what type of passengers to add in each HousingUnit.
+     */
     public void setPassengerPower(){
-        int number = 2; //la centralHU ha già i due astronauti
+        int number = 2;
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
                 Tile tile = matrixBoard[i][j];
@@ -532,13 +713,29 @@ public class PlayerBoard implements Serializable {
         }
         this.passengersPower = number;
     }
-    //During the game to modify the attribute and the tiles
+
+    /**
+     * Modifies the number of passengers on the board after a loss (e.g., due to an event).
+     * Automatically updates the passengerPower attribute after removal.
+     *
+     * @param passengerLoss how many passenger points to remove
+     * @param controller the controller managing player messages
+     */
     public void modifyPassengerPower(int passengerLoss, Controller controller){
         deletePassenger(passengerLoss, controller);
         resetPassengers();
         System.out.println("Passengers power of "+ getPlayer().getNickname() +": " + passengersPower);
         controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Passengers power of "+ getPlayer().getNickname() +": " + passengersPower));
     }
+
+    /**
+     * Recursively removes the specified number of passengers (astronauts or aliens).
+     * If the player is offline, it selects random housing tiles. If online, asks the player where to remove.
+     * Stops when the required number has been removed.
+     *
+     * @param remaining how many passenger points still need to be removed
+     * @param controller the controller managing async interaction
+     */
     public void deletePassenger(int remaining,Controller controller){
         if (remaining <= 0) return;
 
@@ -561,11 +758,11 @@ public class PlayerBoard implements Serializable {
             if (removed > 0) {
                 System.out.println("Passenger removed from " + row + "," + col);
                 controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Passenger removed from " + row + "," + col));
-                deletePassenger(remaining - removed, controller);  // continua ricorsivamente
+                deletePassenger(remaining - removed, controller);
             } else {
                 System.out.println("Invalid or empty tile. Asking again...");
                 controller.update(new GenericConfirmationMessage(player.getNickname(),true, "Invalid or empty tile. Asking again..."));
-                deletePassenger(remaining, controller); // riprova
+                deletePassenger(remaining, controller);
             }
         }
         controller.askTilePlacementAsync(player.getNickname(), "PASSENGER", new AskPassengerTileMessage(player.getNickname(), controller))
@@ -577,14 +774,23 @@ public class PlayerBoard implements Serializable {
                     if (removed > 0) {
                         System.out.println("Passenger removed from " + row + "," + col);
                         controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Passenger removed from " + row + "," + col));
-                        deletePassenger(remaining - removed, controller);  // continua ricorsivamente
+                        deletePassenger(remaining - removed, controller);
                     } else {
                         System.out.println("Invalid or empty tile. Asking again...");
                         controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Invalid or empty tile. Asking again..."));
-                        deletePassenger(remaining, controller); // riprova
+                        deletePassenger(remaining, controller);
                     }
                 });
     }
+
+    /**
+     * Tries to remove a passenger (astronaut or alien) from the given tile.
+     * Astronauts remove 1 point, aliens remove 2.
+     *
+     * @param row the row of the tile
+     * @param col the column of the tile
+     * @return 1 if an astronaut was removed, 2 if an alien, 0 if none
+     */
     public int tryRemovePassengerAt(int row, int col) {
         Tile tile = matrixBoard[row][col];
         if (tile == null) return 0;
@@ -598,13 +804,24 @@ public class PlayerBoard implements Serializable {
         }
         return 0;
     }
+
+    /**
+     * Returns the current value of the passengerPower attribute.
+     * This represents the total movement and battle power granted by passengers onboard.
+     *
+     * @return the current passengersPower value
+     */
     public int getPassengersPower() {
         return passengersPower;
     }
 
-
-    //Restituisce la lista di Tile che sono cabine connesse direttamente
-    // a cui quindi bisogna togliere un personaggio
+    /**
+     * Finds and returns a list of cabin tiles (HousingUnit or CentralHousingUnit)
+     * that are directly connected to at least one other cabin.
+     * Used to apply effects (like epidemics) that affect connected living areas.
+     *
+     * @return list of cabin tiles that are part of connected groups
+     */
     public List<Tile> checkCabinConnection() {
         List<Tile> connectedCabins = new ArrayList<>();
         boolean[][] visited = new boolean[numRows][numColumns];
@@ -614,7 +831,7 @@ public class PlayerBoard implements Serializable {
                 if (!visited[i][j] && (matrixBoard[i][j] instanceof HousingUnit || matrixBoard[i][j] instanceof CentralHousingUnit)) {
                     List<Tile> group = new ArrayList<>();
                     exploreConnectedCabins(i, j, visited, group);
-                    if (group.size() > 1) { // solo se almeno 2 cabine collegate
+                    if (group.size() > 1) {
                         connectedCabins.addAll(group);
                     }
                 }
@@ -623,6 +840,17 @@ public class PlayerBoard implements Serializable {
 
         return connectedCabins;
     }
+
+    /**
+     * Recursively explores all connected cabin tiles (HousingUnit or CentralHousingUnit)
+     * starting from the given position, and adds them to a group.
+     * It marks visited tiles to avoid infinite recursion.
+     *
+     * @param i the starting row
+     * @param j the starting column
+     * @param visited a 2D boolean array tracking which tiles have already been explored
+     * @param group a list where all connected cabin tiles are collected
+     */
     private void exploreConnectedCabins(int i, int j, boolean[][] visited, List<Tile> group) {
         if (i < 0 || i >= numRows || j < 0 || j >= numColumns) {
             return;
@@ -644,7 +872,15 @@ public class PlayerBoard implements Serializable {
         exploreConnectedCabins(i, j + 1, visited, group); // right
     }
 
-
+    /**
+     * Starts the process of adding cargo to the player’s available storage tiles.
+     * For each cargo:
+     * - If the player is offline: randomly places it or discards it
+     * - If online: asks whether to keep it and where to place it
+     * If the storage is full, it checks if the cargo can replace a lower-value one.
+     *
+     * @param load list of cargo values to be processed (typically from planets)
+     */
     public void addStorage(List<Integer> load){
         String playerName = getPlayer().getNickname();
 
@@ -658,7 +894,7 @@ public class PlayerBoard implements Serializable {
         if(controller.getOfflinePlayers().contains(player)){
             System.out.println("Player discarded cargo " + cargo);
             load.remove(0);
-            addStorage(load);  // passa al prossimo
+            addStorage(load);
             return;
         }else{
             controller.askKeepCargoAsync(playerName, new AskKeepCargoMessage(playerName, cargo))
@@ -666,10 +902,9 @@ public class PlayerBoard implements Serializable {
                         if (!wantsToKeep) {
                             System.out.println("Player discarded cargo " + cargo);
                             load.remove(0);
-                            addStorage(load);  // passa al prossimo
+                            addStorage(load);
                             return;
                         }
-                        // Se il player vuole tenere il cargo: chiedi dove piazzarlo
                         if(controller.getOfflinePlayers().contains(player)){
                             List<Tile> possibleTiles = new ArrayList<>();
                             Tile choosenTile= null;
@@ -698,9 +933,8 @@ public class PlayerBoard implements Serializable {
                             }
                             System.out.println("This storage is full, testing if it's possible to switch with a less valuable cargo...");
                             controller.update(new GenericConfirmationMessage(player.getNickname(),true, "This storage is full, testing if it's possible to switch with a less valuable cargo..."));
-                            // Se pieno: valutiamo la sostituzione
                             List<Integer> values = new ArrayList<>(storage.getCargoValues());
-                            values.sort(Integer::compareTo);  // ordina valori crescenti
+                            values.sort(Integer::compareTo);
 
                             if (!values.isEmpty() && values.get(0) < cargo) {
                                 storage.removeCargo(values.get(0));
@@ -712,7 +946,6 @@ public class PlayerBoard implements Serializable {
                                     return;
                                 }
                             }
-                            // Se arrivo qui, qualcosa è andato storto, si riprova
                             System.out.println("Couldn't place cargo. Asking again...");
                             controller.update(new GenericConfirmationMessage(player.getNickname(),true, "Couldn't place cargo. Asking again..."));
                             addStorage(load);
@@ -726,7 +959,7 @@ public class PlayerBoard implements Serializable {
                                         if (!(tile instanceof Storage)) {
                                             System.out.println("Invalid tile selected. Asking again...");
                                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Invalid tile selected. Asking again..."));
-                                            addStorage(load);  // Riproponi
+                                            addStorage(load);
                                             return;
                                         }
 
@@ -743,9 +976,8 @@ public class PlayerBoard implements Serializable {
                                         }
                                         System.out.println("This storage is full, testing if it's possible to switch with a less valuable cargo...");
                                         controller.update(new GenericConfirmationMessage(player.getNickname(),true, "This storage is full, testing if it's possible to switch with a less valuable cargo..."));
-                                        // Se pieno: valutiamo la sostituzione
                                         List<Integer> values = new ArrayList<>(storage.getCargoValues());
-                                        values.sort(Integer::compareTo);  // ordina valori crescenti
+                                        values.sort(Integer::compareTo);
 
                                         if (!values.isEmpty() && values.get(0) < cargo) {
                                             storage.removeCargo(values.get(0));
@@ -757,7 +989,6 @@ public class PlayerBoard implements Serializable {
                                                 return;
                                             }
                                         }
-                                        // Se arrivo qui, qualcosa è andato storto, si riprova
                                         System.out.println("Couldn't place cargo. Asking again...");
                                         controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Couldn't place cargo. Asking again..."));
                                         addStorage(load);
@@ -767,9 +998,14 @@ public class PlayerBoard implements Serializable {
         }
     }
 
-    //rimuove n cargo più importanti, se il giocatore non ha n cargo,
-    // ritorna il numero di cargo che ancora non ha tolto
-    // (che verrà sostituito da batterie)
+    /**
+     * Tries to remove up to 'n' of the most valuable cargo units from the board.
+     * The removal starts from value 4 down to 1, across all storage tiles.
+     * If fewer than 'n' cargo are available, returns how many are still missing.
+     *
+     * @param n number of cargo units to remove
+     * @return number of cargo that couldn't be removed (to be replaced by batteries)
+     */
     public int removeStorage(int n){
         for (int j = 4; j > 0; j--) {
             for (int row = 0; row < numRows; row++) {
@@ -786,10 +1022,15 @@ public class PlayerBoard implements Serializable {
                 }
             }
         }
-        return n; // valore rimanente non rimosso
+        return n;
     }
 
-
+    /**
+     * Checks if the player has at least one shield that protects from a specific direction.
+     *
+     * @param direction the direction to check (1 = left, 2 = up, 3 = right, 4 = down)
+     * @return true if a shield defends from that direction, false otherwise
+     */
     private boolean hasShield(int direction) {
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numColumns; j++) {
@@ -805,6 +1046,11 @@ public class PlayerBoard implements Serializable {
         return false;
     }
 
+    /**
+     * Counts the total number of cargo units stored in all storage tiles on the board.
+     *
+     * @return the number of cargo currently stored
+     */
     public int countTotalCargo() {
         int totalCargo = 0;
 
@@ -820,7 +1066,23 @@ public class PlayerBoard implements Serializable {
         return totalCargo;
     }
 
-    //SHOOT
+    /**
+     * Handles the effect of a meteor impact on the player’s ship.
+     * Based on the meteor's size, direction, and dice roll, it identifies
+     * the first tile hit and applies the correct effect:
+     *
+     * - If the tile is protected by a shield in the given direction and the meteor is small:
+     *   - If the player has batteries, they are asked whether to use one to activate the shield.
+     *   - If the player refuses or has no batteries, the tile is destroyed.
+     * - If no shield is present or the meteor is large, the tile is always destroyed.
+     * - After destruction, the ship is re-validated with `checkBoardConnections()`.
+     *
+     * This logic supports both online and offline players and communicates results via controller messages.
+     *
+     * @param pair a pair representing the meteor's size and direction (1 = left, 2 = up, 3 = right, 4 = down)
+     * @param dice the result of a dice roll, which determines the meteor's trajectory
+     * @param controller the controller handling game logic and messaging
+     */
     public void shoot(Pair pair, int dice, Controller controller) {
         int size = pair.first;
         int direction = pair.second;
@@ -828,8 +1090,8 @@ public class PlayerBoard implements Serializable {
         controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Dice: " + dice + ", Pair: size " + size + ", direction " + direction));
 
         int row, col;
-        // Iniziamo la logica di sparo in base alla direzione
-        if (direction == 1) { // sinistra
+        // Starting shooting logic
+        if (direction == 1) {
             System.out.println("Hitting ship from left");
             if (dice >= minRows && dice < numRows) {
                 row = dice;
@@ -881,7 +1143,7 @@ public class PlayerBoard implements Serializable {
                     }
                 }
             }
-        } else if (direction == 2) { // su
+        } else if (direction == 2) {
             if (dice > 3 && dice < 11) {
                 col = dice;
                 for (row = minRows; row < numRows; row++) {
@@ -931,7 +1193,7 @@ public class PlayerBoard implements Serializable {
                     }
                 }
             }
-        } else if (direction == 3) { // destra
+        } else if (direction == 3) {
             if (dice > 4 && dice < 10) {
                 row = dice;
                 for (col = numColumns - 1; col >= minColumns; col--) {
@@ -981,7 +1243,7 @@ public class PlayerBoard implements Serializable {
                     }
                 }
             }
-        } else if (direction == 4) { // giù
+        } else if (direction == 4) {
             System.out.println("Hitting ship from down");
             if (dice > 3 && dice < 11) {
                 col = dice;
@@ -1040,36 +1302,57 @@ public class PlayerBoard implements Serializable {
     }
 
 
-    //Controlla subito se il dado è troppo grande o piccolo e sicuramente non colpirà la nave
-    //Poi controlla a seconda della direzione quale sarà la tile colpita e se:
-    //size=1 controlla se rimbalza (non ci sono connettori esposti) o se c'è uno scudo
-    //size=2 controlla se c'è un cannone in quella tile o, per i colpi da sx e dx, se c'è anche
-    // sulle righe sopra e sotto, e per i colpi dal basso, se c'è sulle colonne a sinistra o a destra
+    /**
+     * Handles the impact of a meteor on the player's ship.
+     * Based on the meteor's size, direction, and dice roll, this method determines whether the meteor hits the ship,
+     * bounces off, gets blocked by a shield, or is destroyed by a drill.
+     *
+     * For direction:
+     * - 1 means the meteor comes from the left (we scan the row from left to right).
+     * - 2 means it comes from the top (we scan the column from top to bottom).
+     * - 3 means it comes from the right (we scan the row from right to left).
+     * - 4 means it comes from the bottom (we scan the column from bottom to top).
+     *
+     * For small meteors (size = 1), if there is no exposed connector on the side being hit, the meteor bounces off.
+     * If a shield is present and there are batteries, the player can choose to use the shield.
+     * If the shield is used, the meteor is blocked. Otherwise, the tile is destroyed.
+     *
+     * For big meteors (size = 2), the method checks for a Drill tile facing the meteor either in the hit tile
+     * or in nearby tiles. If a Drill is correctly placed, it destroys the meteor. If not, the tile is destroyed.
+     *
+     * This method handles both online and offline players and interacts with the controller
+     * to show messages and update the game state accordingly.
+     *
+     * @param size the size of the meteor (1 for small, 2 for big)
+     * @param direction the direction from which the meteor is coming (1 = left, 2 = up, 3 = right, 4 = down)
+     * @param dice the dice result that decides the target row or column
+     * @param controller the game controller used for communication and updates
+     */
     public void meteorShoot(int size, int direction, int dice, Controller controller) {
         int row;
         int col;
 
-        // Controllo per direzione sinistra/destra (usa dice come row)
+        // Check for the left right direction
         if (direction == 1 || direction == 3) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 4 || dice == 10 || dice == 11 || dice == 12) {
                 System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ").");
                 controller.update(new GenericConfirmationMessage(player.getNickname(), true,"The ship wasn't hit: the meteor passed next to the ship (row " + dice + ")."));
-                return;  // esce subito
+                return;
             }
         }
 
-        // Controllo per direzione su/giù (usa dice come col)
+        // Check for uo down directions
         if (direction == 2 || direction == 4) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 11 || dice == 12) {
                 System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (col " + dice + ").");
                 controller.update(new GenericConfirmationMessage(player.getNickname(),true, "The ship wasn't hit: the meteor passed next to the ship (row " + dice + ")."));
-                return;  // esce subito
+                return;
             }
         }
 
         Tile tileUp = null;
         Tile tileLow = null;
-        if (direction == 1) { // sinistra
+        if (direction == 1) {
             row = dice;
             //looking for the first tile on the upper row
             if ( row-1 > 4 ){
@@ -1096,7 +1379,7 @@ public class PlayerBoard implements Serializable {
                         if (tile.getConnectors()[0] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
-                            return; // rimbalza
+                            return; // bounces off
                         }
                         if (hasShield(0) && numberBatteries > 0) {
                             int finalRow = row;
@@ -1120,7 +1403,7 @@ public class PlayerBoard implements Serializable {
                                             }
                                         });
                             }
-                            return; // esce per aspettare async
+                            return; // goes out to wait for async
                         }
                     } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[0] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[0] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[0] == 1)) {
@@ -1141,7 +1424,7 @@ public class PlayerBoard implements Serializable {
                     break;
                 }
             }
-        } else if (direction == 2) { // su
+        } else if (direction == 2) {
             col = dice;
             for (row = 0; row < numRows; row++) {
                 Tile tile = matrixBoard[row][col];
@@ -1189,7 +1472,7 @@ public class PlayerBoard implements Serializable {
                     break;
                 }
             }
-        } else if (direction == 3) { // destra
+        } else if (direction == 3) {
             row = dice;
             //looking for the first tile on the upper row
             if (4 < row-1){
@@ -1216,7 +1499,7 @@ public class PlayerBoard implements Serializable {
                     if (size == 1) {
                         if (tile.getConnectors()[2] == 0) {
                             System.out.println("Nave non colpita, il meteorite rimbalza.");
-                            controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
                         if (hasShield(2) && numberBatteries > 0) {
@@ -1224,7 +1507,7 @@ public class PlayerBoard implements Serializable {
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
                                 System.out.println("Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol);
-                                controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
+                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Player didn't use battery, tile will be hit at " + finalRow + "," + finalCol));
                                 deleteTile(finalRow, finalCol);
                                 return;
                             }else{
@@ -1233,11 +1516,11 @@ public class PlayerBoard implements Serializable {
                                             if (response) {
                                                 removeBatteries();
                                                 System.out.println("Shield used to block the meteor.");
-                                                controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Shield used to block the meteor."));
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Shield used to block the meteor."));
                                             } else {
                                                 deleteTile(finalRow, finalCol);
                                                 System.out.println("Tile hit at " + finalRow + "," + finalCol);
-                                                controller.update(new GenericConfirmationMessage(player.getNickname(),false, "Tile hit at " + finalRow + "," + finalCol));
+                                                controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + finalRow + "," + finalCol));
                                             }
                                         });
                             }
@@ -1246,19 +1529,19 @@ public class PlayerBoard implements Serializable {
                     } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[2] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[2] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[2] == 1)) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
-                            controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[2] == 1 ) {
                             System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
-                            controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }
                     deleteTile(row, col);
                     System.out.println("Tile hit at " + row + "," + col);
-                    controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile hit at " + row + "," + col));
+                    controller.update(new GenericConfirmationMessage(player.getNickname(), "Tile hit at " + row + "," + col));
                     break;
                 }
             }
@@ -1337,9 +1620,23 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    /**
+     * Returns the array of tiles stored in the player's initial stock.
+     * This stock can hold up to two tiles reserved by the player.
+     *
+     * @return an array containing up to two reserved Tile objects
+     */
     public Tile[] getStockInitialArray() {
         return stockInitialArray;
     }
+
+    /**
+     * Adds a tile to the player's initial stock if there is available space.
+     * The stock can contain a maximum of two tiles.
+     *
+     * @param tile the tile to add to the stock
+     * @return true if the tile was successfully added; false if the stock is full
+     */
     public boolean addToStock(Tile tile) {
         if (stockInitialArray[0] == null) {
             stockInitialArray[0] = tile;
@@ -1353,17 +1650,40 @@ public class PlayerBoard implements Serializable {
             return false;
         }
     }
+
+    /**
+     * Returns the matrix representing the current structure of the player's ship.
+     * Each position may contain a tile or be null if empty.
+     *
+     * @return a 2D array representing the player's board layout
+     */
     public Tile[][] getMatrixBoard(){
         return this.matrixBoard;
     }
+
+    /**
+     * Returns the player who owns this board.
+     *
+     * @return the associated Player object
+     */
     public Player getPlayer(){
         return this.player;
     }
 
-    //BATTERIES
+
+    /**
+     * Returns the total number of batteries currently available on the ship.
+     *
+     * @return the current battery count
+     */
     public int getNumberBatteries() {
         return this.numberBatteries;
     }
+
+    /**
+     * Scans the board to count how many batteries are available in total.
+     * This method updates the battery count based on PowerCenter tiles.
+     */
     public void setNumberBatteries() {
         int number=0;
         for (int i = 0; i < numRows; i++) {
@@ -1377,6 +1697,13 @@ public class PlayerBoard implements Serializable {
         System.out.println("Batteries set: "+number+" batteries");
         this.numberBatteries = number;
     }
+
+    /**
+     * Removes a battery from a PowerCenter tile.
+     * If the player is offline, a random tile is chosen.
+     * If the player is online, they are asked to select a tile interactively.
+     * The method ensures batteries are only removed from valid PowerCenters.
+     */
     public void removeBatteries() {
         String playerName= getPlayer().getNickname();
 
@@ -1436,6 +1763,12 @@ public class PlayerBoard implements Serializable {
         }
     }
 
+    /**
+     * Returns a list of all non-null tiles currently placed on the board.
+     * Useful for applying global effects or checking status of the ship.
+     *
+     * @return a list of all placed Tile objects
+     */
     public List<Tile> getAllTiles() {
         List<Tile> tiles = new ArrayList<>();
         for (int i = 0; i < matrixBoard.length; i++) {
@@ -1449,6 +1782,12 @@ public class PlayerBoard implements Serializable {
         return tiles;
     }
 
+    /**
+     * Replaces the current matrix of tiles on the board with a new one.
+     * Each tile from the given matrix is copied into the same position.
+     *
+     * @param newMatrix the new matrix of tiles to use for updating the board
+     */
     public void updateFromMatrix(Tile[][] newMatrix) {
         for (int r = 0; r < newMatrix.length; r++) {
             for (int c = 0; c < newMatrix[r].length; c++) {
@@ -1456,7 +1795,5 @@ public class PlayerBoard implements Serializable {
             }
         }
     }
-
-
 
 }

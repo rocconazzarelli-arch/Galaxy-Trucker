@@ -4,54 +4,89 @@ import Controller.Controller;
 
 import java.io.Serializable;
 
-// Implementazione del pattern Visitor per eseguire il metodo playCard() su ogni tipo di carta evento.
-// Ogni metodo visit chiama playCard sulla specifica sottoclasse di Card, permettendo di applicare l'effetto della carta.
+/**
+ * A Visitor implementation that executes the effect of each event card
+ * by calling its {@code playCard()} method.
+ * <p>
+ * This visitor is used to apply the specific behavior of each card type
+ * during the Flight Phase by invoking the appropriate method on the game logic.
+ */
 public class PlayCardVisitor implements CardVisitor, Serializable{
     @Override
 
-    // Visita la carta AbandonedShip ed esegue il suo effetto chiamando playCard
+    /**
+     * Visits the AbandonedShip card and executes its effect.
+     */
     public void visit(AbandonedShip card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
 
-    // Visita la carta AbandonedStation ed esegue il suo effetto chiamando playCard
+    /**
+     * Visits the AbandonedStation card and executes its effect.
+     */
     public void visit(AbandonedStation card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
 
-    // Visita la carta CombatZone ed esegue il suo effetto chiamando playCard
+    /**
+     * Visits the CombatZone card and executes its effect.
+     */
     public void visit(CombatZone card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta Epidemic ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Epidemic card and executes its effect.
+     */
     public void visit(Epidemic card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta MeteorSwarm ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the MeteorSwarm card and executes its effect.
+     */
     public void visit(MeteorSwarm card,  Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta OpenSpace ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the OpenSpace card and executes its effect.
+     */
     public void visit(OpenSpace card,  Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta Pirates ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Pirates card and executes its effect.
+     */
     public void visit(Pirates card,  Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta Planets ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Planets card and executes its effect.
+     */
     public void visit(Planets card,  Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-   // Visita la carta Slavers ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Slavers card and executes its effect.
+     */
     public void visit(Slavers card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta Smugglers ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Smugglers card and executes its effect.
+     */
     public void visit(Smugglers card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }
-    // Visita la carta Stardust ed esegue il suo effetto chiamando playCard
+
+    /**
+     * Visits the Stardust card and executes its effect.
+     */
     public void visit(Stardust card, Gameboard gameboard, Controller controller) {
         card.playCard(gameboard, controller);
     }

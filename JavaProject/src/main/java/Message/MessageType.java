@@ -8,6 +8,7 @@ public enum MessageType {
     RE_ENTER_GAME,
     GAME,ROCKET_MOVED,
     PICK_CARD, //
+    NEWNICKNAME,
     PICK_TILE, //
     PLACE_TILE, //
     ASK_TILE_DECISION, //

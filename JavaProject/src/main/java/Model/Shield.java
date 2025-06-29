@@ -2,39 +2,54 @@ package Model;
 
 import java.io.Serializable;
 
-// Tile speciale che rappresenta uno scudo difensivo.
-// Protegge la nave del giocatore da colpi in specifiche direzioni, indicate nell'array defence.
+/**
+ * Special tile that represents a defensive shield module.
+ * Shields protect the player's ship from hits coming from specific directions.
+ * Each direction is indicated in the {@code defence} array:
+ * [left, top, right, bottom], where 1 means protected and 0 means unprotected.
+ */
 public class Shield extends Tile implements Serializable {
 
 
-    // Array di 4 elementi che rappresenta i lati protetti (1 = protetto, 0 = non protetto), in ordine sinistra, alto, destra, basso
-    private int[] defence; // 1 = scudo attivo su quel lato, 0 = nessuno scudo
+    /**
+     * Array of 4 integers indicating the shield's active sides.
+     * Indexes: 0 = left, 1 = top, 2 = right, 3 = bottom.
+     * Values: 1 = shield active, 0 = no shield.
+     */
+    private int[] defence;
 
     /**
-     * Costruttore della tile Shield.
-     * @param connectors Array dei connettori della tile
-     * @param row Riga sulla plancia
-     * @param column Colonna sulla plancia
-     * @param playerBoard Plancia del giocatore*/
-    // Costruttore
+     * Creates a new Shield tile with default protection.
+     * By default, this shield protects the top and right sides.
+     *
+     * @param connectors the array of connectors for the tile
+     * @param row the row where the tile is placed on the board
+     * @param column the column where the tile is placed on the board
+     * @param playerBoard the board that this tile belongs to
+     * @param id a unique ID used to track the tile
+     */
     public Shield(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
         super(connectors, row, column, playerBoard, id);
         this.defence = new int[]{0, 1, 1, 0};
     }
 
-    // Restituisce l'array che indica i lati protetti dallo scudo
-    // Metodo per ottenere i lati protetti dallo scudo
+    /**
+     * Returns an array representing the active shield sides.
+     *
+     * @return a 4-element array: [left, top, right, bottom]
+     */
     public int[] getDefence() {
         return defence;
     }
+
     /**
-     * Ruota la tile Shield:
-     * - ruota i connettori come da comportamento base
-     * - ruota l'array di difesa in senso orario per mantenere la coerenza con l'orientamento
+     * Rotates the shield tile 90 degrees clockwise.
+     * This rotates both the connectors (via {@code super.rotate()})
+     * and the shield's protected sides to match the new orientation.
      */
     @Override
     public void rotate() {
-        super.rotate(); // ruota i connectors
+        super.rotate();
 
         //rotates the direction of the shield
         int[] defence = getDefence();
@@ -45,6 +60,12 @@ public class Shield extends Tile implements Serializable {
         defence[0] = last;
     }
 
+    /**
+     * Returns a single-character symbol representing this tile.
+     * Useful for ASCII visualization of the board.
+     *
+     * @return "S" for Shield
+     */
     @Override
     public String getSymbol() {
         return "S";  // Symbol for Shield tile

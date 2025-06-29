@@ -7,35 +7,40 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Random;
 
-// Carta evento "Slavers" che rappresenta un attacco da parte di schiavisti spaziali.
-// I giocatori con potenza di fuoco inferiore a quella degli schiavisti perdono potenza passeggeri.
-// I giocatori con potenza superiore guadagnano crediti e avanzano nel percorso.
-// Classe Slavers
+/**
+ * Event card "Slavers" representing an attack from space slavers.
+ * Each player compares their ship's firepower with the slavers'.
+ * If their firepower is lower, they lose passengers.
+ * If it's higher, they earn credits and move forward.
+ */
 public class Slavers extends Enemies implements Serializable {
-    // Quantità di potenza passeggeri persa in caso di sconfitta contro gli schiavisti
+    // Number of passengers lost if the player fails to defeat the slavers
     private int passengerLoss;
 
     /**
-     * Costruttore della carta Slavers.
-     * @param deck Mazzo di provenienza
-     * @param credit Crediti assegnati in caso di vittoria
-     * @param steps Passi da percorrere in caso di vittoria
-     * @param cardLevel Livello della carta
-     * @param firePower Potenza di fuoco degli schiavisti
-     * @param passengerLoss Quantità di potenza passeggeri persa se si perde il confronto
+     * Creates a new "Slavers" event card.
+     *
+     * @param deck the deck this card belongs to
+     * @param credit the number of credits awarded for victory
+     * @param steps the number of steps the player moves forward if victorious
+     * @param cardLevel the level of the card (difficulty)
+     * @param cardId unique identifier for the card
+     * @param firePower the required firepower to win against the slavers
+     * @param passengerLoss the amount of passenger power lost if defeated
      */
-    //costruttore
     public Slavers(Deck deck, int credit, int steps, int cardLevel, int cardId,int firePower, int passengerLoss){
         super(deck, credit, steps, cardLevel, cardId, firePower);
         this.passengerLoss = passengerLoss;
     }
 
     /**
-     * Avvia l'effetto della carta Slavers su tutti i razzi in gioco.
-     * Ogni giocatore confronta la propria potenza di fuoco con quella degli schiavisti.
-     * Se vince, ottiene crediti e avanza; se perde, perde potenza passeggeri.
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller della partita
+     * Triggers the effect of the Slavers card on all players.
+     * Each player is evaluated based on their firepower compared to the slavers'.
+     * If the player wins, they earn points and advance.
+     * If they lose, they lose passengers.
+     *
+     * @param gameBoard the current game board
+     * @param controller the game controller
      */
     public void playCard(Gameboard gameBoard, Controller controller){
         List<Rocket> rockets =gameBoard.getRocketArray();
@@ -43,14 +48,14 @@ public class Slavers extends Enemies implements Serializable {
     }
 
     /**
-     * Metodo ricorsivo che applica l'effetto della carta Slavers a ciascun razzo.
-     * Elabora uno alla volta i razzi dei giocatori confrontando la loro potenza con quella degli schiavisti.
-     * Se è superiore, guadagnano crediti e indietreggiano; se è inferiore, perdono potenza passeggeri.
-     * Al termine dell'elaborazione di tutti i razzi, passa alla prossima carta.
-     * @param rockets Lista dei razzi
-     * @param index Indice corrente nella lista
-     * @param gameBoard Plancia di gioco
-     * @param controller Controller del gioco
+     * Recursively processes each player's rocket one by one.
+     * Compares firepower with the slavers and applies corresponding effects:
+     * win → gain points and move forward, lose → lose passengers.
+     *
+     * @param rockets the list of player rockets
+     * @param index the current index being processed
+     * @param gameBoard the game board
+     * @param controller the controller handling game logic
      */
     private void processSlaversEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size()) {
@@ -79,7 +84,7 @@ public class Slavers extends Enemies implements Serializable {
             if (firePowerResult >= firePower) {
                 player.addScore(credit);
                 gameBoard.movePlayer(rocket, -steps);
-                controller.startNextAdventureCard(); // appena vengono sconfitti
+                controller.startNextAdventureCard();
                 return;
             } else if (firePowerResult < firePower) {
                 int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
@@ -104,7 +109,7 @@ public class Slavers extends Enemies implements Serializable {
                         if (firePowerResult >= firePower) {
                             player.addScore(credit);
                             gameBoard.movePlayer(rocket, -steps);
-                            controller.startNextAdventureCard(); // appena vengono sconfitti
+                            controller.startNextAdventureCard();
                             return;
                         } else if (firePowerResult < firePower) {
                             int playerCurrentPassengers = player.getMyBoard().checkPassengersPower();
@@ -124,11 +129,12 @@ public class Slavers extends Enemies implements Serializable {
     }
 
     /**
-     * Implementazione del pattern Visitor per la carta Slavers.
-     * Permette al visitor di eseguire l'operazione definita per questo tipo di carta.
-     * @param visitor Visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Accepts a visitor for this card, following the Visitor design pattern.
+     * This allows specific handling logic for this card to be implemented externally.
+     *
+     * @param visitor the visitor handling the card
+     * @param gameboard the game board
+     * @param controller the game controller
      */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {

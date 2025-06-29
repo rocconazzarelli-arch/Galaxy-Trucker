@@ -12,27 +12,40 @@ import java.io.Serializable;
 import java.rmi.Naming;
 
 /**
- * Factory per creare la connessione Socket o RMI, restituendo un ClientConnection.
+ * class that creates a {@link ClientConnection} based on the desired connection type (Socket or RMI).
  */
 
 public class ConnectionFactory implements Serializable {
 
-//
+    /**
+     * Default constructor.
+     */
     public ConnectionFactory()
     {
 
     }
+
+    /**
+     * Creates a client-server connection using either sockets or RMI.
+     *
+     * @param connectionType 0 for Socket, 1 for RMI
+     * @param username       the nickname of the client
+     * @param address        IP address or hostname of the server
+     * @param port           port number to connect to
+     * @param view           the client view (TUI or GUI)
+     * @param roomName       the name of the room to join
+     * @return a {@link ClientConnection} instance (either socket or RMI)
+     * @throws Exception if the connection fails
+     */
     public ClientConnection createConnection (int connectionType, String username, String address, int port, View.View view, String roomName) throws Exception {
 
-        // Handler comune per entrambe le connessioni
         GameClientHandlerImpl handler = new GameClientHandlerImpl( view);
 
         if (connectionType == 0) {
 
             // SOCKET CONNECTION
             SocketClient socketClient = new SocketClient(address, port, handler, username, roomName);
-            //socketClient.sendMessageToServer(new JoinGameMessage(socketClient.getNickname(), roomName));
-            return socketClient;  // socketClient implementa ClientConnection
+            return socketClient;
 
         }
         else
@@ -43,39 +56,17 @@ public class ConnectionFactory implements Serializable {
             // RMI CONNECTION
             GameServerInterface server = (GameServerInterface) Naming.lookup("//" + address + ":" + port + "/GameServer");
             GameClientImpl clientStub = new GameClientImpl(handler, username, view, roomName);
-            RmiClientConnection connection = new RmiClientConnection(clientStub, username, server, roomName); // 👈 nessun cast a GameServerImpl
+            RmiClientConnection connection = new RmiClientConnection(clientStub, username, server, roomName);
             connection.setMyServer(server);
             return connection;
         }
     }
 
-
-
-    public static int askInterfacePreference() {
-        System.out.println("Choose your interface:");
-        System.out.println("0 = Text User Interface (TUI)");
-        System.out.println("1 = Graphical User Interface (GUI)");
-
-        java.util.Scanner scanner = new java.util.Scanner(System.in);
-        int choice = -1;
-
-        while (choice != 0 && choice != 1) {
-            System.out.print(">>> ");
-            if (scanner.hasNextInt()) {
-                choice = scanner.nextInt();
-                if (choice != 0 && choice != 1) {
-                    System.out.println("Invalid input. Please enter 0 for TUI or 1 for GUI.");
-                }
-            } else {
-                scanner.next(); // discard invalid input
-                System.out.println("Invalid input. Please enter a number.");
-            }
-        }
-
-        return choice;
-    }
-
-
+    /**
+     * Returns the IP address of using router.
+     *
+     * @return the IP address as a string
+     */
     public static String getLocalIPAddress() {
         try {
             return java.net.InetAddress.getLocalHost().getHostAddress();

@@ -15,6 +15,8 @@ import javafx.stage.Stage;
  */
 public interface View {
 
+
+    void setNicknameConnection(String new_nickname);
     String askNickname() throws IOException;
     void firstPlayerCommunication(String firstPlayer);
     void playersLobbyUpdate(List<String> users);

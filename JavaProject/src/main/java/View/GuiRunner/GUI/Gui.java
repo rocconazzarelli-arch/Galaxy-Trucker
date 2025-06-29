@@ -33,7 +33,14 @@ public class Gui extends ViewObservable implements View, Serializable {
     private FlightSceneController flightController;
     private static final Set<String> addedFaceUpTiles = new HashSet<>();
 
-
+    @Override
+    public void setNicknameConnection(String new_nickname)
+    {
+        Platform.runLater(() -> {
+            PopUpManager.showTextPopup("Il tuo nickname di gioco sarà: " + new_nickname + " (se diverso da quello inserito, vuol dire che è già stato selezionato!)");
+        });
+        this.connection.setNickname(new_nickname);
+    }
 
     public Gui( ClientConnection connection) {
         this.connection = connection;

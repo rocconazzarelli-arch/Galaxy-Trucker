@@ -7,24 +7,29 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-// Carta evento "Smugglers" che rappresenta un incontro con contrabbandieri.
-// I giocatori con potenza di fuoco sufficiente ricevono un carico bonus, altrimenti perdono carico e batterie.
+/**
+ * Event card "Smugglers" that represents an encounter with space smugglers.
+ * Players with enough firepower are rewarded with cargo and advance on the board.
+ * Those who fail the challenge lose cargo and, if necessary, batteries.
+ */
 public class Smugglers extends Enemies implements Serializable {
-    // Lista dei carichi da assegnare come ricompensa in caso di vittoria
+    // List of cargo values to be awarded to players who succeed.
     private List<Integer> rewardLoad;
 
-    // Quantità di carico che viene persa in caso di sconfitta
+    // Number of cargo units to be removed in case of failure
     private int loadLoss;
 
     /**
-     * Costruttore della carta Smugglers.
-     * @param deck Mazzo di provenienza
-     * @param credit Crediti associati alla carta
-     * @param steps Passi da compiere in caso di vittoria
-     * @param cardLevel Livello della carta
-     * @param firePower Potenza di fuoco richiesta
-     * @param rewardLoad Carico ottenibile se si vince il confronto
-     * @param loadLoss Carico perso se si perde il confronto
+     * Constructs a new Smugglers event card.
+     *
+     * @param deck        the deck this card belongs to
+     * @param credit      number of credits awarded if successful
+     * @param steps       number of steps to move if successful
+     * @param cardLevel   difficulty level of the card
+     * @param cardId      unique identifier for the card
+     * @param firePower   required firepower to succeed
+     * @param rewardLoad  list of cargo values to be added on success
+     * @param loadLoss    amount of cargo to lose on failure
      */
     public Smugglers(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Integer> rewardLoad, int loadLoss) {
         super(deck, credit, steps, cardLevel, cardId, firePower);
@@ -33,23 +38,27 @@ public class Smugglers extends Enemies implements Serializable {
     }
 
     /**
-     * Applica l'effetto della carta Smugglers a tutti i razzi.
-     * Chi ha potenza di fuoco sufficiente riceve carico e avanza; gli altri perdono carico e batterie.
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller della partita
+     * Applies the effect of the Smugglers card to all players in the game.
+     * Each player's firepower is evaluated. Success earns cargo and board movement;
+     * failure results in loss of cargo and potentially batteries.
+     *
+     * @param gameBoard  the game board
+     * @param controller the main controller
      */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rocketsCopy = new ArrayList<>(gameBoard.getRocketArray());
         processSmugglersEffect(rocketsCopy, 0, gameBoard, controller);
     }
+
     /**
-     * Applica ricorsivamente l'effetto della carta a ciascun razzo.
-     * Se il razzo ha potenza di fuoco >= firePower, riceve carico e indietreggia.
-     * Altrimenti perde carico (e se necessario batterie).
-     * @param rockets Lista dei razzi da elaborare
-     * @param index Indice corrente nella lista
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller della partita
+     * Processes each player's rocket one by one. Firepower is checked:
+     * - If it's enough, the player receives cargo and moves forward.
+     * - If not, cargo is removed, and if not enough, batteries are used instead.
+     *
+     * @param rockets    list of players' rockets
+     * @param index      current index being processed
+     * @param gameBoard  the game board
+     * @param controller the controller managing the logic
      */
     private void processSmugglersEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size()) {
@@ -79,7 +88,7 @@ public class Smugglers extends Enemies implements Serializable {
                 controller.broadcast(new GenericConfirmationMessage(player.getNickname(), true,"Player:"+player.getNickname()+" won the battle!"));
                 player.getMyBoard().addStorage(rewardLoad);
                 gameBoard.movePlayer(rocket, -steps);
-                controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
+                controller.startNextAdventureCard();
                 return;
             } else if (firePowerResult < firePower) {
                 int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
@@ -97,7 +106,7 @@ public class Smugglers extends Enemies implements Serializable {
                             controller.broadcast(new GenericConfirmationMessage(player.getNickname(), true,"Player:"+player.getNickname()+" won the battle!"));
                             player.getMyBoard().addStorage(rewardLoad);
                             gameBoard.movePlayer(rocket, -steps);
-                            controller.startNextAdventureCard(); //appena vengono sconfitti da uno, si passa alla prossima carta
+                            controller.startNextAdventureCard();
                             return;
                         } else if (firePowerResult < firePower) {
                             int leftToRemove = player.getMyBoard().removeStorage(loadLoss);
@@ -112,10 +121,11 @@ public class Smugglers extends Enemies implements Serializable {
     }
 
     /**
-     * Metodo del pattern Visitor per la carta Smugglers.
-     * @param visitor Visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Accepts a visitor (Visitor pattern) for external handling of this card.
+     *
+     * @param visitor    the visitor handling this card
+     * @param gameboard  the game board
+     * @param controller the controller of the game
      */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {

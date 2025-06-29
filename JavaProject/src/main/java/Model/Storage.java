@@ -6,27 +6,35 @@ import Message.GenericConfirmationMessage;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-// Tile speciale che rappresenta un modulo di stoccaggio per carichi.
-// Ogni Storage ha una capacità massima, può contenere o meno carichi rossi, e conserva un elenco di carichi presenti.
+
+/**
+ * Special tile representing a cargo storage module.
+ *
+ * Each Storage tile has a maximum capacity and can optionally accept red cargo.
+ * It keeps track of all stored cargo values using integers:
+ * 1 means blue, 2 means green, 3 means yellow, and 4 means red.
+ */
 public class Storage extends Tile implements Serializable {
-    // Capacità massima dello storage (numero massimo di cargo che può contenere)
+
+    // Maximum number of cargo items this storage can hold
     private int capacity;
 
-    // Flag che indica se il modulo può contenere cargo di tipo rosso (valore 4)
+    // Indicates whether red cargo (value 4) is allowed in this storage
     private boolean canRed;
 
-    // Lista dei valori dei cargo attualmente contenuti nello storage
-    // 4 = rosso, 3 = giallo, 2 = verde, 1 = blu
+    // List of cargo values currently stored (1 = blue, 2 = green, 3 = yellow, 4 = red)
     private List<Integer> cargoValues;
 
     /**
-     * Costruttore della tile Storage.
-     * @param connectors Array dei connettori della tile
-     * @param row Riga della plancia
-     * @param column Colonna della plancia
-     * @param playerBoard Plancia del giocatore
-     * @param capacity Capacità massima dello storage
-     * @param canRed True se può contenere cargo rosso
+     * Constructs a new Storage tile.
+     *
+     * @param connectors      the tile's connectors (left, up, right, down)
+     * @param row             the row on the board where the tile is placed
+     * @param column          the column on the board where the tile is placed
+     * @param playerBoard     the player board this tile belongs to
+     * @param id              a unique identifier for the tile
+     * @param capacity        how many cargo items the tile can hold
+     * @param canRed          whether the tile can accept red cargo
      */
     public Storage(int[] connectors, int row, int column, PlayerBoard playerBoard,String id, int capacity, boolean canRed) {
         super(connectors, row, column, playerBoard, id);
@@ -35,42 +43,54 @@ public class Storage extends Tile implements Serializable {
         this.cargoValues = new ArrayList<>();
     }
 
-    // Restituisce lo spazio disponibile nello storage (capacità - numero cargo presenti)
+    /**
+     * Returns how many cargo slots are still available.
+     *
+     * @return the number of available cargo spaces
+     */
     public int checkCapacity() {
         int numCargo= cargoValues.size();
         return capacity - numCargo;
     }
 
-    // Restituisce true se lo storage può contenere cargo rossi
+    /**
+     * Tells whether this storage tile allows red cargo (value 4).
+     *
+     * @return true if red cargo is allowed, false otherwise
+     */
     public boolean checkRed() {
         return canRed;
     }
 
-    // Calcola e restituisce la somma dei valori dei cargo presenti nello storage
+    /**
+     * Calculates the total value of cargo stored in this tile.
+     * Blue counts as 1, green as 2, yellow as 3, red as 4.
+     *
+     * @return the total value of cargo stored
+     */
     public int checkTotalValue() {
         int total = 0;
-        for (int value : cargoValues) { // Itera direttamente sugli elementi della lista
+        for (int value : cargoValues) {
             total += value;
         }
         return total;
     }
 
     /**
-     * Tenta di aggiungere un cargo allo storage.
-     * Verifica se è rosso (e se è permesso), e se c'è spazio disponibile.
-     * @param type Tipo di cargo (valore da 1 a 4)
-     * @return true se l'aggiunta ha avuto successo, false altrimenti
+     * Attempts to add a cargo of the given type to this storage.
+     * Red cargo (value 4) is only accepted if canRed is true.
+     *
+     * @param type the cargo type to add (1 to 4)
+     * @return true if the cargo was added, false otherwise
      */
     public boolean addCargo(int type){
-        // Controllo per il cargo rosso
         if (type == 4 && !this.canRed) {
             System.out.println("Error: This storage (row "+ this.row + ", column " + column + ") can't contain a red cargo.");
             return false;
         }
 
-        // Controllo se c'è spazio disponibile
         if (checkCapacity() > 0) {
-            cargoValues.add(type); //aggiungo alla lista
+            cargoValues.add(type);
             System.out.println("Cargo " + type + " added to storage in row " + row + " column " + column + ".");
             return true;
         } else {
@@ -78,14 +98,16 @@ public class Storage extends Tile implements Serializable {
             return false;
         }
     }
+
     /**
-     * Rimuove il primo cargo dello specifico tipo dallo storage, se presente.
-     * @param type Tipo di cargo da rimuovere
-     * @return true se il cargo è stato rimosso, false se non trovato
+     * Removes a cargo of the given type from this storage, if present.
+     *
+     * @param type the cargo type to remove (1 to 4)
+     * @return true if the cargo was removed, false if it wasn't found
      */
     public boolean removeCargo(int type){
         if (cargoValues.contains(type)) {
-            cargoValues.remove((Integer) type); // Rimuove il primo valore uguale a type
+            cargoValues.remove((Integer) type);
             return true;
         } else {
             System.out.println("Error: No " + type + " cargo found.");
@@ -93,13 +115,20 @@ public class Storage extends Tile implements Serializable {
         }
     }
 
-    // Restituisce la lista dei cargo attualmente contenuti nello storage
+    /**
+     * Returns the list of all cargo values currently stored in this tile.
+     *
+     * @return a list of cargo values
+     */
     public List<Integer> getCargoValues() {
         return cargoValues;
     }
 
     @Override
-    public String getSymbol() {
-        return "C";  // Symbol for Storage tile
-    }
+    /**
+     * Returns the single-character symbol used to represent this tile in ASCII view.
+     *
+     * @return "C" for cargo storage
+     */
+    public String getSymbol() { return "C"; }
 }

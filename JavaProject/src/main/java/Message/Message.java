@@ -3,7 +3,7 @@ package Message;
 import java.io.Serializable;
 
 public class Message implements Serializable {
-    private final String sender;
+    private String sender;
     private final MessageType messageType;
 
     /**
@@ -14,6 +14,10 @@ public class Message implements Serializable {
     public Message(String sender, MessageType messageType){
         this.sender = sender;
         this.messageType = messageType;
+    }
+
+    public void setUsername(String username) {
+        this.sender = username;
     }
 
     /**

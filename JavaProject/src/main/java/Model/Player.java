@@ -4,33 +4,45 @@ import Message.GenericConfirmationMessage;
 
 import java.io.Serializable;
 
-// Classe che rappresenta un giocatore nella partita.
-// Contiene nickname, colore, punteggio, plancia personale, razzo, tile in mano e altre informazioni sullo stato di gioco.
+/**
+ * Represents a player in the game.
+ * <p>
+ * Each player has a nickname, color, score, personal board for building their ship,
+ * a rocket used during the flight phase, and state flags such as whether they completed the ship.
+ */
 public class Player implements Serializable {
 
-    // Nome identificativo del giocatore
+    // Player's nickname (used for identification in the game)
     private String nickname;
 
-    // Punteggio accumulato dal giocatore
+    // Total score accumulated by the player
     private double score;
 
-    // Colore associato al giocatore (es. rosso, blu, verde, giallo)
+    // Player's color (e.g., RED, BLUE, GREEN, YELLOW)
     private String color;
 
-    // Plancia personale del giocatore, dove costruisce la nave
+    // The personal board where the player builds their ship
     private PlayerBoard myBoard;
 
-    // Razzo associato al giocatore (usato nella fase di volo)
+    // The rocket associated with this player, used during the flight phase
     private Rocket myRocket;
 
-    // Tile attualmente tenuta in mano dal giocatore durante la costruzione
+    // The tile currently held in hand by the player during the building phase
     private Tile tileInHand;
 
-    // Indica se il giocatore ha completato la fase di costruzione
+    // Whether the player has finished building their ship
     private boolean hasCompletedAssembly;
 
 
-    // Costruttore del giocatore: inizializza nickname, colore, plancia e razzo
+    /**
+     * Creates a new player with the specified attributes.
+     *
+     * @param nickname the player's name
+     * @param score the starting score (usually 0)
+     * @param color the player's color
+     * @param myBoard the player's personal ship board
+     * @param myRocket the rocket associated with this player
+     */
     public Player(String nickname, Double score, String color, PlayerBoard myBoard, Rocket myRocket) {
         this.nickname = nickname;
         this.score = 0;
@@ -40,64 +52,94 @@ public class Player implements Serializable {
         this.hasCompletedAssembly = false;
     }
 
+    /**
+     * Sets the rocket for this player.
+     */
     public void setMyRocket(Rocket rocket)
     {
         this.myRocket = rocket;
     }
 
-    // Restituisce il nickname del giocatore
+    /**
+     * Returns the player's nickname.
+     */
     public String getNickname() {
         return nickname;
     }
 
-    // Restituisce il punteggio corrente del giocatore
+    /**
+     * Returns the player's current score.
+     */
     public double getScore() {
         return score;
     }
 
-    // Aggiunge un punteggio al totale del giocatore
+    /**
+     * Adds the given amount of points to the player's score.
+     *
+     * @param score the points to add
+     */
     public void addScore(int score) {
         this.score = this.score + score;
         System.out.println("Punteggio aggiornato per "+ getNickname() +": " + this.score);
         this.getMyBoard().getController().update(new GenericConfirmationMessage(this.getNickname(), true,"Punteggio aggiornato per "+ getNickname() +": " + this.score));
     }
 
-    // Restituisce il colore del giocatore
+    /**
+     * Returns the color assigned to the player.
+     */
     public String getColor() {
         return color;
     }
 
-    // Restituisce la plancia personale del giocatore
+    /**
+     * Returns the player's personal board.
+     */
     public PlayerBoard getMyBoard() {
         return myBoard;
     }
 
-    // Restituisce il razzo associato al giocatore
+    /**
+     * Returns the rocket associated with this player
+     */
     public Rocket getMyRocket() {
         return myRocket;
     }
 
-    // Imposta la plancia personale del giocatore
+    /**
+     * Sets the personal board for this player.
+     */
     public void setMyBoard(PlayerBoard myBoard) {
         this.myBoard = myBoard;
     }
 
-    // Restituisce la tile attualmente in mano al giocatore
+    /**
+     * Returns the tile currently held in the player's hand.
+     */
     public Tile getTileInHand() {
         return tileInHand;
     }
-    // Imposta la tile che il giocatore tiene in mano
+
+    /**
+     * Sets the tile that the player is currently holding in hand.
+     */
     public void setTileInHand(Tile tile) {
         this.tileInHand = tile;
     }
 
 
-    // Indica se il giocatore ha completato la costruzione della nave
+    /**
+     * Checks whether the player has completed their ship during the building phase.
+     */
     public boolean hasCompletedAssembly() {
         return hasCompletedAssembly;
     }
 
-    // Imposta se il giocatore ha completato la costruzione della nave
+    /**
+     * Sets the player's build completion status.
+     *
+     * @param hasCompletedAssembly true if the ship is complete, false otherwise
+     */
     public void setHasCompletedAssembly(boolean hasCompletedAssembly) {
         this.hasCompletedAssembly = hasCompletedAssembly;
     }

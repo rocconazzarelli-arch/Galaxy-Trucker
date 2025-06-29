@@ -1,21 +1,32 @@
 package Model;
 
-// Classe astratta che rappresenta una carta nemica, da cui derivano carte specifiche come Pirates o Slavers.
-// Ogni carta nemica ha un valore di potenza di fuoco utilizzato durante il combattimento.
 
 import java.io.Serializable;
 
+/**
+ * Abstract base class for enemy cards (e.g., Pirates, Slavers, Smugglers) in the game.
+ * <p>
+ * Each enemy card has a firepower value, which is compared against the player's
+ * ship firepower to determine the outcome of an encounter.
+ * </p>
+ */
 public class Enemies extends Card implements Serializable {
-    // Potenza di fuoco del nemico, utilizzata per confronti con la potenza di fuoco del giocatore
+
+    /**
+     * The firepower of the enemy.
+     * This is used to compare against the player's firepower during a battle.
+     */
     public int firePower;
 
     /**
-     * Costruttore della carta nemica.
-     * @param deck Mazzo di provenienza
-     * @param credit Crediti guadagnabili se si sconfigge il nemico
-     * @param steps Numero di passi che il razzo può fare in seguito all'incontro
-     * @param cardLevel Livello della carta nemica
-     * @param firePower Potenza di fuoco del nemico
+     * Creates a new enemy card.
+     *
+     * @param deck      the deck this card belongs to
+     * @param credit    how many credits the player gains if they defeat the enemy
+     * @param steps     how many movement steps the rocket gets after the encounter
+     * @param cardLevel the difficulty level of the card (e.g., I or II)
+     * @param cardId    the unique ID of the card
+     * @param firePower the enemy’s combat strength (used for comparison with the player)
      */
     public Enemies(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower){
         super(deck, credit, steps, cardLevel, cardId);

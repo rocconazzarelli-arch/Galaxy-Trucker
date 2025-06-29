@@ -2,22 +2,27 @@ package Model;
 
 import java.io.Serializable;
 
-// Classe che rappresenta il razzo di un giocatore.
-// Tiene traccia del giocatore associato, della posizione sulla board e del numero di round completati.
+/**
+ * Represents the rocket associated with a player.
+ * Each rocket keeps track of the player it belongs to, its current position on the board,
+ * and how many rounds it has completed during the flight phase.
+ */
 public class Rocket implements Serializable {
 
-    // Giocatore associato a questo razzo
+    /** The player who owns this rocket */
     private Player rocketPlayer;
 
-    // Numero di round completati dal razzo
+    /** Number of rounds the rocket has completed on the main board */
     private int numRounds;
 
-    // Posizione attuale del razzo sulla board
+    /** Current location of the rocket on the gameboard (e.g., track position) */
     private int boardLocation;
 
     /**
-     * Costruttore del razzo.
-     * @param rocketPlayer Giocatore associato al razzo
+     * Creates a new Rocket associated with the given player.
+     * By default, the rocket starts before the track (-1) and with 0 rounds completed.
+     *
+     * @param rocketPlayer the player that owns this rocket
      */
     public Rocket(Player rocketPlayer) {
         this.rocketPlayer = rocketPlayer;
@@ -25,32 +30,56 @@ public class Rocket implements Serializable {
         this.numRounds = 0;
     }
 
-    // Restituisce il giocatore associato al razzo
+    /**
+     * Returns the player that owns this rocket.
+     *
+     * @return the associated player
+     */
     public Player getRocketPlayer() {
         return rocketPlayer;
     }
 
-    // Imposta il giocatore associato al razzo
+    /**
+     * Sets the player that owns this rocket.
+     *
+     * @param rocketPlayer the player to assign
+     */
     public void setRocketPlayer(Player rocketPlayer) {
         this.rocketPlayer = rocketPlayer;
     }
 
-    // Restituisce il numero di round completati
+    /**
+     * Returns the number of rounds completed by this rocket.
+     *
+     * @return the number of completed rounds
+     */
     public int getNumRounds() {
         return numRounds;
     }
 
-    // Imposta il numero di round completati
+    /**
+     * Sets the number of rounds completed by this rocket.
+     *
+     * @param numRounds the number of completed rounds to set
+     */
     public void setNumRounds(int numRounds) {
         this.numRounds = numRounds;
     }
 
-    // Restituisce la posizione attuale del razzo sulla board
+    /**
+     * Returns the current location of the rocket on the main gameboard.
+     *
+     * @return the current board location
+     */
     public int getBoardLocation() {
         return boardLocation;
     }
 
-    // Imposta la posizione del razzo sulla board
+    /**
+     * Sets the current position of the rocket on the main gameboard.
+     *
+     * @param boardLocation the new board position
+     */
     public void setBoardLocation(int boardLocation) {
         this.boardLocation = boardLocation;
     }

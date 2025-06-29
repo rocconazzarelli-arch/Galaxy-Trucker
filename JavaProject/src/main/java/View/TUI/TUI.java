@@ -47,8 +47,14 @@ public class TUI implements View, Serializable {
      * This method performs the necessary setup and preparations for starting a new game.
      */
 
+    @Override
+    public void setNicknameConnection(String new_nickname)
+    {
+        System.out.println("Il tuo nickname di gioco è : " + new_nickname + " (se è diverso da ciò che hai inserito, vuol dire che era già stato scelto!)");
+        this.connection.setNickname(new_nickname);
+    }
 
-    private synchronized int readIntegerNumberFromQueue()
+    private int readIntegerNumberFromQueue()
     {
             try
             {
@@ -73,7 +79,7 @@ public class TUI implements View, Serializable {
         }
     }
 
-    public synchronized String readStringFromQueue() {
+    public  String readStringFromQueue() {
         try {
             return inputQueue.take().trim();
         } catch (InterruptedException e) {
@@ -265,6 +271,7 @@ public class TUI implements View, Serializable {
 
         this.sendMessageTUI(new JoinGameMessage(username, roomName));
     }
+
     /**
      * Asks and verify the address
      *
@@ -322,7 +329,22 @@ public class TUI implements View, Serializable {
         out.println("You joined a loaded game.\nWaiting for other players!");
 
     }
+/*
+    public void lobbyJoinResponse(Response response) {
 
+        TuiPrinter.clearConsole(out);
+
+        // Corrected status check: Use response.getStatus() directly
+        if (response.getStatus() == MessageStatus.ERROR) {
+            out.println(response.getMessage()); // Print the error message
+            out.println();
+        } else {
+            out.println("You joined the lobby!\n\nWait for the game to start...\n");
+        }
+
+    }
+
+ */
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
@@ -387,11 +409,10 @@ public class TUI implements View, Serializable {
             }
         } while (input == null || input.trim().isEmpty());
 
-        input = input.trim();
+        String username = input.trim();
         TuiPrinter.clearConsole(out);
-        this.username = input; // store username!
+        sendMessageTUI(new JoinGameMessage(this.connection.getNickname(), username));
 
-        sendMessageTUI(new JoinGameMessage(this.username, this.username));
     }
 
 
@@ -824,10 +845,14 @@ public class TUI implements View, Serializable {
 
     @Override
     public void updateFaceTileLists(String tileToRemove) {
+
     }
+
     @Override
-    public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column){
+    public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column)
+    {
     }
+
     @Override
     public void startGuiHourglassTimer(){
         out.println("The hourglass is starting");
@@ -998,7 +1023,7 @@ public class TUI implements View, Serializable {
                     out.println("2. Face-up tiles");
                     out.println("3. Your stock");
 
-                    int subChoice = readIntegerNumberFromQueue();
+                    int subChoice = readIntegerNumberFromQueue();  // ✅ sostituito
                     switch (subChoice) {
                         case 1:
                             sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));

@@ -9,7 +9,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class ClientMainTest {
-    public static synchronized void main(String[] args) {
+    public static void main(String[] args) {
         // ✅ Scanner globale per tutta la JVM (mai più Scanner(System.in) altrove)
         Scanner globalScanner = new Scanner(System.in);
         String choice;
@@ -49,7 +49,7 @@ public class ClientMainTest {
         JavaFXGUI.main(new String[]{});  // Assicurati che JavaFXGUI estenda Application
     }
 
-    private synchronized static void launchTUI(Scanner globalScanner) {
+    private static void launchTUI(Scanner globalScanner) {
         System.out.println("✅ Avvio della TUI...");
 
         // Coda condivisa per leggere input asincrono

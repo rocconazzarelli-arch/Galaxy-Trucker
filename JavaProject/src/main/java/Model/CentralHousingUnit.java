@@ -7,20 +7,26 @@ import java.io.Serializable;
 
 
 /**
- * Central Housing Unit, that hosts the astronauts
- * Each unit has 2 astronauts and can add or remove them depending on the events of the game
+ * A central housing unit tile that hosts astronauts on the ship.
+ * <p>
+ * Each unit starts with 2 astronauts and may gain or lose them during the game,
+ * depending on the events that occur (like epidemic cards).
+ * </p>
  */
-
 public class CentralHousingUnit extends Tile implements Serializable {
     private int numAstronauts;
 
     /**
-     * Build a CentralHousingUnit initializing connector, position, playerboard and initial astronauts.
-     * Each Tile starts with 2 astronauts
-     * @param connectors Array dei connettori della tile
-     * @param row Riga sulla board
-     * @param column Colonna sulla board
-     * @param playerBoard La plancia del giocatore proprietario
+     * Creates a new Central Housing Unit with connectors, position, player board, and ID.
+     * <p>
+     * By default, this tile starts with 2 astronauts.
+     * </p>
+     *
+     * @param connectors   array of tile connectors
+     * @param row          the row on the board
+     * @param column       the column on the board
+     * @param playerBoard  the player board this tile belongs to
+     * @param id           unique tile ID
      */
     public CentralHousingUnit(int[] connectors, int row, int column, PlayerBoard playerBoard, String id) {
         super(connectors, row, column, playerBoard, id);
@@ -28,26 +34,29 @@ public class CentralHousingUnit extends Tile implements Serializable {
     }
 
     /**
+     * Returns the current number of astronauts on this tile.
      *
-     * @return number of astronauts in the tile
+     * @return the number of astronauts
      */
     public int countPassengers() {
         return numAstronauts;
     }
 
     /**
-     * Adds two astronauts in the housing unit
+     * Adds two astronauts to this housing unit.
+     * <p>
+     * This might be triggered by an event card or another tile effect.
+     * </p>
      */
     public void setAstronauts(){
         numAstronauts+= 2;
     }
 
     /**
+     * Removes one astronaut from this tile, if available.
      *
-     * Removes 1 astronaut from the tile if avalabile
-     * @return true if the remove happened
+     * @return {@code true} if an astronaut was removed, {@code false} if none were present
      */
-    // Removes 1 astronaut
     public boolean removeAstronauts(){
         if (numAstronauts>0) {
             numAstronauts -= 1;
@@ -59,8 +68,13 @@ public class CentralHousingUnit extends Tile implements Serializable {
     }
 
     /**
-     * Method that simulates the loss of 1 astronaut in case of the adventure card epidemic
-     * Print a confirm message or alert if there aren't  astronauts
+     * Removes one astronaut due to an epidemic event.
+     * <p>
+     * Sends a confirmation message to the controller and logs the result.
+     * If no astronauts are present, nothing happens.
+     * </p>
+     *
+     * @param controller the game controller used to send confirmation messages
      */
     public void epidemicAstronauts( Controller controller) {
         if (numAstronauts>0) {
@@ -72,6 +86,11 @@ public class CentralHousingUnit extends Tile implements Serializable {
         }
     }
 
+    /**
+     * Returns the symbol representing this tile.
+     *
+     * @return the character {@code "O"} for Central Housing Unit
+     */
     @Override
     public String getSymbol() {
         return "O";  // Symbol for Central Housing Unit

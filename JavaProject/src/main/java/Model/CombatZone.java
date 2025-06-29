@@ -13,34 +13,45 @@ import java.util.function.Consumer;
 
 
 /**
- * Adventure Card Combat Zone, that applies a penalty to the players depending on the specific conditions,
- * the penalty can be a movving penalty in the playerboard, a loss of passengers or cargo or damage to the ship
+ * Represents the Combat Zone adventure card.
+ * <p>
+ * This card introduces a series of penalties that are applied to players
+ * based on specific conditions (like least firepower, fewest passengers, etc.).
+ * Penalties can include lost turns, passenger deaths, cargo removal, or ship damage.
+ * </p>
  */
 public class CombatZone extends Card implements Serializable {
-    // Lista di azioni da eseguire nella zona di combattimento, ciascuna associata a una condizione e a una penalità
+
+    /**
+     * A list of actions to process for this card, each tied to a condition and a penalty.
+     */
     public List<Action> actions;
 
     /**
-     * Costructor of the card Combact Zone
-     * @param deck deck where te card lies
-     * @param credit how many credits the card gives
-     * @param steps steps to be taken from the player
-     * @param cardLevel level of the card either II or III
-     * @param cardId id of the card
-     * @param actions actions that happens in the card
+     * Creates a new Combat Zone card with the given properties.
+     *
+     * @param deck     the deck this card belongs to
+     * @param credit   how many credits the card awards (if any)
+     * @param steps    how many steps the player(s) must take after this card
+     * @param cardLevel level of the card (usually II or III)
+     * @param cardId   unique identifier of the card
+     * @param actions  the list of conditional penalties this card will apply
      */
-
     public CombatZone(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Action>  actions ) { //aggiungere le map
         super(deck, credit, steps, cardLevel, cardId);
         this.actions = actions;
     }
 
     /**
-     * Method that starts the next adventure card in the deck
-     * @param gameBoard is the gameboard of the current game
-     * @param controller is the controller of the game
+     * Applies the effects of this Combat Zone card.
+     * <p>
+     * If there's only one player in the game, the card is skipped. Otherwise,
+     * it processes each action in sequence, applying penalties to the appropriate player.
+     * </p>
+     *
+     * @param gameBoard  the game board state
+     * @param controller the game controller handling the logic
      */
-
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets = gameBoard.getRocketArray();
         if (rockets.size() == 1) { //if there's only one player, this card is skippable
@@ -52,12 +63,17 @@ public class CombatZone extends Card implements Serializable {
     }
 
     /**
-     * Method that process the effects of the cards
-     * @param actions actions that can be done by the player
-     * @param index index to check if all the actions of the card are done
-     * @param rockets rockets associated to the player
-     * @param board main gameboard of the game
-     * @param controller controller of the game
+     * Processes a single action from the list based on the given index.
+     * <p>
+     * It evaluates the condition (e.g., lowest drill or heater power) and applies
+     * the corresponding penalty (like losing days, passengers, or cargo, or getting shot).
+     * </p>
+     *
+     * @param actions    list of actions from this card
+     * @param index      current action index
+     * @param rockets    the list of player rockets
+     * @param board      the main game board
+     * @param controller the game controller
      */
     private void processAction(List<Action> actions, int index, List<Rocket> rockets, Gameboard board, Controller controller) {
         if (index >= actions.size()) {
@@ -127,12 +143,13 @@ public class CombatZone extends Card implements Serializable {
     }
 
     /**
-     * Method that checks which rocket associated to the player has the least firing power
-     * @param rockets rockets associated to the player
-     * @param controller controller of the game
-     * @param onComplete performs the operation on the given Rocket
+     * Finds the rocket (player) with the lowest drill/fire power
+     * and runs a callback on it once determined.
+     *
+     * @param rockets    list of rockets to evaluate
+     * @param controller the game controller
+     * @param onComplete callback to run with the identified "loser" rocket
      */
-
     private void findRocketWithMinFirePower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
         double[] minPower = {Double.MAX_VALUE};
         Rocket[] loser = {null};
@@ -140,13 +157,18 @@ public class CombatZone extends Card implements Serializable {
     }
 
     /**
+     * Goes through all rockets (recursively) to calculate drill power
+     * and selects the one with the lowest value.
+     * <p>
+     * Uses async computation for online players and local fallback for offline ones.
+     * </p>
      *
-     * @param rockets rockets associated to the player
-     * @param controller controller of the game
-     * @param index index to compare with the size of the array of rockets
-     * @param minPower
-     * @param loser
-     * @param onComplete
+     * @param rockets    list of rockets to evaluate
+     * @param controller the game controller
+     * @param index      current index in the recursion
+     * @param minPower   current minimum drill power found
+     * @param loser      current rocket with the lowest power
+     * @param onComplete callback once the weakest rocket is found
      */
     private void processFirePower(List<Rocket> rockets, Controller controller, int index,
                                   double[] minPower, Rocket[] loser, Consumer<Rocket> onComplete) {
@@ -188,11 +210,34 @@ public class CombatZone extends Card implements Serializable {
         }
     }
 
+    /**
+     * Finds the rocket (player) with the lowest heater power,
+     * then calls the provided callback once it's found.
+     *
+     * @param rockets    list of all player rockets in the game
+     * @param controller the game controller managing state and flow
+     * @param onComplete callback to run when the weakest rocket is identified
+     */
     private void findRocketWithMinHeaterPower(List<Rocket> rockets, Controller controller, Consumer<Rocket> onComplete) {
         double[] minPower = {Double.MAX_VALUE};
         Rocket[] loser = {null};
         processHeater(rockets, controller, 0, minPower, loser, onComplete);
     }
+
+    /**
+     * Recursively evaluates each rocket to determine which one has the least heater power.
+     * <p>
+     * If a player is offline, power is calculated manually.
+     * If online, it uses an asynchronous call to get their current heater power.
+     * </p>
+     *
+     * @param rockets    list of all player rockets
+     * @param controller the game controller
+     * @param index      current index during recursive check
+     * @param min        current minimum heater power found
+     * @param loser      reference to the rocket with the least power (updated as needed)
+     * @param onComplete callback to run once the weakest rocket is found
+     */
     private void processHeater(List<Rocket> rockets, Controller controller, int index,
                                double[] min, Rocket[] loser, Consumer<Rocket> onComplete) {
         if (index >= rockets.size()) {
@@ -233,6 +278,12 @@ public class CombatZone extends Card implements Serializable {
         }
     }
 
+    /**
+     * Finds the rocket with the lowest total passenger power.
+     *
+     * @param rockets list of all player rockets
+     * @return the rocket with the fewest passengers
+     */
     private Rocket findRocketWithMinPassengerPower(List<Rocket> rockets) {
         Rocket loser = null;
         int min = Integer.MAX_VALUE;
@@ -250,6 +301,17 @@ public class CombatZone extends Card implements Serializable {
 
 
 
+    /**
+     * Allows a visitor to apply effects from this specific card type.
+     * <p>
+     * This is part of the Visitor design pattern, letting each card
+     * define how it interacts with external logic (like applying effects).
+     * </p>
+     *
+     * @param visitor    the visitor handling the card logic
+     * @param gameboard  the current gameboard state
+     * @param controller the main game controller
+     */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
         visitor.visit(this, gameboard, controller);

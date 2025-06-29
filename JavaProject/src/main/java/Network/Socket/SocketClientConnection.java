@@ -5,18 +5,23 @@ import Message.*;
 //import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Message.PingMessage;
+import Network.Rmi.GameClientInterface;
 import Network.Rmi.GameServerImpl;
 import Network.Rmi.GameServerInterface;
+import Network.Rmi.RmiClientConnection;
 import View.TUI.TUI;
 
 
 import java.io.*;
 import java.net.Socket;
+import View.*;
+
 
 /**
- *Riceve i messaggi dal controller con notifyClient e li manda al client
+ * Represents the server-side connection with a single client in a socket-based setup.
+ * This class receives messages from the client, registers the player, and forwards messages to the game controller.
+ * It also allows the controller to send messages back to the client using `notifyClient`.
  */
-//
 public class SocketClientConnection extends Thread  implements ClientConnection, Serializable{
     private Socket socket;
     private ObjectInputStream in;
@@ -25,6 +30,16 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
     private String nickname;
     private SocketServerManager socketServer;
     private String roomName;
+    //private View view;
+
+    /**
+     * Constructs a new SocketClientConnection and sets up input/output streams for communication.
+     *
+     * @param socket        the client's socket
+     * @param controller    the game controller (initially may be null, assigned after join)
+     * @param socketServer  the reference to the socket server manager
+     * @throws IOException if stream creation fails
+     */
 
     public SocketClientConnection(Socket socket, Controller controller, SocketServerManager socketServer) throws IOException {
         this.socket = socket;
@@ -32,10 +47,14 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         this.out.flush();
         this.in = new ObjectInputStream(socket.getInputStream());
         this.socketServer = socketServer;
+        //this.view = view;
     }
-    //
 
-
+    /**
+     * Main loop that listens for incoming messages from the client.
+     * It handles player registration via JoinGameMessage, and delegates all messages to the controller.
+     */
+    @Override
     public void run() {
         try {
             while (true) {
@@ -43,30 +62,44 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
                 Message message = (Message) in.readObject();
                 //System.out.println("[SocketClientConnection] Received: " + message.getType());
 
+
                 if (message instanceof JoinGameMessage join) {
 
-                    this.roomName = join.getRoomName();
+                    String roomName = join.getRoomName();
                     this.nickname = join.getSender();
-
-                    Controller controller;
 
                     if (this.socketServer.roomManager.roomExists(roomName))
                     {
-                         this.socketServer.roomManager.getGameRoom(roomName).addMember(nickname);
-                         controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+
+                        if (this.socketServer.roomManager.getGameRoom(roomName).checkMember(message.getSender()))
+                        {
+
+                            String new_username = message.getSender() + "_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+
+                            System.out.println(new_username);
+                            message.setUsername(new_username);
+                            this.nickname = new_username;
+                            ((JoinGameMessage) message).setChanged(true);
+
+                        }
+
+                        this.socketServer.roomManager.getGameRoom(roomName).addMember(this.nickname);
+                        this.controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+
                     }
                     else
                     {
+
                         this.socketServer.addNewGameRoom(roomName);
-                        this.socketServer.roomManager.getGameRoom(roomName).addMember(nickname);
-                        controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
+                        this.socketServer.roomManager.getGameRoom(roomName).addMember(this.nickname);
+                        this.controller = this.socketServer.roomManager.getGameRoom(roomName).getController();
 
                     }
 
-                    this.controller = this.socketServer.roomManager.getControllerByPlayer(nickname);
 
-                    controller.registerClient(nickname, this);
-                    System.out.println("[SocketClientConnection] Registered client: " + nickname);
+
+                    this.controller.registerClient(this.nickname, this);
+                    System.out.println("[SocketClientConnection] Registered client: " + this.nickname);
                 }
 
                 //System.out.println(message);
@@ -77,19 +110,28 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         }
     }
 
+    /**
+     * Not used on the server side. Clients do not send messages using this method.
+     *
+     * @param message ignored
+     */
 
     @Override
     public void sendMessageToServer(Message message) {
         // not used for server-side connection
     }
 
-
-
+    /**
+     * Sends a message to the connected client.
+     * Called by the controller when it needs to notify the client.
+     *
+     * @param message the message to send
+     */
     @Override
 
     public void notifyClient(Message message) {
         try {
-            synchronized (out) {
+            {
                 out.writeObject(message);
                 out.flush();
             }
@@ -99,38 +141,42 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
         }
     }
 
-
+    /** Sets the player's nickname */
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
 
+    /** Sets the room name */
     public void setRoomName(String roomName) {
         this.roomName = roomName;
     }
 
+    /** Sets the controller instance */
     public void setController(Controller controller) {
         this.controller = controller;
     }
 
-
+    /** Returns the room name */
     public String getRoomName() {
         return roomName;
     }
 
+    /** Returns the controller handling this client */
     public Controller getController() {
         return controller;
     }
 
-
+    /** Returns the nickname of the connected client */
     public String getNickname() {
         return nickname;
     }
 
-
+    /** Returns the reference to the socket server manager */
     public SocketServerManager getServer() {
         return socketServer;
     }
 
+    /** Returns the socket used by this connection */
     public Socket getSocket() {
         return this.socket;
     }
