@@ -52,16 +52,63 @@ I test unitari presenti nella directory `test/` coprono:
 
 ### Funzionalità implementate
 - ✔️ Regole complete del gioco Galaxy Trucker
-- ✔️ Interfaccia CLI
+- ✔️ Interfaccia TUI
 - ✔️ Interfaccia GUI
-- ✔️ Comunicazione via Socket e RMI
+- ✔️ Comunicazione via Socket e via RMI
 
-### Funzionalità Avanzate (2FA)
-- **Volo di prova**:  avviodel gioco con regole diversificate
-- **Partite multiple**: il server può gestire **più partite simultaneamente**
+### 🧠 Funzionalità Avanzate (2FA)
+- 💬 **Volo di prova**:  avviodel gioco con regole diversificate
+- ♻️ **Partite multiple**: il server può gestire **più partite simultaneamente**
 
 ---
 
-## Come Eseguire il Progetto
+## 🚀 Come Eseguire il Progetto
 
-### 🧑‍💻 Client
+
+🟢 Avvio del Server
+
+Per avviare il server, apri un terminale nella directory contenente il file JAR ed esegui:
+
+<pre>
+java -jar ServerMain.jar
+</pre>
+
+
+	Verranno utilizzati i seguenti valori per le porte di connessione:
+	2727 per la connessione Socket
+	1098 per la connessione RMI
+
+⚠️ Attenzione
+	•	Si consiglia di disabilitare le schede di rete virtuali o inutilizzate, in quanto potrebbero interferire con la connessione RMI.
+	•	Evita di usare porte già occupate da altre applicazioni.
+	•	Assicurati di autorizzare le connessioni in entrata su queste porte nel firewall e nel router.
+
+⸻
+
+🟡 Avvio del Client
+
+Per avviare il server, apri un terminale nella directory contenente il file JAR ed esegui:
+
+<pre>
+java -jar ClientMain.jar
+</pre>
+
+
+
+⚠️ Attenzione
+	•	Consenti le connessioni in entrata nelle impostazioni del firewall e del router.
+	•	Disabilita eventuali schede di rete virtuali che potrebbero ostacolare la connessione RMI.
+
+⸻
+
+🖥️ Compatibilità dell’Applicazione
+
+Il client e il server sono stati testati con successo sui seguenti sistemi operativi:
+
+	•	✅ macOS – Sequoia 15.5
+	•	✅ Windows 11 – versione 23H2x64bit
+	•	✅ Windows 11 – versione 24H2x64bit
+
+⚠️ La compatibilità con altri sistemi operativi non è garantita: il comportamento dell’applicazione potrebbe variare a seconda della configurazione del sistema.
+
+
