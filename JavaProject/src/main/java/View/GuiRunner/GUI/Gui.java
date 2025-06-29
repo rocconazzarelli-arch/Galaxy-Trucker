@@ -378,7 +378,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     /**
      * Updates the pool of face-up tiles in the GUI based on tile ID.
      *
-     * @param tilePath the full path to the tile image
+     * @param imageId the full path to the tile image
      */
     @Override
     public void updateFaceTileLists(String imageId) {
