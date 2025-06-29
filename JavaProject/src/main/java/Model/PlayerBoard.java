@@ -42,7 +42,6 @@ public class PlayerBoard implements Serializable {
     //Controller
     private Controller controller;
 
-
     // Costruttore
     public PlayerBoard(Player player, Controller controller) {
         this.numRows = 10;

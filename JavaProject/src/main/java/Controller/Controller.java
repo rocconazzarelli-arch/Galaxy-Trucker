@@ -3,11 +3,7 @@ package Controller;
 import Message.*;
 import Model.*;
 import Network.ClientConnection;
-import Network.Rmi.RmiClientConnection;
-import Network.Socket.*;
-import View.GuiRunner.GUI.SceneController;
-import observer.ViewObservable;
-import observer.ViewObserver;
+
 
 import java.io.Serializable;
 import java.util.*;
@@ -362,10 +358,10 @@ public class Controller implements CardVisitor, Serializable {
                 JoinGameMessage joinMessage = (JoinGameMessage) receivedMessage;
                 String fullSender = joinMessage.getSender();
 
-                if (game.getGameState() != GameState.LOGIN) {
-                    this.update(new GenericErrorMessage(fullSender, false, "Cannot join. Current game state: " + game.getGameState()));
-                    break;
-                }
+//                if (game.getGameState() != GameState.LOGIN) {
+//                    this.update(new GenericErrorMessage(fullSender, false, "Cannot join. Current game state: " + game.getGameState()));
+//                    break;
+//                }
 
                 String nickname = joinMessage.getSender();
                 boolean isTaken = game.isNicknameTaken(nickname);
@@ -723,7 +719,6 @@ public class Controller implements CardVisitor, Serializable {
                 if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight || game.getDeck().getGameDeck().size() < 8 && isLearningFlight){
                     checkPlayersToEliminate();
                     askAllPlayersIfTheyWantToRetire(0).thenRun(() -> {
-                        System.out.println("chiesto");
                         drawAndPlayCard(p2);
                     });
                 }else {
@@ -786,6 +781,7 @@ public class Controller implements CardVisitor, Serializable {
                         if(!eliminatedPlayers.contains(nickname1)){
                             p1.getMyBoard().printPlayerBoard2(nickname1);
                         }
+                        System.out.println("Mando UpdateShipMessage");
                         update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
                     }
                 }
@@ -1064,6 +1060,7 @@ public class Controller implements CardVisitor, Serializable {
             if(!eliminatedPlayers.contains(nickname1)){
                 p1.getMyBoard().printPlayerBoard2(nickname1);
             }
+            System.out.println("Mando UpdateShipMessage2");
             update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
         }
     }
@@ -1110,7 +1107,6 @@ public class Controller implements CardVisitor, Serializable {
         PlayerBoard board = player.getMyBoard();
         board.checkBoardConnections();
         board.setNumberBatteries();
-        board.setPassengerPower();
         board.setPassengerPower(); // va a chiedere anche alieni ecc
 
         if(isLearningFlight){
