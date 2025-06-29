@@ -1,0 +1,63 @@
+@startuml
+
+actor Client
+participant View
+participant ClientConnection
+participant Controller
+participant RoomManager
+
+== Inserimento nickname ==
+
+Client -> View: Inserisce nickname
+View -> View: Salva nickname
+
+== Connessione ==
+
+Client -> View: Inserisce IP, porta, tipo connessione
+View -> ClientConnection: connect(ip, port)
+
+alt Connessione fallita
+    ClientConnection --> View: Errore
+    View -> Client: Mostra "Connessione fallita"
+    stop
+else Connessione riuscita
+    ClientConnection --> View: OK
+end
+
+== Scelta Room ==
+
+Client -> View: Sceglie roomName + createRoom (true/false)
+View -> Controller: JoinGameMessage(nickname, roomName, createRoom)
+
+Controller -> RoomManager: joinRoom(nickname, roomName, createRoom)
+RoomManager --> Controller: joinSuccess, isFirstPlayer
+
+alt joinSuccess == false
+    Controller -> View: GenericErrorMessage("Room non trovata o piena")
+
+else joinSuccess == true
+
+    ' Giocatore aggiunto alla stanza (internamente a joinRoom)
+    note over RoomManager
+    Il player viene aggiunto alla room durante joinRoom()
+    end note
+
+    alt isFirstPlayer == true
+        Controller -> View: firstPlayerCommunication()
+        Controller -> View: AskMaxPlayersMessage
+        View -> Controller: PlayersNumberResponse(numPlayers)
+        Controller -> RoomManager: setMaxPlayers(roomName, numPlayers)
+
+    else isFirstPlayer == false
+        Controller -> View: AddedToLobbyMessage
+        Controller -> View: PlayersLobbyUpdateMessage(listaGiocatori)
+    end
+
+end
+@enduml
+
+
+
+
+
+
