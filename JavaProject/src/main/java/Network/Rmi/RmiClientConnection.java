@@ -7,7 +7,7 @@ import Network.ClientConnection;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 
-import View.TUI.TUI;
+import View.*;
 
 //
 /**
@@ -16,6 +16,7 @@ import View.TUI.TUI;
  * implementa getNickname() per recuperare il nome del client
  */
 public class RmiClientConnection implements ClientConnection, Serializable {
+
     private GameServerInterface myserver;
     private GameClientInterface clientStub;
     private String nickname;
@@ -28,6 +29,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         this.myserver = myserver;
         this.roomName = roomName;
     }
+
 
 
     public GameServerInterface getServer() {

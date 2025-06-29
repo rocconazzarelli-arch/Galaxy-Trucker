@@ -47,8 +47,14 @@ public class TUI implements View, Serializable {
      * This method performs the necessary setup and preparations for starting a new game.
      */
 
+    @Override
+    public void setNicknameConnection(String new_nickname)
+    {
+        System.out.println("Il tuo nickname di gioco è : " + new_nickname + " (se è diverso da ciò che hai inserito, vuol dire che era già stato scelto!)");
+        this.connection.setNickname(new_nickname);
+    }
 
-    private synchronized int readIntegerNumberFromQueue()
+    private int readIntegerNumberFromQueue()
     {
             try
             {
@@ -73,7 +79,7 @@ public class TUI implements View, Serializable {
         }
     }
 
-    public synchronized String readStringFromQueue() {
+    public  String readStringFromQueue() {
         try {
             return inputQueue.take().trim();
         } catch (InterruptedException e) {
@@ -323,7 +329,7 @@ public class TUI implements View, Serializable {
         out.println("You joined a loaded game.\nWaiting for other players!");
 
     }
-
+/*
     public void lobbyJoinResponse(Response response) {
 
         TuiPrinter.clearConsole(out);
@@ -337,6 +343,8 @@ public class TUI implements View, Serializable {
         }
 
     }
+
+ */
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
@@ -537,9 +545,9 @@ public class TUI implements View, Serializable {
         } while (true);
 
         switch (choice) {
-            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT"));
-            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN"));
-            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE"));
+            case 1 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "ASTRONAUT", row, col));
+            case 2 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "BROWN", row, col));
+            case 3 -> sendMessageTUI(new PassengerTypeStringMessage(this.connection.getNickname(), "PURPLE", row, col));
         }
     }
 

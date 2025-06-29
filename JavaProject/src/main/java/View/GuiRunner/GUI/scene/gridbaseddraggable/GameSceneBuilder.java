@@ -163,7 +163,7 @@ public class GameSceneBuilder {
                 activeTile = placedTile;
                 placedTile.setLayoutX(300); // o dove vogliamo che appaia temporaneamente
                 placedTile.setLayoutY(200);
-                String myNickname = guiRef.getConnection().getNickname();
+                String myNickname = gui.getConnection().getNickname();
                 AnchorPane targetBoard = playerBoardMap.get(myNickname);
                 targetBoard.getChildren().add(placedTile);
 

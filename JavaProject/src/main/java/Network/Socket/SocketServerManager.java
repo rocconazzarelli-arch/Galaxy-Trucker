@@ -47,11 +47,12 @@ public class SocketServerManager extends Thread implements Serializable {
 
                 Socket clientSocket = serverSocket.accept();
 
+
                 System.out.println("DEBUG [SocketServerManager] Connessione accettata da: " + clientSocket.getRemoteSocketAddress());
 
                 System.out.println("[SocketServerManager] Client connected: " + clientSocket.getInetAddress());
 
-                SocketClientConnection newClientConn = new SocketClientConnection(clientSocket, null, this);
+                SocketClientConnection newClientConn = new SocketClientConnection(clientSocket, null, this);//, ((SocketClient)clientSocket).getView());
 
                 // Avvia il thread di ascolto messaggi
                 newClientConn.start();

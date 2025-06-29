@@ -163,6 +163,12 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
                 myView.updatePlayerBoardTileGui(playerBoardMsg.getSender(), playerBoardMsg.getTileToAdd(), playerBoardMsg.getRow(), playerBoardMsg.getCol());
                 break; **/
 
+
+
+            case NEWNICKNAME:
+                myView.setNicknameConnection(((NewNicknameUpdate)message).getNew_username());
+                break;
+
             case UPDATE_PLAYERBOARD:
                 PlayerBoardTileGuiMessage playerBoardMsg = (PlayerBoardTileGuiMessage) message;
                 myView.updatePlayerBoardTileGui(

@@ -9,6 +9,7 @@ import Network.Rmi.GameServerImpl;
 
 import java.io.*;
 import java.net.Socket;
+import View.*;
 
 /**
  * SocketClient gestisce la comunicazione lato client verso il server socket.
@@ -20,6 +21,8 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
     private final ObjectInputStream in;
     private final GameClientHandler handler;
     private String nickname;
+    private String roomName;
+    //private View view;
 
     /**
      * Costruttore del client socket.
@@ -39,6 +42,13 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
 
     }
 
+   /*
+    public View getView()
+    {
+        return this.view;
+    }
+
+    */
 
 
     /**
@@ -88,10 +98,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         try {
             while (true) {
                 Message msg = (Message) in.readObject();
-                // (ping silenzioso che non va in handle message
-                if (msg instanceof PingMessage) {
-                    continue;
-                }
+
                 //gestione dei messaggi
                 handler.handleMessage(msg);
             }
@@ -99,8 +106,6 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
             System.out.println("[SocketClient] Disconnected: " + e.getMessage());
         }
     }
-
-
 
 
 

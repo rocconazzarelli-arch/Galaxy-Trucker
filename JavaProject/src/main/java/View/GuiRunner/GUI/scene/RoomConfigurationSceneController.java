@@ -167,7 +167,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
                     connectionType, nickname, ip, port, gui, roomName
             );
 
-            connection.setNickname(nickname); // <-- FUNZIONA per ogni tipo di connessione ora
+            //connection.setNickname(nickname); // <-- FUNZIONA per ogni tipo di connessione ora
 
             gui.setConnection(connection);
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));

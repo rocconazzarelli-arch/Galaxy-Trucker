@@ -122,7 +122,9 @@ public class Controller implements CardVisitor, Serializable {
         //simulazione
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
+
             // Avvia un thread per ogni giocatore
+            System.out.println(nickname + " inviato simulazione");
             this.update(new SimulazioneMessage(nickname, isLearningFlight));
         }
     }
@@ -329,19 +331,25 @@ public class Controller implements CardVisitor, Serializable {
 
 
                 String nickname = joinMessage.getSender();
+
+                System.out.println(nickname + "da controller");
+
+                /*
                 // Controlli su nickname "pulito"
                 boolean isTaken = game.isNicknameTaken(nickname);
                 boolean isValid = game.isValidNickname(nickname);
 
-                if (isTaken || !isValid) {
+                if ( isTaken || !isValid) {
 
-                    String reason = isTaken ? "already taken" : "invalid";
+                    String reason = isValid ? "already taken" : "invalid";
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":NICKNAME_ERROR",
                             String.format("The nickname '%s' is %s.", nickname, reason)));
                     this.update(new AskNicknameMessage(joinMessage.getSender()));
                     break;
 
                 }
+
+                 */
 
                 if (game.getLobbySize() >= game.getMaxPlayers()) {
                     this.update(new GenericErrorMessage(joinMessage.getSender() + ":LOBBY_FULL",
@@ -355,6 +363,11 @@ public class Controller implements CardVisitor, Serializable {
                 try {
                     game.addToLobby(nickname);
                     System.out.println("Player " + nickname + " added to the lobby.");
+
+                    if (joinMessage.getChanged())
+                    {
+                        this.update(new NewNicknameUpdate(fullSender, fullSender, joinMessage.getChanged()));
+                    }
 
                     ArrayList<String> players = new ArrayList<>(game.getLobby());
                     this.broadcast(new ShowLobbyMessage(players));
@@ -835,6 +848,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 //GUI
             case TILE_DRAWN:
+
                 TileDrawnMessage mesg = (TileDrawnMessage) receivedMessage;
                 String drawn = mesg.getDrawnTile();
                 String tileDrawn = drawn.substring(drawn.lastIndexOf('/') + 1);
@@ -850,7 +864,9 @@ public class Controller implements CardVisitor, Serializable {
                         this.update(new UpdateTileMessage(nickName, drawn));
                     }
                 }
+
                 break;
+
             case TILE_UP:
                 TileUpMessage messg = (TileUpMessage) receivedMessage;
                 String up = messg.getUpTile();

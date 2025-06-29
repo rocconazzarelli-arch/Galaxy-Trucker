@@ -11,7 +11,7 @@ public interface GameClientInterface extends Remote, Serializable {
 
    //chiamato dal server(controller) quando vuole inviare un messaggio al client
     void notify(Message message) throws RemoteException;
-    void setNickname(String nickname);
+    void setNickname(String nickname) throws RemoteException;
 //
     boolean ping() throws RemoteException;
 

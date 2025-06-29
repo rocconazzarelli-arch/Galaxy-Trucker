@@ -65,22 +65,28 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
             {
                      if (message instanceof JoinGameMessage)
                      {
-                         /*
                          if (roomManager.getGameRoom(roomName).checkMember(message.getSender()))
                          {
-                              String new_username = message.getSender() + "_" + java.util.UUID.randomUUID().toString();
-                              clientConnection.setNickname(new_username);
-                              message.setUsername(new_username);
-                             ((GameClientImpl)((RmiClientConnection) clientConnection).getConnectionClientStub()).setNickname(new_username);
-                              this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
-                              this.joinRoom((RmiClientConnection) clientConnection, new_username, roomName);
-                         }
-                         else {
+                             String new_username = message.getSender() + "_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 8);
 
-                          */
+                             System.out.println(new_username);
+
+                             message.setUsername(new_username);
+                             ((RmiClientConnection)clientConnection).setNickname(new_username);
+                             GameClientInterface stub = ((RmiClientConnection) clientConnection).getConnectionClientStub();
+                             stub.setNickname(new_username);
+                             ((JoinGameMessage) message).setChanged(true);
+
+
                              this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
                              this.joinRoom((RmiClientConnection) clientConnection, clientConnection.getNickname(), roomName);
-                         //}
+                         }
+                         else
+                         {
+
+                             this.roomManager.getRoom(roomName).addMember(((RmiClientConnection) clientConnection).getNickname());
+                             this.joinRoom((RmiClientConnection) clientConnection, clientConnection.getNickname(), roomName);
+                         }
                      }
             }
             else
@@ -102,7 +108,6 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
                 System.out.println("[Server] Errore nella gestione del messaggio in room " + roomName + ": " + e.getMessage());
                 e.printStackTrace();
             }
-
     }
 
     /**
