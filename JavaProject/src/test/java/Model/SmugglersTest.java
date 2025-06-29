@@ -85,12 +85,12 @@ class SmugglersTest {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
         // Alien addon marrone accanto all’altra housing
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
+        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN, new Controller());
 
         // PowerCenter
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);
@@ -139,12 +139,12 @@ class SmugglersTest {
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE);
+        ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
         // Alien addon marrone accanto all’altra housing
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
-        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN);
+        ((HousingUnit)board.getMatrixBoard()[6][6]).addAlien(AlienColor.BROWN, new Controller());
 
         // PowerCenter
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 4, board,null, 2), 8, 4);

@@ -1,7 +1,13 @@
+
+
+# IntelliJ
+.idea/
+*.iml
+
+# Output
 /target/
 /out/
-*.class
-.idea/
-!*.iml
+/*.class
+
 # Maven
 target/
