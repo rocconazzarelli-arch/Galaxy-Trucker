@@ -790,7 +790,7 @@ public class TUI implements View, Serializable {
     @Override
     public void showWinner(String winnerName, double score, Map<String, Double> finalScores) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER WE • HAVE A WINNER! ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║ GAME OVER • WE HAVE A WINNER! ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚═══════════════════════════════╝" + ColorUI.RESET);
         out.println("🎉 Congratulations " + winnerName + "! 🎉");
         out.println("⭐ Final Score: " + score + " points ⭐");
@@ -812,11 +812,14 @@ public class TUI implements View, Serializable {
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚧 BUILD PHASE STARTED!      ║" + ColorUI.RESET);
+        out.println(ColorUI.YELLOW_TEXT + "║   🚧 BUILD PHASE STARTED!    ║" + ColorUI.RESET);
         out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════╝" + ColorUI.RESET);
-        out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
-        out.println("💡 Start building your ship!");
-        out.println();
+        if(hourglassTime != 0 && maxFlips != 0) {
+            out.println("⏳ You have " + hourglassTime + " seconds and up to " + maxFlips + " hourglass flips.");
+            out.println("💡 Start building your ship!");
+        }else{ //learning flight
+            out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
+        }
     }
 
     @Override
@@ -948,17 +951,13 @@ public class TUI implements View, Serializable {
 
     @Override
     public void genericConfirmation(boolean gui, String message){
-        out.println(message);
+
     }
     @Override
     public void genericError(boolean gui, String message){
-        out.println("[ERROR] " + message);
+
     }
 
-    @Override
-    public void showGenericMessage(String message) {
-        System.out.println(message);
-    }
 
     @Override
     public void askStockIndex() {

@@ -147,11 +147,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
 
             case START_BUILD_PHASE:
                 StartBuildPhaseMessage msg = (StartBuildPhaseMessage) message;
-                if(msg.getHourglassTime() != 0 && msg.getMaxFlips() != 0) {
-                    myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray(), msg.getColor());
-                }else{ //learning flight
-                    System.out.println("🔧 Build Phase has started! You don't have a time limit, the flight will start when each player is done building their ship.");
-                }
+                myView.startBuildPhase(msg.getHourglassTime(), msg.getMaxFlips(), msg.getFaceDownTiles(), msg.getPlayerArray(), msg.getColor());
                 break;
             case UPDATE_TILE:
                 UpdateTileMessage updateMsg = (UpdateTileMessage) message;
@@ -239,6 +235,7 @@ public class GameClientHandlerImpl implements GameClientHandler, Serializable {
             case GENERIC_CONFIRMATION :
                 GenericConfirmationMessage confirmationMsg = (GenericConfirmationMessage) message;
                 myView.genericConfirmation(confirmationMsg.isGui(), confirmationMsg.getConfirmationMessage());
+                System.out.println(((GenericConfirmationMessage) message).getConfirmationMessage());
                 break;
 
             case GENERIC_ERROR :

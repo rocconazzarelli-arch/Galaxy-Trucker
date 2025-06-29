@@ -49,7 +49,6 @@ public interface View {
     void showFirstPlayerMessage(String message);
     void showWinner(String winnerName, double score, Map<String, Double> finalScores);
 
-    void showGenericMessage(String genericMessage);
     void showScoreBoard(Map<String, Integer> scoreBoardMap);
     void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor );
     void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight);

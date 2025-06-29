@@ -110,10 +110,6 @@ public class Gui extends ViewObservable implements View, Serializable {
         );
     }
 
-    @Override
-    public void showGenericMessage(String genericMessage) {
-
-    }
 
     @Override
     public void showPlayersList(List<String> players) {
@@ -437,7 +433,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }
@@ -455,7 +451,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }

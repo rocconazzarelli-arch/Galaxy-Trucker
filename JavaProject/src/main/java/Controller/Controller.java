@@ -132,7 +132,6 @@ public class Controller implements CardVisitor, Serializable {
 
         for (Rocket rocket : game.getRockets()) {
             String nickname = rocket.getRocketPlayer().getNickname();
-
             this.update(new SimulazioneMessage(nickname, isLearningFlight));
         }
     }
@@ -501,6 +500,12 @@ public class Controller implements CardVisitor, Serializable {
 
                     drawnTile = game.getFaceUpTiles().remove(index);
                     System.out.println("Tile picked from face-up pile.");
+
+                    for (String nickName : connectedClients.keySet()){
+                        if (!nickName.equals(player.getNickname())) {
+                            this.update(new UpdateTileMessage(nickName, drawnTile.getImageId()));
+                        }
+                    }
                 }
 
 
@@ -512,6 +517,11 @@ public class Controller implements CardVisitor, Serializable {
                     }
                     drawnTile = game.drawTileFromFaceDown();
                     System.out.println("Tile randomly drawn from the face-down pile.");
+                    for (String nickName : connectedClients.keySet()){
+                        if (!nickName.equals(player.getNickname())) {
+                            this.update(new UpdateTileMessage(nickName, drawnTile.getImageId()));
+                        }
+                    }
                 }
 
                 player.setTileInHand(drawnTile);
@@ -557,7 +567,12 @@ public class Controller implements CardVisitor, Serializable {
                     case DISCARD:
                         game.addToFaceUp(tile);
                         currentPlayer.setTileInHand(null);
-                        System.out.println("Tile discarded and added to face-up pile.");
+                        //System.out.println("Tile discarded and added to face-up pile.");
+                        for (String nickName : connectedClients.keySet()){
+                            if (!nickName.equals(currentPlayer.getNickname())) {
+                                this.update(new UpdateTileMessage(nickName, tile.getImageId()));
+                            }
+                        }
                         this.update(new SimulazioneMessage(currentPlayer.getNickname(), isLearningFlight));
                         break;
 
@@ -692,7 +707,7 @@ public class Controller implements CardVisitor, Serializable {
                 break;
 
             case DRAW_CARD:
-                System.out.println("Ricevuto DRAW_CARD");
+
                 Player p2 = game.getPlayerByNickname(receivedMessage.getSender());
 
                 if (game.getGameState() != GameState.FLIGHT) {
@@ -703,7 +718,6 @@ public class Controller implements CardVisitor, Serializable {
 
                 if(game.getDeck().getGameDeck().size() < 12 && !isLearningFlight || game.getDeck().getGameDeck().size() < 8 && isLearningFlight){
                     checkPlayersToEliminate();
-                    System.out.println("sto per chiedere chi vuole ritirarsi");
                     askAllPlayersIfTheyWantToRetire(0).thenRun(() -> {
                         System.out.println("chiesto");
                         drawAndPlayCard(p2);
@@ -762,7 +776,11 @@ public class Controller implements CardVisitor, Serializable {
                         pointsMap.put(nickname1, p.getScore());
                     }
                     for(String nickname1: connectedClients.keySet()){
-                    update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
+                        Player p1 = game.getPlayerByNickname(nickname1);
+                        if(!eliminatedPlayers.contains(nickname1)){
+                            p1.getMyBoard().printPlayerBoard2(nickname1);
+                        }
+                        update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
                     }
                 }
 
@@ -870,6 +888,7 @@ public class Controller implements CardVisitor, Serializable {
 
                 System.out.println("[CONTROLLER] il giocatore " + messg.getSender() + "ha aggiunto a faceUp la tile" + tileUp);
 
+                System.out.println("Face up prima: "+ game.getFaceUpTiles().size() );
                 Tile placedTile = null;
                 for (Tile t : game.getAllTiles()) {
                     String tileImageName = t.getImageId().substring(t.getImageId().lastIndexOf('/') + 1);
@@ -879,7 +898,7 @@ public class Controller implements CardVisitor, Serializable {
                     }
                 }
                 game.getFaceUpTiles().add(placedTile);
-
+                System.out.println("Face up dopo: "+ game.getFaceUpTiles().size() );
 
                 for (String nickName : connectedClients.keySet()){
                     if (!nickName.equals(messg.getSender())) {
@@ -1033,6 +1052,10 @@ public class Controller implements CardVisitor, Serializable {
             pointsMap.put(nickname1, p.getScore());
         }
         for(String nickname1: connectedClients.keySet()){
+            Player p1 = game.getPlayerByNickname(nickname1);
+            if(!eliminatedPlayers.contains(nickname1)){
+                p1.getMyBoard().printPlayerBoard2(nickname1);
+            }
             update(new UpdateShipMessage(nickname1, players, playerMatrixes, batteriesMap, cargoMap, passengersMap, aliensMap, pointsMap));
         }
     }

@@ -60,8 +60,11 @@ public class FlightSceneApp extends Application {
             pathArray = new String[24];
         }
 
-        pathArray[0] = "RED";
-        pathArray[2] = "BLUE";
+        for (int i = 0; i < pathArray.length; i++) {
+            pathArray[i] = "RED";
+        }
+//        pathArray[0] = "RED";
+//        pathArray[2] = "BLUE";
 
 
         // Creazione controller

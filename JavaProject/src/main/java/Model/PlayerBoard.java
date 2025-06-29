@@ -62,6 +62,9 @@ public class PlayerBoard implements Serializable {
     public void setController(Controller controller) {
         this.controller = controller;
     }
+    public Controller getController(){
+        return this.controller;
+    }
 
     public int getNumRows() {
         return numRows;

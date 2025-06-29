@@ -46,8 +46,8 @@ public class FlightSceneController implements GenericSceneController {
 
     public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         SceneController.setActiveController(this);
-        //String currentNickname = gui.getConnection().getNickname();
-        String currentNickname= "Alice";
+        String currentNickname = gui.getConnection().getNickname();
+        //String currentNickname= "Alice";
 
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -84,11 +84,10 @@ public class FlightSceneController implements GenericSceneController {
                 {313, 47}, {370, 58}
         }
                 : new double[][] {
-                {470, 100}, {430, 130}, {390, 160}, {350, 185},
-                {310, 205}, {270, 215}, {230, 220}, {190, 215},
-                {150, 200}, {120, 175}, {100, 145}, {90, 110},
-                {100, 80}, {130, 60}, {170, 45}, {210, 38},
-                {260, 34}, {310, 37}
+                {440, 82}, {479, 112}, {507, 162}, {502, 218}, {471, 258}, {432, 288}, {392, 307},
+                {345, 316}, {296, 321}, {253, 323}, {205, 314}, {165, 305}, {113, 280}, {79, 253},
+                {54, 207}, {57, 150}, {86, 107}, {130, 74}, {172, 59}, {218, 50}, {262, 42},
+                {308, 43}, {354, 49}, {396, 59}
     };
 
         for (int i = 0; i < positions.length; i++) {
@@ -238,7 +237,10 @@ public class FlightSceneController implements GenericSceneController {
     public void updateRocketPositions(String[] pathArray) {
         for (int i = 0; i < pathArray.length; i++) {
             Pane slot = rocketSlots[i];
-            slot.getChildren().clear();
+            if (slot != null) {
+                slot.getChildren().clear();
+            }
+
 
             if (pathArray[i] != null) {
                 String color = pathArray[i].toLowerCase();
