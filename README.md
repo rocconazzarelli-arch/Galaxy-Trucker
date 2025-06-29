@@ -56,12 +56,12 @@ I test unitari presenti nella directory `test/` coprono:
 - ✔️ Interfaccia GUI
 - ✔️ Comunicazione via Socket e RMI
 
-### 🧠 Funzionalità Avanzate (2FA)
-- 💬 **Volo di prova**:  avviodel gioco con regole diversificate
-- ♻️ **Partite multiple**: il server può gestire **più partite simultaneamente**
+### Funzionalità Avanzate (2FA)
+- **Volo di prova**:  avviodel gioco con regole diversificate
+- **Partite multiple**: il server può gestire **più partite simultaneamente**
 
 ---
 
-## 🚀 Come Eseguire il Progetto
+## Come Eseguire il Progetto
 
 ### 🧑‍💻 Client
