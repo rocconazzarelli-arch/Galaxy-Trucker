@@ -67,12 +67,12 @@ public class CellPosition {
     /**
      * Returns a hash code based on the row and column.
      *
-     * @return the hash code of this position
+     * @return the hash code of this position.
      */
     @Override
     public int hashCode() {
         return Objects.hash(row, col);
     }
-
+//
 }
 

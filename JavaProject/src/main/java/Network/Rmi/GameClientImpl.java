@@ -10,7 +10,7 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
 public class GameClientImpl extends UnicastRemoteObject implements GameClientInterface, Serializable {
-
+//
     private String nickname;
     private Network.GameClientHandlerImpl handler;
     private TUI myTUI;

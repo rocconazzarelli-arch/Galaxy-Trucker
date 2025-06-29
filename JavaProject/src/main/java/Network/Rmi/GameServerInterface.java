@@ -18,7 +18,7 @@ import java.rmi.RemoteException;
  */
 
 public interface GameServerInterface extends Remote, Serializable {
-
+//
     /**
      * Sends a message from a client to the appropriate game controller on the server.
      * The implementation uses the {@link RoomManager} to determine the correct room and controller

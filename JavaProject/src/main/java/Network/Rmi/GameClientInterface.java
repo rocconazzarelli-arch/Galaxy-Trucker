@@ -15,7 +15,7 @@ import java.rmi.RemoteException;
  */
 
 public interface GameClientInterface extends Remote, Serializable {
-
+//
     /**
      * Called remotely by the server (Controller) to deliver a message to the client.
      * The client delegate this to the handler (GameClientHandlerImpl)

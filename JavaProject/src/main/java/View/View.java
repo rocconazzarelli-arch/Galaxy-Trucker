@@ -7,7 +7,9 @@ import java.util.Map;
 import Model.*;
 import View.GuiRunner.GUI.Gui;
 import javafx.stage.Stage;
-
+/**
+ *
+ */
 
 /**
  * This interface represents all the methods for the specific views. Every type of view (CLI, GUI with Swing/JavaFX,

@@ -32,7 +32,7 @@ import static javafx.scene.paint.Color.YELLOW;
  * placement and reserve interactions, hourglass timer, and deck peeking system.
  * This class is static and centrally coordinates the GUI scene for the construction phase.
  */
-public class GameSceneBuilder {
+//
 public class GameSceneBuilder implements GenericSceneController{
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
@@ -64,7 +64,7 @@ public class GameSceneBuilder implements GenericSceneController{
     /**
      * Sets the root StackPane node used in the scene, for popups and overlay UI.
      *
-     * @param r the StackPane to use as the scene root
+     *
      */
     public GameSceneBuilder(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
         Scene buildScene = createMultiplayerScene(stage, gui, faceDownTiles, playerString, playerColor, isLearningFlight);

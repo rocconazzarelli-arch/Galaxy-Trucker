@@ -45,7 +45,9 @@ public class GalaxyTruckersPrintStream extends PrintStream {
         print("\33[1A\33[2K");
         flush();
     }
-
+/**
+ *
+ */
     /**
      * Prints a message surrounded by a Unicode box.
      *

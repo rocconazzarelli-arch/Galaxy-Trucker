@@ -10,7 +10,7 @@ import java.io.Serializable;
  * whether they arrive via RMI or sockets.
  * It is typically implemented by classes that define how to react to different types of messages.
  */
-
+//
 public interface GameClientHandler extends Serializable {
 
     /**
