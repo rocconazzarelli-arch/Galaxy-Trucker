@@ -5,18 +5,12 @@ import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
-import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import observer.ViewObservable;
-import observer.ViewObserver;
-
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -84,9 +78,9 @@ public class SceneController extends ViewObservable {
      **/
 
     /**
-    public static void switchToFlightScene(Gui gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
+    public static void switchToFlightScene(Gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
         FlightSceneController controller = new FlightSceneController( gui,pathArray, playerArray,  cards);
-        Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
+        Scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
         mainStage.setTitle("Galaxy Trucker - Flight Phase");
         mainStage.setScene(scene);
         mainStage.show();
@@ -97,12 +91,6 @@ public class SceneController extends ViewObservable {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, finalScores);
         mainStage.setScene(endScene);
     }
-
-
-
-
-
-
 
     /**
      * when called gives out a popup window

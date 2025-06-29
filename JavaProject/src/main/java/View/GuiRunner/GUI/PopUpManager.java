@@ -20,13 +20,20 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+/**
+ * Utility class for displaying various types of popups in the JavaFX GUI.
+ * Used to interact with the player during the game.
+ */
 public class PopUpManager {
 
 
     /**
-     * Mostra un pop-up con domanda Sì/No e restituisce il risultato tramite callback.
-     * @param options la domanda da mostrare
-     * @param callback funzione da eseguire con true (Yes) o false (No)
+     * Shows a popup with a combo box of integer options and returns the selected value via callback.
+     *
+     * @param title the title of the popup
+     * @param message the question to show
+     * @param options list of integer options to choose from
+     * @param callback function that receives the selected value
      */
     public static void showChoicePopup(String title, String message, List<Integer> options, Consumer<Integer> callback) {
         if (options == null || options.isEmpty()) {
@@ -55,6 +62,12 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Shows a Yes/No decision popup and returns the result via callback.
+     *
+     * @param question the question to ask
+     * @param callback function that receives true for Yes or false for No
+     */
     public static void showYesNo(String question, Consumer<Boolean> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -82,6 +95,12 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Shows a popup asking the player to draw a card.
+     *
+     * @param nickname the player's nickname
+     * @param callback function that receives the nickname when the card is drawn
+     */
     public static void showDrawCardPopup(String nickname, Consumer<String> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -103,6 +122,13 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Shows a popup to choose a tile position by row and column.
+     *
+     * @param title the popup window title
+     * @param message the message to show
+     * @param callback function that receives the selected row and column
+     */
     public static void showRowColPopup(String title, String message, BiConsumer<Integer, Integer> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -136,6 +162,14 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Shows a popup to select a planet from a list.
+     *
+     * @param title the popup title
+     * @param message the message to display
+     * @param planetIds list of available planet IDs
+     * @param callback function that receives the selected planet ID
+     */
     public static void showPlanetChoice(String title, String message, List<Integer> planetIds, Consumer<Integer> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -163,6 +197,11 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Shows a popup displaying a card image.
+     *
+     * @param card the card to show
+     */
     public static void showCardPopup(Card card) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -187,7 +226,11 @@ public class PopUpManager {
         popup.show();
     }
 
-
+    /**
+     * Shows a simple text message popup.
+     *
+     * @param message the message to display
+     */
     public static void showTextPopup(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Messaggio");
@@ -196,6 +239,14 @@ public class PopUpManager {
         alert.showAndWait();
     }
 
+    /**
+     * Shows a text input popup with a default value.
+     *
+     * @param title the window title
+     * @param message the message to display
+     * @param defaultValue the initial value in the input field
+     * @param callback function that receives the entered text
+     */
     public static void showTextInputPopup(String title, String message, String defaultValue, Consumer<String> callback) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -221,6 +272,13 @@ public class PopUpManager {
         popup.showAndWait();
     }
 
+    /**
+     * Displays a temporary toast message at the bottom of the given pane.
+     *
+     * @param parent the parent pane where the toast will be shown
+     * @param message the message to display
+     * @param isError true if the message is an error (red), false for success (green)
+     */
     public static void showToast(Pane parent, String message, boolean isError) {
         Label toastLabel = new Label(message);
         toastLabel.setStyle(
