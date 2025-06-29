@@ -23,6 +23,7 @@ import javafx.scene.shape.Rectangle;
 import java.net.URL;
 import java.util.*;
 
+import static View.GuiRunner.GUI.SceneController.mainStage;
 import static javafx.scene.paint.Color.YELLOW;
 
 /**
@@ -32,6 +33,7 @@ import static javafx.scene.paint.Color.YELLOW;
  * This class is static and centrally coordinates the GUI scene for the construction phase.
  */
 public class GameSceneBuilder {
+public class GameSceneBuilder implements GenericSceneController{
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
     private static final int CELL_SIZE = 37;
@@ -64,6 +66,11 @@ public class GameSceneBuilder {
      *
      * @param r the StackPane to use as the scene root
      */
+    public GameSceneBuilder(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
+        Scene buildScene = createMultiplayerScene(stage, gui, faceDownTiles, playerString, playerColor, isLearningFlight);
+        SceneController.getMainStage().setScene(buildScene);
+    }
+
     public static void setRoot(StackPane r){
     root = r;
     }
@@ -84,6 +91,7 @@ public class GameSceneBuilder {
 
         guiRef = gui;
 
+        // inizializzazione deck locale
         if (internalDeck == null) {
             internalDeck = new Deck();
             internalDeck.create4SubDecks();
@@ -114,6 +122,16 @@ public class GameSceneBuilder {
 
         int gridOffsetX = 14;
         int gridOffsetY = 10;
+//        for (int row = 0; row < 5; row++) {
+//            for (int col = 0; col < 7; col++) {
+//                String key = row + "," + col;
+//                if (!forbiddenCells.contains(key)) {
+//                    int x = gridOffsetX + col * CELL_SIZE;
+//                    int y = gridOffsetY + row * CELL_SIZE;
+//                    player1ShipCells.add(new CellPosition(row, col, x, y));
+//                }
+//            }
+//        }
 
         for (String imagename : faceDownTiles) {
             String imagePath = "/Images/Polytechnic/tiles/" + imagename;
@@ -467,6 +485,7 @@ public class GameSceneBuilder {
         boardPane.getChildren().add(fixedTile);
         placedCells.add("2,3");
 
+// 🔸 Aggiunta finale
         playerColumn.getChildren().addAll(playerReserve, boardPane);
         playerBoardsPane.getChildren().add(playerColumn);
         playerBoardMap.put(currentNickname, boardPane);
@@ -1094,5 +1113,8 @@ public class GameSceneBuilder {
         Platform.runLater(() -> PopUpManager.showToast(root, message, true));
     }
 
+    public StackPane getRoot() {
+        return this.root;
+    }
 }
 

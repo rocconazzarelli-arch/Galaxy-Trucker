@@ -136,6 +136,7 @@ public class Gameboard implements Serializable {
 
         controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), false,"Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
 
+        System.out.println("Mado il messaggio UpdateRocketPositionsMessage");
         controller.broadcast(new UpdateRocketPositionsMessage(rocket.getRocketPlayer().getNickname(), pathArray));
     }
 

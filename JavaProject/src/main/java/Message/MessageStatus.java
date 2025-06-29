@@ -1,5 +1,6 @@
 package Message;
 
+
 /**
  * Enumeration representing the Status of a Response
  */

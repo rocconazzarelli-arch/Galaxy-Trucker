@@ -4,7 +4,8 @@ import Model.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 import java.util.*;
 
 public class FlightSceneApp extends Application {
@@ -50,7 +51,7 @@ public class FlightSceneApp extends Application {
         aliensMap.put(p2.getNickname(), 0);
         pointsMap.put(p2.getNickname(), 0.0);
 
-        boolean isLearningFlight = true;
+        boolean isLearningFlight = false;
 
         // Path array per i razzi (colore dei player in posizione pista)
         String[] pathArray;
@@ -87,6 +88,23 @@ public class FlightSceneApp extends Application {
 
         // Simula posizione iniziale dei razzi
         controller.updateRocketPositions(pathArray);
+
+        // Dopo 5 secondi, aggiorna la posizione dei razzi
+        PauseTransition pause = new PauseTransition(Duration.seconds(5));
+        pause.setOnFinished(event -> {
+            String[] newPathArray = new String[24];
+            for (int i = 0; i < newPathArray.length; i++) {
+                if (i == 2) {
+                    newPathArray[i] = "BLUE";
+                } else if (i == 4) {
+                    newPathArray[i] = "RED";
+                } else {
+                    newPathArray[i] = null;
+                }
+            }
+            controller.updateRocketPositions(newPathArray);
+        });
+        pause.play();
     }
 
     public static void main(String[] args) {

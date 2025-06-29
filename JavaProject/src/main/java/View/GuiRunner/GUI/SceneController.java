@@ -4,17 +4,13 @@ import Model.*;
 import View.GuiRunner.GUI.scene.FlightSceneController;
 import View.GuiRunner.GUI.scene.GenericSceneController;
 import View.GuiRunner.GUI.scene.PopUpSceneController;
-import javafx.event.Event;
+import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import observer.ViewObservable;
-import observer.ViewObserver;
-
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +21,7 @@ public class SceneController extends ViewObservable {
 
     private static Scene activeScene;
     private static GenericSceneController activeController;
-    private static Stage mainStage;
+    public static Stage mainStage;
     private static Gui gui;  // AGGIUNTO: riferimento globale alla GUI
 
     public static void setMainStage(Stage stage) {
@@ -57,14 +53,17 @@ public class SceneController extends ViewObservable {
 
 
     public static void switchToBuildScene(Gui gui, List<String> faceDownTiles, List<String> playerArray, String playerColor, boolean isLearningFlight) {
-        Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor, isLearningFlight);
-        mainStage.setScene(buildScene);
+        GameSceneBuilder controller = new GameSceneBuilder(mainStage, gui, faceDownTiles, playerArray, playerColor, isLearningFlight);
+        //mainStage.setScene(buildScene);Scene buildScene = View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.createMultiplayerScene(mainStage, gui, faceDownTiles, playerArray, playerColor, isLearningFlight);
+
+
+        activeController = controller;
     }
 
     public static FlightSceneController switchToFlightScene(Gui gui, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight)
     {
         FlightSceneController controller = new FlightSceneController( mainStage,  gui, players, matrix,  batteries,  cargo,  passengers,  aliens, points,  isLearningFlight);
-        Scene flightScene = new Scene(controller.getRoot(), 1200, 800); // puoi regolare le dimensioni se necessario
+        Scene flightScene = new Scene(controller.getRoot(), 1200, 800);
         mainStage.setScene(flightScene);
         activeScene = flightScene;
         activeController = controller;
@@ -79,9 +78,9 @@ public class SceneController extends ViewObservable {
      **/
 
     /**
-    public static void switchToFlightScene(Gui gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
+    public static void switchToFlightScene(Gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
         FlightSceneController controller = new FlightSceneController( gui,pathArray, playerArray,  cards);
-        Scene scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
+        Scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
         mainStage.setTitle("Galaxy Trucker - Flight Phase");
         mainStage.setScene(scene);
         mainStage.show();
@@ -92,12 +91,6 @@ public class SceneController extends ViewObservable {
         Scene endScene = View.GuiRunner.GUI.scene.EndGameSceneBuilder.createEndGameScene(mainStage, finalScores);
         mainStage.setScene(endScene);
     }
-
-
-
-
-
-
 
     /**
      * when called gives out a popup window
@@ -120,4 +113,6 @@ public class SceneController extends ViewObservable {
         popUpSceneController.setScene(popUpScene);
         popUpSceneController.displayPopUp();
     }
+
+
 }

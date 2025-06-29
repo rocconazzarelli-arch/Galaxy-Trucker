@@ -19,6 +19,7 @@ public class MaxPlayersMessage extends Message{
         this.players = maxPlayers;
     }
 
+
     /**
      * Getter method to return the number of players for the game.
      * @return the number of players for the game.

@@ -8,7 +8,7 @@ public class GenericErrorMessage extends Message{
     private final boolean gui;
 
     /**
-     * Default constructor.
+     * Default constructor for the messages.
      * @param sender is the sender of the message.
      * @param errorMessage is the error message.
      */
