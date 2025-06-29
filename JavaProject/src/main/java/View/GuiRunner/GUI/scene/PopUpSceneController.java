@@ -10,6 +10,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import View.GuiRunner.GUI.SceneController;
 
+
 /**
  * This class represents the Pop-up Scene Controller.
  */

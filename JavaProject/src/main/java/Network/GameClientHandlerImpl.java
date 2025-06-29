@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import static Message.MessageType.ASK_BATTERY_TILE;
-
+//
 /**
  * Implementation of the {@link GameClientHandler} interface that processes all incoming messages from the server.
  *

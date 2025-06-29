@@ -1,11 +1,8 @@
 package View.GuiRunner.GUI.scene;
 
-import Message.AskMaxPlayersMessage;
-import Message.FirstPlayerMessage;
 import Message.JoinGameMessage;
 import Network.ClientConnection;
 import Network.ConnectionFactory;
-import Network.Rmi.RmiClientConnection;
 import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.SceneController;
 import View.GuiRunner.GUI.Gui;
@@ -20,11 +17,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import observer.ViewObservable;
 
-import java.io.Serializable;
-import java.net.URL;
-import java.util.Optional;
-import java.util.ResourceBundle;
 
+/**
+ * Controller for the room configuration scene.
+ * Allows the player to enter connection details, choose protocol, and optionally create or join a room.
+ */
 public class RoomConfigurationSceneController extends ViewObservable implements GenericSceneController {
 
     private TextField ipField;
@@ -34,19 +31,27 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
     private Button confirmRoomButton;
     private Gui gui;
 
+    /**
+     * Sets the GUI instance used by this controller.
+     *
+     * @param gui the Gui reference
+     */
     public void setGui(Gui gui) {
         this.gui = gui;
     }
 
+    /**
+     * Creates and returns the scene for configuring room and connection options.
+     *
+     * @return the configuration scene
+     */
     public Scene createScene() {
         SceneController.setActiveController(this);
-        // Background
         ImageView background = new ImageView(
                 new Image(RoomConfigurationSceneController.class.getResource("/Images/start_screen.PNG").toExternalForm()));
         background.setFitWidth(1477);
         background.setFitHeight(930);
 
-        // VBox centrale
         VBox contentBox = new VBox(20);
         contentBox.setMaxWidth(900);
         contentBox.setStyle("-fx-background-color: rgba(0,0,0,0.35);");
@@ -54,26 +59,22 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         contentBox.setLayoutY(30);
         contentBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
 
-        // Titolo
         Label titleLabel = new Label("Room Setup");
         titleLabel.setFont(Font.font("Orbitron", 32));
         titleLabel.setTextFill(Color.GOLD);
         titleLabel.setStyle("-fx-font-weight: bold;");
 
-        // IP input
         Label ipLabel = createLabel("IP Address:");
         ipField = new TextField();
         ipField.setMaxWidth(300);
         ipField.setStyle("-fx-font-size: 14px;");
 
-        // Port input
         Label portLabel = createLabel("Port:");
         portField = new TextField();
         portField.setPromptText("2728");
         portField.setMaxWidth(300);
         portField.setStyle("-fx-font-size: 14px;");
 
-        // Connection type
         Label connLabel = createLabel("Connection Type:");
         connectionTypeChoiceBox = new ChoiceBox<>();
         connectionTypeChoiceBox.getItems().addAll("RMI", "SOCKET");
@@ -81,17 +82,14 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         connectionTypeChoiceBox.setMaxWidth(300);
         connectionTypeChoiceBox.setStyle("-fx-font-size: 14px;");
 
-        // Trial mode
         trialModeCheckBox = new CheckBox("🧪 Trial Flight mode");
         trialModeCheckBox.setStyle("-fx-text-fill: white; -fx-font-size: 16px;");
 
-        // Confirm button
         confirmRoomButton = new Button("Confirm");
         confirmRoomButton.setStyle("-fx-background-color: #DAA520; -fx-text-fill: white; -fx-font-size: 16px;");
         confirmRoomButton.setMaxWidth(200);
         confirmRoomButton.setOnAction(this::onConfirmRoom);
 
-        // Aggiunta elementi al VBox
         contentBox.getChildren().addAll(
                 titleLabel,
                 ipLabel, ipField,
@@ -105,6 +103,12 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         return new Scene(root, 1477, 930);
     }
 
+    /**
+     * Creates a styled label used in the form.
+     *
+     * @param text the label text
+     * @return the styled label
+     */
     private Label createLabel(String text) {
         Label label = new Label(text);
         label.setFont(Font.font("Arial Black", 18));
@@ -112,7 +116,12 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         return label;
     }
 
-
+    /**
+     * Handles the "Confirm" button click.
+     * Validates the form, asks whether to create or join a room, and then starts the connection process.
+     *
+     * @param actionEvent the button click event
+     */
     public void onConfirmRoom(ActionEvent actionEvent) {
         String nickname = AppState.getNickname();
         if (nickname == null || nickname.isEmpty()) {
@@ -140,17 +149,14 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
         int connectionType = protocol.equalsIgnoreCase("SOCKET") ? 0 : 1;
 
-        // Mostra popup: vuoi creare una nuova room?
         PopUpManager.showYesNo(
                 "Do you want to create a new room?",
                 isCreating -> {
                     if (isCreating) {
-                        // YES → chiedi nome stanza
                         PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
                             connectAndSendMessages(roomName, nickname, ip, port, connectionType, true);
                         });
                     } else {
-                        // NO → unisciti ad una room esistente
                         PopUpManager.showTextInputPopup("Room Name", "Insert the name of the room:", "room", roomName -> {
                             connectAndSendMessages(roomName, nickname, ip, port, connectionType, false);
                         });
@@ -160,14 +166,22 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         );
     }
 
+    /**
+     * Connects to the server using the provided data, sets the GUI connection, and switches to the lobby scene.
+     *
+     * @param roomName the name of the room
+     * @param nickname the nickname of the player
+     * @param ip the server IP
+     * @param port the server port
+     * @param connectionType 0 for SOCKET, 1 for RMI
+     * @param isFirstPlayer whether this client is the room creator
+     */
     private void connectAndSendMessages(String roomName, String nickname, String ip, int port, int connectionType, boolean isFirstPlayer) {
         try {
             ConnectionFactory connectionFactory = new ConnectionFactory();
             ClientConnection connection = connectionFactory.createConnection(
                     connectionType, nickname, ip, port, gui, roomName
             );
-
-            //connection.setNickname(nickname); // <-- FUNZIONA per ogni tipo di connessione ora
 
             gui.setConnection(connection);
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));
@@ -186,6 +200,11 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
         }
     }
 
+    /**
+     * Displays an error popup with the given message.
+     *
+     * @param message the message to show
+     */
     private void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Errore");

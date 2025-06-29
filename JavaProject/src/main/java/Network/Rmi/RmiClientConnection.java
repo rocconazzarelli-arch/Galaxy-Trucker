@@ -79,16 +79,15 @@ public class RmiClientConnection implements ClientConnection, Serializable {
         this.roomName = roomName;
     }
 
-    /**
-     * Sends a message to the server by invoking the remote method {@code sendMessageToController}.
-     * @param message the message to send
-     */
 
     public GameClientInterface getConnectionClientStub()
     {
         return this.clientStub;
     }
-
+    /**
+     * Sends a message to the server by invoking the remote method {@code sendMessageToController}.
+     * @param message the message to send
+     */
 
     public void sendMessageToServer(Message message){
 

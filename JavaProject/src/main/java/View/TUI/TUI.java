@@ -17,6 +17,16 @@ import java.rmi.RemoteException;
 import java.util.*;
 import java.util.concurrent.BlockingQueue;
 
+/**
+ * Constructs the TUI (Text User Interface) for Galaxy Trucker,
+ * using a BlockingQueue for input and managing communication
+ * with the game server through a ClientConnection.
+ *
+ * The TUI class drives user interaction for console-based gameplay,
+ * from setup and connection to ship building and flight phase.
+ *
+ * Implements the {@link View} interface.
+ */
 
 public class TUI implements View, Serializable {
 
@@ -32,7 +42,13 @@ public class TUI implements View, Serializable {
     private final BlockingQueue<String> inputQueue;
 
 
-
+    /**
+     * Constructs a new TUI instance.
+     *
+     * @param connection the client-server connection handler
+     * @param currentShipGrid the player's current ship grid
+     * @param inputQueue the input queue used for reading commands
+     */
     public TUI(ClientConnection connection, String[][] currentShipGrid, BlockingQueue<String> inputQueue) {
         this.out = new GalaxyTruckersPrintStream();
         this.connection = connection;
@@ -47,8 +63,9 @@ public class TUI implements View, Serializable {
 
 
     /**
-     * Initializes a new game.
-     * This method performs the necessary setup and preparations for starting a new game.
+     * Assigns the nickname to this client connection and notifies the user.
+     *
+     * @param new_nickname the new nickname assigned by the server
      */
 
     @Override
@@ -57,6 +74,12 @@ public class TUI implements View, Serializable {
         System.out.println("Il tuo nickname di gioco è : " + new_nickname + " (se è diverso da ciò che hai inserito, vuol dire che era già stato scelto!)");
         this.connection.setNickname(new_nickname);
     }
+
+    /**
+     * Reads an integer from the input queue.
+     *
+     * @return the parsed integer, or -1 if parsing fails
+     */
 
     private int readIntegerNumberFromQueue()
     {
@@ -74,14 +97,11 @@ public class TUI implements View, Serializable {
             }
     }
 
-    private String readLineFromQueue() {
-        try {
-            return inputQueue.take(); // blocca finché non c'è input
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return null;
-        }
-    }
+
+    /**
+     * Reads a trimmed string from the input queue.
+     * @return an empty string if the thread is interrupted.
+     */
 
     public  String readStringFromQueue() {
         try {
@@ -93,6 +113,11 @@ public class TUI implements View, Serializable {
     }
 
 
+    /**
+     * Sends a message to the server through the client connection.
+     *
+     * @param message the message to be sent
+     */
 
     public void sendMessageTUI(Message message) {
         try {
@@ -103,8 +128,12 @@ public class TUI implements View, Serializable {
     }
 
 
-    // Start the TUI and handle connection info
-    public void startViewAndConnection(ConnectionFactory connectionFactory) throws RemoteException {
+    /**
+     * Launches the TUI startup screen and triggers the connection setup.
+     *
+     * @param connectionFactory the factory used to create client connections
+     */
+    public void startViewAndConnection(ConnectionFactory connectionFactory) {
 
         String galaxyTruckerLogo =
                 "          ____     __       _           __       __      __  __    __       \n" +
@@ -128,6 +157,10 @@ public class TUI implements View, Serializable {
 
     }
 
+    /**
+     * Updates the client connection used for sending messages.
+     * @param connection the new connection instance
+     */
 
     public void setConnection(ClientConnection connection)
     {
@@ -136,6 +169,7 @@ public class TUI implements View, Serializable {
 
     /**
      * Asks the username
+     * @return the string of the nickname of the player
      */
     @Override
     public String askNickname() {
@@ -152,7 +186,8 @@ public class TUI implements View, Serializable {
     }
 
     /**
-     * Asks the gameroom
+     * Prompts the user to enter the game room name.
+     * @return the entered game room name
      */
     public String askGameRoom() {
         out.println("Enter your game room:");
@@ -166,6 +201,11 @@ public class TUI implements View, Serializable {
         return input;
     }
 
+    /**
+     * Method that notifies the player that he is the first player of
+     * the game
+     * @param firstPlayer nickname of the player
+     */
 
     @Override
     public void firstPlayerCommunication(String firstPlayer) {
@@ -177,7 +217,11 @@ public class TUI implements View, Serializable {
         }
     }
 
-
+    /**
+     * Method that ask if the first player wants to create a new room
+     * for the game
+     * @return true if y, false otherwise
+     */
 
     public boolean askIfCreateGameRoom() {
         out.println("Do you want to create a new game room? (y/n)");
@@ -212,7 +256,8 @@ public class TUI implements View, Serializable {
     Create connection!!
      */
     /**
-     * Create connection!!
+     *Orchestrates the connection setup: nickname, type, address, port, and game room.
+     * @param connectionFactory it instantiate the connection
      */
     public void doConnection(ConnectionFactory connectionFactory) throws RemoteException {
 
@@ -289,9 +334,9 @@ public class TUI implements View, Serializable {
     }
 
     /**
-     * Asks and verify the address
+     * Asks and verify the address of the server
      *
-     * @return a verified address
+     * @return the provided address, or localhost if blank
      */
 
     public String askAddress() {
@@ -308,10 +353,10 @@ public class TUI implements View, Serializable {
     }
 
     /**
-     * Asks and verify the port
+     * Prompts the user for the server port number.
      *
-     * @param connection type to set the default port
-     * @return a verified port
+     * @param connection the type of connection selected (0 = socket, 1 = RMI)
+     * @return the user input or default port if invalid
      */
     public int askPort(int connection) {
         int defaultPort = (connection == 0 ? 2727 : 7272);
@@ -324,43 +369,11 @@ public class TUI implements View, Serializable {
             return port;
         } while (true);
     }
-
-//    public void connectionResponse(ConnectionResponse response) {
-//
-//        TuiPrinter.clearConsole(out);
-//        if (response.getStatus() == MessageStatus.ERROR) {
-//
-//
-//            promptError(response.getMessage(), false);
-//            out.println();
-//            doConnection();
-//        } else {
-//            out.println("Connected to server with username " + getUsername());
-//        }
-//    }
-
-    public void loadResponse() {
-
-        TuiPrinter.clearConsole(out);
-        out.println("You joined a loaded game.\nWaiting for other players!");
-
-    }
-/*
-    public void lobbyJoinResponse(Response response) {
-
-        TuiPrinter.clearConsole(out);
-
-        // Corrected status check: Use response.getStatus() directly
-        if (response.getStatus() == MessageStatus.ERROR) {
-            out.println(response.getMessage()); // Print the error message
-            out.println();
-        } else {
-            out.println("You joined the lobby!\n\nWait for the game to start...\n");
-        }
-
-    }
-
- */
+    /**
+     * Displays the list of players currently in the lobby.
+     *
+     * @param users list of usernames currently connected
+     */
 
     @Override
     public void playersLobbyUpdate(List<String> users) {
@@ -369,10 +382,11 @@ public class TUI implements View, Serializable {
 
     }
 
-    // ============================================
-    // =============== GAME SETUP =================
-    // ============================================
 
+    /**
+     * Asks the player how many participants should be in the game.
+     * Sends the response to the server.
+     */
 
     //ASK_MAX_PLAYER
     @Override
@@ -392,7 +406,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new MaxPlayersMessage(connection.getNickname(), numOfPlayers));
     }
 
-    //ASK_LEARNING_FLIGHT
+    /**
+     * Asks the player if they want to enable the Learning Flight mode.
+     * Sends the result as a message to the server.
+     */
+
     @Override
     public void askLearningFlight() {
         out.println("Do you want to practice with a Learning Flight? (y/n)");
@@ -407,7 +425,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new LearningFlightResponse(connection.getNickname(), input.equals("y")));
     }
 
-    //ASK_NICKNAME
+    /**
+     * Asks the player to confirm or correct their nickname.
+     * Sends a JoinGameMessage with the nickname to the server.
+     */
+
     @Override
     public void askNicknameControl() {
         boolean firstError = true;
@@ -417,10 +439,10 @@ public class TUI implements View, Serializable {
         do {
             out.print(">>> ");
             try {
-                input = inputQueue.take();  // aspetta finché non riceve input
+                input = inputQueue.take();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                out.println("❌ Input interrupted. Try again.");
+                out.println("Input interrupted. Try again.");
                 return;
             }
         } while (input == null || input.trim().isEmpty());
@@ -431,33 +453,14 @@ public class TUI implements View, Serializable {
 
     }
 
-
-
-    @Override
-    public void showLoginResponse(boolean validNickname, boolean connectionEstablished) {
-        if (!connectionEstablished) {
-            System.out.println("For some stuff, it's impossible to establish a connection with the server.");
-            System.exit(-1);
-        } else if (!validNickname) {
-            askNickname();
-        } else {
-            System.out.println("Connection successful.");
-        }
-    }
-
-    @Override
-    public void showPlayersList(List<String> players) {
-        System.out.println("Player's list: ");
-        for (String nickname : players) {
-            System.out.println(nickname);
-        }
-    }
-
-    // ============================================
-    // ============ BUILDING PHASE ================
-    // ============================================
-
-    //ASK_TILE_DECISION
+    /**
+     * Prompts the player to decide what to do with a drawn tile.
+     * Offers options like placing, discarding, reserving, or rotating it.
+     *
+     * @param sender     the player who drew the tile
+     * @param tile       the tile identifier
+     * @param connectors the tile's connector configuration
+     */
     @Override
     public void askTileDecision(String sender, String tile, int[] connectors) {
         boolean decisionMade = false;
@@ -505,6 +508,13 @@ public class TUI implements View, Serializable {
     }
 
 
+    /**
+     * Asks the player where to place a tile, requesting a row and column.
+     *
+     * @param sender     the player placing the tile
+     * @param tile       the tile identifier
+     * @param connectors the tile's connector configuration
+     */
 
     //ASK_TILE_PLACEMENT
     @Override
@@ -530,12 +540,14 @@ public class TUI implements View, Serializable {
         out.println(shipRepresentation);
     }
 
-    @Override
-    public void showModelUpdate() {
-        //printShipWithSymbols(out, currentShipGrid, validPositions);
-    }
-
-    //ASK_PASSENGER_TYPE
+    /**
+     * Prompts the player to choose which type of passenger to add to a specific tile.
+     * Options include astronaut, brown alien, or purple alien.
+     *
+     * @param sender the player adding the passenger
+     * @param row    the row coordinate on the ship grid
+     * @param col    the column coordinate on the ship grid
+     */
     @Override
     public void askPassengerType(String sender, int row, int col) {
 
@@ -567,12 +579,14 @@ public class TUI implements View, Serializable {
         }
     }
 
-    // ============================================
-    // === FLIGHT PHASE INTERACTIONS ==============
-    // ============================================
 
 
-    //ASK_DRAW_CARD
+    /**
+     * Prompts the player to confirm drawing a card during the flight phase.
+     *
+     * @param sender the player drawing the card
+     */
+
     @Override
     public void askDrawCard(String sender) {
         out.println(sender + ", press y if you want to draw a card.");
@@ -590,14 +604,25 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new DrawCardMessage(this.connection.getNickname()));
     }
 
-    //ASK_SHOW_CARD
+    /**
+     * Displays the drawn card to the player during the flight phase.
+     *
+     * @param sender          the player who drew the card
+     * @param cardString      the description of the card
+     * @param cardImageString the image path (not used in TUI)
+     * @param cardID          the unique card identifier
+     */
     @Override
     public void askShowCard(String sender, String cardString, String cardImageString, int cardID){
         out.println("Card drowned: " + cardString);
     }
 
 
-    //ASK_RETIRE
+    /**
+     * Asks the player whether they want to retire from the current mission.
+     *
+     * @param sender the player making the choice
+     */
     @Override
     public void askRetire(String sender) {
         out.println(sender + ", do you want to retire? (y/n)");
@@ -615,7 +640,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
-    //ASK_EXPLORE
+    /**
+     * Asks the player if they want to explore a newly revealed sector.
+     *
+     * @param sender the player making the choice
+     */
     @Override
     public void askExplore(String sender) {
         out.println(sender + ", do you want to explore? (y/n)");
@@ -633,7 +662,13 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
-    //ASK_WHICH_PLANET
+    /**
+     * Prompts the player to choose a planet to land on from a list of available planets.
+     *
+     * @param sender         the player choosing a planet
+     * @param availablePlanets list of planet indices
+     * @param planetCargo    the cargo available on each planet
+     */
     @Override
     public void askWhichPlanet(String sender, List<Integer> availablePlanets, List<List<Integer>> planetCargo) {
         out.println(sender + ", choose a planet:");
@@ -659,7 +694,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new WhichPlanetResponseMessage(this.connection.getNickname(), choice));
     }
 
-    //ASK_BATTERY_TILE
+    /**
+     * Prompts the player to select a tile to remove a battery from.
+     *
+     * @param sender the player performing the action
+     */
     @Override
     public void askBatteryTile(String sender) {
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
@@ -671,7 +710,11 @@ public class TUI implements View, Serializable {
     }
 
 
-    //ASK_PASSENGER_TILE
+    /**
+     * Prompts the player to select a tile to remove a passenger from.
+     *
+     * @param sender the player performing the action
+     */
     @Override
     public void askPassengerTile(String sender) {
         out.println(sender + ", choose a tile to remove a passenger from:");
@@ -682,7 +725,12 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
     }
 
-    //ASK_KEEP_CARGO
+    /**
+     * Asks the player if they want to keep a given cargo value.
+     *
+     * @param sender the player deciding
+     * @param cargo  the value of the cargo
+     */
     @Override
     public void askKeepCargo(String sender, int cargo) {
         out.println(sender + ", do you want to keep the cargo: " + cargo + "? (y/n)");
@@ -700,7 +748,12 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
-    //ASK_CARGO_PLACEMENT
+    /**
+     * Prompts the player to place cargo on a storage tile.
+     *
+     * @param sender the player placing the cargo
+     * @param cargo  the cargo value received
+     */
     @Override
     public void askCargoPlacement(String sender, int cargo) {
         out.println(sender + ", you received cargo with value: " + cargo);
@@ -713,7 +766,12 @@ public class TUI implements View, Serializable {
     }
 
 
-    //ASK_USE_BATTERY_SHIELD
+    /**
+     * Asks the player whether to use a battery to activate the shield against a meteor.
+     *
+     * @param sender    the player deciding
+     * @param direction the direction of the incoming meteor
+     */
     @Override
     public void askUseBatteryShield(String sender, int direction) {
         String dirText = switch (direction) {
@@ -739,7 +797,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
-    //ASK_USE_BATTERY_DRILL
+    /**
+     * Asks the player whether to use a battery to activate the drill.
+     *
+     * @param sender the player deciding
+     */
     @Override
     public void askUseBatteryDrill(String sender) {
         out.println(sender + ", do you want to use a battery to activate the drill? (y/n)");
@@ -758,7 +820,11 @@ public class TUI implements View, Serializable {
     }
 
 
-    //ASK_USE_BATTERY_HEATER
+    /**
+     * Asks the player whether to use a battery to activate the heater.
+     *
+     * @param sender the player deciding
+     */
     @Override
     public void askUseBatteryHeater(String sender) {
         out.println(sender + ", do you want to use a battery to activate the heater? (y/n)");
@@ -776,7 +842,11 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
-
+    /**
+     * Prompts the player with the option to re-enter the game.
+     *
+     * @param nickname the nickname of the player rejoining
+     */
     @Override
     public void askReEnterGame(String nickname) {
         out.println(nickname + ", do you want to re-enter the game? (y/n)");
@@ -794,6 +864,12 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new BooleanResponseMessage(this.connection.getNickname(), input.equals("y")));
     }
 
+    /**
+     * Updates the player positions along the gameboard path.
+     * This is used to show each player's current location.
+     *
+     * @param pathArray the array representing positions of players
+     */
     @Override
     public void updatePosition(String[] pathArray){
         StringBuilder sb = new StringBuilder("Gameboard: [");
@@ -814,16 +890,13 @@ public class TUI implements View, Serializable {
         out.println(sb.toString());
     }
 
-
-    @Override
-    public void showFirstPlayerMessage(String message) {
-        out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 🚀 FIRST PLAYER ANNOUNCEMENT!    ║" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "╚══════════════════════════════════╝" + ColorUI.RESET);
-        out.println("🎉 " + message + " 🎉");
-        out.println();
-    }
-
+    /**
+     * Displays the final winner of the game along with the score.
+     *
+     * @param winnerName   the name of the winning player
+     * @param score        the score of the winner
+     * @param finalScores  the final score map for all players
+     */
     @Override
     public void showWinner(String winnerName, double score, Map<String, Double> finalScores) {
         out.println(ColorUI.YELLOW_TEXT + "╔═══════════════════════════════╗" + ColorUI.RESET);
@@ -834,18 +907,15 @@ public class TUI implements View, Serializable {
         out.println();
     }
 
-
-    @Override
-    public void showScoreBoard(Map<String, Integer> scoreBoardMap) {
-        out.println(ColorUI.YELLOW_TEXT + "╔═════════════════════════╗" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "║ 📊 FINAL SCOREBOARD     ║" + ColorUI.RESET);
-        out.println(ColorUI.YELLOW_TEXT + "╚═════════════════════════╝" + ColorUI.RESET);
-        scoreBoardMap.forEach((player, score) ->
-                out.println("👨‍🚀 " + player + " → " + score + " points")
-        );
-        out.println();
-    }
-
+    /**
+     * Starts the build phase with time and flip constraints.
+     *
+     * @param hourglassTime  total time allowed
+     * @param maxFlips       number of allowed hourglass flips
+     * @param faceDownTiles  list of face-down tile image paths
+     * @param playerArray    nicknames of players in game
+     * @param playerColor    current player's color
+     */
     @Override
     public void startBuildPhase(int hourglassTime, int maxFlips, List<String> faceDownTiles, List<String> playerArray, String playerColor) {
         out.println(ColorUI.YELLOW_TEXT + "╔══════════════════════════════╗" + ColorUI.RESET);
@@ -859,20 +929,50 @@ public class TUI implements View, Serializable {
         }
     }
 
+    /**
+     * Updates the visual face tile list. (TUI does not handle this.)
+     *
+     * @param tileToRemove the tile being removed from the face-up list
+     */
     @Override
     public void updateFaceTileLists(String tileToRemove) {
 
     }
 
+    /**
+     * Updates a tile on the player board grid. (TUI does not handle this.)
+     *
+     * @param nickname   the nickname of the player
+     * @param tileToAdd  the tile image path
+     * @param row        the row where to place the tile
+     * @param column     the column where to place the tile
+     */
     @Override
     public void updatePlayerBoardTileGui(String nickname,String tileToAdd, int row, int column)
     {
     }
 
+    /**
+     * Starts the hourglass timer. Used only to print a message in TUI.
+     */
     @Override
     public void startGuiHourglassTimer(){
         out.println("The hourglass is starting");
     }
+
+    /**
+     * Starts the flight phase and prints the intro message.
+     *
+     * @param pathArray       current player path positions
+     * @param players         list of players
+     * @param matrix          tile matrices per player
+     * @param batteries       battery count map
+     * @param cargo           cargo count map
+     * @param passengers      passenger count map
+     * @param aliens          alien count map
+     * @param points          points per player
+     * @param isLearningFlight whether the flight is in learning mode
+     */
 
     @Override
     public void startFlightPhase(String[] pathArray, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
@@ -885,22 +985,12 @@ public class TUI implements View, Serializable {
 
 
     /**
-     * @Override public void askColumnAndPositions() {
-     * }
-     **/
-
-
-// ============================================
-// === END GAME ===============================
-// ============================================
-    public void endGame(String outcome) {
-        out.println(ColorUI.YELLOW_TEXT + outcome + ColorUI.RESET);
-    }
-
-// ============================================
-// === HELPERS ================================
-// ============================================
-
+     * Prints an input error message, optionally clearing the line.
+     *
+     * @param firstError     whether it's the first error
+     * @param errorMessage   the message to display
+     * @return always returns false for flow control
+     */
     public boolean promptInputError(boolean firstError, String errorMessage) {
         out.print(ColorUI.CLEAR_LINE);
         if (!firstError) {
@@ -910,6 +1000,12 @@ public class TUI implements View, Serializable {
         return false;
     }
 
+    /**
+     * Displays an error message, optionally waits for Enter key.
+     *
+     * @param message        the error message
+     * @param waitForInput   whether to wait for user input
+     */
     public void promptError(String message, boolean waitForInput) {
         out.println(ColorUI.RED_TEXT + message + ColorUI.RESET);
         if (waitForInput) {
@@ -918,57 +1014,21 @@ public class TUI implements View, Serializable {
         }
     }
 
-   /*
-    public int readIntegerNumber() {
-        Scanner in = new Scanner(System.in);
 
-        int number;
-
-        try {
-            number = Integer.parseInt(in.nextLine());
-        } catch (NumberFormatException ignored) {
-            number = 0;
-        }
-
-        return number;
-    }
-    */
-
-
-
-
+    /**
+     * Returns the current player's username.
+     *
+     * @return the username string
+     */
     public String getUsername() {
         return username;
     }
 
-    public String getClientToken() {
-        return clientToken;
-    }
-
-    public void setClientToken(String token) {
-        this.clientToken = token;
-    }
-
     /**
-     * private boolean sendRequest(Message message) {
-     * try {
-     * // Send the message to the controller for processing
-     * controller.handleMessage(message);
-     * return true;  // Message handled successfully
-     * } catch (IOException e) {
-     * // Handle I/O specific errors
-     * System.err.println("I/O error while sending the request: " + e.getMessage());
-     * } catch (RemoteException e) {
-     * // Handle RMI specific errors
-     * System.err.println("Remote connection error: " + e.getMessage());
-     * } catch (Exception e) {
-     * // Handle other types of exceptions
-     * System.err.println("An error occurred while sending the request: " + e.getMessage());
-     * }
-     * return false;  // Return false if any error occurred
-     * }
-     **/
-
+     * Prompts the player to enter a row coordinate.
+     *
+     * @return the selected row between 5 and 9
+     */
     public int askRow() {
         int row = -1;
         while (true) {
@@ -978,6 +1038,11 @@ public class TUI implements View, Serializable {
             out.println("Invalid input. Please enter a row between 5 and 9.");
         }
     }
+    /**
+     * Prompts the player to enter a column coordinate.
+     *
+     * @return the selected column between 4 and 10
+     */
 
     public int askColumn() {
         int col = -1;
@@ -989,17 +1054,32 @@ public class TUI implements View, Serializable {
         }
     }
 
+    /**
+     * Prints a generic confirmation message (placeholder for GUI).
+     *
+     * @param gui     true if triggered by GUI
+     * @param message the message to show
+     */
 
     @Override
     public void genericConfirmation(boolean gui, String message){
 
     }
+
+    /**
+     * Prints a generic error message (placeholder for GUI).
+     *
+     * @param gui     true if triggered by GUI
+     * @param message the error to show
+     */
     @Override
     public void genericError(boolean gui, String message){
 
     }
 
-
+    /**
+     * Asks the user for the index of a tile in their stock.
+     */
     @Override
     public void askStockIndex() {
         out.println("Enter index of the tile in your stock:");
@@ -1007,6 +1087,9 @@ public class TUI implements View, Serializable {
         sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
     }
 
+    /**
+     * Asks the user for the index of a face-up tile.
+     */
     @Override
     public void askFaceUpIndex() {
         out.println("Enter index of the face-up tile you want to pick:");
@@ -1015,11 +1098,15 @@ public class TUI implements View, Serializable {
     }
 
 
-    //metodo per simulare i tasti
+    /**
+     * Simulates player actions during the building phase.
+     *
+     * @param isLearningFlight whether the flight is in learning mode
+     */
     @Override
     public void simulateBuildingPhaseActions(boolean isLearningFlight) {
 
-            // Stampa le opzioni che il giocatore può scegliere
+
             out.println("Choose an action:");
             out.println("1. Pick a tile");
             out.println("2. Pick a card");
@@ -1029,7 +1116,7 @@ public class TUI implements View, Serializable {
             }
 
 
-            // Leggi la scelta principale
+
             int choice = readIntegerNumberFromQueue();
 
             switch (choice) {
@@ -1039,7 +1126,7 @@ public class TUI implements View, Serializable {
                     out.println("2. Face-up tiles");
                     out.println("3. Your stock");
 
-                    int subChoice = readIntegerNumberFromQueue();  // ✅ sostituito
+                    int subChoice = readIntegerNumberFromQueue();
                     switch (subChoice) {
                         case 1:
                             sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, false, -1));
@@ -1076,11 +1163,17 @@ public class TUI implements View, Serializable {
     }
 
 
-
+    /**
+     * Adds a tile to the face-up pool (not used in TUI).
+     *
+     * @param tilePath path to the tile image
+     */
     @Override
     public void addFaceUpTile(String tilePath) {
     }
-
+/**
+ *
+ */
 
 
 }

@@ -2,7 +2,10 @@ package View.TUI;
 import java.util.*;
 import Model.*;
 import java.util.stream.Collectors;
-
+/**
+ * Utility class that provides static methods for printing various
+ * game-specific elements to the console in Galaxy Trucker's TUI.
+ */
 public class TuiPrinter {
     private static final String ROOM_NULL = "                ";
     private static final String ROOM_EMPTY = "             ";
@@ -15,10 +18,21 @@ public class TuiPrinter {
 
     private static final String POINTS_TEXT = "Points: ";
 
+    /**
+     * Private constructor to prevent instantiation.
+     * This is a utility class and should not be instantiated.
+     */
     public TuiPrinter() {
         throw new IllegalStateException("Utility class");
     }
 
+    /**
+     * Prints a visual representation of the ship grid.
+     * Each tile is printed in place; empty spaces are printed as blank.
+     *
+     * @param out      the custom print stream used to print the output
+     * @param shipGrid the 2D tile array representing the player's ship
+     */
     public static void printShip(GalaxyTruckersPrintStream out, Tile[][] shipGrid) {
         out.println("╔══════════════╗");
         for (Tile[] row : shipGrid) {
@@ -31,6 +45,12 @@ public class TuiPrinter {
         out.println("╚══════════════╝");
     }
 
+    /**
+     * Prints the waiting room banner and instructions for players.
+     * Displays a decorative frame and a message indicating the game is waiting.
+     *
+     * @param out the custom print stream used to print the output
+     */
     public static void printWaitingRoom(GalaxyTruckersPrintStream out) {
         String title = "WAITING ROOM";
         String border = "═".repeat(title.length() + 4);
@@ -42,50 +62,15 @@ public class TuiPrinter {
 
         out.println("Waiting for other players to join...");
     }
-
-
-    public static void printLobby(GalaxyTruckersPrintStream out, List<String> playerNames) {
-        out.println("Lobby players:");
-        for (String name : playerNames) {
-            out.println("- " + name);
-        }
-    }
-
-    public static void printShipWithSymbols(GalaxyTruckersPrintStream out, String[][] shipGrid, boolean[][] validPositions) {
-//        int rows = shipGrid.length;
-//        int cols = shipGrid[0].length;
-//
-//        // Print column numbers for easier reference
-//        out.print("   ");
-//        for (int col = 0; col < cols; col++) {
-//            out.print("  " + col + " ");
-//        }
-//        out.println();
-//
-//        // Loop through each row of the ship
-//        for (int row = 0; row < rows; row++) {
-//            out.print(" " + row + " "); // Print row number
-//
-//            // Loop through each column in the row
-//            for (int col = 0; col < cols; col++) {
-//                if (validPositions[row][col]) {
-//                    String tile = shipGrid[row][col];
-//                    if (tile == null) {
-//                        out.print("[ . ]"); // Empty valid slot
-//                    } else {
-//                        out.print("[" + tile + "]");
-//                    }
-//                } else {
-//                    out.print("[ X ]"); // Invalid slot
-//                }
-//            }
-//            out.println();
-//        }
-    }
+    /**
+     *
+     */
 
 
     /**
-     * Clears the console
+     * Clears the terminal console by issuing the proper escape sequence.
+     *
+     * @param out the custom print stream used to clear the output
      */
     public static void clearConsole(GalaxyTruckersPrintStream out) {
         out.print(ColorUI.CLEAR_CONSOLE);

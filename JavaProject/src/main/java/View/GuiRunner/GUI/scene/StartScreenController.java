@@ -2,7 +2,6 @@ package View.GuiRunner.GUI.scene;
 
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.SceneController;
-import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.Scene;
@@ -13,25 +12,37 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import observer.ViewObservable;
 
+/**
+ * Controller for the game's start screen.
+ * Handles the creation of the initial scene and user interaction with the Play and Exit buttons.
+ */
 public class StartScreenController extends ViewObservable implements GenericSceneController {
 
     private Gui gui;
 
+    /**
+     * Sets the GUI reference used by this controller.
+     *
+     * @param gui the Gui instance
+     */
     public void setGui(Gui gui) {
         this.gui = gui;
     }
 
+    /**
+     * Creates and returns the start screen scene with background and buttons.
+     *
+     * @return the JavaFX Scene for the start screen
+     */
     public Scene createScene() {
-        // Immagine di sfondo
+
         ImageView backgroundImage = new ImageView(new Image(StartScreenController.class.getResource("/Images/start_screen.PNG").toExternalForm()));
         backgroundImage.setFitWidth(1477);
         backgroundImage.setFitHeight(930);
 
-        // Contenitore ancorato
         AnchorPane anchorPane = new AnchorPane();
         anchorPane.setPrefSize(1280, 888);
 
-        // Bottone Play
         Button playButton = new Button("Play");
         playButton.setLayoutX(40);
         playButton.setLayoutY(640);
@@ -40,7 +51,6 @@ public class StartScreenController extends ViewObservable implements GenericScen
         playButton.setTooltip(new Tooltip("Start the game"));
         playButton.setOnAction(this::onPlayButtonClick);
 
-        // Bottone Exit
         Button exitButton = new Button("Exit");
         exitButton.setLayoutX(180);
         exitButton.setLayoutY(640);
@@ -49,34 +59,37 @@ public class StartScreenController extends ViewObservable implements GenericScen
         exitButton.setTooltip(new Tooltip("Exit the game"));
         exitButton.setOnAction(this::onExitButtonClick);
 
-        // Aggiunta bottoni al pannello
         anchorPane.getChildren().addAll(playButton, exitButton);
 
-        // StackPane con immagine e bottoni sovrapposti
         StackPane root = new StackPane();
         root.getChildren().addAll(backgroundImage, anchorPane);
 
         return new Scene(root, 1477, 930);
     }
 
+    /**
+     * Handles the Play button click: transitions to the nickname input scene.
+     *
+     * @param event the action event
+     */
     private void onPlayButtonClick(ActionEvent event) {
         System.out.println("▶ Play clicked → cambio scena...");
-        // Creo controller scena nickname
         InsertNicknameSceneController controller = new InsertNicknameSceneController();
 
-        // passo la Gui se serve
         controller.setGui(gui);
 
-        // passo gli observer
         controller.addAllObservers(observers);
 
-        // Creo la nuova scena
         Scene nextScene = controller.createScene();
 
-        // Cambio scena usando lo Stage principale
         SceneController.getMainStage().setScene(nextScene);
     }
 
+    /**
+     * Handles the Exit button click: closes the application.
+     *
+     * @param event the action event
+     */
     private void onExitButtonClick(ActionEvent event) {
         System.out.println("⛔ Exit clicked → chiusura app.");
         Platform.exit();

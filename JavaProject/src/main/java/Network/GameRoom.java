@@ -7,7 +7,7 @@ import Model.*;
 import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayList;
-
+//
 /**
  * Represents a game room on the server that manages a single game session and its participants.
  * Each {@code GameRoom} holds:

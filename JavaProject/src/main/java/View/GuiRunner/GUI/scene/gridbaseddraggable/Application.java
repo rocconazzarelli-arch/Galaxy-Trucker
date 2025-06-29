@@ -12,10 +12,26 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Entry point for launching the Galaxy Trucker multiplayer GUI application.
+ * This class initializes the game data and launches the GUI using JavaFX.
+ */
 public class Application extends javafx.application.Application {
+    /**
+     * List of image file names representing the face-down tiles in the game.
+     */
     private List<String> faceDownTiles= new ArrayList<>();
+    /**
+     * List of player nicknames participating in the game.
+     */
     private List<String> playerArray= new ArrayList<>();
 
+    /**
+     * Initializes and launches the main stage of the multiplayer game GUI.
+     * Sets up face-down tiles, players, and builds the initial scene.
+     *
+     * @param primaryStage the main window for this JavaFX application
+     */
     @Override
     public void start(Stage primaryStage) {
         initializeFaceDownTiles();
@@ -32,10 +48,19 @@ public class Application extends javafx.application.Application {
         primaryStage.show();
     }
 
+    /**
+     * Main method to launch the JavaFX application.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
             launch(args);
         }
 
+    /**
+     * Initializes the list of players participating in the game.
+     * Each player is assigned a nickname and color.
+     */
     public void initializePlayers() {
         String[] colors = {"RED", "YELLOW", "BLUE", "GREEN"};
 
@@ -46,6 +71,10 @@ public class Application extends javafx.application.Application {
         }
     }
 
+    /**
+     * Initializes the list of face-down tiles available at the start of the game.
+     * Populates the tile list and shuffles them randomly.
+     */
     private void initializeFaceDownTiles() {
         List<String> tiles= new ArrayList<>();
         tiles.add("GT-new_tiles_16_for web53.jpg"); //GT-new_tiles_16_for web53.jpg
@@ -81,15 +110,26 @@ public class Application extends javafx.application.Application {
         tiles.add("GT-new_tiles_16_for web135.jpg"); //GT-new_tiles_16_for web135.jpg
         tiles.add("GT-new_tiles_16_for web136.jpg"); //GT-new_tiles_16_for web136.jpg
 
-        //aggiungere tutte le tile
         addAllTilesToFaceDown(tiles);
         shuffleTiles();
     }
+
+    /**
+     * Adds a list of tile file names to the face-down tile pool.
+     *
+     * @param tiles the list of tile file names to add
+     */
     public void addAllTilesToFaceDown(List<String> tiles) {
         faceDownTiles.addAll(tiles);
     }
+
+    /**
+     * Randomly shuffles the list of face-down tiles.
+     */
     public void shuffleTiles() {
         Collections.shuffle(this.faceDownTiles, new Random());
     }
-
+    /**
+     *
+     */
 }
