@@ -860,7 +860,7 @@ public class GameSceneBuilder {
             return;
         }
         Platform.runLater(() -> {
-            System.out.println("➕ [addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
+            System.out.println("[addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
 
             Tile logicTile = TileFactory.createTile(imageId, -1, -1, null);
             if (logicTile == null) {
@@ -868,7 +868,7 @@ public class GameSceneBuilder {
                 return;
             }
 
-            ImageTile tile = new ImageTile( tilePath);
+            ImageTile tile = new ImageTile( "/Images/Polytechnic/tiles/" +tilePath);
             tile.reveal(); // mostra faccia visibile
             tile.setFitWidth(37);
             tile.setFitHeight(37);

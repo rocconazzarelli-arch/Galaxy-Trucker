@@ -44,7 +44,7 @@ public class FlightSceneController implements GenericSceneController {
     private static final Set<String> placedCells = new HashSet<>();
     private Gui gui;
 
-    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
+    public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         SceneController.setActiveController(this);
         //String currentNickname = gui.getConnection().getNickname();
         String currentNickname= "Alice";
@@ -84,11 +84,10 @@ public class FlightSceneController implements GenericSceneController {
                 {313, 47}, {370, 58}
         }
                 : new double[][] {
-                {470, 100}, {430, 130}, {390, 160}, {350, 185},
-                {310, 205}, {270, 215}, {230, 220}, {190, 215},
-                {150, 200}, {120, 175}, {100, 145}, {90, 110},
-                {100, 80}, {130, 60}, {170, 45}, {210, 38},
-                {260, 34}, {310, 37}
+                {440, 82}, {479, 112}, {507, 162}, {502, 218}, {471, 258}, {432, 288}, {392, 307},
+                {345, 316}, {296, 321}, {253, 323}, {205, 314}, {165, 305}, {113, 280}, {79, 253},
+                {54, 207}, {57, 150}, {86, 107}, {130, 74}, {172, 59}, {218, 50}, {262, 42},
+                {308, 43}, {354, 49}, {396, 59}
     };
 
         for (int i = 0; i < positions.length; i++) {
@@ -195,7 +194,7 @@ public class FlightSceneController implements GenericSceneController {
 
 
         for (String player : players) {
-            String[][] playerMatrix = matrix.get(player);
+            TileInfo[][] playerMatrix = matrix.get(player);
             StackPane shipPane = createShipPaneFromMatrix(playerMatrix, isLearningFlight);
 
             // Crea la view logica + visuale
@@ -210,7 +209,6 @@ public class FlightSceneController implements GenericSceneController {
             Label stats = new Label(generatePlayerStats(
                     view,
                     new FlowPane(),
-                    matrix.get(player),
                     batteries.get(player),
                     cargo.get(player),
                     passengers.get(player),
@@ -238,7 +236,10 @@ public class FlightSceneController implements GenericSceneController {
     public void updateRocketPositions(String[] pathArray) {
         for (int i = 0; i < pathArray.length; i++) {
             Pane slot = rocketSlots[i];
-            slot.getChildren().clear();
+            if (slot != null) {
+                slot.getChildren().clear();
+            }
+
 
             if (pathArray[i] != null) {
                 String color = pathArray[i].toLowerCase();
@@ -292,7 +293,7 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, String[][] matrix, int batteries, int cargo, int passengers, int aliens, double points) {
+    private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, int batteries, int cargo, int passengers, int aliens, double points) {
 
         double reserved = reserve.getChildren().size() + points;
 
@@ -322,13 +323,13 @@ public class FlightSceneController implements GenericSceneController {
         popup.show();
     }
 
-    private void populateBoardVisualsFromLogic(Pane container, String[][] matrix) {
+    private void populateBoardVisualsFromLogic(Pane container, TileInfo[][] matrix) {
 
         for (int row = 0; row < matrix.length; row++) {
             for (int col = 0; col < matrix[0].length; col++) {
-                String imageId = matrix[row][col];
-                String imagePath = "/Images/Polytechnic/tiles/" + imageId;
-                if (imageId != null && !imageId.isEmpty()) {
+                TileInfo info = matrix[row][col];
+                if (info != null && info.getImageId() != null && !info.getImageId().isEmpty()) {
+                    String imagePath = "/Images/Polytechnic/tiles/" + info.getImageId();
                     if (getClass().getResource(imagePath) == null) {
                         System.err.println("⚠️ Immagine non trovata: " + imagePath + " alla posizione [" + row + "," + col + "]");
                         continue;
@@ -352,7 +353,7 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-    private StackPane createShipPaneFromMatrix(String[][] matrix, boolean isLearningFlight) {
+    private StackPane createShipPaneFromMatrix(TileInfo[][] matrix, boolean isLearningFlight) {
         double tileSize = 40;
         Pane visualLayer = new Pane(); // Dove metti le ImageTile
         visualLayer.setPrefSize(7 * tileSize, 5 * tileSize);
@@ -386,7 +387,7 @@ public class FlightSceneController implements GenericSceneController {
 
 
 
-    public void refreshPlayerView(List<String>players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
+    public void refreshPlayerView(List<String>players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
 
         for (String nickname : players) {
             PlayerBoardView view = playerBoardViews.get(nickname);
@@ -415,7 +416,7 @@ public class FlightSceneController implements GenericSceneController {
 
             if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
                 Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
-                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  matrix.get(nickname),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname), points.get(nickname)));
+                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname), points.get(nickname)));
             }
         }
     }

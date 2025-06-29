@@ -110,10 +110,6 @@ public class Gui extends ViewObservable implements View, Serializable {
         );
     }
 
-    @Override
-    public void showGenericMessage(String genericMessage) {
-
-    }
 
     @Override
     public void showPlayersList(List<String> players) {
@@ -297,7 +293,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
 
     @Override
-    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, String[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
+    public void startFlightPhase(String[] pathArray, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         Platform.runLater(() -> {
             FlightSceneController controller = SceneController.switchToFlightScene( this, players,  matrix,  batteries,  cargo,  passengers,  aliens, points,  isLearningFlight);
             this.flightController = controller;
@@ -374,7 +370,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     }
 
     @Override
-    public void updateShip(List<String> nickname, Map<String, String[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
+    public void updateShip(List<String> nickname, Map<String, TileInfo[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
         if (flightController != null) {
             Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens, points));
         }
@@ -437,7 +433,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }
@@ -455,7 +451,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation.");
+                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }

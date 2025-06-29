@@ -1,3 +1,7 @@
 /target/
 /out/
 *.class
+.idea/
+!*.iml
+# Maven
+target/

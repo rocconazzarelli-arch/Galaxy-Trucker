@@ -17,7 +17,7 @@ public class FlightSceneApp extends Application {
         List<String> players = new ArrayList<>(List.of(p1.getNickname(), p2.getNickname()));
 
         // Mappa delle matrici immagine per ciascun giocatore
-        Map<String, String[][]> matrixMap = new HashMap<>();
+        Map<String, TileInfo[][]> matrixMap = new HashMap<>();
 
         // Mappa delle statistiche
         Map<String, Integer> batteriesMap = new HashMap<>();
@@ -60,8 +60,11 @@ public class FlightSceneApp extends Application {
             pathArray = new String[24];
         }
 
-        pathArray[0] = "RED";
-        pathArray[2] = "BLUE";
+        for (int i = 0; i < pathArray.length; i++) {
+            pathArray[i] = "RED";
+        }
+//        pathArray[0] = "RED";
+//        pathArray[2] = "BLUE";
 
 
         // Creazione controller
@@ -90,14 +93,16 @@ public class FlightSceneApp extends Application {
         launch(args);
     }
 
-    private String[][] extractImageMatrix(PlayerBoard board) {
+    private TileInfo[][] extractImageMatrix(PlayerBoard board) {
         Tile[][] matrix = board.getMatrixBoard();
-        String[][] idMatrix = new String[matrix.length][matrix[0].length];
+        TileInfo[][] idMatrix = new TileInfo[matrix.length][matrix[0].length];
         for (int i = 0; i < matrix.length; i++) {
             for (int j = 0; j < matrix[i].length; j++) {
                 if(matrix[i][j] != null){
-                    idMatrix[i][j] = (matrix[i][j] != null) ? matrix[i][j].getImageId() : null;
-
+                    idMatrix[i][j] = new TileInfo(
+                            matrix[i][j].getImageId(),
+                            matrix[i][j].getRotations()
+                    );
                 }
             }
         }

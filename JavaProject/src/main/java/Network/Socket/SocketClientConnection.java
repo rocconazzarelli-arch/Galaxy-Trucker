@@ -55,7 +55,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
             while (true) {
 
                 Message message = (Message) in.readObject();
-                System.out.println("[SocketClientConnection] Received: " + message.getType());
+                //System.out.println("[SocketClientConnection] Received: " + message.getType());
 
                 if (message instanceof JoinGameMessage join) {
 
@@ -83,7 +83,7 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
                     System.out.println("[SocketClientConnection] Registered client: " + nickname);
                 }
 
-                System.out.println(message);
+                //System.out.println(message);
                 this.controller.onMessageReceived(message, this);
             }
         } catch (Exception e) {

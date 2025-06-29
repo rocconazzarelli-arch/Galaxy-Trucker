@@ -1,5 +1,7 @@
 package Model;
 
+import Message.GenericConfirmationMessage;
+
 import java.io.Serializable;
 
 // Classe che rappresenta un giocatore nella partita.
@@ -55,8 +57,9 @@ public class Player implements Serializable {
 
     // Aggiunge un punteggio al totale del giocatore
     public void addScore(int score) {
-        this.score += score;
+        this.score = this.score + score;
         System.out.println("Punteggio aggiornato per "+ getNickname() +": " + this.score);
+        this.getMyBoard().getController().update(new GenericConfirmationMessage(this.getNickname(), true,"Punteggio aggiornato per "+ getNickname() +": " + this.score));
     }
 
     // Restituisce il colore del giocatore

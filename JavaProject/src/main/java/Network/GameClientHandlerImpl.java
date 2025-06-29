@@ -63,7 +63,7 @@ import static Message.MessageType.ASK_BATTERY_TILE;
                 myView.askPassengerTile(passMsg.getSender());
                 break;
 
-            case ASK_MAX_PLAYER:
+            case ASK_MAX_PLAYER :
                 AskMaxPlayersMessage Maxmsg = (AskMaxPlayersMessage) message;
                 myView.askPlayersNumber();
                 break;
@@ -253,6 +253,7 @@ import static Message.MessageType.ASK_BATTERY_TILE;
             case GENERIC_CONFIRMATION:
                 GenericConfirmationMessage confirmationMsg = (GenericConfirmationMessage) message;
                 myView.genericConfirmation(confirmationMsg.isGui(), confirmationMsg.getConfirmationMessage());
+                System.out.println(((GenericConfirmationMessage) message).getConfirmationMessage());
                 break;
 
             case GENERIC_ERROR:
