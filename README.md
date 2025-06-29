@@ -11,7 +11,7 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 
 - [David Gadiaga](https://github.com/DavidGadiaga)
 - [Nicholas Grasselli](https://github.com/nicholasgrasselli)
-- [Anita Grossi](https://github.com/nicolasgrasselli)
+- [Anita Grossi](https://github.com/anitagrossi)
 - [Rocco Nazzarelli](https://github.com/RoccoNazzarelliPolimi)
 
 
