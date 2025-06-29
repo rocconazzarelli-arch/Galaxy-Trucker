@@ -1,53 +1,56 @@
 package View.GuiRunner.GUI.scene;
 
-import Controller.Controller;
-import Message.DrawCardMessage;
 import Model.*;
 import View.GuiRunner.GUI.Gui;
 import View.GuiRunner.GUI.PopUpManager;
 import View.GuiRunner.GUI.SceneController;
-import View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.ImageTile;
 import View.GuiRunner.GUI.scene.gridbaseddraggable.PlayerBoardView;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.util.*;
 import java.util.function.Consumer;
 
+/**
+ * Controller for the flight phase scene.
+ * Displays all player ships, the game board with rocket positions, and event cards.
+ * Supports real-time updates of ship states, card reveals, and UI notifications.
+ */
 public class FlightSceneController implements GenericSceneController {
     private static final int CELL_SIZE = 37;
     private final VBox root;
     private final Pane[] rocketSlots = new Pane[24];
     private final ImageView cardImageView;
-    private static final List<FlowPane> playerReserves = new ArrayList<>();
-    private static final Set<ImageTile> reserveTiles = new HashSet<>();
-    private static final Set<ImageTile> lockedTiles = new HashSet<>();
-    private static final List<AnchorPane> playerBoards = new ArrayList<>();
     private static final Map<String, PlayerBoardView> playerBoardViews = new HashMap<>();
     private static final Set<String> forbiddenCells = Set.of(
             "0,0", "0,1", "1,0", "0,3", "1,6", "4,3", "0,5", "0,6"
     );
-    private static final Set<String> placedCells = new HashSet<>();
-    private Gui gui;
 
+    /**
+     * Constructs the flight phase scene with full player data.
+     *
+     * @param stage the primary JavaFX stage
+     * @param gui the GUI reference
+     * @param players list of player nicknames
+     * @param matrix map of each player's ship grid
+     * @param batteries map of battery counts
+     * @param cargo map of cargo counts
+     * @param passengers map of passenger counts
+     * @param aliens map of alien counts
+     * @param points map of score values
+     * @param isLearningFlight true if in learning mode
+     */
     public FlightSceneController(Stage stage, Gui gui, List<String> players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points, boolean isLearningFlight) {
         SceneController.setActiveController(this);
         String currentNickname = gui.getConnection().getNickname();
-        //String currentNickname= "Alice";
 
         root = new VBox(10);
         root.setStyle("-fx-padding: 10;");
@@ -108,15 +111,12 @@ public class FlightSceneController implements GenericSceneController {
         overlayPane.getChildren().add(cardImageView);
 
         Group combinedGroup = new Group(trackImage, overlayPane);
-        // Immagine retro mazzo
         ImageView deckBack;
         if (isLearningFlight) {
-            // Retro blu delle carte del volo di prova
             deckBack = new ImageView(
                     new Image(getClass().getResource("/images/Polytechnic/cards/GT-cards_I_IT_0121.jpg").toExternalForm())
             );
         } else {
-            // Retro normale delle carte (deck II, come stai usando ora)
             deckBack = new ImageView(
                     new Image(getClass().getResource("/Images/Polytechnic/cards/GT-cards_II_IT_0121.jpg").toExternalForm())
             );
@@ -136,38 +136,21 @@ public class FlightSceneController implements GenericSceneController {
         drawnCardsBox.setStyle("-fx-background-color: rgba(0,0,0,0.4); -fx-padding: 5;");
         drawnCardsBox.setPrefWidth(100);
 
-        //manda il messaggio
-//        if (players.get(0).equals(currentNickname)) {
-//            Platform.runLater(() -> {
-//                PopUpManager.showYesNo(
-//                        "Sei il primo nella corsa spaziale. Vuoi rivelare la prossima carta evento?",
-//                        confirmed -> {
-//                            if (confirmed) {
-//                                gui.sendMessageGUI(new DrawCardMessage(currentNickname));
-//                            }
-//                        }
-//                );
-//            });
-//        }
-
 
         HBox gameArea = new HBox(30);
         gameArea.setAlignment(Pos.CENTER);
-        gameArea.getChildren().addAll(deckBox, combinedGroup);  // Mazzo a sinistra
+        gameArea.getChildren().addAll(deckBox, combinedGroup);
 
 
         HBox playerBoardsBox = new HBox(20);
         playerBoardsBox.setAlignment(Pos.CENTER);
 
-        //Metto la playerboard del giocatore della gui per primo
         players.sort((n1, n2) -> {
             if (n1.equals(currentNickname)) return -1;
             if (n2.equals(currentNickname)) return 1;
             return 0;
         });
 
-
-        //non viene usata?
         List<CellPosition> player1ShipCells = new ArrayList<>();
         int gridOffsetX = 14;
         int gridOffsetY = 10;
@@ -185,27 +168,17 @@ public class FlightSceneController implements GenericSceneController {
         HBox playerBoardsPane = new HBox(10);
         playerBoardsPane.setStyle("-fx-alignment: center;");
 
-        String[] fixedTilePaths = {
-                "GT-new_tiles_16_for web33.jpg",
-                "GT-new_tiles_16_for web34.jpg",
-                "GT-new_tiles_16_for web52.jpg",
-                "GT-new_tiles_16_for web61.jpg"
-        };
-
 
         for (String player : players) {
             TileInfo[][] playerMatrix = matrix.get(player);
             StackPane shipPane = createShipPaneFromMatrix(playerMatrix, isLearningFlight);
 
-            // Crea la view logica + visuale
             PlayerBoardView view = new PlayerBoardView((Pane) shipPane.getChildren().get(1), player, playerMatrix);
             playerBoardViews.put(player, view);
 
-            // Label con il nome del giocatore
             Label name = new Label(player);
             name.setStyle("-fx-text-fill: black; -fx-font-size: 14;");
 
-            // Statistiche
             Label stats = new Label(generatePlayerStats(
                     view,
                     new FlowPane(),
@@ -217,11 +190,9 @@ public class FlightSceneController implements GenericSceneController {
             ));
             stats.setStyle("-fx-text-fill: white; -fx-font-size: 12;");
 
-            // Colonna grafica per ogni giocatore
             VBox playerColumn = new VBox(5, name, shipPane, stats);
             playerColumn.setAlignment(Pos.CENTER);
 
-            // Aggiungi al contenitore di tutte le board
             playerBoardsBox.getChildren().add(playerColumn);
 
         }
@@ -229,10 +200,20 @@ public class FlightSceneController implements GenericSceneController {
         root.getChildren().addAll(gameArea, playerBoardsBox);
     }
 
+    /**
+     * Returns the root layout of the scene.
+     *
+     * @return the VBox containing all UI elements
+     */
     public VBox getRoot() {
         return root;
     }
 
+    /**
+     * Updates the position of the rockets on the board.
+     *
+     * @param pathArray array of player colors by position index
+     */
     public void updateRocketPositions(String[] pathArray) {
         Platform.runLater(() -> {
             for (int i = 0; i < pathArray.length; i++) {
@@ -252,6 +233,12 @@ public class FlightSceneController implements GenericSceneController {
         });
     }
 
+    /**
+     * Shows a card image in the UI with a fade-in animation.
+     *
+     * @param cardImageString the relative path to the card image
+     * @param cardID the card's ID (used for fallback or debugging)
+     */
     public void showCard(String cardImageString, int cardID) {
         try {
             String path = cardImageString;
@@ -263,7 +250,6 @@ public class FlightSceneController implements GenericSceneController {
             Image image = new Image(getClass().getResourceAsStream(fullPath));
             cardImageView.setImage(image);
 
-            // ANIMAZIONE: fade-in
             cardImageView.setOpacity(0);
             javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(javafx.util.Duration.millis(500), cardImageView);
             ft.setFromValue(0);
@@ -275,15 +261,30 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
-
+    /**
+     * Asks the player a yes/no question using a popup.
+     *
+     * @param question the question to ask
+     * @param callback the response handler
+     */
     public void askYesNoQuestion(String question, Consumer<Boolean> callback) {
         PopUpManager.showYesNo(question, callback);
     }
 
-
+    /**
+     * Represents a cell position with its grid coordinates and pixel coordinates.
+     */
     private static class CellPosition {
         int row, col, x, y;
 
+        /**
+         * Constructs a new cell position.
+         *
+         * @param row the row index
+         * @param col the column index
+         * @param x the x pixel coordinate
+         * @param y the y pixel coordinate
+         */
         public CellPosition(int row, int col, int x, int y) {
             this.row = row;
             this.col = col;
@@ -292,6 +293,18 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
+    /**
+     * Generates a formatted string of stats for a player's ship.
+     *
+     * @param board the player's board view
+     * @param reserve the tile reserve (used to count reserved tiles)
+     * @param batteries number of batteries
+     * @param cargo number of cargo units
+     * @param passengers number of passengers
+     * @param aliens number of aliens
+     * @param points score points
+     * @return formatted string of stats
+     */
     private String generatePlayerStats(PlayerBoardView board, FlowPane reserve, int batteries, int cargo, int passengers, int aliens, double points) {
 
         double reserved = reserve.getChildren().size() + points;
@@ -300,28 +313,12 @@ public class FlightSceneController implements GenericSceneController {
                 batteries, cargo, passengers, aliens, reserved);
     }
 
-    private void showDrawnCardPopup(Card card) {
-        Stage popup = new Stage();
-        popup.setTitle("Carta pescata");
-
-        String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
-
-        ImageView cardImage = new ImageView(
-                new Image(getClass().getResource(imagePath).toExternalForm())
-        );
-
-        cardImage.setFitHeight(400);
-        cardImage.setPreserveRatio(true);
-
-        VBox box = new VBox(cardImage);
-        box.setStyle("-fx-background-color: black; -fx-padding: 10;");
-        box.setAlignment(Pos.CENTER);
-
-        Scene scene = new Scene(box);
-        popup.setScene(scene);
-        popup.show();
-    }
-
+    /**
+     * Renders all tiles from a tile matrix onto the given container pane.
+     *
+     * @param container the pane to render onto
+     * @param matrix the tile matrix representing the ship layout
+     */
     private void populateBoardVisualsFromLogic(Pane container, TileInfo[][] matrix) {
 
         for (int row = 0; row < matrix.length; row++) {
@@ -355,15 +352,20 @@ public class FlightSceneController implements GenericSceneController {
         }
     }
 
+    /**
+     * Creates a graphical ship pane from a tile matrix.
+     *
+     * @param matrix the logical ship structure
+     * @param isLearningFlight true if in learning mode (affects background)
+     * @return a StackPane combining background and visual tiles
+     */
     private StackPane createShipPaneFromMatrix(TileInfo[][] matrix, boolean isLearningFlight) {
         double tileSize = 40;
-        Pane visualLayer = new Pane(); // Dove metti le ImageTile
+        Pane visualLayer = new Pane();
         visualLayer.setPrefSize(7 * tileSize, 5 * tileSize);
 
-        // Popola con le tile visive
         populateBoardVisualsFromLogic(visualLayer, matrix);
 
-        // Sfondo visivo
         AnchorPane boardBackgroundPane = new AnchorPane();
         boardBackgroundPane.setPrefSize(7 * tileSize, 5 * tileSize);
 
@@ -388,7 +390,17 @@ public class FlightSceneController implements GenericSceneController {
 
 
 
-
+    /**
+     * Refreshes the view of each player's board and stats based on updated game state.
+     *
+     * @param players list of player nicknames
+     * @param matrix updated tile matrices per player
+     * @param batteries updated battery counts
+     * @param cargo updated cargo counts
+     * @param passengers updated passenger counts
+     * @param aliens updated alien counts
+     * @param points updated point totals
+     */
     public void refreshPlayerView(List<String>players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
 
         System.out.println("Inizia refresh playerview");
@@ -427,13 +439,14 @@ public class FlightSceneController implements GenericSceneController {
         });
     }
 
+    /**
+     * Displays a confirmation toast message at the bottom of the scene.
+     *
+     * @param message the message to display
+     */
     //Generic confirmation/error message
     public void showConfirmation(String message){
         Platform.runLater(() -> PopUpManager.showToast(root, message, false));
-    }
-
-    public void showError(String message){
-        Platform.runLater(() -> PopUpManager.showToast(root, message, true));
     }
 
 }

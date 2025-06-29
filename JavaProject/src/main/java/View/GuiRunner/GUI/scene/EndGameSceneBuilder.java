@@ -1,6 +1,5 @@
 package View.GuiRunner.GUI.scene;
 
-import Model.Player;
 import View.GuiRunner.GUI.PopUpManager;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -11,17 +10,32 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-import java.util.List;
 import java.util.Map;
 
+/**
+ * Builds and displays the end game scene with final player scores.
+ * Also provides methods to show confirmation and error messages on screen.
+ */
 public class EndGameSceneBuilder {
     private static Pane root;
 
+    /**
+     * Sets the root pane used for displaying popups.
+     *
+     * @param r the root pane
+     */
     public static void setRoot(Pane r) {
         root = r;
     }
 
+    /**
+     * Creates and displays the final score screen at the end of the game.
+     * Players are shown in descending order by score.
+     *
+     * @param stage the stage to attach the scene to
+     * @param finalScores a map of player nicknames to their final score
+     * @return the generated Scene
+     */
     public static Scene createEndGameScene(Stage stage, Map<String, Double> finalScores) {
         VBox root = new VBox();
         root.setAlignment(Pos.CENTER);
@@ -39,13 +53,11 @@ public class EndGameSceneBuilder {
         );
         root.setBackground(new Background(bgImage));
 
-        // Container bianco trasparente per contenuto
         VBox contentBox = new VBox(30);
         contentBox.setAlignment(Pos.CENTER);
         contentBox.setStyle("-fx-background-color: rgba(255,255,255,0.75); -fx-padding: 40; -fx-background-radius: 15;");
-        contentBox.setMaxWidth(600); // limita la larghezza massima
+        contentBox.setMaxWidth(600);
 
-        // Titolo
         Label title = new Label("🏁 The game is over!");
         title.setFont(Font.font("Orbitron", 40));
         title.setTextFill(Color.BLACK);
@@ -53,7 +65,6 @@ public class EndGameSceneBuilder {
         VBox scoreBox = new VBox(20);
         scoreBox.setAlignment(Pos.CENTER);
 
-        // Ordina le entry per punteggio decrescente
         finalScores.entrySet().stream()
                 .sorted((e1, e2) -> Double.compare(e2.getValue(), e1.getValue()))
                 .forEach(entry -> {
@@ -72,13 +83,14 @@ public class EndGameSceneBuilder {
 
         return scene;
     }
-    //Generic confirmation/error message
+
+    /**
+     * Shows a green toast notification in the current end game scene.
+     *
+     * @param message the message to display
+     */
     public void showConfirmation(String message){
         Platform.runLater(() -> PopUpManager.showToast(root, message, false));
-    }
-
-    public void showError(String message){
-        Platform.runLater(() -> PopUpManager.showToast(root, message, true));
     }
 }
 

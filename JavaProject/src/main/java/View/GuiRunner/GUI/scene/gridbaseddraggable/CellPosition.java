@@ -3,26 +3,22 @@ package View.GuiRunner.GUI.scene.gridbaseddraggable;
 import java.util.Objects;
 
 /**
- * Represents the position of a cell in a grid-based layout.
- * Includes row and column indices as well as the x and y pixel coordinates.
+ * Represents a cell's position on a grid, with both grid coordinates (row, col)
+ * and pixel coordinates (x, y) for GUI layout.
  */
 public class CellPosition {
-    /** The row index in the grid. */
     public final int row;
-    /** The column index in the grid. */
     public final int col;
-    /** The x-coordinate in pixels for GUI positioning. */
     public final double x;
-    /** The y-coordinate in pixels for GUI positioning. */
     public final double y;
 
     /**
-     * Constructs a new CellPosition with the given row, column, and pixel coordinates.
+     * Constructs a new cell position.
      *
-     * @param row the row index of the cell in the grid
-     * @param col the column index of the cell in the grid
-     * @param x   the x-coordinate in pixels
-     * @param y   the y-coordinate in pixels
+     * @param row the grid row
+     * @param col the grid column
+     * @param x the pixel x-position
+     * @param y the pixel y-position
      */
     public CellPosition(int row, int col, double x, double y) {
         this.row = row;
@@ -32,7 +28,7 @@ public class CellPosition {
     }
 
     /**
-     * Returns the row index of this cell.
+     * Returns the grid row.
      *
      * @return the row index
      */
@@ -41,7 +37,7 @@ public class CellPosition {
     }
 
     /**
-     * Returns the column index of this cell.
+     * Returns the grid column.
      *
      * @return the column index
      */
@@ -50,11 +46,10 @@ public class CellPosition {
     }
 
     /**
-     * Indicates whether another object is equal to this one.
-     * Two CellPosition objects are equal if they have the same row and column.
+     * Compares two CellPosition objects based on row and column only.
      *
-     * @param obj the object to compare with
-     * @return true if the given object is equal to this one; false otherwise
+     * @param obj the object to compare
+     * @return true if same row and column, false otherwise
      */
     @Override
     public boolean equals(Object obj) {
@@ -65,14 +60,14 @@ public class CellPosition {
     }
 
     /**
-     * Returns a hash code based on the row and column.
+     * Generates a hash code based on row and column.
      *
-     * @return the hash code of this position.
+     * @return the hash code
      */
     @Override
     public int hashCode() {
         return Objects.hash(row, col);
     }
-//
+
 }
 

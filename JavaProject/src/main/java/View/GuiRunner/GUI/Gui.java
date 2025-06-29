@@ -378,16 +378,15 @@ public class Gui extends ViewObservable implements View, Serializable {
     /**
      * Updates the pool of face-up tiles in the GUI based on tile ID.
      *
-     * @param tilePath the full path to the tile image
+     * @param imageId the full path to the tile image
      */
     @Override
-    public void updateFaceTileLists(String tilePath) {
-        String imageId = tilePath.substring(tilePath.lastIndexOf("/") + 1);
-        if (GameSceneBuilder.hasTileInPool(imageId)) {
+    public void updateFaceTileLists(String imageId) {
+       if (GameSceneBuilder.hasTileInPool(imageId)) {
             GameSceneBuilder.removeTileFromPool(imageId);
             addedFaceUpTiles.remove(imageId);  // per sicurezza
         } else if (!addedFaceUpTiles.contains(imageId)) {
-            GameSceneBuilder.addTileToFaceUp(tilePath);
+            GameSceneBuilder.addTileToFaceUp(imageId);
             addedFaceUpTiles.add(imageId);
         } else {
             System.out.println("🔁 [updateFaceTileLists] Tile già aggiunta precedentemente → ignoro");
