@@ -2,23 +2,14 @@
 <project version="4">
   <component name="ArtifactsWorkspaceSettings">
     <artifacts-to-build>
-      <artifact name="ServerMain.jar" />
+      <artifact name="ClientMain.jar" />
     </artifacts-to-build>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="test">
-      <change beforePath="$PROJECT_DIR$/.idea/artifacts/ClientMain_jar.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/artifacts/ServerMain_jar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/ServerMain_jar.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/JavaProject/src/main/java/View/TUI/TUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaProject/src/main/java/View/TUI/TUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-    </list>
+    <list default="true" id="5a056a85-6eeb-4a6d-879d-134ed34f2e0f" name="Changes" comment="test" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -417,15 +408,7 @@
       <workItem from="1751201078181" duration="26583000" />
       <workItem from="1751229839698" duration="17000" />
       <workItem from="1751229858832" duration="909000" />
-      <workItem from="1751232932000" duration="246000" />
-    </task>
-    <task id="LOCAL-00130" summary="lobby senza room">
-      <option name="closed" value="true" />
-      <created>1750868086700</created>
-      <option name="number" value="00130" />
-      <option name="presentableId" value="LOCAL-00130" />
-      <option name="project" value="LOCAL" />
-      <updated>1750868086701</updated>
+      <workItem from="1751232932000" duration="616000" />
     </task>
     <task id="LOCAL-00131" summary="messaggio un po messi a posto">
       <option name="closed" value="true" />
@@ -811,7 +794,15 @@
       <option name="project" value="LOCAL" />
       <updated>1751227610842</updated>
     </task>
-    <option name="localTasksCounter" value="179" />
+    <task id="LOCAL-00179" summary="test">
+      <option name="closed" value="true" />
+      <created>1751233250947</created>
+      <option name="number" value="00179" />
+      <option name="presentableId" value="LOCAL-00179" />
+      <option name="project" value="LOCAL" />
+      <updated>1751233250948</updated>
+    </task>
+    <option name="localTasksCounter" value="180" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
