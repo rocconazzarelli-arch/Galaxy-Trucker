@@ -1,10 +1,14 @@
 package Model;
 
-// Enumerazione che rappresenta tutti i possibili stati in cui può trovarsi il gioco durante il suo ciclo di vita.
-// Utilizzata per controllare il flusso di esecuzione tra login, costruzione, volo, e fasi intermedie.
+/**
+ * Enum representing the various states the game can be in during its lifecycle.
+ * <p>
+ * These states help control the flow of execution from player login, to ship building,
+ * flight phase, and eventual game completion.
+ */
 public enum GameState {
     LOGIN,
-    BUILDING, //costruendo la nave
+    BUILDING,
     FLIGHT,
     STARTING,
     PRE_GAME,

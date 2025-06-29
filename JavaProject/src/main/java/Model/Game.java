@@ -7,52 +7,94 @@ import java.io.Serializable;
 import java.util.*;
 import java.util.Random;
 
-// Classe principale che rappresenta lo stato completo della partita.
-// Gestisce giocatori, mazzo, board, tile pescate, lobby, e il flusso di gioco.
-public class Game implements Serializable {
+/**
+ * Main class that represents the complete game state for a match of Galaxy Trucker.
+ * <p>
+ * Handles everything from player setup and tile management to deck creation,
+ * board initialization, and state transitions across the game flow (e.g., lobby → building → flight).
+ * </p>
+ */public class Game implements Serializable {
 
-    // Stato corrente della partita (es. LOBBY, BUILDING, FLIGHT, ecc.)
+    /**
+     * The current state of the game (e.g., LOBBY, BUILDING, FLIGHT, etc.).
+     * This value changes as the game progresses through its phases.
+     */
     private GameState gameState;
 
-    // Numero massimo di giocatori per partita
+    /**
+     * Maximum number of players allowed in a match.
+     * This is a fixed constant (default = 4).
+     */
     public static int MAX_PLAYERS = 4;
 
-    // Numero di giocatori scelto all'inizio della partita
+    /**
+     * Number of players selected at the start of the game.
+     * Used to validate lobby size before starting the match.
+     */
     private int chosenPlayersNumber = 1;
 
-    // Lista dei giocatori effettivi in partita
+    /**
+     * The list of active players in the current match.
+     * Each player is fully initialized with a board and rocket.
+     */
     private final ArrayList<Player> players;
 
-    // Mazzo usato in questa partita
+    /**
+     * The deck of adventure cards used in this game.
+     */
     private Deck deckGame;
 
-    // Gameboard condivisa per la partita
+    /**
+     * The shared gameboard used during the flight phase to track rocket positions.
+     */
     private Gameboard gameBoard;
-    //private final ArrayList<ChatMessage> chatLog = new ArrayList<>();
 
-    // Tile ancora coperte da pescare
+    /**
+     * Tiles that are still face-down (not revealed yet).
+     * Players can draw from this pile during the building phase.
+     */
     private List<Tile> faceDownTiles;
 
-    // Tile visibili sul tavolo
+
+    /**
+     * Tiles that are face-up and visible to players on the table.
+     */
     private List<Tile> faceUpTiles;
 
-    //Tiles
+    /**
+     * Complete list of all tiles used in the match (both face-up and face-down).
+     */
     private List<Tile> allTiles;
 
-    // Numero di giocatori attualmente impostato
+    /**
+     * Tracks the current number of players in the game.
+     * This may grow dynamically as players are added.
+     */
     private int numPlayers ;
 
-    // Lobby con i nickname dei giocatori che si stanno unendo
+    /**
+     * A temporary lobby holding player nicknames before the match officially starts.
+     */
     private List<String> lobby;
 
-    //Controller
+
+    /**
+     * Reference to the game controller
+     */
     private Controller controller;
 
     private Random random;
 
 
 
-    // Costruttore: inizializza partita con numero di giocatori, mazzo e board
+    /**
+     * Creates a new game instance with the specified number of players, a deck, and a board.
+     * Initializes all internal lists and tile decks.
+     *
+     * @param numPlayers number of players to include in the match
+     * @param deckGame   the adventure card deck for this game
+     * @param gameBoard  the shared gameboard for flight tracking
+     */
     public Game(int numPlayers, Deck deckGame, Gameboard gameBoard) {
         this.numPlayers = numPlayers;
         this.players = new ArrayList<>();
@@ -66,28 +108,63 @@ public class Game implements Serializable {
         initializeFaceDownTiles(); //come gestiamo le CentralHousingUnit?
     }
 
-    // Imposta un nuovo mazzo e lo mescola
+    /**
+     * Sets the deck that will be used in this game.
+     *
+     * @param deck the adventure card deck to assign
+     */
     public void setDeck(Deck deck) {
         this.deckGame =  deck;
     }
 
+    /**
+     * Returns the current state of the game (e.g., LOBBY, BUILDING, FLIGHT).
+     *
+     * @return the current {@link GameState}
+     */
     public GameState getGameState() {
         return this.gameState;
     }
 
+    /**
+     * Assigns the main controller for this game instance.
+     * <p>
+     * The controller handles all game logic, player interactions, and messaging.
+     *
+     * @param controller the game controller to set
+     */
     public void setController(Controller controller){
         this.controller = controller;
     }
+
+    /**
+     * Returns the controller assigned to this game.
+     *
+     * @return the game controller
+     */
     public Controller getController(){
         return this.controller;
     }
 
-    // Restituisce il mazzo corrente
+    /**
+     * Returns the current deck of adventure cards.
+     *
+     * @return the deck used in this match
+     */
     public Deck getDeck() {
         return deckGame;
     }
 
-    //Inizializzo il mazzo di tile
+
+    /**
+     * Initializes the face-down tile deck with all available tiles for this game.
+     * <p>
+     * Each tile is created with its connector array, initial position (-1, -1),
+     * and image ID. This deck will be shuffled after setup.
+     * <p>
+     * Note: {@code CentralHousingUnit} tiles are not added here, as each player receives
+     * one automatically during their board initialization.
+     */
     private void initializeFaceDownTiles() {
         List<Tile> tiles= new ArrayList<>();
 
@@ -253,24 +330,34 @@ public class Game implements Serializable {
         tiles.add(new Drill(new int[]{3, 0, 0, 0}, -1, -1, null,"GT-new_tiles_16_for web135.jpg", 2)); //GT-new_tiles_16_for web135.jpg
         tiles.add(new Drill(new int[]{3, 0, 0, 1}, -1, -1, null,"GT-new_tiles_16_for web136.jpg", 2)); //GT-new_tiles_16_for web136.jpg
 
-        //aggiungere tutte le tile
-
         addAllTilesToFaceDown(tiles);
         shuffleTiles();
     }
 
-    // Aggiunge un insieme di tile al mazzo coperto
+    /**
+     * Adds a collection of tiles to both the full tile list and the face-down pile.
+     *
+     * @param tiles the tiles to add to the face-down stack
+     */
     public void addAllTilesToFaceDown(List<Tile> tiles) {
         allTiles.addAll(tiles);
         faceDownTiles.addAll(tiles);
     }
 
-    // Mescola il mazzo principale usando il generatore casuale
+    /**
+     * Shuffles the face-down tile deck using the internal random generator.
+     * <p>
+     * This should be called after all tiles are added.
+     */
     public void shuffleTiles() {
         Collections.shuffle(this.faceDownTiles, random);
     }
 
-    // Pesca la prima tile coperta e la rimuove dal mazzo
+    /**
+     * Draws and removes the top tile from the face-down deck.
+     *
+     * @return the drawn tile, or {@code null} if the deck is empty
+     */
     public Tile drawTileFromFaceDown() {
         if (!faceDownTiles.isEmpty()) {
             Tile tile = faceDownTiles.get(0);
@@ -280,43 +367,90 @@ public class Game implements Serializable {
         return null; // mazzo finito
     }
 
-    // Aggiunge una tile a quelle scoperte
+    /**
+     * Adds a tile to the face-up set on the table (visible to all players).
+     *
+     * @param tile the tile to reveal
+     */
     public void addToFaceUp(Tile tile) {
         if (tile != null) {
             faceUpTiles.add(tile);
         }
     }
 
-    // Restituisce la lista di tile visibili
+
+    /**
+     * Returns the full list of all tiles (both face-up and face-down).
+     *
+     * @return the list of all tiles in the game
+     */
     public List<Tile> getAllTiles(){
         return this.allTiles; }
+
+    /**
+     * Returns the list of tiles currently face-up on the table.
+     *
+     * @return the visible tiles
+     */
     public List<Tile> getFaceUpTiles() {
         return this.faceUpTiles;
     }
+
+
+    /**
+     * Returns the list of tiles that are still face-down (undrawn).
+     *
+     * @return the hidden tiles
+     */
     public List<Tile> getFaceDownTiles() {
         return this.faceDownTiles;
     }
 
-    // Verifica se ci sono tile coperte da pescare
+    /**
+     * Checks if there are any tiles left in the face-down deck.
+     *
+     * @return {@code true} if at least one tile remains, {@code false} otherwise
+     */
     public boolean hasFaceDownTiles() {
         return !faceDownTiles.isEmpty();
     }
-    // Verifica se ci sono tile scoperte sul tavolo
+
+
+    /**
+     * Checks if there are any face-up tiles on the table.
+     *
+     * @return {@code true} if any tiles are visible, {@code false} otherwise
+     */
     public boolean hasFaceUpTiles() {
         return !faceUpTiles.isEmpty();
     }
 
-
-    // Restituisce i Rocket dei giocatori attivi (eliminare)
+    /**
+     * Returns the list of all rockets currently active on the game board.
+     * <p><b>Note:</b> This is a legacy alias of {@link #getRockets()} and may be removed.</p>
+     *
+     * @return list of rockets from the board
+     */
     public List<Rocket> getPlayers() {
         return gameBoard.getRocketArray();
     }
-    // Restituisce i Rocket dei giocatori attivi
+
+    /**
+     * Returns the list of all player rockets currently on the game board.
+     *
+     * @return list of player rockets
+     */
     public List<Rocket> getRockets() {
         return gameBoard.getRocketArray();
     }
 
-    // Restituisce un giocatore dato il suo nickname
+    /**
+     * Searches for a player by their nickname.
+     *
+     * @param nickname the name of the player
+     * @return the matching {@link Player} instance
+     * @throws NoSuchElementException if no player with that nickname is found
+     */
     public Player getPlayerByNickname(String nickname) {
         for (Player p : players) {
             if (p.getNickname().equals(nickname)) {
@@ -326,34 +460,59 @@ public class Game implements Serializable {
         throw new NoSuchElementException("No player found with nickname: " + nickname);
     }
 
-    // Verifica che il numero scelto di giocatori sia valido (2-4)
+    /**
+     * Validates whether a chosen maximum number of players is within the allowed bounds (2–4).
+     *
+     * @param chosenMaxPlayers the number to check
+     * @return {@code true} if valid, {@code false} otherwise
+     */
     public boolean isInBounds(int chosenMaxPlayers){
         return chosenMaxPlayers >= 2 && chosenMaxPlayers <= 4;
     }
 
 
-    // Imposta il numero massimo di giocatori per la partita
+    /**
+     * Sets the maximum number of players allowed in the game.
+     *
+     * @param chosenMaxPlayers the maximum number of players
+     */
     public void setMaxPlayers(int chosenMaxPlayers) {
         this.chosenPlayersNumber = chosenMaxPlayers;
     }
 
-    // Restituisce il numero massimo di giocatori
+    /**
+     * Returns the maximum number of players configured for this game.
+     *
+     * @return the max player count
+     */
     public int getMaxPlayers(){
         return this.chosenPlayersNumber;
     }
 
-
-    // Imposta lo stato corrente della partita
+    /**
+     * Sets the current state of the game (e.g., LOBBY, BUILDING, FLIGHT).
+     *
+     * @param gameState the new state of the game
+     */
     public void setGameState(GameState gameState){
         this.gameState = gameState;
     }
 
-    // Restituisce la board corrente
+    /**
+     * Returns the shared gameboard instance.
+     *
+     * @return the gameboard used in this match
+     */
     public Gameboard getBoard() {
         return this.gameBoard;
     }
 
-    //Creates the Gameboard and creates a Rocket for each Player (not positioned yet, just added to the RocketArray)
+    /**
+     * Creates and initializes the gameboard with one rocket per player.
+     * <p>
+     * The rockets are not yet placed on the board but are linked to their respective players.
+     * </p>
+     */
     public void initializeGameBoard() {
         List<Rocket> rockets = new ArrayList<>();
         for (Player player : players) {
@@ -364,7 +523,13 @@ public class Game implements Serializable {
         System.out.println("Game board initialized.");
     }
 
-    // Inizializza il mazzo della partita
+
+    /**
+     * Initializes the card deck for the game, based on the current game mode.
+     * <p>
+     * If not in learning mode, also builds subdecks from the main deck.
+     * </p>
+     */
     public void initializeDeck() {
         this.deckGame = new Deck(this.controller.isLearningFlight());
 
@@ -377,7 +542,16 @@ public class Game implements Serializable {
         System.out.println("Deck initialized.");
     }
 
-    // Crea un nuovo oggetto Player con nickname specificato
+    /**
+     * Creates and adds a new player with the given nickname.
+     * <p>
+     * Assigns a random color, initializes the board with a central housing unit,
+     * and links the player to their rocket and board.
+     * </p>
+     *
+     * @param nickname the chosen nickname of the player
+     * @return the created {@link Player} object
+     */
     public Player newPlayer(String nickname) {
         //randomly assigning a color
         List<String> availableColors = getAvailableColors();
@@ -419,6 +593,11 @@ public class Game implements Serializable {
         return player;
     }
 
+    /**
+     * Returns a list of colors that are not yet taken by players.
+     *
+     * @return list of available colors (RED, BLUE, GREEN, YELLOW)
+     */
     public List<String> getAvailableColors() {
         List<String> allColors = new ArrayList<>(List.of("RED", "BLUE", "GREEN", "YELLOW"));
         for (Player p : players) {
@@ -428,23 +607,39 @@ public class Game implements Serializable {
     }
 
 
-    // Verifica se un nickname è già preso nella lobby
+    /**
+     * Checks if a given nickname is already taken in the lobby.
+     *
+     * @param username the nickname to check
+     * @return true if already taken, false otherwise
+     */
     public boolean isNicknameTaken(String username) {
         return lobby.stream().anyMatch(nick -> nick.equalsIgnoreCase(username));
     }
 
-    // Aggiunge un nickname alla lobby se la lobby non è piena
+    /**
+     * Adds a nickname to the lobby, if space is available.
+     *
+     * @param nickname the nickname to add
+     */
     public void addToLobby(String nickname) {
         lobby.add(nickname);
     }
 
-    // Verifica se la lobby è piena
+    /**
+     * Checks if the lobby is full based on the max number of players chosen.
+     *
+     * @return true if full, false otherwise
+     */
     public boolean checkFullLobby() {
         return lobby.size() == chosenPlayersNumber;
     }
 
-    // Sposta tutti i nickname dalla lobby ai giocatori effettivi
-    // throws Exception
+    /**
+     * Converts all players in the lobby into actual {@link Player} objects in the game.
+     *
+     * @throws Exception if the lobby is not yet full
+     */
     public void addFromLobbyToGame() throws Exception {
         if (!checkFullLobby()) {
             throw new Exception("Lobby is not full yet. Cannot start the game.");
@@ -458,35 +653,64 @@ public class Game implements Serializable {
         System.out.println("All players moved from lobby to game.");
     }
 
+    /**
+     * Checks whether a nickname string is valid.
+     * <p>
+     * A valid nickname must be 3 to 15 characters long and contain only letters, digits, or underscores.
+     * </p>
+     *
+     * @param nickname the nickname to validate
+     * @return true if valid, false otherwise
+     */
     public static boolean isValidNickname(String nickname) {
         return nickname != null && nickname.matches("^[a-zA-Z0-9_]{3,15}$");
     }
 
+    /**
+     * Returns the current number of players in the lobby.
+     *
+     * @return number of lobby participants
+     */
     public int getLobbySize() {
         return this.lobby != null ? this.lobby.size() : 0;
     }
 
-
+    /**
+     * Returns the number of players currently added to the game.
+     *
+     * @return number of players
+     */
     public int getNumPlayers()
     {
         return this.numPlayers;
     }
 
-
+    /**
+     * Assigns a new gameboard to the game (replaces the current one).
+     *
+     * @param gameBoard the gameboard to use
+     */
     public void setGameBoard(Gameboard gameBoard)
     {
         this.gameBoard=gameBoard;
     }
 
+    /**
+     * Returns the list of all player objects currently in the game.
+     *
+     * @return list of players
+     */
     public ArrayList<Player> getPlayersList() {
         return this.players;
     }
 
+    /**
+     * Returns the list of all nicknames currently in the lobby.
+     *
+     * @return list of lobby names
+     */
     public List<String> getLobby() {
         return this.lobby;
     }
-
-
-
 
 }

@@ -2,40 +2,48 @@ package Model;
 
 import java.io.Serializable;
 
-// Tile speciale che rappresenta un modulo di alimentazione (PowerCenter).
-// Contiene un numero massimo di batterie e consente l'utilizzo delle stesse per potenziare altre tile.
+/**
+ * Special tile representing a power module (PowerCenter).
+ * It stores and manages a limited number of batteries, which can be used to power other components on the ship.
+ */
 public class PowerCenter extends Tile implements Serializable {
-    // Numero massimo di batterie che la tile può contenere
-    public int capacityBattery; // how many batteries can be allocated into the tile
-    // Numero di batterie attualmente disponibili per l'uso
-    private int availableBattery; //how many batteries are available to use
+
+    /** Maximum number of batteries this tile can hold */
+    public int capacityBattery;
+    /** Current number of batteries available for use */
+    private int availableBattery;
 
     /**
-     * Costruttore della tile PowerCenter.
-     * Inizializza la tile con la capacità di batterie e imposta la disponibilità iniziale pari alla capacità.
-     * @param connectors Array dei connettori della tile
-     * @param row Riga della plancia
-     * @param column Colonna della plancia
-     * @param playerBoard Plancia del giocatore
-     * @param capacityBattery Capacità massima di batterie della tile*/
-    //Costruttore
+     * Creates a new PowerCenter tile with the given connectors, position, and battery capacity.
+     * Initially, all battery slots are fully charged.
+     *
+     * @param connectors array indicating the connectors on each side of the tile
+     * @param row the row index on the player board
+     * @param column the column index on the player board
+     * @param playerBoard the player board this tile belongs to
+     * @param id unique identifier for the tile
+     * @param capacityBattery maximum number of batteries this tile can hold
+     */
     public PowerCenter(int[] connectors, int row, int column, PlayerBoard playerBoard, String id, int capacityBattery) {
         super(connectors, row, column, playerBoard, id);
         this.capacityBattery = capacityBattery;
         this.availableBattery = capacityBattery; //at the beginning the availability is equal to the capacity
     }
 
-    // Restituisce il numero di batterie attualmente disponibili sulla tile
-    //check the number of batteries available on the tile
+    /**
+     * Returns the number of batteries currently available on this tile.
+     *
+     * @return number of available batteries
+     */
     public int checkBattery(){
         return availableBattery;
     }
 
     /**
-     * Rimuove una batteria dalla tile, se disponibile.
-     * @return true se la batteria è stata rimossa, false altrimenti (in caso di esaurimento)
+     * Tries to remove one battery from this tile.
+     *
+     * @return true if a battery was successfully removed, false if none are available
      */
-    //removes battery
     public Boolean removeBattery(){
         if (availableBattery>0 ){
             availableBattery --;
@@ -46,10 +54,19 @@ public class PowerCenter extends Tile implements Serializable {
         }
     }
 
+    /**
+     * Adds one battery to this tile.
+     * Note: This method does not check for exceeding the maximum capacity.
+     */
     public void addBattery(){
         availableBattery ++;
     }
 
+    /**
+     * Returns the symbol representing this tile type.
+     *
+     * @return the letter "P" for PowerCenter
+     */
     @Override
     public String getSymbol() {
         return "P";  // Symbol for Powercenter tile

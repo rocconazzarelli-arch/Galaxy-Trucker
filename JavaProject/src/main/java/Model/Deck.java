@@ -4,19 +4,26 @@ import java.io.Serializable;
 import java.util.*;
 import java.util.Random;
 
-// Classe che gestisce il mazzo di carte del gioco, incluse le fasi di inizializzazione, suddivisione in subdeck,
-// costruzione del gameDeck e meccanismi di pesca. Supporta logiche di livello delle carte e accessibilità.
+/**
+ * Manages the deck of adventure cards used during the game.
+ * <p>
+ * Handles both the full deck of 40 cards and the creation of smaller game decks (12 cards),
+ * including support for card levels, subdecks, shuffling, and drawing logic.
+ * </p>
+ */
 public class Deck  implements Serializable {
-    // Mazzo principale contenente tutte le carte (generalmente 40), da cui vengono selezionate le carte per la partita
+    // Full set of 40 adventure cards available in the game.
     public List <Card> mainDeck; //mazzo generale da 40 carte
-    // Mazzo della partita, composto da 12 carte selezionate da mainDeck e divise in subdeck
+    // The selected 12 cards used in a single game, drawn from mainDeck
     private List <Card>  gameDeck; //mazzo di gioco da 12 carte
-    // Array di 4 subdeck, ciascuno contenente 3 carte (2 livello 2, 1 livello 1)
+    // The 4 subdecks that make up the game deck. Each subdeck contains 3 cards (1 level 1 and 2 level 2)
     List<List<Card>> subDecks;
-    // Generatore di numeri casuali utilizzato per mescolare i mazzi
+    // Random number generator used for shuffling
     private Random random;
 
-    // Costruttore: (si può togliere)
+    /**
+     * Default constructor: initializes the main deck and builds the full set of cards.
+     */
     public Deck (){
         this.mainDeck = new ArrayList<>();
         this.subDecks = new ArrayList<>();
@@ -24,7 +31,12 @@ public class Deck  implements Serializable {
         this.random = new Random();
         initializeDeck();
     }
-    //Constructor for the Learning FLight
+
+    /**
+     * Alternative constructor used to create either a full game deck or a learning deck.
+     *
+     * @param isLearningDeck if {@code true}, builds a fixed deck used for tutorials or testing.
+     */
     public Deck(boolean isLearningDeck) {
         this.gameDeck = new ArrayList<>();
         this.random = new Random();
@@ -38,7 +50,10 @@ public class Deck  implements Serializable {
         }
     }
 
-
+    /**
+     * Adds all 40 cards to the {@code mainDeck}. These cards are used as the source
+     * for subdecks and game sessions.
+     */
     private void initializeDeck() {
         mainDeck.add(new Slavers(this, 5, 1,1, 1, 6, 3)); //GT-cards_I_IT_01.jpg
         mainDeck.add(new Slavers(this, 8, 2,2, 2, 7, 4)); //GT-cards_II_IT_01.jpg
@@ -91,28 +106,36 @@ public class Deck  implements Serializable {
 
         shuffleMainDeck();
     }
-    // Aggiunge una singola carta al mazzo principale
+
+    /**
+     * Adds a single card to the {@code mainDeck}.
+     *
+     * @param card the card to be added
+     */
     public void addToMainDeck(Card card){
         this.mainDeck.add(card);
     }
 
-    // Mescola il mazzo principale usando il generatore casuale
+    /**
+     * Shuffles the {@code mainDeck} using a seeded random generator.
+     */
     public void shuffleMainDeck() {
         Collections.shuffle(this.mainDeck, random);
     }
 
 
     /**
-     * Seleziona 12 carte (4 di livello 1, 8 di livello 2) dal mainDeck, e le divide in 4 subdeck da 3 carte (1 livello 1 + 2 livello 2).
-     * L'ultimo subdeck viene impostato come non accessibile.
-     * Tutti i subdeck vengono uniti per formare il gameDeck, che viene inizialmente reso non accessibile.
+     * Selects 12 cards (4 level-1 and 8 level-2) from the main deck and
+     * organizes them into 4 subdecks (3 cards each).
+     * <p>
+     * Only the first 3 subdecks are accessible to players; the 4th remains hidden.
+     * The subdecks are then merged to form the {@code gameDeck}.
+     * </p>
      */
     public void create4SubDecks() {
         ArrayList<Card> level1Cards = new ArrayList<>();
         ArrayList<Card> level2Cards = new ArrayList<>();
 
-
-        // Seleziona le carte dai primi 12
         for (Card c : mainDeck) {
             if (c.getLevel() == 1 && level1Cards.size() < 4) {
                 level1Cards.add(c);
@@ -121,36 +144,39 @@ public class Deck  implements Serializable {
             }
         }
 
-        //Creo i 4 sottomazzi
         for (int i = 0; i < 4; i++) {
             List<Card> subdeck = new ArrayList<>();
 
-            // Aggiungi 1 carta di livello 1 e 2 carte di livello 2 a ciascun subdeck
-            subdeck.add(level1Cards.get(i));  // 1 carta di livello 1
-            subdeck.add(level2Cards.get(i * 2));  // 1° carta di livello 2
-            subdeck.add(level2Cards.get(i * 2 + 1));  // 2° carta di livello 2
-
+            subdeck.add(level1Cards.get(i));
+            subdeck.add(level2Cards.get(i * 2));
+            subdeck.add(level2Cards.get(i * 2 + 1));
             subDecks.add(subdeck);
         }
 
-        // Imposta le carte del quarto subdeck come non accessibili
+        // Hide the last subdeck from players
         for (Card card : subDecks.get(3)) {
             card.setAccessible(false);
         }
 
-        // Unisce tutti i subdeck nel gameDeck
+        // Merge subdecks into the full gameDeck
         for (List<Card> deck : subDecks) {
             this.gameDeck.addAll(deck);
         }
     }
 
+    /**
+     * Returns the current {@code gameDeck} containing all selected cards for the match.
+     *
+     * @return the list of cards in the game deck
+     */
     public List <Card> getGameDeck() {
         return this.gameDeck;
     }
 
 
     /**
-     * Rende tutte le carte del gameDeck accessibili e lo mescola.
+     * Makes all cards in the {@code gameDeck} accessible and shuffles it.
+     * Typically called after subdecks are formed.
      */
     public void initializeGameDeck() {
         for (Card card : this.gameDeck) {
@@ -160,12 +186,10 @@ public class Deck  implements Serializable {
     }
 
 
-
-
     /**
-     * Pesca e rimuove la prima carta dal gameDeck.
-     * Se il mazzo è vuoto, stampa un messaggio di errore e restituisce null.
-     * @return la prima carta del gameDeck oppure null se il mazzo è vuoto
+     * Draws and removes the first card from the {@code gameDeck}.
+     *
+     * @return the drawn card, or {@code null} if the deck is empty
      */
     public Card drawCard() {
 
@@ -173,16 +197,17 @@ public class Deck  implements Serializable {
             System.out.println("Il deck è vuoto! Non posso pescare altre carte.");
             return null;
         } else {
-            // rimuove e restituisce la prima carta
             System.out.println("Carta in gioco: " + this.gameDeck.get(0));
-
         }
         return this.gameDeck.remove(0);
     }
 
     /**
-     * Pesca una carta dal sottomazzo indicato
-     * @return la prima carta del subdeck indicato
+     * Draws a card from one of the visible subdecks (1 to 3).
+     * Only accessible cards are eligible.
+     *
+     * @param index the subdeck index (1–3)
+     * @return the first accessible card in that subdeck, or {@code null} if none are left
      */
     public Card pickCardFrom(int index){
         Card card = null;
@@ -203,7 +228,12 @@ public class Deck  implements Serializable {
         return card;
     }
 
-    //VOLO DI PROVA
+    /**
+     * Builds a simplified game deck used for tutorial or "trial flight" sessions.
+     * <p>
+     * The cards are hardcoded and chosen to demonstrate various effects in a controlled way.
+     * </p>
+     */
     private void initializeLearningDeck() {
         gameDeck.add(new Smugglers(this, 0, 1,1, 3,1, new ArrayList<>(List.of(3,2,1)) , 2));// GT-cards_I_IT_012.jpg //
 

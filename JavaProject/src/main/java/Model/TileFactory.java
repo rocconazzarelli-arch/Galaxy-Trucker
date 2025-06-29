@@ -4,6 +4,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Factory class that creates Tile instances based on image filenames.
+ * Stores prototypes for each tile type and clones them with the right position and board.
+ */
 public class TileFactory implements Serializable {
     private static final Map<String, Tile> tilePrototypes = new HashMap<>();
 
@@ -346,8 +350,15 @@ public class TileFactory implements Serializable {
 
     }
 
-    /**
-     * Crea una nuova istanza della Tile associata al filename, assegnando row/col e playerBoard.
+     /**
+     * Creates a new Tile based on the given image filename.
+     * Assigns the specified row, column, and player board.
+     *
+     * @param filename image filename (e.g., "GT-new_tiles_16_for web73.jpg")
+     * @param row      target row on the board
+     * @param col      target column on the board
+     * @param board    player's board
+     * @return         new Tile instance or null if unsupported
      */
     public static Tile createTile(String filename, int row, int col, PlayerBoard board) {
         Tile prototype = tilePrototypes.get(filename);
@@ -379,6 +390,12 @@ public class TileFactory implements Serializable {
         return null;
     }
 
+    /**
+     * Checks if the factory supports the given image filename.
+     *
+     * @param filename image filename to check
+     * @return         true if supported, false otherwise
+     */
     public static boolean isSupported(String filename) {
         return tilePrototypes.containsKey(filename);
     }

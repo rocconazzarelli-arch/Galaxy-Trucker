@@ -2,18 +2,25 @@ package Model;
 
 import java.io.Serializable;
 
-// Classe di utilità che rappresenta una coppia di interi.
-// Utilizzata per rappresentare dimensioni e direzioni nei meteoriti e in altre logiche di gioco.
+/**
+ * Utility class that represents a pair of two integers.
+ *
+ * This class is mainly used in gameplay logic, for example to define
+ * the size and direction of meteorites or other paired values.
+ */
 public class Pair implements Serializable {
-    // Primo valore della coppia (es. dimensione del meteorite)
+
+    /** The first integer value (e.g., meteorite size). */
     public int first;
-    // Secondo valore della coppia (es. direzione del meteorite)
+
+    /** The second integer value (e.g., meteorite direction). */
     public int second;
 
     /**
-     * Costruttore della coppia.
-     * @param first primo intero della coppia
-     * @param second secondo intero della coppia
+     * Creates a new pair with the given values.
+     *
+     * @param first  the first integer in the pair
+     * @param second the second integer in the pair
      */
     public Pair(int first, int second) {
         this.first = first;

@@ -7,19 +7,22 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-// Carta evento "OpenSpace" che verifica la potenza dei motori dei giocatori.
-// I giocatori con potenza 0 vengono eliminati; gli altri avanzano sulla board in base alla potenza dei propulsori.
+// Event card "OpenSpace" that checks the engine power of each player.
+// Players with zero power are eliminated; others move forward based on their propulsion power.
 public class OpenSpace extends Card implements Serializable {
-    // Lista dei giocatori da eliminare (quelli che non hanno potenza di motore)
+
+    // List of players who will be eliminated (those with no engine power)
     List<Player> toEliminate = new ArrayList<>();
 
     /**
-     * Costruttore della carta OpenSpace.
-     * @param deck Mazzo da cui proviene la carta
-     * @param credit Crediti associati alla carta
-     * @param steps Passi da compiere se la potenza è sufficiente
-     * @param cardLevel Livello della carta
-     * @param toEliminate Lista che sarà usata per raccogliere i giocatori da eliminare
+     * Constructs an OpenSpace card.
+     *
+     * @param deck        The deck this card belongs to
+     * @param credit      Credit reward (optional)
+     * @param steps       Steps to move forward if the engine power is sufficient
+     * @param cardLevel   Level of the card
+     * @param cardId      Unique ID of the card
+     * @param toEliminate List of players to eliminate (usually empty at the start)
      */
     public OpenSpace(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Player> toEliminate) {
         super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
@@ -27,32 +30,38 @@ public class OpenSpace extends Card implements Serializable {
     }
 
     /**
-     * Avvia la valutazione della potenza dei motori per tutti i razzi:
-     * - Se un razzo ha potenza 0, il giocatore viene segnato per l'eliminazione.
-     * - Altrimenti, il razzo avanza di un certo numero di passi.
-     * Al termine, i giocatori nella lista toEliminate vengono rimossi e si procede alla prossima carta.
+     * Starts the OpenSpace event:
+     * - Checks each player's engine power (including alien boosts).
+     * - If a player has no power, they will be marked for elimination.
+     * - If they have power, they move forward on the board.
+     * At the end, all marked players are eliminated and the next card is played.
+     *
+     * @param gameBoard  The current gameboard
+     * @param controller The controller managing the game flow
      */
     public void playCard(Gameboard gameBoard,  Controller controller) {
-        toEliminate.clear(); // resetta per sicurezza
+        toEliminate.clear();
         List<Rocket> rocketsArray =gameBoard.getRocketArray();
         processHeaterPowerForRockets(rocketsArray, gameBoard, controller, 0);
     }
+
     /**
-     * Metodo ricorsivo che processa ogni razzo uno alla volta:
-     * calcola la potenza dei propulsori e aggiorna la posizione o marca il giocatore per l'eliminazione.
-     * Al termine dell'ultimo razzo, elimina i giocatori e passa alla prossima carta.
-     * @param rockets Lista dei razzi da elaborare
-     * @param board La gameboard corrente
-     * @param controller Il controller del gioco
-     * @param index Indice del razzo corrente nella lista
+     * Recursively processes each rocket to evaluate engine power.
+     * - If power is 0, marks the player for elimination.
+     * - If power > 0, moves the rocket on the board.
+     * At the end of the list, performs elimination and proceeds to the next event card.
+     *
+     * @param rockets    The list of rockets to process
+     * @param board      The gameboard
+     * @param controller The controller
+     * @param index      The current index in the list of rockets
      */
     private void processHeaterPowerForRockets(List<Rocket> rockets, Gameboard board, Controller controller, int index) {
         if (index >= rockets.size()) {
-            // Alla fine, rimuovi i giocatori segnati
             for (Player p : toEliminate) {
                 controller.eliminatedPlayer(p);
             }
-            controller.startNextAdventureCard(); // Quando hai finito con tutti
+            controller.startNextAdventureCard();
             return;
         }
 
@@ -96,10 +105,11 @@ public class OpenSpace extends Card implements Serializable {
 
     @Override
     /**
-     * Metodo del pattern Visitor per la carta OpenSpace.
-     * @param visitor Il visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Visitor pattern support: applies a visitor to this card.
+     *
+     * @param visitor    The visitor object
+     * @param gameboard  The current gameboard
+     * @param controller The controller managing the game
      */
     public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
         visitor.visit(this, gameboard, controller);

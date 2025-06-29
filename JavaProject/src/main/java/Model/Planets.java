@@ -9,19 +9,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-// Carta evento "Planets" che consente ai giocatori di esplorare pianeti per raccogliere cargo.
-// Ogni giocatore può scegliere se esplorare e, in caso affermativo, selezionare un pianeta da cui ottenere risorse.
+/**
+ * Event card "Planets" that allows players to explore planets and collect cargo.
+ * <p>
+ * Each player is given the choice to explore. If they accept, they choose one of the available planets.
+ * The chosen planet grants them a list of cargo, which is added to their ship's storage.
+ */
 public class Planets extends Card implements Serializable {
-    // Mappa che associa ciascun pianeta (identificato da un intero) a una lista di cargo (interi)
-    private Map<Integer, List<Integer>> planetCargo; // Mappa: numero del pianeta → lista dei cargo
 
     /**
-     * Costruttore della carta Planets.
-     * @param deck Mazzo da cui la carta proviene
-     * @param credit Crediti associati alla carta
-     * @param steps Passi da compiere dopo l'esplorazione
-     * @param cardLevel Livello della carta
-     * @param planetCargo Mappa dei pianeti con i rispettivi cargo disponibili
+     * Map of available planets and their corresponding cargo lists.
+     * Key = planet number (Integer), Value = list of cargo items (Integer)
+     */
+    private Map<Integer, List<Integer>> planetCargo;
+
+    /**
+     * Constructs a Planets card with the given deck, reward, movement steps, and planet-cargo data.
+     *
+     * @param deck        the deck this card belongs to
+     * @param credit      number of credits potentially earned
+     * @param steps       steps to move after successful exploration
+     * @param cardLevel   level of the card
+     * @param cardId      unique identifier of the card
+     * @param planetCargo mapping of planets to available cargo
      */
     public Planets(Deck deck, int credit, int steps, int cardLevel, int cardId, Map<Integer, List<Integer>> planetCargo){
         super(deck, credit, steps, cardLevel, cardId);
@@ -33,6 +43,17 @@ public class Planets extends Card implements Serializable {
         processPlayer(rockets, 0, gameBoard, controller);
     }
 
+    /**
+     * Recursively processes each player:
+     * - If online, they are asked whether they want to explore.
+     * - If they agree, they choose a planet to collect cargo from.
+     * - The chosen planet is removed from availability.
+     *
+     * @param rockets    list of all rockets (one per player)
+     * @param index      current index of the player being processed
+     * @param gameBoard  the game board
+     * @param controller the game controller
+     */
     private void processPlayer(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size() || planetCargo.isEmpty()) {
             controller.startNextAdventureCard();
@@ -68,6 +89,7 @@ public class Planets extends Card implements Serializable {
                                         });
                             }
                         } else {
+                            // Player declined to explore
                             processPlayer(rockets, index + 1, gameBoard, controller);
                         }
                     });
@@ -75,10 +97,11 @@ public class Planets extends Card implements Serializable {
     }
 
     /**
-     * Metodo del pattern Visitor per la carta Planets.
-     * @param visitor Visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Visitor pattern method to allow external operations on this card.
+     *
+     * @param visitor    the visitor object
+     * @param gameboard  the current gameboard
+     * @param controller the controller of the game
      */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {

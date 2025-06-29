@@ -6,26 +6,32 @@ import Message.GenericConfirmationMessage;
 import java.io.Serializable;
 import java.util.List;
 
-// Carta evento "Stardust" che premia i giocatori in base al numero di connettori aperti sulla loro nave.
-// Ogni razzo avanza di tanti passi quanti sono i connettori aperti sulla plancia del giocatore.
+/**
+ * Event card "Stardust" that rewards players based on how many open connectors they have on their ship.
+ * Each rocket moves forward by a number of steps equal to the number of open connectors on the player's board.
+ */
 public class Stardust extends Card implements Serializable {
+
     /**
-     * Costruttore della carta Stardust.
-     * @param deck Mazzo di provenienza
-     * @param credit Crediti associati alla carta
-     * @param steps Passi base (non utilizzati direttamente)
-     * @param cardLevel Livello della carta
+     * Creates a new Stardust card.
+     *
+     * @param deck      the deck this card belongs to
+     * @param credit    the number of credits associated with the card (not used in this card’s effect)
+     * @param steps     the base number of steps (not used)
+     * @param cardLevel the level of the card
+     * @param cardId    the unique ID of the card
      */
     public Stardust(Deck deck, int credit, int steps, int cardLevel, int cardId) {
         super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
     }
 
     /**
-     * Applica l'effetto della carta Stardust:
-     * ogni razzo avanza di un numero di passi pari al numero di connettori aperti sulla plancia del rispettivo giocatore.
-     * Dopo aver mosso tutti i razzi, passa alla prossima carta avventura.
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Applies the effect of the Stardust card to all rockets in the game.
+     * Each rocket moves forward by the number of open connectors on its player's ship.
+     * After processing all rockets, the game proceeds to the next adventure card.
+     *
+     * @param gameBoard  the game board
+     * @param controller the game controller
      */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rocketsArray =gameBoard.getRocketArray();
@@ -40,10 +46,11 @@ public class Stardust extends Card implements Serializable {
     }
 
     /**
-     * Metodo del pattern Visitor per la carta Stardust.
-     * @param visitor Visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Accepts a visitor for this card, as part of the Visitor design pattern.
+     *
+     * @param visitor    the visitor
+     * @param gameboard  the game board
+     * @param controller the controller
      */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard, Controller controller) {

@@ -8,51 +8,66 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// Carta evento "Pirates" che rappresenta un incontro con pirati spaziali.
-// I giocatori devono confrontare la loro potenza di fuoco con quella dei pirati:
-// se superiore, avanzano e guadagnano crediti; se inferiore, subiscono colpi.
+/**
+ * Event card representing a pirate encounter in space.
+ * <p>
+ * Each player must compare their ship's firepower with that of the pirates:
+ * - If the player has equal or greater firepower, they move forward and earn credits.
+ * - If not, the player is defeated and gets hit by the pirates.
+ */
 public class Pirates extends Enemies implements Serializable {
-    // Lista di colpi che i pirati sparano (dimensione e direzione), usata in caso di potenza inferiore
+
+    /**
+     * List of attacks from the pirates.
+     * Each pair indicates the meteorite's size and direction.
+     */
     private List<Pair> shootsMap; //size(1 small, 2 big), direction (1sx, 2up, 3dx, 4down)
 
     /**
-     * Costruttore della carta Pirates.
-     * @param deck Mazzo da cui proviene la carta
-     * @param credit Crediti ottenibili vincendo il confronto
-     * @param steps Numero di passi da compiere in caso di vittoria
-     * @param cardLevel Livello della carta
-     * @param firePower Potenza di fuoco dei pirati
-     * @param shootsMap Lista dei colpi sparati dai pirati (usata in caso di sconfitta)
+     * Creates a new Pirates card with the specified properties.
+     *
+     * @param deck        the deck the card belongs to
+     * @param credit      number of credits awarded if the pirates are defeated
+     * @param steps       steps the player moves back if victorious
+     * @param cardLevel   level of the card (I, II)
+     * @param cardId      unique ID of the card
+     * @param firePower   pirates' firepower threshold
+     * @param shootsMap   list of attacks to apply if players lose
      */
-    //costruttore
     public Pirates(Deck deck, int credit, int steps, int cardLevel, int cardId, int firePower, List<Pair>  shootsMap){
         super(deck, credit, steps, cardLevel, firePower, cardId);
         this.shootsMap = shootsMap;
     }
 
     /**
-     * Avvia il confronto tra i razzi dei giocatori e i pirati.
-     * Ogni giocatore verifica la propria potenza di fuoco:
-     * - Se superiore ai pirati: guadagna crediti e avanza.
-     * - Se inferiore: subisce i colpi definiti in shootsMap.
+     * Begins the pirate encounter.
+     * <p>
+     * Each player's firepower is evaluated asynchronously.
+     * If it's enough, they earn points and move forward.
+     * If not, they are added to a list of defeated players to be shot later.
+     *
+     * @param gameBoard  the current gameboard
+     * @param controller the controller managing the game state
      */
     public void playCard(Gameboard gameBoard, Controller controller) {
         List<Rocket> rockets =gameBoard.getRocketArray();
         processRocketFirepower(rockets, 0, gameBoard, controller);
     }
+
     /**
-     * Elabora ricorsivamente ogni razzo: confronta la potenza di fuoco con quella dei pirati.
-     * Se superiore: guadagna e avanza. Se inferiore: subisce danni.
-     * Al primo che sconfigge i pirati, o dopo aver colpito tutti i giocatori, passa alla prossima carta evento.
-     * @param rockets Lista dei razzi
-     * @param index Indice del razzo corrente
-     * @param gameBoard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Recursively processes each rocket's firepower, comparing it with the pirates'.
+     * Players who succeed earn credits and move forward.
+     * Defeated players are hit by meteorites defined in {@code shootsMap}.
+     *
+     * @param rockets    list of all rockets in play
+     * @param index      current index being processed
+     * @param gameBoard  the gameboard
+     * @param controller the controller
      */
     private void processRocketFirepower(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         List<Player> defeatedPlayers = new ArrayList<>();
         if (index >= rockets.size()) {
-            if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+            if (defeatedPlayers.size()>0) {
                 System.out.println("Defeated players will now be shot");
                 for (Pair pair : shootsMap) {
                     int dice = new Random().nextInt(12) + 1;
@@ -61,7 +76,7 @@ public class Pirates extends Enemies implements Serializable {
                     }
                 }
             }
-            controller.startNextAdventureCard(); // tutti i giocatori processati
+            controller.startNextAdventureCard();
             return;
         }
 
@@ -85,7 +100,7 @@ public class Pirates extends Enemies implements Serializable {
             if (firePowerResult >= firePower) {
                 player.addScore(credit);
                 gameBoard.movePlayer(rocket, -steps);
-                if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                if (defeatedPlayers.size()>0) {
                     System.out.println("Defeated players will now be shot");
                     for (Pair pair : shootsMap) {
                         int dice = new Random().nextInt(12) + 1;
@@ -94,7 +109,7 @@ public class Pirates extends Enemies implements Serializable {
                         }
                     }
                 }
-                controller.startNextAdventureCard(); // appena vengono sconfitti
+                controller.startNextAdventureCard();
                 return;
             } else if (firePowerResult < firePower) {
                 System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
@@ -109,7 +124,7 @@ public class Pirates extends Enemies implements Serializable {
                         if (firePowerResult >= firePower) {
                             player.addScore(credit);
                             gameBoard.movePlayer(rocket, -steps);
-                            if (defeatedPlayers.size()>0) { //gestisco defeatedPlayers
+                            if (defeatedPlayers.size()>0) {
                                 System.out.println("Defeated players will now be shot");
                                 for (Pair pair : shootsMap) {
                                     int dice = new Random().nextInt(12) + 1;
@@ -118,7 +133,7 @@ public class Pirates extends Enemies implements Serializable {
                                     }
                                 }
                             }
-                            controller.startNextAdventureCard(); // appena vengono sconfitti
+                            controller.startNextAdventureCard();
                             return;
                         } else if (firePowerResult < firePower) {
                             System.out.println("Player " + player.getNickname() + " has been defeated by the pirates!");
@@ -131,10 +146,11 @@ public class Pirates extends Enemies implements Serializable {
     }
 
     /**
-     * Metodo del pattern Visitor per la carta Pirates.
-     * @param visitor Visitor da applicare
-     * @param gameboard La plancia di gioco
-     * @param controller Il controller del gioco
+     * Visitor pattern method to allow external logic to process this card.
+     *
+     * @param visitor    the visitor object
+     * @param gameboard  the current gameboard
+     * @param controller the controller handling the game state
      */
     @Override
     public void accept(CardVisitor visitor, Gameboard gameboard,  Controller controller) {
