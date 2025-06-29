@@ -23,9 +23,10 @@ import javafx.scene.shape.Rectangle;
 import java.net.URL;
 import java.util.*;
 
+import static View.GuiRunner.GUI.SceneController.mainStage;
 import static javafx.scene.paint.Color.YELLOW;
 
-public class GameSceneBuilder {
+public class GameSceneBuilder implements GenericSceneController{
 
     public static FlowPane tilePoolPane = new FlowPane(5, 5);
     private static final int CELL_SIZE = 37;
@@ -53,6 +54,10 @@ public class GameSceneBuilder {
     private static Button hourglassButtonRef;
     private static StackPane root;
 
+    public GameSceneBuilder(Stage stage, Gui gui, List<String> faceDownTiles, List<String>playerString, String playerColor, boolean isLearningFlight) {
+        Scene buildScene = createMultiplayerScene(stage, gui, faceDownTiles, playerString, playerColor, isLearningFlight);
+        SceneController.getMainStage().setScene(buildScene);
+    }
 
     public static void setRoot(StackPane r){
     root = r;
@@ -1109,5 +1114,8 @@ public class GameSceneBuilder {
         Platform.runLater(() -> PopUpManager.showToast(root, message, true));
     }
 
+    public StackPane getRoot() {
+        return this.root;
+    }
 }
 

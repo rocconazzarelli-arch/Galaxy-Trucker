@@ -24,6 +24,7 @@ import java.util.Scanner;
 import java.util.*;
 
 import static View.GuiRunner.GUI.PopUpManager.showToast;
+import static java.lang.System.out;
 
 //import static View.GuiRunner.GUI.scene.gridbaseddraggable.GameSceneBuilder.startHourglassTimer;
 
@@ -87,7 +88,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             if (controller != null) {
                 controller.updateSingleLobbyPlayers(users);
             } else {
-                System.out.println("❗ LobbyOverviewSceneController non disponibile.");
+                out.println("❗ LobbyOverviewSceneController non disponibile.");
             }
         });
 
@@ -271,7 +272,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             GameSceneBuilder.addTileToFaceUp(tilePath);
             addedFaceUpTiles.add(imageId);
         } else {
-            System.out.println("🔁 [updateFaceTileLists] Tile già aggiunta precedentemente → ignoro");
+            out.println("🔁 [updateFaceTileLists] Tile già aggiunta precedentemente → ignoro");
         }
     }
 
@@ -281,8 +282,8 @@ public class Gui extends ViewObservable implements View, Serializable {
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
         if (nickname.equals(this.connection.getNickname())) return;
 
-        System.out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
-        System.out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
+        out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
+        out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
 
         GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
     }
@@ -291,7 +292,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void startGuiHourglassTimer() {
-        System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
+        out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
         GameSceneBuilder.startHourglassTimerFromServer(GameSceneBuilder.getHourglassButton());
     }
 
@@ -321,6 +322,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void updatePosition(String[] pathArray){
+        out.println("Update position arrivato alla gui, lo mando al FlightSceneController");
         Platform.runLater(() -> {
             FlightSceneController controller = (FlightSceneController) SceneController.getActiveController();
             if (controller != null) {
@@ -378,6 +380,7 @@ public class Gui extends ViewObservable implements View, Serializable {
 
     @Override
     public void updateShip(List<String> nickname, Map<String, TileInfo[][]> matrix, Map<String, Integer>  batteries, Map<String, Integer>  cargo, Map<String, Integer>  passengers, Map<String, Integer>  aliens, Map<String, Double> points) {
+        out.println("update ship arriva alla gui e sto per chiamare refreshPlayerView");
         if (flightController != null) {
             Platform.runLater(() -> flightController.refreshPlayerView(nickname,matrix,batteries,cargo,passengers,aliens, points));
         }
@@ -440,7 +443,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+                out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }
@@ -458,7 +461,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+                out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
             }
         });
     }

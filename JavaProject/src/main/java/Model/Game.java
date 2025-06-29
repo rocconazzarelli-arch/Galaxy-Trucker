@@ -119,7 +119,6 @@ import java.util.Random;
 
     /**
      * Returns the current state of the game (e.g., LOBBY, BUILDING, FLIGHT).
-     *
      * @return the current {@link GameState}
      */
     public GameState getGameState() {

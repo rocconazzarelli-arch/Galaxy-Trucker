@@ -234,23 +234,26 @@ public class FlightSceneController implements GenericSceneController {
     }
 
     public void updateRocketPositions(String[] pathArray) {
-        for (int i = 0; i < pathArray.length; i++) {
-            Pane slot = rocketSlots[i];
-            if (slot != null) {
-                slot.getChildren().clear();
-            }
+        System.out.println("updateRocketPositions in Flight SceneController è partito");
+        Platform.runLater(() -> {
+            for (int i = 0; i < pathArray.length; i++) {
+                Pane slot = rocketSlots[i];
+                if (slot != null) {
+                    slot.getChildren().clear();
+                }
 
 
-            if (pathArray[i] != null) {
-                String color = pathArray[i].toLowerCase();
-                Image rocketImage = new Image(getClass().getResourceAsStream("/images/rocket_" + color + ".png"));
-                ImageView rocket = new ImageView(rocketImage);
-                rocket.setFitWidth(28);
-                rocket.setFitHeight(28);
-                rocket.setPreserveRatio(true);
-                slot.getChildren().add(rocket);
+                if (pathArray[i] != null) {
+                    String color = pathArray[i].toLowerCase();
+                    Image rocketImage = new Image(getClass().getResourceAsStream("/images/rocket_" + color + ".png"));
+                    ImageView rocket = new ImageView(rocketImage);
+                    rocket.setFitWidth(28);
+                    rocket.setFitHeight(28);
+                    rocket.setPreserveRatio(true);
+                    slot.getChildren().add(rocket);
+                }
             }
-        }
+        });
     }
 
     public void showCard(String cardImageString, int cardID) {
@@ -389,36 +392,39 @@ public class FlightSceneController implements GenericSceneController {
 
     public void refreshPlayerView(List<String>players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
 
-        for (String nickname : players) {
-            PlayerBoardView view = playerBoardViews.get(nickname);
-            if (view == null) {
-                System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
-                return;
-            }
+        System.out.println("Inizia refresh playerview");
+        Platform.runLater(() -> {
+            for (String nickname : players) {
+                PlayerBoardView view = playerBoardViews.get(nickname);
+                if (view == null) {
+                    System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
+                    return;
+                }
 
-            Pane visualBoard = view.getVisualBoard();
+                Pane visualBoard = view.getVisualBoard();
 
-            visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
+                visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
 
-            populateBoardVisualsFromLogic(visualBoard, matrix.get(nickname));
+                populateBoardVisualsFromLogic(visualBoard, matrix.get(nickname));
 
-            VBox playerColumn = null;
-            for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
-                if (node instanceof VBox column) {
-                    for (Node child : column.getChildren()) {
-                        if (child instanceof Label label && label.getText().equals(nickname)) {
-                            playerColumn = column;
-                            break;
+                VBox playerColumn = null;
+                for (Node node : ((HBox) root.getChildren().get(1)).getChildren()) {
+                    if (node instanceof VBox column) {
+                        for (Node child : column.getChildren()) {
+                            if (child instanceof Label label && label.getText().equals(nickname)) {
+                                playerColumn = column;
+                                break;
+                            }
                         }
                     }
                 }
-            }
 
-            if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
-                Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
-                statsLabel.setText(generatePlayerStats(view, new FlowPane(),  batteries.get(nickname),  cargo.get(nickname),  passengers.get(nickname),  aliens.get(nickname), points.get(nickname)));
+                if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
+                    Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
+                    statsLabel.setText(generatePlayerStats(view, new FlowPane(), batteries.get(nickname), cargo.get(nickname), passengers.get(nickname), aliens.get(nickname), points.get(nickname)));
+                }
             }
-        }
+        });
     }
 
     //Generic confirmation/error message
