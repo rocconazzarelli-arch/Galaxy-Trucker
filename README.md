@@ -9,10 +9,10 @@ Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato
 ---
 ### Componenti del Gruppo
 
-- [David Gadiaga](https://github.com/davidgadiaga)
+- [David Gadiaga](https://github.com/DavidGadiaga)
 - [Nicholas Grasselli](https://github.com/nicholasgrasselli)
-- [Anita Grossi](https://github.com/anitagrossi)
-- [Rocco Nazzarelli](https://github.com/rocconazzarelli)
+- [Anita Grossi](https://github.com/nicolasgrasselli)
+- [Rocco Nazzarelli](https://github.com/RoccoNazzarelliPolimi)
 
 
 ---
