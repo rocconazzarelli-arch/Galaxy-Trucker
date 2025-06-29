@@ -343,6 +343,9 @@ public class FlightSceneController implements GenericSceneController {
                     guiTile.setFitWidth(37);
                     guiTile.setFitHeight(37);
 
+                    int degrees = (info.getRotations() % 4) * 90;
+                    guiTile.setRotate(degrees);
+
                     int x = 10 + (col - 4) * 37;
                     int y = 8 + (row - 5) * 37;
 
