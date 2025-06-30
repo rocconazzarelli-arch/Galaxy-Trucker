@@ -87,7 +87,7 @@ java -jar ServerMain.jar
 
 🟡 Avvio del Client
 
-Per avviare il server, apri un terminale nella directory contenente il file JAR ed esegui:
+Per avviare il client, apri un terminale nella directory contenente il file JAR ed esegui:
 
 <pre>
 java -jar ClientMain.jar
