@@ -45,8 +45,9 @@ java -jar ClientMain.jar
 The server listens on port **2727** for sockets and **1098** for RMI. Both must be free and allowed by the firewall. If
 RMI does not connect, turn off unused virtual network cards.
 
-Tested on macOS Sequoia 15.5 and Windows 11 (23H2 and 24H2, 64 bit). The JARs are the ones handed in for the exam, with
-some messages in Italian; the source code has since been translated.
+The JARs need Java 23 or later. Type `TUI` when the client asks: the graphical interface does not start from them,
+because they lack the native part of JavaFX. At delivery the project was tested on macOS Sequoia 15.5 and Windows 11
+(23H2 and 24H2, 64 bit).
 
 ## What is inside
 
@@ -66,8 +67,15 @@ some messages in Italian; the source code has since been translated.
 | `JavaProject/src/main/java/Simulation` | The four bots |
 | `deliverables/final/UML` | Class and sequence diagrams, [first design](deliverables/final/UML/UML%20INIZIALI) and [final](deliverables/final/UML/UML%20FINALI) |
 
-At delivery, unit tests covered 89% of the lines of the model and 44% of the whole project. Built with Maven, JavaFX
-and JUnit.
+## Tests
+
+```bash
+cd JavaProject
+mvn test
+```
+
+203 tests, in about a minute. At delivery, they covered 89% of the lines of the model and 44% of the whole project.
+Built with Maven, JavaFX and JUnit.
 
 ## Team
 
