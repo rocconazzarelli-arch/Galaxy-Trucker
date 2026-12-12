@@ -1,5 +1,6 @@
 package Model;
 
+import Controller.Controller;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +13,7 @@ class PlayerTest {
 
     @BeforeEach
     void setUp() {
-        board = new PlayerBoard(null,null);
+        board = new PlayerBoard(null, new Controller());
         rocket = new Rocket(null);
         player = new Player("Alice", 0.0, "RED", board, rocket);
     }

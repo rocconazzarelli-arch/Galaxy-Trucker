@@ -15,6 +15,7 @@ class SmugglersTest {
     void playCard_winningTest() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -31,6 +32,7 @@ class SmugglersTest {
     void playCard_loserAndWinnerTest() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();

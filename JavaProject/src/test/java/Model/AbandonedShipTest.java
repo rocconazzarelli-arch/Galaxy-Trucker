@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.CompletableFuture;
 
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -32,18 +31,20 @@ class AbandonedShipTest {
         controller.preparePlayerForGame(game.getPlayers().get(0).getRocketPlayer());
         controller.preparePlayerForGame(game.getPlayers().get(1).getRocketPlayer());
 
+        PlayerBoard aliceBoard = game.getPlayerByNickname("Alice").getMyBoard();
+        int before = aliceBoard.checkPassengersPower();
+
         Card card= new AbandonedShip(null, 3, 1,1, 30,2);
         card.accept(controller, game.getBoard(), controller);
 
         controller.onMessageReceived(new BooleanResponseMessage("Alice", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Alice", 8, 7), null);
-        // ✅ Assert: checks that the HousingUnit tile was removed from (8,7)
-        PlayerBoard aliceBoard = game.getPlayers().get(1).getRocketPlayer().getMyBoard();
-        assertNull(aliceBoard.getMatrixBoard()[8][7], "The HousingUnit tile should have been removed");
+        // ✅ Assert: checks that the cabin at (8,7) is still there, but empty
+        assertEquals(0, ((HousingUnit) aliceBoard.getMatrixBoard()[8][7]).countPassengers(), "The two astronauts of the cabin should have left");
 
-        // ✅ Assert: checks that there are 0 passengers
-        assertEquals(0, aliceBoard.getPassengersPower(), "There should be 0 passengers after abandoning the ship");
+        // ✅ Assert: checks that only those two passengers are gone
+        assertEquals(before - 2, aliceBoard.checkPassengersPower(), "There should be 2 passengers less after taking the ship");
     }
 
     public void setShip(Game game, int index){

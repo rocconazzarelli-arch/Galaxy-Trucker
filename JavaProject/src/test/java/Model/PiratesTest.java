@@ -13,6 +13,7 @@ class PiratesTest {
     void playCardTest_immediateDefeat() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();
@@ -34,6 +35,7 @@ class PiratesTest {
     void playCardTest_losing() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Alice");
         game.newPlayer("Bob");
         game.initializeGameBoard();

@@ -1,5 +1,6 @@
 package Model;
 
+import Controller.Controller;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -28,6 +29,7 @@ class GameTest {
     void testGetPlayerByNickname_Found() {
         // Creates a Game and adds two players
         Game game = new Game(2, null, null);
+        game.setController(new Controller(game));
 
         game.newPlayer("Alice");
         game.newPlayer("Bob");
@@ -51,6 +53,7 @@ class GameTest {
     @Test
     void initializeGameBoard() {
         Game game = new Game(2, null, null);
+        game.setController(new Controller(game));
         game.newPlayer("Alice");
         game.newPlayer("Bob");
 
@@ -65,6 +68,7 @@ class GameTest {
     @Test
     void newPlayer() {
         Game game = new Game(2, null, null);
+        game.setController(new Controller(game));
         String nickname = "Alice";
         Player player = game.newPlayer(nickname);
 
@@ -78,6 +82,7 @@ class GameTest {
     @Test
     void getAvailableColors() {
         Game game = new Game(2, null, null);
+        game.setController(new Controller(game));
         game.newPlayer("Alice");
         Player p = game.getPlayerByNickname("Alice");
 
@@ -85,6 +90,8 @@ class GameTest {
         System.out.println("Alice color: "+ p.getColor());
         List<String> availableColors = game.getAvailableColors();
         System.out.println("Available colors: "+ availableColors);
+        assertFalse(availableColors.contains(p.getColor()));
+        assertEquals(3, availableColors.size());
     }
 
     @Test
@@ -100,6 +107,7 @@ class GameTest {
     @Test
     void testAddFromLobbyToGame() throws Exception {
         Game game = new Game(2, null, null);
+        game.setController(new Controller(game));
         game.setMaxPlayers(2);
 
         // Adds players to the lobby

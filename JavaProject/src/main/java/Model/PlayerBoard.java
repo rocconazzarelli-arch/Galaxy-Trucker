@@ -779,6 +779,7 @@ public class PlayerBoard implements Serializable {
                 controller.update(new GenericConfirmationMessage(player.getNickname(),true, "Invalid or empty tile. Asking again..."));
                 deletePassenger(remaining, controller);
             }
+            return; // nobody is there to answer
         }
         controller.askTilePlacementAsync(player.getNickname(), "PASSENGER", new AskPassengerTileMessage(player.getNickname(), controller))
                 .thenAccept(tileResponse -> {

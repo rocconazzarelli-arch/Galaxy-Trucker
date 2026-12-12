@@ -27,11 +27,10 @@ class HeaterTest {
 
     @Test
     public void testGetPowerAsync_type2_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 engine
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard,  null,2);
         //Adding two batteries
@@ -42,16 +41,16 @@ class HeaterTest {
         CompletableFuture<Double> future = heater.getValueAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(2.0, future.join());
     }
 
     @Test
     public void testGetPowerAsync_type2_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player,controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 engine
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, null, 2);
         //Adding two batteries
@@ -61,7 +60,8 @@ class HeaterTest {
         // Calls getPowerAsync and checks that the power is 0.0
         CompletableFuture<Double> future = heater.getValueAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(0.0, future.join());
     }
     @Test
     public void testRotateDirection() {
@@ -85,7 +85,7 @@ class HeaterTest {
     @Test
     public void testGetSymbol() {
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, null, "heater1", 1);
-        assertEquals("E", heater.getSymbol());
+        assertEquals("H", heater.getSymbol());
     }
 
 

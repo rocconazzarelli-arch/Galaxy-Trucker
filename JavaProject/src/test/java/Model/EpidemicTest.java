@@ -15,6 +15,7 @@ class EpidemicTest {
     void playCardTest_2Connected_Astronauts() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Bob");
         game.initializeGameBoard();
         game.initializeDeck();
@@ -37,6 +38,7 @@ class EpidemicTest {
     void playCardTest_2Connected_Alien() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Bob");
         game.initializeGameBoard();
         game.initializeDeck();
@@ -60,6 +62,7 @@ class EpidemicTest {
     void playCardTest_2PairsConnected() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Bob");
         game.initializeGameBoard();
         game.initializeDeck();
@@ -88,6 +91,7 @@ class EpidemicTest {
     void playCardTest_4ConnectedToCHU() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
+        game.setController(controller);
         game.newPlayer("Bob");
         game.initializeGameBoard();
         game.initializeDeck();

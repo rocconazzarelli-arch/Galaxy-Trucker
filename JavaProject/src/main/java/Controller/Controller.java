@@ -84,6 +84,14 @@ public class Controller implements CardVisitor, Serializable {
         this.isLearningFlight = isLearningFlight;
     }
 
+    //true if at least one of the four cells around the position holds a tile; the cells outside the board count as empty
+    private static boolean touchesATile(Tile[][] board, int row, int col) {
+        return row > 0 && board[row-1][col] != null
+                || row < board.length - 1 && board[row+1][col] != null
+                || col > 0 && board[row][col-1] != null
+                || col < board[row].length - 1 && board[row][col+1] != null;
+    }
+
     //Puts the game in the ship-building phase: starts the hourglass and tells the players that the phase has begun and what they can do
     public void startBuildPhase() {
 
@@ -641,7 +649,7 @@ public class Controller implements CardVisitor, Serializable {
                 }
 
                 Tile[][] board = placingPlayer.getMyBoard().getMatrixBoard();
-                if (board[row-1][col] == null && board[row+1][col] == null && board[row][col-1] == null && board[row][col+1] == null) {
+                if (!touchesATile(board, row, col)) {
                     this.update(new GenericErrorMessage(placingPlayer.getNickname(), false, "Tile must be adjacent to an existing tile."));
                     Tile tile1 = placingPlayer.getTileInHand();
                     game.addToFaceUp(tile1);

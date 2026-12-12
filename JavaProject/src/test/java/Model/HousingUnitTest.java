@@ -3,8 +3,8 @@ package Model;
 import Controller.Controller;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -75,5 +75,18 @@ public class HousingUnitTest {
         return new HousingUnit(new int[]{0, 0, 0, 0}, 5, 5, dummyBoard, "H001");
     }
 
+    /** The controller asks again when the answer is false: it must be true as soon as somebody is aboard. */
+    @Test
+    public void testSetPassengersTellsIfSomebodyBoarded() {
+        Controller controller = new Controller();
+        PlayerBoard board = new PlayerBoard(new Player("Alice", 0.0, "RED", null, new Rocket(null)), controller);
+        board.addTile(new AlienAddOn(new int[]{3, 3, 3, 3}, 8, 8, board, null, AlienColor.PURPLE), 8, 8);
+        HousingUnit unit = new HousingUnit(new int[]{3, 3, 3, 3}, 8, 9, board, null);
+        board.addTile(unit, 8, 9);
 
+        assertFalse(unit.setPassengers("BROWN", controller));
+        assertEquals(0, unit.countPassengers());
+        assertTrue(unit.setPassengers("PURPLE", controller));
+        assertEquals(AlienColor.PURPLE, unit.getAlienColor());
+    }
 }

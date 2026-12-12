@@ -33,6 +33,8 @@ public class Gameboard implements Serializable {
     private int hourglassFlip = 0;
     /** Maximum number of hourglass flips allowed before flight phase starts automatically */
     private int MAX_FLIPS = 3; //// after 3 flips the game starts automatically
+    /** How long one run of the hourglass lasts */
+    private int hourglassSeconds = 90;
     /** Callback executed after the last hourglass flip (usually to start flight phase) */
     private Runnable finalPhaseCallback;
 
@@ -337,7 +339,7 @@ public class Gameboard implements Serializable {
 
 
     /**
-     * Starts the hourglass countdown (90 seconds).
+     * Starts the hourglass countdown (90 seconds, unless a test shortens it).
      * Broadcasts remaining time updates and triggers the next phase after the final flip.
      */
     public void startHourglass() {
@@ -349,7 +351,7 @@ public class Gameboard implements Serializable {
 
         Runnable timerTask = () -> {
             try {
-                for (int i = 90; i > 0; i--) {
+                for (int i = hourglassSeconds; i > 0; i--) {
                     if (i % 10 == 0 || i <= 3) {
                         System.out.println("Seconds remaining: " + i);
                         controller.broadcast(new GenericConfirmationMessage("all", false,"Seconds remaining: " + i));
@@ -395,6 +397,14 @@ public class Gameboard implements Serializable {
             hourglassThread.interrupt();
             timerRunning = false;
         }
+    }
+
+    /**
+     * Changes how long one run of the hourglass lasts, so that tests do not wait for minutes.
+     * @param seconds the new duration
+     */
+    void setHourglassSeconds(int seconds) {
+        this.hourglassSeconds = seconds;
     }
 
     /**

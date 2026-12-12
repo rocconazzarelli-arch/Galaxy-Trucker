@@ -81,6 +81,7 @@ public class GameboardTest {
 
         // Creates a Gameboard and adds the rockets of the players
         Gameboard gameboard = new Gameboard(new ArrayList<>());
+        gameboard.setController(new Controller());
         gameboard.getRocketArray().add(player1.getMyRocket());
         gameboard.getRocketArray().add(player2.getMyRocket());
         gameboard.getRocketArray().add(player3.getMyRocket());
@@ -149,26 +150,53 @@ public class GameboardTest {
         assertTrue(gameboard.isTimerRunning(), "The timer should still be running after trying to start it again.");
     }
 
+    /** Puts the board in a game that is being built, with an hourglass of one second. */
+    private Controller startBuilding(Gameboard gameboard) {
+        Game game = new Game(2, null, null);
+        game.setGameState(GameState.BUILDING);
+        Controller controller = new Controller(game) {
+            @Override
+            public void startFlightPhase() {
+                game.setGameState(GameState.FLIGHT);
+            }
+        };
+        game.setController(controller);
+        gameboard.setController(controller);
+        gameboard.setHourglassSeconds(1);
+        return controller;
+    }
+
+    private void waitForTheHourglass(Gameboard gameboard) throws InterruptedException {
+        for (int i = 0; i < 100 && gameboard.isTimerRunning(); i++) Thread.sleep(50);
+        assertFalse(gameboard.isTimerRunning(), "Timer should have finished");
+    }
+
     @Test
     public void testOptionalFlipByPlayer() throws InterruptedException {
-        Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
         Player player = new Player("Bob", 0.0, "RED", null, rocket);
         rocket.setRocketPlayer(player);
         Gameboard gameboard = new Gameboard(new ArrayList<>());
+        startBuilding(gameboard);
+
         // Simulates the first start of the hourglass
         gameboard.startFirstHourglass();
-        Thread.sleep(4_000);
+        gameboard.optionalFlipByPlayer(rocket); // Too early: the sand is still falling
+        assertEquals(1, gameboard.getHourglassFlip(), "The hourglass cannot be flipped while it is running.");
+        waitForTheHourglass(gameboard);
 
-        // Test that the hourglass can be flipped only by a player who has completed the assembly
-        gameboard.optionalFlipByPlayer(rocket);  // Should fail because the assembly is not complete
-
-        // Marks the player as "assembly completed" for the second attempt
-        rocket.getRocketPlayer().setHasCompletedAssembly(true);
-
-        // Now tries to flip the hourglass
+        // Anybody can flip it the second time
         gameboard.optionalFlipByPlayer(rocket);
         assertEquals(2, gameboard.getHourglassFlip(), "The hourglass flip count should increase after the player flips it.");
+        waitForTheHourglass(gameboard);
+
+        // The last flip is only for a player who has completed the assembly
+        gameboard.optionalFlipByPlayer(rocket);
+        assertEquals(2, gameboard.getHourglassFlip(), "The last flip needs a finished ship.");
+        player.setHasCompletedAssembly(true);
+        gameboard.optionalFlipByPlayer(rocket);
+        assertEquals(3, gameboard.getHourglassFlip(), "With a finished ship the last flip is allowed.");
+        waitForTheHourglass(gameboard);
     }
 
 
@@ -422,6 +450,7 @@ public class GameboardTest {
 
 
         Gameboard gameboard = new Gameboard( rocketArray);
+        gameboard.setController(controller);
         gameboard.setDeck(mainDeck);
 
         // Initiliaziation of the player position
@@ -587,7 +616,8 @@ public class GameboardTest {
 
 
 
-        Gameboard gameboard = new Gameboard(List.of(rocketArray));
+        Gameboard gameboard = new Gameboard(new ArrayList<>(List.of(rocketArray)));
+        gameboard.setController(controller);
         gameboard.setDeck(mainDeck);
 
         // Initiliaziation of the player position
@@ -690,15 +720,16 @@ public class GameboardTest {
         rockets.add(rocket);
 
         Gameboard gameboard = new Gameboard(rockets);
+        startBuilding(gameboard);
         gameboard.setDeck(deck);
 
         // Simulates 1 flip already done
         gameboard.startFirstHourglass();
-        Thread.sleep(4000); // waits for the end of the first timer
+        waitForTheHourglass(gameboard); // waits for the end of the first timer
 
         // Now the player's flip
         gameboard.optionalFlipByPlayer(rocket);
-        Thread.sleep(4000); // waits for the end of the second timer
+        waitForTheHourglass(gameboard); // waits for the end of the second timer
 
         // Checks that this is the second flip and the timer is no longer running
         assertEquals(2, gameboard.getHourglassFlip());
@@ -717,23 +748,26 @@ public class GameboardTest {
         Player player = new Player("Nick", 0.0, "red", null, rocket);
         rocket.setRocketPlayer(player);
         player.setHasCompletedAssembly(true); // ship finished
-        List<Rocket> rockets = List.of(rocket);
+        List<Rocket> rockets = new ArrayList<>(List.of(rocket));
 
         Gameboard gameboard = new Gameboard(rockets);
+        Controller controller = startBuilding(gameboard);
         gameboard.setDeck(deck);
 
         gameboard.startFirstHourglass(); // Flip 1
-        Thread.sleep(4000);
+        waitForTheHourglass(gameboard);
 
         gameboard.optionalFlipByPlayer(rocket); // Flip 2
-        Thread.sleep(4000);
+        waitForTheHourglass(gameboard);
 
         // Now simulates the click of the player who has finished the ship
         gameboard.optionalFlipByPlayer(rocket); // Flip 3
-        Thread.sleep(4000);
+        waitForTheHourglass(gameboard);
 
         assertEquals( 3, gameboard.getHourglassFlip(), "The game must be at the final phase");
         assertEquals(false, gameboard.isTimerRunning(),"The timer must be finished");
+        for (int i = 0; i < 100 && controller.getGame().getGameState() == GameState.BUILDING; i++) Thread.sleep(50);
+        assertEquals(GameState.FLIGHT, controller.getGame().getGameState(), "The flight must start by itself");
     }
 
 

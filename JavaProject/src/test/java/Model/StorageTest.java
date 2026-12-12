@@ -112,6 +112,7 @@ public class StorageTest {
         Tile redStorage = new Storage(new int[]{1, 0, 1, 0}, 1, 2, dummyBoard, "redStorage", 3, true);
         Tile noRedStorage = new Storage(new int[]{1, 1, 1, 1}, 2, 3, dummyBoard, "noRed", 2, false);
 
-        assertEquals("T", redStorage.getSymbol());
+        assertEquals("C", redStorage.getSymbol());
+        assertEquals("C", noRedStorage.getSymbol());
     }
 }

@@ -45,11 +45,10 @@ class DrillTest {
 
     @Test
     public void testGetPowerAsync_type2_upDirection_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, null,2);
         //Adding two batteries
@@ -60,16 +59,16 @@ class DrillTest {
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(2.0, future.join());
     }
 
     @Test
     public void testGetPowerAsync_type2_upDirection_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         //Adding two batteries
@@ -79,16 +78,16 @@ class DrillTest {
         // Calls getPowerAsync and checks that the power is 0.0
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(0.0, future.join());
     }
 
     @Test
     public void testGetPowerAsync_type2_nonUpDirection_useBattery() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
@@ -102,16 +101,16 @@ class DrillTest {
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(1.0, future.join());
     }
 
     @Test
     public void testGetPowerAsync_type2_nonUpDirection_noBatteryUse() throws Exception {
-        Controller controller= new Controller(new Game(2, null, null));
-        Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
-        PlayerBoard playerBoard= new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
-        playerBoard.setPosVietate(false);
+        Game game = new Game(2, null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Bob").getMyBoard();
         // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
@@ -125,7 +124,8 @@ class DrillTest {
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
-        future.thenAccept(power -> System.out.println("Power calculated: " + power));
+        assertTrue(future.isDone());
+        assertEquals(0.0, future.join());
     }
     @Test
     public void testRotate_directionArrayChangesCorrectly() {

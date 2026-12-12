@@ -205,6 +205,7 @@ public class HousingUnit extends Tile implements Serializable {
         for (AlienColor col: colors) {
             if (col.equals(color)) {
                 this.alien = new Alien(this, color);
+                return true;
             }
         }
         controller.update(new GenericConfirmationMessage(this.getPlayerBoard().getPlayer().getNickname(), true,"No " + color + " alien add on"));

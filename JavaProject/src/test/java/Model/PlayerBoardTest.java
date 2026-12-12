@@ -1,17 +1,23 @@
 package Model;
 import Controller.*;
 import Message.BooleanResponseMessage;
+import Message.Message;
 import Message.TileToDeleteFromResponse;
-import junit.framework.TestCase;
+
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
-public class PlayerBoardTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.*;
+
+public class PlayerBoardTest {
 
     /**Test for the method addTile
     // This test checks that a tile is added correctly in a valid position,
     // and that a tile is not added in a forbidden position or in one already taken.
      */
+    @Test
     public void testAddTile() {
         // Creates a player and a board for the test
         Rocket rocket = new Rocket(null);
@@ -57,6 +63,7 @@ public class PlayerBoardTest extends TestCase {
     /**
      * Test that verifies that the method gets the right number
      */
+    @Test
     public void testCountOpenConnectors() {
         Rocket rocket = new Rocket(null);
         rocket.setBoardLocation(5);
@@ -80,6 +87,7 @@ public class PlayerBoardTest extends TestCase {
     /**
      * Test that ...
      */
+    @Test
     public void testCheckBoardConnections() {
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
@@ -106,6 +114,7 @@ public class PlayerBoardTest extends TestCase {
     /**
      * Test that verifies the correct count of cabin directly connected
      */
+    @Test
     public void testCheckCabinConnection() {
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
@@ -138,19 +147,41 @@ public class PlayerBoardTest extends TestCase {
         playerBoard.printGameBoard();
     }
     /**
+     * A player who is not connected loses the crew at random, and no question is left waiting for an answer
+     */
+    @Test
+    public void testDeletePassengerOffline() {
+        Game game = new Game(2, null, null);
+        List<String> questions = new ArrayList<>();
+        Controller controller = new Controller(game) {
+            @Override
+            public CompletableFuture<TileToDeleteFromResponse> askTilePlacementAsync(String name, String action, Message message) {
+                questions.add(action);
+                return new CompletableFuture<>();
+            }
+        };
+        game.setController(controller);
+        Player player = game.newPlayer("Alice");
+        controller.getOfflinePlayers().add(player);
+        assertEquals(2, player.getMyBoard().checkPassengersPower());
+
+        player.getMyBoard().modifyPassengerPower(1, controller);
+
+        assertEquals(1, player.getMyBoard().checkPassengersPower());
+        assertTrue(questions.isEmpty());
+    }
+
+    /**
      * Test that verifies the addition of cargo to the playerboard
      * 1: The storages are empty and there is a red one
      */
+    @Test
     public void testCheckStorage1() throws Exception {
-        Controller controller = new Controller(new Game(2,null, null));
-        Rocket rocket = new Rocket(null);
-        rocket.setBoardLocation(5);
-        Player player = new Player("Alice", 0.0, "green", null, rocket);
-        PlayerBoard playerBoard = new PlayerBoard(player, controller);
-        player.setMyBoard(playerBoard);
+        Game game = new Game(2,null, null);
+        Controller controller = new Controller(game);
+        game.setController(controller);
+        PlayerBoard playerBoard = game.newPlayer("Alice").getMyBoard(); // with its central cabin
 
-        Tile tile = new CentralHousingUnit(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null);
-        playerBoard.addTile(tile, 7, 7);
         Tile tile1= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null, 2, false);
         playerBoard.addTile(tile1, 7, 8);
         Tile tile2= new Storage(new int[]{3, 3, 3, 3}, -1, -1, playerBoard,null, 1,  true);
@@ -177,6 +208,7 @@ public class PlayerBoardTest extends TestCase {
      * It checks if, since it cannot add the red cargo anywhere,
      * it deletes it form the list of cargo to add
      */
+    @Test
     public void testCheckStorage2(){
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
@@ -197,6 +229,7 @@ public class PlayerBoardTest extends TestCase {
      * 3: The storages are full, so it checks if the less valuable
      * cargo do get deleted in favor of the new more valuable ones
      */
+    @Test
     public void testCheckStorage3(){
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
@@ -219,6 +252,7 @@ public class PlayerBoardTest extends TestCase {
     /**
      * This test verifies that the tile hit is actually removed, unless it is protected by a shield
      */
+    @Test
     public void testShoot(){
         Controller controller = new Controller();
         Rocket rocket = new Rocket(null);
@@ -300,6 +334,7 @@ public class PlayerBoardTest extends TestCase {
      */
 
 
+    @Test
     public void testMeteorShoot(){
         Controller controller = new Controller();
         //shootsMap
@@ -314,6 +349,7 @@ public class PlayerBoardTest extends TestCase {
         rocket.setBoardLocation(5);
         Player player = new Player("Rocky", 0.0, "green", null, rocket);
         PlayerBoard playerBoard = new PlayerBoard(player, controller);
+        player.setMyBoard(playerBoard);
         Tile tile1 = new Pipe(new int[]{1, 1, 1, 1}, 9, 10, playerBoard,null);
         Tile tile2 = new Pipe(new int[]{3, 3, 3, 3}, 9, 9, playerBoard,null);
         Tile centralHouseUnit = new CentralHousingUnit(new int[]{2, 1, 3, 1}, 7, 7, playerBoard,null);

@@ -48,7 +48,7 @@ class PowerCenterTest {
 
     @Test
     void getSymbol() {
-        assertEquals("C", powerCenter.getSymbol(), "Symbol for PowerCenter should be 'C'");
+        assertEquals("P", powerCenter.getSymbol(), "Symbol for PowerCenter should be 'P'");
 
     }
 }

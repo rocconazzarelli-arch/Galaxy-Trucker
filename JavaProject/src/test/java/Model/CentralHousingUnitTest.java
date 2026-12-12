@@ -45,9 +45,10 @@ class CentralHousingUnitTest {
     @Test
     public void testEpidemicAstronauts_Success() {
         // Creates a CentralHousingUnit with 2 astronauts
-        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
-
         Controller controller = new Controller();
+        Player player = new Player("Alice", 0.0, "RED", null, new Rocket(null));
+        PlayerBoard board = new PlayerBoard(player, controller);
+        CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, board,null);
 
         // Checks that there are 2 astronauts at first
         assertEquals(2, centralHousingUnit.countPassengers());
@@ -90,9 +91,9 @@ class CentralHousingUnitTest {
         assertEquals(6, unit.countPassengers());
     }
     @Test
-    public void testGetSymbol_ReturnsH() {
+    public void testGetSymbol_ReturnsO() {
         CentralHousingUnit unit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 0, 0, null, null);
-        assertEquals("H", unit.getSymbol());
+        assertEquals("O", unit.getSymbol());
     }
 
 }

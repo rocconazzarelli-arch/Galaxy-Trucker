@@ -1,6 +1,5 @@
 package Controller;
 
-import junit.framework.TestCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import Model.*;
@@ -12,10 +11,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ControllerTest extends TestCase {
+public class ControllerTest {
     /**
      * Test that set the game and simulate a LOGIN
      */
+    @Test
     public void testStartBuildPhase() {
         // Prepares an empty Game for each test
         Game game = new Game(4, null, null); // Example: 4 players
@@ -45,6 +45,7 @@ public class ControllerTest extends TestCase {
     /**
      * Testing the pick tile case
      */
+    @Test
     public void testPickTileFromFaceDown() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Example: 4 players
@@ -67,6 +68,7 @@ public class ControllerTest extends TestCase {
         assertNotNull(player.getTileInHand());
         System.out.println("✅ Tile was picked and assigned.");
     }
+    @Test
     public void testPickTileFromFaceUp() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Example: 4 players
@@ -90,6 +92,7 @@ public class ControllerTest extends TestCase {
         assertNotNull(player.getTileInHand());
         System.out.println("✅ Tile was picked and assigned.");
     }
+    @Test
     public void testPickTileFromStock() throws Exception {
         //setting the Build Phase
         Game game = new Game(4, null, null); // Example: 4 players
@@ -117,6 +120,7 @@ public class ControllerTest extends TestCase {
     /**
      * Testing the decision
      */
+    @Test
     public void testTileDecision_Discard() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -141,6 +145,7 @@ public class ControllerTest extends TestCase {
         System.out.println("✅ Tile discarded successfully.");
     }
 
+    @Test
     public void testTileDecision_RESERVE() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -165,6 +170,7 @@ public class ControllerTest extends TestCase {
         assertNull(player.getTileInHand());
         System.out.println("✅ Tile reserved successfully.");
     }
+    @Test
     public void testTileDecision_PLACE() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -188,6 +194,7 @@ public class ControllerTest extends TestCase {
         System.out.println("✅ Tile placement initiated.");
     }
 
+    @Test
     public void testPlaceTileSuccessfully() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -208,7 +215,7 @@ public class ControllerTest extends TestCase {
 
         //Valid position
         int row = 8;
-        int col = 8;
+        int col = 7;
 
         // Sends the placement message
         TilePlacementResponseMessage placementMessage = new TilePlacementResponseMessage("Bob", row, col);
@@ -221,6 +228,31 @@ public class ControllerTest extends TestCase {
     }
 
 
+    @Test
+    public void testPlaceTileAtTheEdgeOfTheBoard() throws Exception {
+        for (int[] cell : new int[][]{{9, 5}, {9, 10}, {7, 10}}) {
+            Game game = new Game(4, null, null);
+            Controller controller = new Controller(game);
+            game.setController(controller);
+            PlayerBoard board = game.newPlayer("Bob").getMyBoard();
+            Player player = game.getPlayerByNickname("Bob");
+
+            // With nothing around, the tile is refused and goes to the face-up pile
+            Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null);
+            player.setTileInHand(tile);
+            controller.onMessageReceived(new TilePlacementResponseMessage("Bob", cell[0], cell[1]), null);
+            assertNull(board.getMatrixTile(cell[0], cell[1]));
+            assertTrue(game.getFaceUpTiles().contains(tile));
+
+            // With a tile on its left it can be placed
+            board.addTile(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null), cell[0], cell[1] - 1);
+            player.setTileInHand(tile);
+            controller.onMessageReceived(new TilePlacementResponseMessage("Bob", cell[0], cell[1]), null);
+            assertEquals(tile, board.getMatrixTile(cell[0], cell[1]));
+        }
+    }
+
+    @Test
     public void testRotateTileInHand() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -245,6 +277,7 @@ public class ControllerTest extends TestCase {
         assertArrayEquals(expected, tile.getConnectors());
     }
 
+    @Test
     public void testOptionalFlipHourglass() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -276,6 +309,7 @@ public class ControllerTest extends TestCase {
         System.out.println("✅ Flip 3 done, game transitioned to FLIGHT phase");
     }
 
+    @Test
     public void testStartFlightPhase_preparePlayerForGame() throws Exception {
         Game game = new Game(4, null, null);
         Controller controller = new Controller(game);
@@ -295,6 +329,7 @@ public class ControllerTest extends TestCase {
             System.out.println(r.getRocketPlayer().getNickname()+" is "+ r.getRocketPlayer().getColor());
         }
     }
+    @Test
     public void testDRAWCARD() throws Exception {
         Game game = new Game(2, null, null);
         Controller controller = new Controller(game);
