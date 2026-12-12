@@ -108,32 +108,12 @@ public class HousingUnit extends Tile implements Serializable {
         int row = getRow(); //row and col of this housing unit
         int col = getCol();
 
-        //Sx
-        if (matrix[row][col - 1] != null) {
-            Tile nextTile= matrix[row][col - 1];
-            if (nextTile instanceof AlienAddOn) {
-                color.add(((AlienAddOn) nextTile).getColor());
-            }
-        }
-        //Dx
-        if (matrix[row][col + 1] != null) {
-            Tile nextTile= matrix[row][col + 1];
-            if (nextTile instanceof AlienAddOn) {
-                color.add(((AlienAddOn) nextTile).getColor());
-            }
-        }
-        //Up
-        if (matrix[row - 1][col] != null) {
-            Tile nextTile= matrix[row - 1][col];
-            if (nextTile instanceof AlienAddOn) {
-                color.add(((AlienAddOn) nextTile).getColor());
-            }
-        }
-        //Down
-        if (matrix[row + 1][col] != null) {
-            Tile nextTile= matrix[row + 1][col];
-            if (nextTile instanceof AlienAddOn) {
-                color.add(((AlienAddOn) nextTile).getColor());
+        //left, right, up, down
+        int[][] neighbors = {{row, col - 1}, {row, col + 1}, {row - 1, col}, {row + 1, col}};
+        for (int[] cell : neighbors) {
+            if (cell[0] < 0 || cell[0] >= matrix.length || cell[1] < 0 || cell[1] >= matrix[0].length) continue; //edge of the board
+            if (matrix[cell[0]][cell[1]] instanceof AlienAddOn addOn) {
+                color.add(addOn.getColor());
             }
         }
         if(!color.isEmpty()){

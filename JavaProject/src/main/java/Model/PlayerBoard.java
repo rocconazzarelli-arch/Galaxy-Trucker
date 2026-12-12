@@ -528,14 +528,8 @@ public class PlayerBoard implements Serializable {
         if (matrixBoard[row][col] == null) return;
 
 
-        //if an AlienAddOn gets deleted then the Alien dies and the number of passengers decreases
-        if (matrixBoard[row][col] instanceof AlienAddOn) {
-            AlienColor color = ((AlienAddOn) matrixBoard[row][col]).getColor();
-            if(matrixBoard[row+1][col] instanceof HousingUnit && ((HousingUnit) matrixBoard[row][col]).getAlienColor()==color ) {
-                ((HousingUnit) matrixBoard[row][col]).removeAliens();
-                passengersPower= passengersPower-2;
-            }
-        }
+        //null if the tile is not an AlienAddOn
+        AlienColor lostAddOn = matrixBoard[row][col] instanceof AlienAddOn addOn ? addOn.getColor() : null;
         if (matrixBoard[row][col] instanceof HousingUnit) {
             passengersPower = passengersPower - ((HousingUnit) matrixBoard[row][col]).countPassengers();
         }
@@ -544,6 +538,7 @@ public class PlayerBoard implements Serializable {
         }
 
         matrixBoard[row][col] = null;
+        if (lostAddOn != null) removeAliensWithoutAddOn(row, col, lostAddOn);
         System.out.println("Tile eliminated in (" + row + ", " + col + ")");
         controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Tile eliminated in (" + row + ", " + col + ")"));
 
@@ -552,6 +547,26 @@ public class PlayerBoard implements Serializable {
         }
         player.getMyBoard().printPlayerBoard2(player.getNickname());
         checkBoardConnections();
+    }
+
+    /**
+     * After an AlienAddOn is deleted, removes the aliens of its color from the cabins next to it
+     * and decreases the number of passengers.
+     * An alien survives if its cabin still touches another AlienAddOn of the same color.
+     *
+     * @param row the row index of the deleted AlienAddOn
+     * @param col the column index of the deleted AlienAddOn
+     * @param color the color of the deleted AlienAddOn
+     */
+    private void removeAliensWithoutAddOn(int row, int col, AlienColor color) {
+        int[][] neighbors = {{row, col - 1}, {row, col + 1}, {row - 1, col}, {row + 1, col}};
+        for (int[] cell : neighbors) {
+            if (cell[0] < 0 || cell[0] >= numRows || cell[1] < 0 || cell[1] >= numColumns) continue;
+            if (matrixBoard[cell[0]][cell[1]] instanceof HousingUnit unit && unit.getAlienColor() == color && !unit.checkAlienAddOn().contains(color)) {
+                unit.removeAliens();
+                passengersPower = passengersPower - 2;
+            }
+        }
     }
 
 
