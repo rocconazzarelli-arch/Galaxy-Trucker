@@ -55,15 +55,7 @@ some messages in Italian; the source code has since been translated.
 - Socket and RMI, chosen by each player: both can be used in the same game.
 - **Several games at once** on one server.
 
-```mermaid
-flowchart LR
-    T[Terminal view] --> C[Client]
-    G[JavaFX view] --> C
-    C <-- "messages over socket or RMI" --> S[Server]
-    S --> K[Controller<br>one per game]
-    K --> M[(Model<br>ships, tiles, cards)]
-    M -. "changes" .-> S
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg"><img src="docs/flow-light.svg" alt="Both views talk to the client, which exchanges messages with the server over socket or RMI. Every game has its own controller and model" width="100%"></picture>
 
 | Path | Contents |
 |---|---|
