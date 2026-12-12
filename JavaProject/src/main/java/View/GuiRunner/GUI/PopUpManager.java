@@ -37,7 +37,7 @@ public class PopUpManager {
      */
     public static void showChoicePopup(String title, String message, List<Integer> options, Consumer<Integer> callback) {
         if (options == null || options.isEmpty()) {
-            System.err.println("⚠️ Lista opzioni vuota, popup non mostrato.");
+            System.err.println("⚠️ Empty list of options, popup not shown.");
             return;
         }
         Stage popup = new Stage();
@@ -47,7 +47,7 @@ public class PopUpManager {
         Label label = new Label(message);
         ComboBox<Integer> comboBox = new ComboBox<>();
         comboBox.getItems().addAll(options);
-        comboBox.setValue(options.get(0)); // valore di default
+        comboBox.setValue(options.get(0)); // default value
 
         Button confirmButton = new Button("Confirm");
         confirmButton.setOnAction(e -> {
@@ -110,7 +110,7 @@ public class PopUpManager {
         Button drawButton = new Button("Draw Card");
 
         drawButton.setOnAction(e -> {
-            callback.accept(nickname); // ritorna il nickname per creare il messaggio
+            callback.accept(nickname); // returns the nickname to create the message
             popup.close();
         });
 
@@ -205,7 +205,7 @@ public class PopUpManager {
     public static void showCardPopup(Card card) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
-        popup.setTitle("Carta pescata");
+        popup.setTitle("Card drawn");
 
         String imagePath = "/Images/Polytechnic/cards/" + card.getImagePath();
         ImageView cardImage = new ImageView(
@@ -214,7 +214,7 @@ public class PopUpManager {
         cardImage.setFitHeight(400);
         cardImage.setPreserveRatio(true);
 
-        // Chiudi cliccando sulla carta
+        // Closes when the card is clicked
         cardImage.setOnMouseClicked(e -> popup.close());
 
         VBox layout = new VBox(cardImage);
@@ -233,8 +233,8 @@ public class PopUpManager {
      */
     public static void showTextPopup(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Messaggio");
-        alert.setHeaderText(null); // oppure un titolo opzionale
+        alert.setTitle("Message");
+        alert.setHeaderText(null); // or an optional title
         alert.setContentText(message);
         alert.showAndWait();
     }
@@ -262,7 +262,7 @@ public class PopUpManager {
                 callback.accept(input);
                 popup.close();
             } else {
-                label.setText("⚠️ Inserisci un nome valido.");
+                label.setText("⚠️ Enter a valid name.");
             }
         });
 

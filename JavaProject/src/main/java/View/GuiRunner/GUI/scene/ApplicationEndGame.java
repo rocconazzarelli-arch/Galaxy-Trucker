@@ -16,18 +16,18 @@ public class ApplicationEndGame extends Application {
     public void start(Stage primaryStage) {
         List<Player> players = initializePlayersWithScores();
 
-        // Stampa i punteggi per debug
+        // Prints the scores for debugging
         for (Player p : players) {
             System.out.println(p.getNickname() + " score: " + p.getScore());
         }
 
-        // Genera la mappa finalScores a partire dai player
+        // Builds the finalScores map from the players
         Map<String, Double> finalScores = new HashMap<>();
         for (Player p : players) {
             finalScores.put(p.getNickname(), p.getScore());
         }
 
-        // Crea e mostra la scena finale
+        // Creates and shows the final scene
         Scene scene = EndGameSceneBuilder.createEndGameScene(primaryStage, finalScores);
         primaryStage.setTitle("Galaxy Trucker - End Game");
         primaryStage.setScene(scene);

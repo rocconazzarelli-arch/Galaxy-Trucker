@@ -13,9 +13,9 @@ import java.util.Random;
  */
 public class Deck  implements Serializable {
     // Full set of 40 adventure cards available in the game.
-    public List <Card> mainDeck; //mazzo generale da 40 carte
+    public List <Card> mainDeck; // general deck of 40 cards
     // The selected 12 cards used in a single game, drawn from mainDeck
-    private List <Card>  gameDeck; //mazzo di gioco da 12 carte
+    private List <Card>  gameDeck; // game deck of 12 cards
     // The 4 subdecks that make up the game deck. Each subdeck contains 3 cards (1 level 1 and 2 level 2)
     List<List<Card>> subDecks;
     // Random number generator used for shuffling
@@ -194,10 +194,10 @@ public class Deck  implements Serializable {
     public Card drawCard() {
 
         if (this.gameDeck.isEmpty()) {
-            System.out.println("Il deck è vuoto! Non posso pescare altre carte.");
+            System.out.println("The deck is empty! No more cards can be drawn.");
             return null;
         } else {
-            System.out.println("Carta in gioco: " + this.gameDeck.get(0));
+            System.out.println("Card in play: " + this.gameDeck.get(0));
         }
         return this.gameDeck.remove(0);
     }

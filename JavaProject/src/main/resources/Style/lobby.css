@@ -1,15 +1,15 @@
 
-/* Applica al tuo ScrollPane per renderlo completamente trasparente */
+/* Apply it to your ScrollPane to make it fully transparent */
 .lobby-scroll {
     -fx-background-color: transparent;
 }
 
-/* Rende trasparente anche la viewport interna dello ScrollPane */
+/* Makes the inner viewport of the ScrollPane transparent too */
 .lobby-scroll .viewport {
     -fx-background-color: transparent;
 }
 
-/* (Opzionale) Rendi trasparente lo sfondo della VBox dei giocatori */
+/* (Optional) Makes the background of the VBox of the players transparent */
 #lobbyListContainer {
     -fx-background-color: transparent;
 }

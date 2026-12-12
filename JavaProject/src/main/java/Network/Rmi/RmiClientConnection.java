@@ -96,7 +96,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
             this.myserver.sendMessageToController(message, this);
 
         } catch (RemoteException e) {
-            System.out.println("Errore nell'invio del messaggio via RMI al server " + myserver);
+            System.out.println("Error while sending the message via RMI to the server " + myserver);
             e.printStackTrace();
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -138,7 +138,7 @@ public class RmiClientConnection implements ClientConnection, Serializable {
             clientStub.notify(message);
 
         } catch (RemoteException e) {
-            System.out.println("Errore nell'invio del messaggio via RMI al client " + nickname);
+            System.out.println("Error while sending the message via RMI to the client " + nickname);
             e.printStackTrace();
         }
 

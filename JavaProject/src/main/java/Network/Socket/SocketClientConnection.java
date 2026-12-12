@@ -140,8 +140,8 @@ public class SocketClientConnection extends Thread  implements ClientConnection,
                 out.flush();
             }
         } catch (IOException e) {
-            System.err.println("[SocketClientConnection] ❌ Errore nell'invio del messaggio al client: " + e.getMessage());
-            // Puoi anche loggare o notificare il controller/server per gestire la disconnessione del client
+            System.err.println("[SocketClientConnection] ❌ Error while sending the message to the client: " + e.getMessage());
+            // You can also log, or notify the controller/server, to handle the disconnection of the client
         }
     }
 

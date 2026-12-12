@@ -43,12 +43,12 @@ class PlanetsTest {
 
     }
     public void setShip(Game game, int index){
-        // Prendiamo la PlayerBoard di Bob
+        // Takes Bob's PlayerBoard
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
 
-        // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
+        // Adds two SHIELDs (they cover all 4 sides)
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // above
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // below
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
@@ -68,22 +68,22 @@ class PlanetsTest {
         board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
         board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
-        // Storage generali
+        // General storage units
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
-        // Storage per rossi
+        // Storage for the red ones
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 2, true), 8, 8);
         board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 2, true), 7, 5);
 
-        // HousingUnit con 2 astronauti
+        // HousingUnit with 2 astronauts
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
-        // Alien addon viola accanto alla housing
+        // Purple alien add-on next to the housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
-        // Alien addon marrone accanto all’altra housing
+        // Brown alien add-on next to the other housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
@@ -94,6 +94,6 @@ class PlanetsTest {
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
 
-        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
+        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Ship completed!");
     }
 }

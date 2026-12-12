@@ -18,7 +18,7 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
 
-        // Simula un trapano di tipo 1 con direzione verso l'alto (directions[1] == 1)
+        // Simulates a type 1 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
 
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
@@ -31,14 +31,14 @@ class DrillTest {
         Player player= new Player("Bob", 0.0, "BLUE",null, new Rocket(null));
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
-        // Simula un trapano di tipo 1 con direzione non verso l'alto (directions[1] == 0)
+        // Simulates a type 1 drill that does not point up (directions[1] == 0)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",1);
         drill.rotate();
 
         //Verifing that the drill is rotated
         assertEquals(0, drill.getDirections()[1]);
 
-        // Chiama getPowerAsync e verifica che la potenza sia 0.5
+        // Calls getPowerAsync and checks that the power is 0.5
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         future.thenAccept(power -> assertEquals(0.5, power));
     }
@@ -50,13 +50,13 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, null,2);
         //Adding two batteries
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null,2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 2.0
+        // Calls getPowerAsync and checks that the power is 2.0
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
@@ -70,13 +70,13 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         //Adding two batteries
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 0.0
+        // Calls getPowerAsync and checks that the power is 0.0
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
         future.thenAccept(power -> System.out.println("Power calculated: " + power));
@@ -89,7 +89,7 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
         //Verifing that the drill is rotated
@@ -98,7 +98,7 @@ class DrillTest {
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 1.0
+        // Calls getPowerAsync and checks that the power is 1.0
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
@@ -112,7 +112,7 @@ class DrillTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un trapano di tipo 2 con direzione verso l'alto (directions[1] == 1)
+        // Simulates a type 2 drill that points up (directions[1] == 1)
         Drill drill = new Drill(new int[]{3,3,3,3}, 6, 7, playerBoard, "null",2);
         drill.rotate();
         //Verifing that the drill is rotated
@@ -121,7 +121,7 @@ class DrillTest {
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, "null",2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 0.0
+        // Calls getPowerAsync and checks that the power is 0.0
         CompletableFuture<Double> future = drill.getPowerAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);

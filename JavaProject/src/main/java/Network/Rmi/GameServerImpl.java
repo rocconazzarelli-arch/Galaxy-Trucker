@@ -112,7 +112,7 @@ public class GameServerImpl extends UnicastRemoteObject implements GameServerInt
             try {
                 controller.onMessageReceived(message, clientConnection);
             } catch (Exception e) {
-                System.out.println("[Server] Errore nella gestione del messaggio in room " + roomName + ": " + e.getMessage());
+                System.out.println("[Server] Error while handling the message in room " + roomName + ": " + e.getMessage());
                 e.printStackTrace();
             }
     }

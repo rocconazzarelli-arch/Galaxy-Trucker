@@ -17,23 +17,23 @@ public class ControllerTest extends TestCase {
      * Test that set the game and simulate a LOGIN
      */
     public void testStartBuildPhase() {
-        // Preparo un Game vuoto per ogni test
-        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        // Prepares an empty Game for each test
+        Game game = new Game(4, null, null); // Example: 4 players
         Controller controller = new Controller(game);
         controller.setLearningFlight(false);
         game.setController(controller);
-        game.setGameState(GameState.LOGIN); //quando i player entrano mandano un joinGameMessage
+        game.setGameState(GameState.LOGIN); // when the players enter they send a joinGameMessage
 
-        game.newPlayer("Alice"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Alice"); // creates the player, the rocket and the playerboard
         game.newPlayer("Bob");
         game.newPlayer("Charlie");
         game.newPlayer("Dana");
 
 
-        // Chiamo il metodo
+        // Calls the method
         controller.startBuildPhase();
 
-        // Verifico lo stato del gioco a mano
+        // Checks the state of the game by hand
         if (game.getGameState() == GameState.BUILDING) {
             System.out.println("Test Passed: Game is in BUILDING state.");
         } else {
@@ -47,18 +47,18 @@ public class ControllerTest extends TestCase {
      */
     public void testPickTileFromFaceDown() throws Exception {
         //setting the Build Phase
-        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Game game = new Game(4, null, null); // Example: 4 players
         Controller controller = new Controller(game);
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
 
-        //Metto una tile nel mucchio a faccia in giù
+        //Puts a tile in the face-down pile
         game.addAllTilesToFaceDown(List.of(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null, null)));
 
-        // Simula il messaggio per pescare una tile (da quelle a faccia in giù)
+        // Simulates the message that draws a tile (from the face-down ones)
         PickTileMessage msg = new PickTileMessage("Bob", false, -1, false, -1);
         controller.onMessageReceived(msg, null);
 
@@ -69,19 +69,19 @@ public class ControllerTest extends TestCase {
     }
     public void testPickTileFromFaceUp() throws Exception {
         //setting the Build Phase
-        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Game game = new Game(4, null, null); // Example: 4 players
         Controller controller = new Controller(game);
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
 
-        //Metto una tile nel mucchio a faccia in su
+        //Puts a tile in the face-up pile
         game.addToFaceUp(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null));
         System.out.println("FaceUpTiles: " + game.getFaceUpTiles());
 
-        // Simula il messaggio per pescare la tile
+        // Simulates the message that draws the tile
         PickTileMessage msg = new PickTileMessage("Bob", true, 0, false, -1);
         controller.onMessageReceived(msg, null);
 
@@ -92,21 +92,21 @@ public class ControllerTest extends TestCase {
     }
     public void testPickTileFromStock() throws Exception {
         //setting the Build Phase
-        Game game = new Game(4, null, null); // Esempio: 4 giocatori
+        Game game = new Game(4, null, null); // Example: 4 players
         Controller controller = new Controller(game);
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
 
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        //Metto una tile dallo Stock
+        //Puts a tile from the Stock
         player.getMyBoard().addToStock(new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null));
         System.out.println("FaceUpTiles: " + game.getFaceUpTiles());
 
-        // Simula il messaggio per pescare la tile
+        // Simulates the message that draws the tile
         PickTileMessage msg = new PickTileMessage("Bob", false, -1, true, 0);
         controller.onMessageReceived(msg, null);
 
@@ -123,19 +123,19 @@ public class ControllerTest extends TestCase {
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        // Diamo una tile al giocatore
+        // Gives a tile to the player
         Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null);
         player.setTileInHand(tile);
 
-        // Manda la decisione di scartare
+        // Sends the decision to discard it
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.DISCARD, tile.toString());
         controller.onMessageReceived(msg, null);
 
-        // Controlla che la tile sia stata messa tra le faceUp
+        // Checks that the tile is now among the faceUp ones
         assertTrue(game.getFaceUpTiles().contains(tile));
         assertNull(player.getTileInHand());
         System.out.println("✅ Tile discarded successfully.");
@@ -147,19 +147,19 @@ public class ControllerTest extends TestCase {
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        // Diamo una tile al giocatore
+        // Gives a tile to the player
         Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null);
         player.setTileInHand(tile);
 
-        // Manda la decisione di scartare
+        // Sends the decision to discard it
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.RESERVE, tile.toString());
         controller.onMessageReceived(msg, null);
 
-        // Controlla che la tile sia nello stock e non più in mano
+        // Checks that the tile is in the stock and no longer in hand
         Tile[] stock = player.getMyBoard().getStockInitialArray();
         assertTrue(stock[0] == tile || stock[1] == tile);
         assertNull(player.getTileInHand());
@@ -171,19 +171,19 @@ public class ControllerTest extends TestCase {
         controller.setLearningFlight(false);
         game.setController(controller);
         game.setGameState(GameState.LOGIN);
-        game.newPlayer("Bob"); //crea il player, il rocket e la playerboard
+        game.newPlayer("Bob"); // creates the player, the rocket and the playerboard
         controller.startBuildPhase();
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        // Diamo una tile al giocatore
+        // Gives a tile to the player
         Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null);
         player.setTileInHand(tile);
 
-        // Manda la decisione di scartare
+        // Sends the decision to discard it
         TileDecisionResponseMessage msg = new TileDecisionResponseMessage("Bob", TileDecisionType.PLACE, tile.toString());
         controller.onMessageReceived(msg, null);
 
-        // La tile dovrebbe essere ancora in mano (si aspetta solo che venga piazzata)
+        // The tile should still be in hand (it is only waiting to be placed)
         assertEquals(tile, player.getTileInHand());
         System.out.println("✅ Tile placement initiated.");
     }
@@ -198,23 +198,23 @@ public class ControllerTest extends TestCase {
         controller.startBuildPhase();
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        // Assegna una tile al giocatore
+        // Gives a tile to the player
         Tile tile = new Pipe(new int[]{3, 3, 3, 3}, -1, -1, null,null);
         player.setTileInHand(tile);
 
-        // Posizione non valida
+        // Invalid position
         //int row = 0;
         //int col = 0;
 
-        //Posizione valida
+        //Valid position
         int row = 8;
         int col = 8;
 
-        // Invia messaggio di piazzamento
+        // Sends the placement message
         TilePlacementResponseMessage placementMessage = new TilePlacementResponseMessage("Bob", row, col);
         controller.onMessageReceived(placementMessage, null);
 
-        // Verifica che la tile sia stata piazzata nella matrice
+        // Checks that the tile was placed in the matrix
         assertEquals(tile, player.getMyBoard().getMatrixBoard()[row][col]);
         assertNull(player.getTileInHand());
         System.out.println("✅ Tile placed successfully at (" + row + ", " + col + ")");
@@ -231,16 +231,16 @@ public class ControllerTest extends TestCase {
         controller.startBuildPhase();
         Player player = game.getBoard().getRocketArray().get(0).getRocketPlayer();
 
-        // Crea una tile con connettori noti
+        // Creates a tile with known connectors
         int[] originalConnectors = {0, 1, 2, 3};
-        Tile tile = new Pipe(originalConnectors.clone(), -1, -1, null,null);  // copia per confronto
+        Tile tile = new Pipe(originalConnectors.clone(), -1, -1, null,null);  // copy for the comparison
         player.setTileInHand(tile);
 
-        // Invia messaggio ROTATE_TILE
+        // Sends the ROTATE_TILE message
         Message rotateMessage = new Message("Bob", MessageType.ROTATE_TILE);
         controller.onMessageReceived(rotateMessage, null);
 
-        // Connettori attesi dopo rotazione a destra: {3, 0, 1, 2}
+        // Expected connectors after a rotation to the right: {3, 0, 1, 2}
         int[] expected = {3, 0, 1, 2};
         assertArrayEquals(expected, tile.getConnectors());
     }
@@ -257,8 +257,8 @@ public class ControllerTest extends TestCase {
 //        //Waiting
 //        Thread.sleep(10_000);
 //
-//        // ✅ TEST PRIMO OPTIONAL FLIP
-//        // Flip opzionale (sarà il secondo flip)
+//        // ✅ TEST FIRST OPTIONAL FLIP
+//        // Optional flip (it will be the second one)
 //        controller.onMessageReceived(new FlipHourglassMessage("Bob"));
 //        assertEquals(2, game.getBoard().getHourglassFlip());
 //        assertEquals(GameState.BUILDING, game.getGameState());
@@ -267,7 +267,7 @@ public class ControllerTest extends TestCase {
         //Waiting
         Thread.sleep(10_000);
 
-        // ✅ TEST PLAYER FINISCE → raggiunge il 3° flip → fase di volo
+        // ✅ TEST PLAYER FINISHES → reaches the 3rd flip → flight phase
         controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
         //assertEquals(3, game.getBoard().getHourglassFlip());
         //Waiting
@@ -314,11 +314,11 @@ public class ControllerTest extends TestCase {
         controller.onMessageReceived(new DrawCardMessage("Bob"), null);
     }
 
-    /**Test per il metodo checkPlayersToEliminate
-// Questo test verifica che il metodo checkPlayersToEliminate elimini correttamente i giocatori che:
-// 1. Non hanno astronauti nella loro CentralHousingUnit.
-// 2. Sono doppiati rispetto al leader.
-// Inoltre, verifica che il leader venga eliminato **solo** se non ha astronauti. */
+    /**Test for the method checkPlayersToEliminate
+// This test checks that checkPlayersToEliminate correctly removes the players who:
+// 1. Have no astronauts in their CentralHousingUnit.
+// 2. Have been lapped by the leader.
+// It also checks that the leader is removed **only** when they have no astronauts. */
 //    public void testCheckPlayersToEliminate() throws Exception {
 //        Game game = new Game(2, null, null);
 //        Controller controller = new Controller(game);
@@ -337,7 +337,7 @@ public class ControllerTest extends TestCase {
 //        controller.onMessageReceived(new FinishedBuildingMessage("Bob"), null);
 //        Thread.sleep(4_000);
 //
-//        //Test doppiaggio
+//        //Lapping test
 //        game.getBoard().movePlayer(Bob.getMyRocket(), 25);
 //
 //        controller.checkPlayersToEliminate();
@@ -345,7 +345,7 @@ public class ControllerTest extends TestCase {
 //        assertTrue(game.getBoard().getRocketArray().stream().noneMatch(p -> Alice.equals(p.getRocketPlayer())));
 //        assertTrue(game.getBoard().getRocketArray().stream().anyMatch(p -> Bob.equals(p.getRocketPlayer())));
 //
-//        // Test astronauti CHU
+//        // Test of the astronauts in the CHU
 //        Tile [][] board = Bob.getMyBoard().getMatrixBoard();
 //        CentralHousingUnit CHU = (CentralHousingUnit) board [7][7];
 //        CHU.removeAstronauts();
@@ -359,12 +359,12 @@ public class ControllerTest extends TestCase {
 
 
     public void setShip(Game game, int index){
-        // Prendiamo la PlayerBoard di Bob
+        // Takes Bob's PlayerBoard
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
 
-        // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
+        // Adds two SHIELDs (they cover all 4 sides)
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // above
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // below
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
@@ -384,21 +384,21 @@ public class ControllerTest extends TestCase {
         board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
         board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
-        // Storage generali
+        // General storage units
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
-        // Storage per rossi
+        // Storage for the red ones
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
         board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
-        // HousingUnit con 2 astronauti
+        // HousingUnit with 2 astronauts
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
-        // Alien addon viola accanto alla housing
+        // Purple alien add-on next to the housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
-        // Alien addon marrone accanto all’altra housing
+        // Brown alien add-on next to the other housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
@@ -409,9 +409,9 @@ public class ControllerTest extends TestCase {
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
 
-        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
+        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Ship completed!");
     }
 
 
-    //TEST SULLE ELIMINAZIONI: ritiro, sorpasso, fine di un giocatore e gestione del gioco..
+    //TESTS ON ELIMINATION: withdrawal, overtaking, end of a player and game handling
 }

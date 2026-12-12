@@ -11,7 +11,7 @@ class TileTest {
 
     @BeforeEach
     void setUp() {
-        board = new PlayerBoard(new Player("Anita", 0.0,"BLUE",null,null), null); // Supponendo che abbia costruttore vuoto
+        board = new PlayerBoard(new Player("Anita", 0.0,"BLUE",null,null), null); // Assuming it has an empty constructor
         int[] connectors = {1, 0, 2, 1};
         tile = new Tile(connectors, 2, 3, board, "tile01");
     }
@@ -33,7 +33,7 @@ class TileTest {
 
     @Test
     void testSetters() {
-        PlayerBoard newBoard = new PlayerBoard(new Player("Anita", 0.0,"BLUE",null,null), null); // Supponendo che abbia costruttore vuoto
+        PlayerBoard newBoard = new PlayerBoard(new Player("Anita", 0.0,"BLUE",null,null), null); // Assuming it has an empty constructor
         tile.setRow(5);
         tile.setCol(6);
         tile.setPlayerBoard(newBoard);

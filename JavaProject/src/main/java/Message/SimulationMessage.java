@@ -7,7 +7,7 @@ import java.io.Serializable;
  * It is sent during the setup phase to inform the server
  * or other clients about the chosen mode.
  */
-public class SimulazioneMessage extends Message implements Serializable {
+public class SimulationMessage extends Message implements Serializable {
 
     /** Flag indicating whether the flight is a learning (trial) flight. */
     private final boolean isLearningFlight;
@@ -18,8 +18,8 @@ public class SimulazioneMessage extends Message implements Serializable {
      * @param sender the nickname of the player initiating the message
      * @param isLearningFlight true if this is a learning flight; false for a real game
      */
-    public SimulazioneMessage(String sender, boolean isLearningFlight) {
-        super(sender, MessageType.SIMULAZIONE);
+    public SimulationMessage(String sender, boolean isLearningFlight) {
+        super(sender, MessageType.SIMULATION);
         this.isLearningFlight = isLearningFlight;
     }
 

@@ -1,5 +1,5 @@
 package Network.Rmi;
-//interfaccia usata dal server per interagire con il client
+//interface used by the server to interact with the client
 
 import Message.Message;
 

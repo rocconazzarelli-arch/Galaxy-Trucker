@@ -37,7 +37,7 @@ public class CombatZone extends Card implements Serializable {
      * @param cardId   unique identifier of the card
      * @param actions  the list of conditional penalties this card will apply
      */
-    public CombatZone(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Action>  actions ) { //aggiungere le map
+    public CombatZone(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Action>  actions ) { // add the maps
         super(deck, credit, steps, cardLevel, cardId);
         this.actions = actions;
     }
@@ -77,7 +77,7 @@ public class CombatZone extends Card implements Serializable {
      */
     private void processAction(List<Action> actions, int index, List<Rocket> rockets, Gameboard board, Controller controller) {
         if (index >= actions.size()) {
-            controller.startNextAdventureCard(); // Quando tutte le azioni sono terminate
+            controller.startNextAdventureCard(); // When all the actions are finished
             return;
         }
 
@@ -125,7 +125,7 @@ public class CombatZone extends Card implements Serializable {
                 }
                 processAction(actions, index + 1, rockets, board, controller);
             } else {
-                // caso imprevisto
+                // unexpected case
                 processAction(actions, index + 1, rockets, board, controller);
             }
         };
@@ -138,7 +138,7 @@ public class CombatZone extends Card implements Serializable {
             Rocket loser = findRocketWithMinPassengerPower(rockets);
             handleLoser.accept(loser);
         } else {
-            processAction(actions, index + 1, rockets, board, controller); // ignora se condizione sconosciuta
+            processAction(actions, index + 1, rockets, board, controller); // skip when the condition is unknown
         }
     }
 

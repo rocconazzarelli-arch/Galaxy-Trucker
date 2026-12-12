@@ -24,7 +24,7 @@ public class Epidemic extends Card implements Serializable {
      * @param cardId    unique identifier of the card
      */
     public Epidemic(Deck deck, int credit, int steps, int cardLevel, int cardId) {
-        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
+        super(deck, credit, steps, cardLevel, cardId); // Explicit call to the constructor of Card
     }
 
     /**

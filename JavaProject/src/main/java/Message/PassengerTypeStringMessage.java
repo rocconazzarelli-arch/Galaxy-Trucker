@@ -18,7 +18,7 @@ public class PassengerTypeStringMessage extends Message {
      * @param col    the column of the tile
      */
     public PassengerTypeStringMessage(String sender, String choice, int row, int col) {
-        super(sender, MessageType.PASSENGER_TYPE_RESPONSE); // aggiungi l'enum se serve
+        super(sender, MessageType.PASSENGER_TYPE_RESPONSE); // add the enum value if needed
         this.choice = choice;
         this.row = row;
         this.col = col;

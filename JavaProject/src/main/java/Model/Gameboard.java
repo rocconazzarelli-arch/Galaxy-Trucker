@@ -32,7 +32,7 @@ public class Gameboard implements Serializable {
     /** Number of times the hourglass has been flipped */
     private int hourglassFlip = 0;
     /** Maximum number of hourglass flips allowed before flight phase starts automatically */
-    private int MAX_FLIPS = 3; //// dopo 3 flip il gioco inizia in automatico
+    private int MAX_FLIPS = 3; //// after 3 flips the game starts automatically
     /** Callback executed after the last hourglass flip (usually to start flight phase) */
     private Runnable finalPhaseCallback;
 
@@ -136,7 +136,7 @@ public class Gameboard implements Serializable {
 
         controller.broadcast(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), false,"Player " + rocket.getRocketPlayer().getNickname() + " moved by " + steps + " steps."));
 
-        System.out.println("Mado il messaggio UpdateRocketPositionsMessage");
+        System.out.println("Sending the message UpdateRocketPositionsMessage");
         controller.broadcast(new UpdateRocketPositionsMessage(rocket.getRocketPlayer().getNickname(), pathArray));
     }
 
@@ -158,11 +158,11 @@ public class Gameboard implements Serializable {
             System.out.println(r1.getRocketPlayer().getNickname() + " => rounds: " + rounds1 + " loc: " + loc1);
             System.out.println(r2.getRocketPlayer().getNickname() + " => rounds: " + rounds2 + " loc: " + loc2);
 
-            // Prima ordina per numRounds decrescente, poi per boardLocation decrescente
+            // First sorts by numRounds, then by boardLocation, both decreasing
             if (rounds1 != rounds2) {
-                return Integer.compare(rounds2, rounds1); // chi ha più giri prima
+                return Integer.compare(rounds2, rounds1); // whoever has more rounds comes first
             }
-            return Integer.compare(loc2, loc1); // altrimenti chi è più avanti nel giro
+            return Integer.compare(loc2, loc1); // otherwise whoever is further ahead in the round
         });
 
         StringBuilder sb = new StringBuilder("Gameboard: [");
@@ -261,7 +261,7 @@ public class Gameboard implements Serializable {
             System.out.println("Timer is already running");
             return;
         }
-        // this.finalPhaseCallback = onFinalFLip; //salva il codice da eseguire al terzo flip (da capire come collegare a controller)
+        // this.finalPhaseCallback = onFinalFLip; // saves the code to run at the third flip (to be connected to the controller)
 
         hourglassFlip = 1;
         timerRunning = true;
@@ -368,7 +368,7 @@ public class Gameboard implements Serializable {
                     System.out.println("Executing queued hourglass flip...");
                     Runnable nextFlip = pendingFlips.poll();
                     if (nextFlip != null) {
-                        nextFlip.run(); // Esegue subito il prossimo flip
+                        nextFlip.run(); // Runs the next flip at once
                         return;
                     }
                 }
@@ -378,7 +378,7 @@ public class Gameboard implements Serializable {
                 System.out.println("The hourglass can be flipped again");
             } else {
                 System.out.println("Last flip done! The game starts!");
-                controller.startFlightPhase(); // CHIAMO IL CONTROLLER
+                controller.startFlightPhase(); // CALLS THE CONTROLLER
             }
         };
 

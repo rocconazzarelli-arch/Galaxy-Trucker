@@ -53,7 +53,7 @@ public class GameSceneBuilder implements GenericSceneController{
     private static int hourglassUsedCount = 0;
     private static final int MAX_HOURGLASS_USES = 2;
     private static List<boolean[]> runningFlags = new ArrayList<>();
-    private static int hourglassFinishedCount = 0;  // conta quante clessidre sono terminate
+    private static int hourglassFinishedCount = 0;  // counts how many hourglasses have run out
     private static final Map<String, AnchorPane> playerBoardMap = new HashMap<>();
     private static List<CellPosition> player1ShipCells = new ArrayList<>();
     private static Gui guiRef;
@@ -91,7 +91,7 @@ public class GameSceneBuilder implements GenericSceneController{
 
         guiRef = gui;
 
-        // inizializzazione deck locale
+        // local deck setup
         if (internalDeck == null) {
             internalDeck = new Deck();
             internalDeck.create4SubDecks();
@@ -309,7 +309,7 @@ public class GameSceneBuilder implements GenericSceneController{
                                     placedTile.setLayoutX(nearest.x);
                                     placedTile.setLayoutY(nearest.y);
                                     placedCells.add(key);
-                                    //inviare messaggio al model
+                                    //send a message to the model
                                     System.out.println("[GUI] Placed tile: " + tile.getImagePath());
 
                                     int logicRow = nearest.row + 5;
@@ -338,7 +338,7 @@ public class GameSceneBuilder implements GenericSceneController{
             tilePoolPane.getChildren().add(tile);
         }
 
-        Button peekCardButton = new Button("\uD83D\uDD0D Sbircia carta");
+        Button peekCardButton = new Button("\uD83D\uDD0D Peek at a card");
         peekCardButton.setStyle("-fx-font-size: 16; -fx-background-color: #00695C; -fx-text-fill: white;");
         peekCardButton.setOnAction(e -> {
             if (activeTile != null) {
@@ -370,7 +370,7 @@ public class GameSceneBuilder implements GenericSceneController{
                     if (peeked != null) {
                         showCardPreview(peeked);
                     } else {
-                        showInfoPopup("Mazzo vuoto", "Non ci sono carte accessibili in questo mazzo.");
+                        showInfoPopup("Empty deck", "There are no accessible cards in this deck.");
                     }
                 }
             }
@@ -383,7 +383,7 @@ public class GameSceneBuilder implements GenericSceneController{
 
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
-                System.out.println("[GUI] messaggio per girare la clessidra");
+                System.out.println("[GUI] message to flip the hourglass");
                 gui.sendMessageGUI(new FlipHourglassMessage(gui.getConnection().getNickname()));
                 startHourglassTimer(hourglassButton);
             }
@@ -422,8 +422,8 @@ public class GameSceneBuilder implements GenericSceneController{
         }
 
         if (currentPlayer == null) {
-            System.err.println("❌ Player corrente non trovato nella lista!");
-            return new Scene(new VBox(new Label("Errore: player non trovato")), 400, 200);
+            System.err.println("❌ Current player not found in the list!");
+            return new Scene(new VBox(new Label("Error: player not found")), 400, 200);
         }
 
         VBox playerColumn = new VBox(5);
@@ -485,13 +485,13 @@ public class GameSceneBuilder implements GenericSceneController{
         boardPane.getChildren().add(fixedTile);
         placedCells.add("2,3");
 
-// 🔸 Aggiunta finale
+// 🔸 Last addition
         playerColumn.getChildren().addAll(playerReserve, boardPane);
         playerBoardsPane.getChildren().add(playerColumn);
         playerBoardMap.put(currentNickname, boardPane);
         players.add(currentPlayer);
         playerBoardMap.put(currentNickname, boardPane);
-        System.out.println("✅ [put] Salvo SOLO la board di " + currentNickname + " → hash=" + System.identityHashCode(boardPane));
+        System.out.println("✅ [put] Saving ONLY the board of " + currentNickname + " → hash=" + System.identityHashCode(boardPane));
 
 
         checkBoardButton.setOnAction(e -> {
@@ -505,8 +505,8 @@ public class GameSceneBuilder implements GenericSceneController{
             }
 
             if (!buildPhaseEnded) {
-                buildPhaseEnded = true; // <--- blocca subito
-                //manda il messaggio finished building che gestisce anche la clessidra
+                buildPhaseEnded = true; // <--- blocks at once
+                //sends the finished building message, which also handles the hourglass
                 internalDeck.initializeGameDeck();
                 System.out.println("[GUI] Finished building for "+ gui.getConnection().getNickname());
                 gui.sendMessageGUI(new FinishedBuildingMessage(gui.getConnection().getNickname()));
@@ -660,12 +660,12 @@ public class GameSceneBuilder implements GenericSceneController{
                         t.setLayoutY(nearest.y);
                         placedCells.add(key);
 
-                        // Blocca la tile: niente più drag, click o scroll
+                        // Blocks the tile: no more drag, click or scroll
                         t.setOnMousePressed(null);
                         t.setOnMouseDragged(null);
                         t.setOnMouseReleased(null);
                         t.setOnScroll(null);
-                        t.setOnMouseClicked(null); // 🔒 disattiva rotazione
+                        t.setOnMouseClicked(null); // 🔒 turns rotation off
                         t.setDisable(true);
                         lockedTiles.add(t);
                         reserveTiles.remove(t);
@@ -684,7 +684,7 @@ public class GameSceneBuilder implements GenericSceneController{
 
     public static void removeTileFromPool(String imageId) {
         Platform.runLater(() -> {
-            // Rimuovi dal pool grafico, se presente
+            // Removes it from the graphic pool, if present
             for (Node node : new ArrayList<>(tilePoolPane.getChildren())) {
                 if (node instanceof ImageTile imageTile) {
                     if (imageTile.getImagePath().endsWith(imageId)) {
@@ -822,14 +822,14 @@ public class GameSceneBuilder implements GenericSceneController{
 
     public static void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column) {
         AnchorPane board = playerBoardMap.get(nickname);
-        System.out.println("✅ [update] Sto usando board hash=" + System.identityHashCode(board));
+        System.out.println("✅ [update] Using board hash=" + System.identityHashCode(board));
 
         if (board == null) {
-            System.err.println("❌ Board GUI non trovata per " + nickname);
+            System.err.println("❌ Board GUI not found for " + nickname);
             return;
         }
 
-        System.out.println("🎯 Board trovata → hash=" + System.identityHashCode(board));
+        System.out.println("🎯 Board found → hash=" + System.identityHashCode(board));
 
         Tile tile = TileFactory.createTile(tileToAdd, row, column, null);
         if (tile == null) return;
@@ -848,27 +848,27 @@ public class GameSceneBuilder implements GenericSceneController{
         guiTile.setDisable(true);
 
         Platform.runLater(() -> {
-            System.out.println("🧩 Aggiunta tile: " + tileToAdd + " per " + nickname + " @ " + x + "," + y);
-            System.out.println("🧾 Prima dell'aggiunta: board children = " + board.getChildren().size());
+            System.out.println("🧩 Adding tile: " + tileToAdd + " for " + nickname + " @ " + x + "," + y);
+            System.out.println("🧾 Before adding: board children = " + board.getChildren().size());
             guiTile.toFront();
             board.getChildren().add(guiTile);
             board.requestLayout();
-            System.out.println("🧾 Dopo l'aggiunta: board children = " + board.getChildren().size());
+            System.out.println("🧾 After adding: board children = " + board.getChildren().size());
         });
     }
 
     public static void addTileToFaceUp(String tilePath) {
         String imageId = tilePath.substring(tilePath.lastIndexOf('/') + 1);
         if (hasTileInPool(imageId)) {
-            System.out.println("⛔ Tile già nella tile pool → skip");
+            System.out.println("⛔ Tile already in the tile pool → skip");
             return;
         }
         Platform.runLater(() -> {
-            System.out.println("[addTileToFaceUp] Provo ad aggiungere tile face-up: " + tilePath);
+            System.out.println("[addTileToFaceUp] Trying to add a face-up tile: " + tilePath);
 
             Tile logicTile = TileFactory.createTile(imageId, -1, -1, null);
             if (logicTile == null) {
-                System.err.println("❌ [addTileToFaceUp] Impossibile creare Tile logica per " + imageId);
+                System.err.println("❌ [addTileToFaceUp] Cannot create a logical Tile for " + imageId);
                 return;
             }
 
@@ -905,11 +905,11 @@ public class GameSceneBuilder implements GenericSceneController{
                 newTile.setDisable(false);
                 activeTile = newTile;
 
-                // Aggiungi alla propria board
+                // Adds it to the player's own board
                 AnchorPane myBoard = playerBoardMap.get(guiRef.getConnection().getNickname());
                 myBoard.getChildren().add(newTile);
 
-                // Abilita rotazione
+                // Enables rotation
                 newTile.setOnMouseClicked(ev -> {
                     if (newTile.equals(activeTile)) {
                         rotateTile(newTile);
@@ -920,12 +920,12 @@ public class GameSceneBuilder implements GenericSceneController{
 
                 setupTileDragAndDrop(newTile, imageId);
 
-                System.out.println("🟦 Tile face-up selezionata e aggiunta alla board");
+                System.out.println("🟦 Face-up tile selected and added to the board");
             });
 
 
             tilePoolPane.getChildren().add(tile);
-            System.out.println("✅ [addTileToFaceUp] Tile aggiunta graficamente a tilePoolPane: " + imageId);
+            System.out.println("✅ [addTileToFaceUp] Tile drawn in tilePoolPane: " + imageId);
             System.out.println("📦 tilePoolPane hash: " + System.identityHashCode(tilePoolPane));
         });
     }
@@ -1027,10 +1027,10 @@ public class GameSceneBuilder implements GenericSceneController{
     }
 
     public static void startHourglassTimer(Button hourglassButton) {
-        System.out.println("[startHourglassTimer] Clessidra locale");
+        System.out.println("[startHourglassTimer] Local hourglass");
 
         if (hourglassRunning || hourglassUsedCount >= MAX_HOURGLASS_USES) {
-            System.out.println("⛔ Clessidra già in esecuzione o terminata");
+            System.out.println("⛔ Hourglass already running or finished");
             return;
         }
 
@@ -1044,10 +1044,10 @@ public class GameSceneBuilder implements GenericSceneController{
 
         hourglassButton.setOnAction(e -> {
             if (!hourglassRunning && hourglassUsedCount < MAX_HOURGLASS_USES) {
-                System.out.println("[GUI] Clessidra: invio messaggio al server");
+                System.out.println("[GUI] Hourglass: sending a message to the server");
                 guiRef.sendMessageGUI(new FlipHourglassMessage(guiRef.getConnection().getNickname()));
 
-                // Disattiva localmente subito
+                // Turns it off locally at once
                 hourglassButton.setDisable(true);
             }
         });
@@ -1057,7 +1057,7 @@ public class GameSceneBuilder implements GenericSceneController{
     }
 
     public static void startHourglassTimerFromServer(Button hourglassButton) {
-        System.out.println("⏳ Avvio clessidra da MESSAGGIO SERVER (ignora flag hourglassRunning)");
+        System.out.println("⏳ Starting the hourglass from a SERVER MESSAGE (ignores the hourglassRunning flag)");
 
         hourglassUsedCount++;
         hourglassRunning = true;

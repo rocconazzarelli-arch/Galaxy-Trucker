@@ -68,7 +68,7 @@ public class SocketServerManager extends Thread implements Serializable {
                 Socket clientSocket = serverSocket.accept();
 
 
-                System.out.println("DEBUG [SocketServerManager] Connessione accettata da: " + clientSocket.getRemoteSocketAddress());
+                System.out.println("DEBUG [SocketServerManager] Connection accepted from: " + clientSocket.getRemoteSocketAddress());
 
                 System.out.println("[SocketServerManager] Client connected: " + clientSocket.getInetAddress());
 

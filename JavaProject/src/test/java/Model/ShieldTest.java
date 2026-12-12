@@ -10,7 +10,7 @@ class ShieldTest {
 
     @BeforeEach
     void setup() {
-        int[] connectors = {1, 0, 2, 1}; // esempio arbitrario
+        int[] connectors = {1, 0, 2, 1}; // arbitrary example
         shield = new Shield(connectors, 2, 3, new PlayerBoard(null,null), "shield01");
     }
 

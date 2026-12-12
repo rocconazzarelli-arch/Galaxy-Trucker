@@ -81,8 +81,8 @@ public class Player implements Serializable {
      */
     public void addScore(int score) {
         this.score = this.score + score;
-        System.out.println("Punteggio aggiornato per "+ getNickname() +": " + this.score);
-        this.getMyBoard().getController().update(new GenericConfirmationMessage(this.getNickname(), true,"Punteggio aggiornato per "+ getNickname() +": " + this.score));
+        System.out.println("Score updated for "+ getNickname() +": " + this.score);
+        this.getMyBoard().getController().update(new GenericConfirmationMessage(this.getNickname(), true,"Score updated for "+ getNickname() +": " + this.score));
     }
 
     /**

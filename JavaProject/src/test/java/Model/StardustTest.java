@@ -28,7 +28,7 @@ class StardustTest {
         card.playCard( game.getBoard(), controller);
 
 
-        // Verifica movimento dei razzi (all'indietro)
+        // Checks that the rockets move (backwards)
         assertEquals(18, game.getRockets().get(0).getBoardLocation());
         assertEquals(15, game.getRockets().get(1).getBoardLocation());
     }

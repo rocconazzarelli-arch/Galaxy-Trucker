@@ -14,7 +14,7 @@ public class Action implements Serializable {
      * Constructor of the object Action
      * Defines a penalty or a sequence of shots to apply in base of a specific condition
      * If penaltyType and penaltyValue are defined, shootsMap will be null.
-     * Viceversa, if you use shootsMap, penaltyType will be null and penaltyValue will be 0
+     * Conversely, if you use shootsMap, penaltyType will be null and penaltyValue will be 0
      */
 
     public Action(String targetCondition, String penaltyType, int penaltyValue, List<Pair> shootsMap) {

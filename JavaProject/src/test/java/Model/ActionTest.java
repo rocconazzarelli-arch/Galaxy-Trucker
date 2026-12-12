@@ -10,7 +10,7 @@ class ActionTest {
 
     @Test
     void testActionWithPenalty() {
-        // Azione con penalità diretta (senza shootsMap)
+        // Action with a direct penalty (no shootsMap)
         Action action = new Action("passenger", "days", 2, null);
 
         assertEquals("passenger", action.getTargetCondition());
@@ -21,7 +21,7 @@ class ActionTest {
 
     @Test
     void testActionWithShootsMap() {
-        // Azione con shootsMap (senza penaltyType/penaltyValue)
+        // Action with shootsMap (no penaltyType/penaltyValue)
         Pair shot1 = new Pair(1, 2); // small, up
         Pair shot2 = new Pair(2, 3); // big, right
         List<Pair> shots = List.of(shot1, shot2);

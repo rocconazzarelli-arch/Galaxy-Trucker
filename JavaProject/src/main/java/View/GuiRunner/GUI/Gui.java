@@ -35,7 +35,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     public void setNicknameConnection(String new_nickname)
     {
         Platform.runLater(() -> {
-            PopUpManager.showTextPopup("Il tuo nickname di gioco sarà: " + new_nickname + " (se diverso da quello inserito, vuol dire che è già stato selezionato!)");
+            PopUpManager.showTextPopup("Your nickname in the game will be: " + new_nickname + " (if it is not the one you entered, that one was already taken!)");
         });
         this.connection.setNickname(new_nickname);
     }
@@ -92,7 +92,7 @@ public class Gui extends ViewObservable implements View, Serializable {
      */
     public void askPlayersNumber() {
         Platform.runLater(() -> {
-            List<Integer> options = List.of(2, 3, 4); // o quello che desideri
+            List<Integer> options = List.of(2, 3, 4); // or whatever you prefer
             PopUpManager.showChoicePopup(
                     "Choose Players Number",
                     "You are the first player. Choose the total number of players:",
@@ -122,7 +122,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             if (controller != null) {
                 controller.updateSingleLobbyPlayers(users);
             } else {
-                System.out.println("❗ LobbyOverviewSceneController non disponibile.");
+                System.out.println("❗ LobbyOverviewSceneController not available.");
             }
         });
 
@@ -218,7 +218,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             if (generic instanceof FlightSceneController flightController) {
                 flightController.showCard(cardImagePath, cardID);
             } else {
-                System.err.println("❌ La scena attiva non è FlightSceneController, cambio scena...");
+                System.err.println("❌ The active scene is not FlightSceneController, changing scene...");
 
 //                FlightSceneController newFlightController = SceneController.switchToFlightScene(this);
 
@@ -311,10 +311,10 @@ public class Gui extends ViewObservable implements View, Serializable {
     @Override
     public void askPassengerType(String sender, int row, int col) {
         Platform.runLater(() -> {
-            // Messaggio al giocatore
+            // Message for the player
             String message = sender + ", choose the type of passenger to add at (" + row + "," + col + "):";
 
-            // Crea pulsanti
+            // Creates the buttons
             ButtonType astronautBtn = new ButtonType("Astronaut");
             ButtonType brownBtn = new ButtonType("Brown Alien");
             ButtonType purpleBtn = new ButtonType("Purple Alien");
@@ -371,12 +371,12 @@ public class Gui extends ViewObservable implements View, Serializable {
     public void updateFaceTileLists(String imageId) {
        if (GameSceneBuilder.hasTileInPool(imageId)) {
             GameSceneBuilder.removeTileFromPool(imageId);
-            addedFaceUpTiles.remove(imageId);  // per sicurezza
+            addedFaceUpTiles.remove(imageId);  // to be safe
         } else if (!addedFaceUpTiles.contains(imageId)) {
             GameSceneBuilder.addTileToFaceUp(imageId);
             addedFaceUpTiles.add(imageId);
         } else {
-            System.out.println("🔁 [updateFaceTileLists] Tile già aggiunta precedentemente → ignoro");
+            System.out.println("🔁 [updateFaceTileLists] Tile already added → ignored");
         }
     }
 
@@ -392,7 +392,7 @@ public class Gui extends ViewObservable implements View, Serializable {
     public void updatePlayerBoardTileGui(String nickname, String tileToAdd, int row, int column){
         if (nickname.equals(this.connection.getNickname())) return;
 
-        System.out.println("🛰 Messaggio ricevuto per " + nickname + " → [" + row + "," + column + "]");
+        System.out.println("🛰 Message received for " + nickname + " → [" + row + "," + column + "]");
         System.out.println("⛵ Update per " + nickname + ": " + tileToAdd + " at [" + row + "," + column + "]");
 
         GameSceneBuilder.updatePlayerBoardTileGui(nickname, tileToAdd, row, column);
@@ -403,7 +403,7 @@ public class Gui extends ViewObservable implements View, Serializable {
      */
     @Override
     public void startGuiHourglassTimer() {
-        System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
+        System.out.println("[CLIENT] FLIP_HOURGLASS received → startGuiHourglassTimer()");
         GameSceneBuilder.startHourglassTimerFromServer(GameSceneBuilder.getHourglassButton());
     }
 
@@ -630,7 +630,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+                System.out.println("⚠️ No valid controller for showConfirmation for the message: " + message);
             }
         });
     }
@@ -654,7 +654,7 @@ public class Gui extends ViewObservable implements View, Serializable {
             } else if (controller instanceof EndGameSceneBuilder) {
                 ((EndGameSceneBuilder) controller).showConfirmation(message);
             } else {
-                System.out.println("⚠️ Nessun controller valido per showConfirmation per il messaggio: " + message);
+                System.out.println("⚠️ No valid controller for showConfirmation for the message: " + message);
             }
         });
     }

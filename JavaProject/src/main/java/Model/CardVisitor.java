@@ -3,9 +3,9 @@ import Controller.*;
 
 import java.io.Serializable;
 
-// Interfaccia del pattern Visitor per le carte evento.
-// Ogni metodo visit() definisce il comportamento da applicare quando una determinata carta viene "visitata".
-// Questo permette di separare la logica di gioco dal contenuto delle carte.
+// Interface of the Visitor pattern for the event cards.
+// Each visit() method defines what happens when a given card is "visited".
+// This keeps the game logic separate from the content of the cards.
 public interface CardVisitor {
     void visit(AbandonedShip abandonedShip, Gameboard gameboard, Controller controller);
     void visit(AbandonedStation abandonedStation, Gameboard gameboard, Controller controller);

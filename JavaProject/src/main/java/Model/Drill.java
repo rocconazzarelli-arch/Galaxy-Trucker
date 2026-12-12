@@ -160,7 +160,7 @@ public class Drill extends Tile implements Serializable {
      */
     @Override
     public void rotate() {
-        super.rotate(); // ruota i connectors
+        super.rotate(); // rotates the connectors
 
         //rotates the direction of the drill
         int[] directions = getDirections();

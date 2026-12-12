@@ -71,7 +71,7 @@ public class TUI implements View, Serializable {
     @Override
     public void setNicknameConnection(String new_nickname)
     {
-        System.out.println("Il tuo nickname di gioco è : " + new_nickname + " (se è diverso da ciò che hai inserito, vuol dire che era già stato scelto!)");
+        System.out.println("Your nickname in the game is: " + new_nickname + " (if it is not the one you entered, that one was already taken!)");
         this.connection.setNickname(new_nickname);
     }
 
@@ -93,7 +93,7 @@ public class TUI implements View, Serializable {
                 return -1;
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                return -1; // oppure gestisci come errore
+                return -1; // or handle it as an error
             }
     }
 
@@ -123,7 +123,7 @@ public class TUI implements View, Serializable {
         try {
             this.connection.sendMessageToServer(message);
         } catch (Exception e) {
-            System.out.println("Errore nell'invio del messaggio: " + e.getMessage());
+            System.out.println("Error while sending the message: " + e.getMessage());
         }
     }
 
@@ -272,7 +272,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            String input = readStringFromQueue(); // usa la queue
+            String input = readStringFromQueue(); // uses the queue
 
             try {
                 connection = Integer.parseInt(input);
@@ -476,7 +476,7 @@ public class TUI implements View, Serializable {
             int choice = -1;
             do {
                 out.print(">>> ");
-                String input = readStringFromQueue(); // ✅ Usa la queue
+                String input = readStringFromQueue(); // ✅ Uses the queue
                 try {
                     choice = Integer.parseInt(input);
                     if (choice < 1 || choice > 4) {
@@ -594,7 +594,7 @@ public class TUI implements View, Serializable {
         String input;
         do {
             out.print(">>> ");
-            input = readStringFromQueue().toLowerCase(); // ✅ legge dalla queue
+            input = readStringFromQueue().toLowerCase(); // ✅ reads from the queue
             if (input.equals("y")) {
                 break;
             }
@@ -630,7 +630,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().toLowerCase();  // ✅ legge dalla queue
+            input = readStringFromQueue().toLowerCase();  // ✅ reads from the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -652,7 +652,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().toLowerCase();  // ✅ Usa la queue
+            input = readStringFromQueue().toLowerCase();  // ✅ Uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -703,7 +703,7 @@ public class TUI implements View, Serializable {
     public void askBatteryTile(String sender) {
         out.println(this.connection.getNickname() + ", choose a tile to remove a battery from:");
 
-        int row = askRow();      // già usa queue
+        int row = askRow();      // already uses the queue
         int column = askColumn();
 
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
@@ -719,7 +719,7 @@ public class TUI implements View, Serializable {
     public void askPassengerTile(String sender) {
         out.println(sender + ", choose a tile to remove a passenger from:");
 
-        int row = askRow();      // già usa queue
+        int row = askRow();      // already uses the queue
         int column = askColumn();
 
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, column));
@@ -738,7 +738,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().trim().toLowerCase();  // ✅ Usa la queue
+            input = readStringFromQueue().trim().toLowerCase();  // ✅ Uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -759,7 +759,7 @@ public class TUI implements View, Serializable {
         out.println(sender + ", you received cargo with value: " + cargo);
         out.println("Please choose a storage tile to place your cargo:");
 
-        int row = askRow();     // già usa queue
+        int row = askRow();     // already uses the queue
         int col = askColumn();
 
         sendMessageTUI(new TileToDeleteFromResponse(this.connection.getNickname(), row, col));
@@ -787,7 +787,7 @@ public class TUI implements View, Serializable {
         String input;
         do {
             out.print(">>> ");
-            input = readStringFromQueue().trim().toLowerCase(); // ✅ usa la queue
+            input = readStringFromQueue().trim().toLowerCase(); // ✅ uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -809,7 +809,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().trim().toLowerCase(); // ✅ usa la queue
+            input = readStringFromQueue().trim().toLowerCase(); // ✅ uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -832,7 +832,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().trim().toLowerCase();  // ✅ Usa la queue
+            input = readStringFromQueue().trim().toLowerCase();  // ✅ Uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -854,7 +854,7 @@ public class TUI implements View, Serializable {
 
         do {
             out.print(">>> ");
-            input = readStringFromQueue().trim().toLowerCase();  // ✅ usa la queue
+            input = readStringFromQueue().trim().toLowerCase();  // ✅ uses the queue
             if (input.equals("y") || input.equals("n")) {
                 break;
             }
@@ -1010,7 +1010,7 @@ public class TUI implements View, Serializable {
         out.println(ColorUI.RED_TEXT + message + ColorUI.RESET);
         if (waitForInput) {
             out.println("Press Enter to continue...");
-            readStringFromQueue();  // ✅ aspetta che l’utente prema INVIO
+            readStringFromQueue();  // ✅ waits for the user to press ENTER
         }
     }
 
@@ -1083,7 +1083,7 @@ public class TUI implements View, Serializable {
     @Override
     public void askStockIndex() {
         out.println("Enter index of the tile in your stock:");
-        int stockIndex = readIntegerNumberFromQueue();  // ✅ Usa la queue
+        int stockIndex = readIntegerNumberFromQueue();  // ✅ Uses the queue
         sendMessageTUI(new PickTileMessage(connection.getNickname(), false, -1, true, stockIndex));
     }
 
@@ -1093,7 +1093,7 @@ public class TUI implements View, Serializable {
     @Override
     public void askFaceUpIndex() {
         out.println("Enter index of the face-up tile you want to pick:");
-        int faceUpIndex = readIntegerNumberFromQueue();  // ✅ Usa la queue
+        int faceUpIndex = readIntegerNumberFromQueue();  // ✅ Uses the queue
         sendMessageTUI(new PickTileMessage(connection.getNickname(), true, faceUpIndex, false, -1));
     }
 

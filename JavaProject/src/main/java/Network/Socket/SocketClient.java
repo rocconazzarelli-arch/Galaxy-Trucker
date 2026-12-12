@@ -42,7 +42,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
         this.in = new ObjectInputStream(socket.getInputStream());
         new Thread(this).start();
 
-        System.out.println(" DEBUG [SocketClient] Connesso al server " + socket.getRemoteSocketAddress());
+        System.out.println(" DEBUG [SocketClient] Connected to the server " + socket.getRemoteSocketAddress());
 
     }
 
@@ -106,7 +106,7 @@ public class SocketClient implements ClientConnection, Runnable, Serializable {
             while (true) {
                 Message msg = (Message) in.readObject();
 
-                //gestione dei messaggi
+                //message handling
                 handler.handleMessage(msg);
             }
         } catch (IOException | ClassNotFoundException e) {

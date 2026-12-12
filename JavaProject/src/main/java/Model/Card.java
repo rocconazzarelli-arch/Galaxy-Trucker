@@ -28,10 +28,10 @@ public class Card implements Serializable {
 
     /**
      * Main constructor of the card
-     * @param deck Mazzo di provenienza
-     * @param credit Crediti guadagnabili
-     * @param steps Numero di passi da compiere
-     * @param cardLevel Livello della carta
+     * @param deck Deck the card comes from
+     * @param credit Credits that can be earned
+     * @param steps Number of steps to take
+     * @param cardLevel Level of the card
      */
 
     public Card(Deck deck, int credit, int steps, int cardLevel, int cardId) {
@@ -201,14 +201,14 @@ public class Card implements Serializable {
             case 9 -> "Epidemic, level "+cardLevel;
             case 10 -> "OpenSpace, level "+cardLevel;
             case 11 -> "OpenSpace, level "+cardLevel;
-            case 12 -> "OpenSpace, leve l"+cardLevel;
+            case 12 -> "OpenSpace, level "+cardLevel;
             case 13 -> "OpenSpace, level "+cardLevel;
             case 14-> "OpenSpace, level "+cardLevel;
             case 15 -> "OpenSpace, level "+cardLevel;
             case 16 -> "OpenSpace, level "+cardLevel;
             case 17 -> "MeteorSwarm, level "+cardLevel;
             case 18 -> "MeteorSwarm, level "+cardLevel;
-            case 19 -> "MeteorSwarm, leve  l"+cardLevel;
+            case 19 -> "MeteorSwarm, level "+cardLevel;
             case 20 -> "MeteorSwarm, level "+cardLevel;
             case 21 -> "MeteorSwarm, level "+cardLevel;
             case 22 -> "MeteorSwarm, level "+cardLevel;

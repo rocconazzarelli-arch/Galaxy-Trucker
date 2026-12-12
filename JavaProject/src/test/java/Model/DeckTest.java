@@ -14,14 +14,14 @@ public class DeckTest {
         Deck deck = new Deck();
         deck.create4SubDecks();
 
-        // Verifica che ci siano 4 subdeck
+        // Checks that there are 4 subdecks
         assertEquals(4, deck.subDecks.size());
-        // Verifica che il quarto subdeck abbia tutte le carte impostate come non accessibili
+        // Checks that all the cards of the fourth subdeck are not accessible
         for (Card card : deck.subDecks.get(3)) {
             assertFalse(card.isAccessible());
         }
-        // Verifica la distribuzione delle carte nei subdeck
-        // Ogni subdeck dovrebbe contenere 1 carta di livello 1 e 2 carte di livello 2
+        // Checks how the cards are spread over the subdecks
+        // Each subdeck should have 1 card of level 1 and 2 cards of level 2
         for (List<Card> subdeck : deck.subDecks) {
             int level1Count = 0;
             int level2Count = 0;
@@ -34,15 +34,15 @@ public class DeckTest {
                 }
             }
 
-            assertEquals(1, level1Count);  // 1 carta di livello 1
-            assertEquals(2, level2Count);  // 2 carte di livello 2
+            assertEquals(1, level1Count);  // 1 card of level 1
+            assertEquals(2, level2Count);  // 2 cards of level 2
         }
     }
 
 
     @Test
 
-    //testo se pescando una carta ritorna la carta giusta del gamedeck
+    //tests that drawing a card returns the right card of the gamedeck
     public void drawCard() {
         Deck deck = new Deck();
         Card carta1 = new Card(deck,1, 2, 2,0);
@@ -78,7 +78,7 @@ public class DeckTest {
 
         List<Card> before = new ArrayList<>(deck.mainDeck);
         deck.shuffleMainDeck();
-        // potenzialmente stesso ordine, ma molto raro
+        // possibly the same order, but very rare
         assertNotEquals(before, deck.mainDeck);
     }
     @Test
@@ -111,7 +111,7 @@ public class DeckTest {
     @Test
     public void testLearningDeckInitialization() {
         Deck deck = new Deck(true);
-        assertEquals(8, deck.getGameDeck().size()); // 8 carte predefinite
+        assertEquals(8, deck.getGameDeck().size()); // 8 predefined cards
     }
 
 

@@ -8,12 +8,12 @@ import java.util.*;
 
 public class PlayerBoardTest extends TestCase {
 
-    /**Test per il metodo addTile
-    // Questo test verifica che una tessera venga aggiunta correttamente in una posizione valida,
-    // che una tessera non venga aggiunta in una posizione vietata e che la posizione sia già occupata.
+    /**Test for the method addTile
+    // This test checks that a tile is added correctly in a valid position,
+    // and that a tile is not added in a forbidden position or in one already taken.
      */
     public void testAddTile() {
-        // Crea un giocatore e una plancia per il test
+        // Creates a player and a board for the test
         Rocket rocket = new Rocket(null);
         Player player = new Player("TestPlayer", 0.0, "GREEN", null, rocket);
         Controller controller = new Controller();
@@ -21,34 +21,34 @@ public class PlayerBoardTest extends TestCase {
         player.setMyBoard(playerBoard);
         rocket.setRocketPlayer(player);
 
-        // Crea una tessera per il test
+        // Creates a tile for the test
         Tile testTile = new Pipe(new int[]{1, 3, 3, 0}, -1, -1, null,null);
 
-        // 1. Testa che una tessera venga aggiunta correttamente in una posizione valida
+        // 1. Tests that a tile is added correctly in a valid position
         int validRow = 8;
         int validCol = 7;
 
-        // Verifica che la posizione sia inizialmente vuota
+        // Checks that the position is empty at first
         assertNull(playerBoard.getMatrixBoard()[validRow][validCol]);
 
-        // Aggiungi la tessera e verifica che sia presente
+        // Adds the tile and checks that it is there
         playerBoard.addTile(testTile, validRow, validCol);
         assertEquals(testTile, playerBoard.getMatrixBoard()[validRow][validCol]);
 
-        // 2. Testa che una tessera non venga aggiunta in una posizione vietata
+        // 2. Tests that a tile is not added in a forbidden position
         int invalidRow = 5;
-        int invalidCol = 4;  // Posizione vietata secondo il set di posizioni vietate
+        int invalidCol = 4;  // Position in the set of forbidden ones
 
-        // Verifica che la posizione sia inizialmente vuota
+        // Checks that the position is empty at first
         assertNull(playerBoard.getMatrixBoard()[invalidRow][invalidCol]);
-        // Tentativo di aggiungere la tessera in una posizione vietata
+        // Tries to add the tile in a forbidden position
         playerBoard.addTile(testTile, invalidRow, invalidCol);
-        // Verifica che la tessera non sia stata aggiunta
+        // Checks that the tile was not added
         assertNull(playerBoard.getMatrixBoard()[invalidRow][invalidCol]);
 
-        // 3. Testa che una tessera non venga aggiunta in una posizione già occupata
+        // 3. Tests that a tile is not added in a position already taken
 
-        // Aggiungi una seconda tessera
+        // Adds a second tile
         playerBoard.addTile(testTile, validRow, validCol);
 
     }
@@ -239,11 +239,11 @@ public class PlayerBoardTest extends TestCase {
                 new Pair(2, 4)
         ));
 
-        //creo una PlayerBoard per testare
+        //creates a PlayerBoard for the tests
         board.addTile(new CentralHousingUnit(new int[]{3,3,3,3}, 7, 7, board,null), 7, 7);
-        // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
+        // Adds two SHIELDs (they cover all 4 sides)
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // above
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // below
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
@@ -263,22 +263,22 @@ public class PlayerBoardTest extends TestCase {
         board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
         board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
-        // Storage generali
+        // General storage units
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
-        // Storage per rossi
+        // Storage for the red ones
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
         board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
-        // HousingUnit con 2 astronauti
+        // HousingUnit with 2 astronauts
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
-        // Alien addon viola accanto alla housing
+        // Purple alien add-on next to the housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE,controller);
-        // Alien addon marrone accanto all’altra housing
+        // Brown alien add-on next to the other housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
@@ -347,12 +347,12 @@ public class PlayerBoardTest extends TestCase {
     }
 
     public void setShip(Game game, int index){
-        // Prendiamo la PlayerBoard di Bob
+        // Takes Bob's PlayerBoard
         PlayerBoard board = game.getPlayers().get(index).getRocketPlayer().getMyBoard();
 
-        // Aggiungiamo due SHIELD (coprono i 4 lati)
-        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // sopra
-        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // sotto
+        // Adds two SHIELDs (they cover all 4 sides)
+        board.addTile(new Shield(new int[]{3,3,3,3}, 6, 8, board,null), 6, 8); // above
+        board.addTile(new Shield(new int[]{3,3,3,3}, 8, 5, board,null), 8, 5); // below
         board.getMatrixBoard()[8][5].rotate();
         board.getMatrixBoard()[8][5].rotate();
         // Heater
@@ -372,22 +372,22 @@ public class PlayerBoardTest extends TestCase {
         board.addTile(new Drill(new int[]{3,0,0,3}, 6, 9, board,null, 1), 6, 9);
         board.addTile(new Drill(new int[]{3,0,0,3}, 7, 10, board,null, 1), 7, 10);
 
-        // Storage generali
+        // General storage units
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 9, board,null, 3, false), 8, 9);
-        // Storage per rossi
+        // Storage for the red ones
         board.addTile(new Storage(new int[]{3,3,3,3}, 8, 8, board,null, 1, true), 8, 8);
         board.addTile(new Storage(new int[]{3,3,3,3}, 7, 5, board,null, 1, true), 7, 5);
 
-        // HousingUnit con 2 astronauti
+        // HousingUnit with 2 astronauts
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 8, 7, board,null), 8, 7);
         ((HousingUnit)board.getMatrixBoard()[8][7]).addAstronauts();
 
-        // Alien addon viola accanto alla housing
+        // Purple alien add-on next to the housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 7, 9, board,null), 7, 9);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 8, board,null, AlienColor.PURPLE), 7, 8);
         ((HousingUnit)board.getMatrixBoard()[7][9]).setAlienAddOnTrue();
         ((HousingUnit)board.getMatrixBoard()[7][9]).addAlien(AlienColor.PURPLE, new Controller());
-        // Alien addon marrone accanto all’altra housing
+        // Brown alien add-on next to the other housing unit
         board.addTile(new HousingUnit(new int[]{3,3,3,3}, 6, 6, board,null), 6, 6);
         board.addTile(new AlienAddOn(new int[]{3,3,3,3}, 7, 6, board,null, AlienColor.BROWN), 7, 6);
         ((HousingUnit)board.getMatrixBoard()[6][6]).setAlienAddOnTrue();
@@ -398,6 +398,6 @@ public class PlayerBoardTest extends TestCase {
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 6, board,null, 3), 8, 6);
         board.addTile(new PowerCenter(new int[]{3,3,3,3}, 8, 10, board,null, 2), 8, 10);
 
-        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Nave completata!");
+        System.out.println(game.getPlayers().get(index).getRocketPlayer().getNickname() + ": 🚀 Ship completed!");
     }
 }

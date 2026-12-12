@@ -1,114 +1,87 @@
-# 🌌 Galaxy Trucker - Progetto Finale di Ingegneria del Software (AA 2024-2025)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg"><img src="docs/cover-light.svg" alt="A spaceship is built tile by tile, then four coloured ships race around the flight board while cards make them gain and lose ground" width="100%"></picture>
 
-![Gioco](JavaProject/src/main/resources/Images/start_screen.PNG)
+# Galaxy Trucker
 
-Implementazione del gioco da tavolo **Galaxy Trucker** come progetto di Ingegneria del Software. Il progetto consiste nell’implementazione di un sistema client-server in grado di gestire **più partite simultaneamente**, ciascuna composta da **2 a 4 giocatori**. Ogni giocatore può scegliere se giocare tramite interfaccia **Testutale (TUI)** o **Grafica (GUI)**.
+The board game Galaxy Trucker as a networked application in Java. Two to four players build spaceships from a shared
+pile of tiles, then fly them through meteors, pirates and abandoned stations. The server runs several games at the
+same time, and every player chooses a terminal or a graphical interface.
 
-Il progetto segue il design pattern **MVC (Model-View-Controller)** ed è dotato di una rete personalizzata. Maggiori dettagli architetturali sono descritti nei diagrammi e nella documentazione.
+The animation is a real game, played by four bots on the actual rules of the project.
 
----
-### Componenti del Gruppo
+## Watch a game
 
-- [David Gadiaga](https://github.com/DavidGadiaga)
-- [Nicolas Grasselli](https://github.com/nicolasgrasselli)
-- [Anita Grossi](https://github.com/anitagrossi)
-- [Rocco Nazzarelli](https://github.com/RoccoNazzarelliPolimi)
+`BotFlight` plays a whole game without a server or an interface. Tiles come from the real pile, ships are checked by
+the model, and the cards are played by the controller. Every run is different:
 
+```bash
+cd JavaProject
+mvn -q -DskipTests compile
+java -cp target/classes Simulation.BotFlight
+```
 
----
+```text
+Ships: Vega (yellow, 13 tiles), Rigel (green, 15 tiles), Altair (blue, 20 tiles), Deneb (red, 13 tiles)
 
-## 📚 Documentazione
+CombatZone       Vega -4 days, -1 tile
+MeteorSwarm                          Rigel -3 tiles      Altair -1 tile
+Stardust         Vega -5 days        Rigel -8 days       Altair -9 days      Deneb -5 days
+OpenSpace        Vega +2 days        Rigel +3 days       Altair +5 days      Deneb +2 days
+...
+Final credits: Deneb 8, Altair 6, Vega 1, Rigel 1
+```
 
-### UML
-Di seguito vengono riportati alcuni dei diagrammi uml più significativi
- - [UML INIZIALI](deliverables/final/UML/UML%20INIZIALI)
- - [UML FINALI](deliverables/final/UML/UML%20FINALI)
+## Play
 
+Start the server, then one client per player, each in its own terminal. The JARs are in `deliverables/final/jar`.
 
-
-### JavaDoc
-La maggior parte delle classi e dei metodi sono stati commentati e descritti seguendo lo standard Java con JavaDoc. La documentazione è disponibile su report JavaDoc.
-
-
-### 📊 Line Coverage Report
-I test unitari presenti nella directory `test/` coprono:
-- ✅ 89% del **Model**
-- ✅ 44% della copertura complessiva del codice
-
----
-
-## 🧰 Strumenti Utilizzati
-
-| Libreria / Tool | Descrizione |
-|-----------------|-------------|
-| **Maven**       | Build automation tool |
-| **JavaFX**      | Libreria grafica per la GUI |
-| **JUnit**       | Framework di testing |
-| **Draw.io**    | Generatore di diagrammi UML |
-| **sequencediagram.org** | Generatore di diagrammi UML |
----
-
-## ✨ Funzionalità
-
-### Funzionalità implementate
-- ✔️ Regole complete del gioco Galaxy Trucker
-- ✔️ Interfaccia TUI
-- ✔️ Interfaccia GUI
-- ✔️ Comunicazione via Socket e via RMI
-
-### 🧠 Funzionalità Avanzate (2FA)
-- 💬 **Volo di prova**:  avvio del gioco con regole diversificate
-- ♻️ **Partite multiple**: il server può gestire **più partite simultaneamente**
-
----
-
-## Come Eseguire il Progetto
-
-
-🟢 Avvio del Server
-
-Per avviare il server, apri un terminale nella directory contenente il file JAR ed esegui:
-
-<pre>
+```bash
 java -jar ServerMain.jar
-</pre>
+```
 
-
-	Verranno utilizzati i seguenti valori per le porte di connessione:
-	2727 per la connessione Socket
-	1098 per la connessione RMI
-
-⚠️ Attenzione
-	•	Si consiglia di disabilitare le schede di rete virtuali o inutilizzate, in quanto potrebbero interferire con la connessione RMI.
-	•	Evita di usare porte già occupate da altre applicazioni.
-	•	Assicurati di autorizzare le connessioni in entrata su queste porte nel firewall e nel router.
-
-⸻
-
-🟡 Avvio del Client
-
-Per avviare il client, apri un terminale nella directory contenente il file JAR ed esegui:
-
-<pre>
+```bash
 java -jar ClientMain.jar
-</pre>
+```
 
+The server listens on port **2727** for sockets and **1098** for RMI. Both must be free and allowed by the firewall. If
+RMI does not connect, turn off unused virtual network cards.
 
+Tested on macOS Sequoia 15.5 and Windows 11 (23H2 and 24H2, 64 bit). The JARs are the ones handed in for the exam, with
+some messages in Italian; the source code has since been translated.
 
-⚠️ Attenzione
-	•	Consenti le connessioni in entrata nelle impostazioni del firewall e del router.
-	•	Disabilita eventuali schede di rete virtuali che potrebbero ostacolare la connessione RMI.
+## What is inside
 
-⸻
+- The complete rules, plus the **trial flight** for a first, simpler game.
+- A terminal interface and a JavaFX interface on the same client.
+- Socket and RMI, chosen by each player: both can be used in the same game.
+- **Several games at once** on one server.
 
-🖥️ Compatibilità dell’Applicazione
+```mermaid
+flowchart LR
+    T[Terminal view] --> C[Client]
+    G[JavaFX view] --> C
+    C <-- "messages over socket or RMI" --> S[Server]
+    S --> K[Controller<br>one per game]
+    K --> M[(Model<br>ships, tiles, cards)]
+    M -. "changes" .-> S
+```
 
-Il client e il server sono stati testati con successo sui seguenti sistemi operativi:
+| Path | Contents |
+|---|---|
+| `JavaProject/src/main/java/Model` | Ships, tiles, cards and the flight board |
+| `JavaProject/src/main/java/Controller` | The flow of a game |
+| `JavaProject/src/main/java/Network`, `Message` | Server, clients and the messages they exchange |
+| `JavaProject/src/main/java/View` | Terminal and JavaFX interfaces |
+| `JavaProject/src/main/java/Simulation` | The four bots |
+| `deliverables/final/UML` | Class and sequence diagrams, [first design](deliverables/final/UML/UML%20INIZIALI) and [final](deliverables/final/UML/UML%20FINALI) |
 
-	•	✅ macOS – Sequoia 15.5
-	•	✅ Windows 11 – versione 23H2x64bit
-	•	✅ Windows 11 – versione 24H2x64bit
+At delivery, unit tests covered 89% of the lines of the model and 44% of the whole project. Built with Maven, JavaFX
+and JUnit.
 
-⚠️ La compatibilità con altri sistemi operativi non è garantita: il comportamento dell’applicazione potrebbe variare a seconda della configurazione del sistema.
+## Team
 
+Final project of the *Software Engineering* course at Politecnico di Milano, academic year 2024–2025, by
+[David Gadiaga](https://github.com/DavidGadiaga), [Nicolas Grasselli](https://github.com/nicolasgrasselli),
+[Anita Grossi](https://github.com/anitagrossi) and [Rocco Nazzarelli](https://github.com/RoccoNazzarelliPolimi).
 
+Released under the [MIT licence](LICENSE.md). Galaxy Trucker is a board game by Vlaada Chvátil, published by Czech Games
+Edition. This is a student project, not connected to them.

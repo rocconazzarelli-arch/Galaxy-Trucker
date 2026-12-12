@@ -12,22 +12,22 @@ public class FlightSceneApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Creazione dei due giocatori
+        // Creates the two players
         Player p1 = new Player("Alice", 0.0, "RED", null, null);
         Player p2 = new Player("Bob", 0.0, "BLUE", null, null);
         List<String> players = new ArrayList<>(List.of(p1.getNickname(), p2.getNickname()));
 
-        // Mappa delle matrici immagine per ciascun giocatore
+        // Map of the image matrices of each player
         Map<String, TileInfo[][]> matrixMap = new HashMap<>();
 
-        // Mappa delle statistiche
+        // Map of the statistics
         Map<String, Integer> batteriesMap = new HashMap<>();
         Map<String, Integer> cargoMap = new HashMap<>();
         Map<String, Integer> passengersMap = new HashMap<>();
         Map<String, Integer> aliensMap = new HashMap<>();
         Map<String, Double> pointsMap = new HashMap<>();
 
-        // PlayerBoard 1 con Heater e Storage
+        // PlayerBoard 1 with Heater and Storage
         PlayerBoard board1 = new PlayerBoard(p1, null);
         board1.addTileSenzaMessaggi(new Heater(new int[]{0, 3, 3, 0}, 7, 6, board1, "GT-new_tiles_16_for web72.jpg", 1), 7, 6);
         board1.addTileSenzaMessaggi(new Storage(new int[]{1, 0, 0, 0}, 7, 8, board1, "GT-new_tiles_16_for web19.jpg", 2, false), 7, 8);
@@ -39,7 +39,7 @@ public class FlightSceneApp extends Application {
         aliensMap.put(p1.getNickname(), 1);
         pointsMap.put(p1.getNickname(), 0.0);
 
-        // PlayerBoard 2 con Drill e PowerCenter
+        // PlayerBoard 2 with Drill and PowerCenter
         PlayerBoard board2 = new PlayerBoard(p2, null);
         board2.addTileSenzaMessaggi(new Drill(new int[]{1, 0, 0, 3}, 6, 7, board2, "GT-new_tiles_16_for web114.jpg", 1), 6, 7);
         board2.addTileSenzaMessaggi(new PowerCenter(new int[]{3, 0, 0, 0}, 7, 8, board2, "GT-new_tiles_16_for web8.jpg", 2), 7, 8);
@@ -53,7 +53,7 @@ public class FlightSceneApp extends Application {
 
         boolean isLearningFlight = false;
 
-        // Path array per i razzi (colore dei player in posizione pista)
+        // Path array for the rockets (colour of the players along the track)
         String[] pathArray;
         if (isLearningFlight) {
             pathArray = new String[18];
@@ -68,7 +68,7 @@ public class FlightSceneApp extends Application {
 //        pathArray[2] = "BLUE";
 
 
-        // Creazione controller
+        // Creates the controller
         FlightSceneController controller = new FlightSceneController(
                 primaryStage,
                 null,
@@ -86,10 +86,10 @@ public class FlightSceneApp extends Application {
         primaryStage.setTitle("Flight Phase Test");
         primaryStage.show();
 
-        // Simula posizione iniziale dei razzi
+        // Simulates the starting position of the rockets
         controller.updateRocketPositions(pathArray);
 
-        // Dopo 5 secondi, aggiorna la posizione dei razzi
+        // After 5 seconds, updates the position of the rockets
         PauseTransition pause = new PauseTransition(Duration.seconds(5));
         pause.setOnFinished(event -> {
             String[] newPathArray = new String[24];

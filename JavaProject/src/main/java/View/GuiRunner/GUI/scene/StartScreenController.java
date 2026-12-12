@@ -73,7 +73,7 @@ public class StartScreenController extends ViewObservable implements GenericScen
      * @param event the action event
      */
     private void onPlayButtonClick(ActionEvent event) {
-        System.out.println("▶ Play clicked → cambio scena...");
+        System.out.println("▶ Play clicked → changing scene...");
         InsertNicknameSceneController controller = new InsertNicknameSceneController();
 
         controller.setGui(gui);
@@ -91,7 +91,7 @@ public class StartScreenController extends ViewObservable implements GenericScen
      * @param event the action event
      */
     private void onExitButtonClick(ActionEvent event) {
-        System.out.println("⛔ Exit clicked → chiusura app.");
+        System.out.println("⛔ Exit clicked → closing the app.");
         Platform.exit();
         System.exit(0);
     }

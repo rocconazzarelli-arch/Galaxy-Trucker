@@ -65,7 +65,7 @@ public class LobbyOverviewSceneController extends ViewObservable implements Gene
                         "-fx-control-inner-background: transparent;"
         );
 
-        refreshButton = new Button("🔁 Aggiorna");
+        refreshButton = new Button("🔁 Refresh");
         HBox bottomBox = new HBox(10, refreshButton);
         bottomBox.setAlignment(javafx.geometry.Pos.CENTER);
         bottomBox.setPadding(new Insets(10));

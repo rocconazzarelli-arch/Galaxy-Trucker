@@ -243,7 +243,7 @@ public class FlightSceneController implements GenericSceneController {
         try {
             String path = cardImageString;
             if (path == null) {
-                System.err.println("⚠️ Immagine non trovata per cardId: " + cardID);
+                System.err.println("⚠️ Image not found for cardId: " + cardID);
                 return;
             }
             String fullPath = "/Images/Polytechnic/cards/" + path;
@@ -257,7 +257,7 @@ public class FlightSceneController implements GenericSceneController {
             ft.play();
 
         } catch (Exception e) {
-            System.err.println("Errore nel caricamento della carta: " + e.getMessage());
+            System.err.println("Error while loading the card: " + e.getMessage());
         }
     }
 
@@ -327,7 +327,7 @@ public class FlightSceneController implements GenericSceneController {
                 if (info != null && info.getImageId() != null && !info.getImageId().isEmpty()) {
                     String imagePath = "/Images/Polytechnic/tiles/" + info.getImageId();
                     if (getClass().getResource(imagePath) == null) {
-                        System.err.println("⚠️ Immagine non trovata: " + imagePath + " alla posizione [" + row + "," + col + "]");
+                        System.err.println("⚠️ Image not found: " + imagePath + " at position [" + row + "," + col + "]");
                         continue;
                     }
 
@@ -403,19 +403,19 @@ public class FlightSceneController implements GenericSceneController {
      */
     public void refreshPlayerView(List<String>players, Map<String, TileInfo[][]> matrix, Map<String, Integer> batteries, Map<String, Integer> cargo, Map<String, Integer> passengers, Map<String, Integer> aliens, Map<String, Double> points) {
 
-        System.out.println("Inizia refresh playerview");
+        System.out.println("Starting playerview refresh");
         Platform.runLater(() -> {
             for (String nickname : players) {
                 PlayerBoardView view = playerBoardViews.get(nickname);
                 if (view == null) {
-                    System.err.println("⚠️ Nessuna PlayerBoardView trovata per: " + nickname);
+                    System.err.println("⚠️ No PlayerBoardView found for: " + nickname);
                     return;
                 }
 
                 Pane visualBoard = view.getVisualBoard();
 
                 visualBoard.getChildren().removeIf(node -> node instanceof ImageTile);
-                System.out.println("Rimosse tutte le tile");
+                System.out.println("All the tiles removed");
 
                 populateBoardVisualsFromLogic(visualBoard, matrix.get(nickname));
 
@@ -432,7 +432,7 @@ public class FlightSceneController implements GenericSceneController {
                 }
 
                 if (playerColumn != null && playerColumn.getChildren().size() >= 3) {
-                    Label statsLabel = (Label) playerColumn.getChildren().get(2); // stats sono in fondo
+                    Label statsLabel = (Label) playerColumn.getChildren().get(2); // the stats are at the bottom
                     statsLabel.setText(generatePlayerStats(view, new FlowPane(), batteries.get(nickname), cargo.get(nickname), passengers.get(nickname), aliens.get(nickname), points.get(nickname)));
                 }
             }

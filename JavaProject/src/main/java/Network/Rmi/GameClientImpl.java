@@ -52,8 +52,8 @@ public class GameClientImpl extends UnicastRemoteObject implements GameClientInt
 
     @Override
     public void notify(Message message) throws RemoteException {
-        //System.out.println("Messaggio ricevuto da server:  " + message.getType());
-        handler.handleMessage(message); //Entrano in gioco gli handler
+        //System.out.println("Message received from the server:  " + message.getType());
+        handler.handleMessage(message); // The handlers take over
     }
 
 

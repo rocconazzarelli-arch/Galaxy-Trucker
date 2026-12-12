@@ -9,79 +9,79 @@ class CentralHousingUnitTest {
 
     @Test
     void removeAstronauts_Success() {
-        // Inizializzo una CentralHousingUnit con 2 astronauti
+        // Creates a CentralHousingUnit with 2 astronauts
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
-        // Verifica che inizialmente ci siano 2 astronauti
+        // Checks that there are 2 astronauts at first
         assertEquals(2, centralHousingUnit.countPassengers());
 
-        // Rimuove 1 astronauta
+        // Removes 1 astronaut
         boolean result = centralHousingUnit.removeAstronauts();
 
-        // Verifica che la rimozione sia avvenuta con successo
+        // Checks that the removal worked
         assertTrue(result);
-        assertEquals(1, centralHousingUnit.countPassengers());  // Dovrebbero esserci 1 astronauta dopo la rimozione
+        assertEquals(1, centralHousingUnit.countPassengers());  // There should be 1 astronaut after the removal
     }
     @Test
     void removeAstronauts_Failure() {
-        // Inizializzo una CentralHousingUnit con 2 astronauti
+        // Creates a CentralHousingUnit with 2 astronauts
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
-        // Rimuovo entrambi gli astronauti
+        // Removes both astronauts
         centralHousingUnit.removeAstronauts();
         centralHousingUnit.removeAstronauts();
 
-        // Ora ci sono 0 astronauti
+        // Now there are 0 astronauts
         assertEquals(0, centralHousingUnit.countPassengers());
 
-        // Provo a rimuovere un astronauta quando non ci sono più astronauti
+        // Tries to remove an astronaut when there are none left
         boolean result = centralHousingUnit.removeAstronauts();
 
-        // Verifica che la rimozione fallisca
+        // Checks that the removal fails
         assertFalse(result);
-        assertEquals(0, centralHousingUnit.countPassengers());  // Non dovrebbe cambiare il numero di astronauti
+        assertEquals(0, centralHousingUnit.countPassengers());  // The number of astronauts should not change
     }
 
     @Test
     public void testEpidemicAstronauts_Success() {
-        // Inizializzo una CentralHousingUnit con 2 astronauti
+        // Creates a CentralHousingUnit with 2 astronauts
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
 
         Controller controller = new Controller();
 
-        // Verifica che inizialmente ci siano 2 astronauti
+        // Checks that there are 2 astronauts at first
         assertEquals(2, centralHousingUnit.countPassengers());
 
-        // Simula un'epidemia che rimuove un astronauta
+        // Simulates an epidemic that removes an astronaut
         centralHousingUnit.epidemicAstronauts(controller);
 
-        // Verifica che un astronauta sia stato rimosso e il messaggio venga stampato
+        // Checks that an astronaut was removed and the message was printed
         assertEquals(1, centralHousingUnit.countPassengers());
     }
 
     @Test
     public void testEpidemicAstronauts_Failure() {
-        // Inizializzo una CentralHousingUnit con 2 astronauti
+        // Creates a CentralHousingUnit with 2 astronauts
         CentralHousingUnit centralHousingUnit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 7, 7, null,null);
         Controller controller = new Controller();
 
-        // Rimuovo entrambi gli astronauti
+        // Removes both astronauts
         centralHousingUnit.removeAstronauts();
         centralHousingUnit.removeAstronauts();
 
-        // Ora ci sono 0 astronauti
+        // Now there are 0 astronauts
         assertEquals(0, centralHousingUnit.countPassengers());
 
-        // Provo a rimuovere un astronauta a causa di un'epidemia
+        // Tries to remove an astronaut because of an epidemic
         centralHousingUnit.epidemicAstronauts(controller);
 
-        // Verifica che non siano stati rimossi astronauti e il messaggio di errore venga stampato
+        // Checks that no astronauts were removed and the error message was printed
         assertEquals(0, centralHousingUnit.countPassengers());
     }
     @Test
     public void testSetAstronauts_AddsTwoAstronauts() {
         CentralHousingUnit unit = new CentralHousingUnit(new int[]{3, 3, 3, 3}, 0, 0, null, null);
-        assertEquals(2, unit.countPassengers()); // partenza
+        assertEquals(2, unit.countPassengers()); // start
 
         unit.setAstronauts();  // +2
         assertEquals(4, unit.countPassengers());

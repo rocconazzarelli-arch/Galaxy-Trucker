@@ -59,7 +59,7 @@ public class Slavers extends Enemies implements Serializable {
      */
     private void processSlaversEffect(List<Rocket> rockets, int index, Gameboard gameBoard, Controller controller) {
         if (index >= rockets.size()) {
-            controller.startNextAdventureCard(); // Tutti i rocket processati
+            controller.startNextAdventureCard(); // All the rockets have been processed
             return;
         }
 

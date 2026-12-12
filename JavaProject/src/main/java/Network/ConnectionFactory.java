@@ -73,7 +73,7 @@ public class ConnectionFactory implements Serializable {
             return java.net.InetAddress.getLocalHost().getHostAddress();
         } catch (Exception e) {
             e.printStackTrace();
-            return "127.0.0.1"; // fallback sicuro
+            return "127.0.0.1"; // safe fallback
         }
     }
 

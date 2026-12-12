@@ -17,14 +17,14 @@ public class ApplicationLobbyOverview extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/LobbyOverview.fxml"));
         Parent root = loader.load();
 
-        // Collegamento della GUI (dummy)
+        // Connects the GUI (dummy)
         LobbyOverviewSceneController controller = loader.getController();
-        Gui dummyGui = new Gui(null);  // Puoi settare una connessione fittizia o vera se ce l'hai
+        Gui dummyGui = new Gui(null);  // You can set a fake connection, or a real one if you have it
         controller.setGui(dummyGui);
 
-        // Simulazione chiamata a updateLobbyPlayers()
+        // Simulates a call to updateLobbyPlayers()
         List<String> fakePlayers = List.of("Alice", "Bob", "Charlie");
-        controller.updateSingleLobbyPlayers(fakePlayers);  // <-- chiamata diretta
+        controller.updateSingleLobbyPlayers(fakePlayers);  // <-- direct call
 
 
         primaryStage.setTitle("Galaxy Trucker - Lobby Overview");

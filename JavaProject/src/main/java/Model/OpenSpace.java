@@ -25,8 +25,8 @@ public class OpenSpace extends Card implements Serializable {
      * @param toEliminate List of players to eliminate (usually empty at the start)
      */
     public OpenSpace(Deck deck, int credit, int steps, int cardLevel, int cardId, List<Player> toEliminate) {
-        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
-        this.toEliminate = new ArrayList<>(); //inizialmente vuota
+        super(deck, credit, steps, cardLevel, cardId); // Explicit call to the constructor of Card
+        this.toEliminate = new ArrayList<>(); // empty at first
     }
 
     /**
@@ -84,7 +84,7 @@ public class OpenSpace extends Card implements Serializable {
             if (steps == 0) {
                 System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
                 controller.update(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), true,"You have no engine power and will be eliminated."));
-                toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
+                toEliminate.add(rocket.getRocketPlayer());  // NOT eliminated right away
             } else {
                 board.movePlayer(rocket, steps);
             }
@@ -95,7 +95,7 @@ public class OpenSpace extends Card implements Serializable {
                     if (steps == 0) {
                         System.out.println("Player " + rocket.getRocketPlayer().getNickname() + " has no engine power and will be eliminated.");
                         controller.update(new GenericConfirmationMessage(rocket.getRocketPlayer().getNickname(), true,"You have no engine power and will be eliminated."));
-                        toEliminate.add(rocket.getRocketPlayer());  // NON elimini subito
+                        toEliminate.add(rocket.getRocketPlayer());  // NOT eliminated right away
                     } else {
                         board.movePlayer(rocket, steps);
                     }

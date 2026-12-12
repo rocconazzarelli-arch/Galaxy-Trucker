@@ -131,7 +131,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
 
           String nickname = AppState.getNickname();
           if (nickname == null || nickname.isEmpty()) {
-              showAlert("Nickname non valido. Torna indietro e inseriscilo.");
+              showAlert("Invalid nickname. Go back and enter one.");
               return;
           }
 
@@ -141,7 +141,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
           boolean isTrialMode = trialModeCheckBox.isSelected();
 
           if (ip.isEmpty() || portText.isEmpty()) {
-              showAlert("IP e porta sono obbligatori.");
+              showAlert("IP and port are required.");
               return;
           }
 
@@ -149,7 +149,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
           try {
               port = Integer.parseInt(portText);
           } catch (NumberFormatException e) {
-              showAlert("La porta deve essere un numero valido.");
+              showAlert("The port must be a valid number.");
               return;
           }
 
@@ -192,7 +192,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
             gui.setConnection(connection);
             gui.sendMessageGUI(new JoinGameMessage(nickname, roomName));
 
-            System.out.println("✅ Connessione a " + ip + ":" + port + " con room: " + roomName);
+            System.out.println("✅ Connecting to " + ip + ":" + port + " with room: " + roomName);
 
             LobbyOverviewSceneController lobbyController = new LobbyOverviewSceneController();
             lobbyController.setGui(gui);
@@ -201,7 +201,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
             Scene lobbyScene = lobbyController.createScene();
             SceneController.getMainStage().setScene(lobbyScene);
         } catch (Exception e) {
-            showAlert("Errore durante la connessione: " + e.getMessage());
+            showAlert("Connection error: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -213,7 +213,7 @@ public class RoomConfigurationSceneController extends ViewObservable implements 
      */
     private void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Errore");
+        alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();

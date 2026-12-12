@@ -77,7 +77,7 @@ import static Message.MessageType.ASK_BATTERY_TILE;
                 break;
 
             case ASK_TILE_DECISION:
-                System.out.println("Arrivo handler");
+                System.out.println("Reached the handler");
                 AskTileDecisionMessage askTileDecisionMessage = (AskTileDecisionMessage) message;
                 myView.askTileDecision(askTileDecisionMessage.getSender(), askTileDecisionMessage.getTile(), askTileDecisionMessage.getConnectors());
                 break;
@@ -207,7 +207,7 @@ import static Message.MessageType.ASK_BATTERY_TILE;
                 break;
 
             case FLIP_HOURGLASS:
-                System.out.println("[CLIENT] Ricevuto FLIP_HOURGLASS → startGuiHourglassTimer()");
+                System.out.println("[CLIENT] FLIP_HOURGLASS received → startGuiHourglassTimer()");
                 myView.startGuiHourglassTimer();
                 break;
 
@@ -269,8 +269,8 @@ import static Message.MessageType.ASK_BATTERY_TILE;
                 System.out.println("[ERROR] " + message.getSender() + ": " + ((GenericErrorMessage) message).getPayload());
                 break;
 
-            case SIMULAZIONE:
-                SimulazioneMessage simulazioneMessage = (SimulazioneMessage) message;
+            case SIMULATION:
+                SimulationMessage simulazioneMessage = (SimulationMessage) message;
                 myView.simulateBuildingPhaseActions(simulazioneMessage.getBoolean());
                 break;
 

@@ -208,7 +208,7 @@ public class PlayerBoard implements Serializable {
         tile.setRow(row);
         tile.setCol(col);
         String pos = row + "," + col;
-        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
+        System.out.println("Method add tile used for tile: " + tile+" in ("+pos+")");
         if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {
@@ -241,7 +241,7 @@ public class PlayerBoard implements Serializable {
         tile.setRow(row);
         tile.setCol(col);
         String pos = row + "," + col;
-        System.out.println("Metodo add tile usato per tile: " + tile+"in ("+pos+")");
+        System.out.println("Method add tile used for tile: " + tile+" in ("+pos+")");
         if (row >= minRows && row < numRows && col >= minColumns && col < numColumns) {
             if (matrixBoard[row][col] == null) {
                 if (!posVietate.contains(pos)) {
@@ -332,28 +332,28 @@ public class PlayerBoard implements Serializable {
 
                     if (j > 0 && matrixBoard[i][j - 1] != null &&
                             !matchesConnectorHor(matrixBoard[i][j - 1], currentTile)) {
-                        handleInvalidConnection(i, j - 1, i, j, "sinistra");
+                        handleInvalidConnection(i, j - 1, i, j, "on the left");
                         changed = true;
                         break;
                     }
 
                     if (j < numColumns - 1 && matrixBoard[i][j + 1] != null &&
                             !matchesConnectorHor(currentTile, matrixBoard[i][j + 1])) {
-                        handleInvalidConnection(i, j, i, j + 1, "destra");
+                        handleInvalidConnection(i, j, i, j + 1, "on the right");
                         changed = true;
                         break;
                     }
 
                     if (i > 0 && matrixBoard[i - 1][j] != null &&
                             !matchesConnectorVer(currentTile, matrixBoard[i - 1][j])) {
-                        handleInvalidConnection(i, j, i - 1, j, "sopra");
+                        handleInvalidConnection(i, j, i - 1, j, "above");
                         changed = true;
                         break;
                     }
 
                     if (i < numRows - 1 && matrixBoard[i + 1][j] != null &&
                             !matchesConnectorVer(matrixBoard[i + 1][j], currentTile)) {
-                        handleInvalidConnection(i + 1, j, i, j, "sotto");
+                        handleInvalidConnection(i + 1, j, i, j, "below");
                         changed = true;
                         break;
                     }
@@ -364,7 +364,7 @@ public class PlayerBoard implements Serializable {
                                 (dir[1] == 1 && i > 0 && matrixBoard[i - 1][j] != null) ||
                                 (dir[2] == 1 && j < numColumns - 1 && matrixBoard[i][j + 1] != null) ||
                                 (dir[3] == 1 && i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile davanti a un drill in (" + i + ", " + j + ")"));
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile in front of a drill in (" + i + ", " + j + ")"));
                             deleteTile(i, j);
                             changed = true;
                             break;
@@ -374,7 +374,7 @@ public class PlayerBoard implements Serializable {
                     if (currentTile instanceof Heater) {
                         int[] dir = ((Heater) currentTile).getDirections();
                         if (dir[3] != 1 || (i < numRows - 1 && matrixBoard[i + 1][j] != null)) {
-                            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile davanti a un heater in (" + i + ", " + j + ")"));
+                            controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Tile in front of a heater in (" + i + ", " + j + ")"));
                             deleteTile(i, j);
                             changed = true;
                             break;
@@ -407,8 +407,8 @@ public class PlayerBoard implements Serializable {
     private void handleInvalidConnection(int i1, int j1, int i2, int j2, String direction) {
         int dist1 = Math.abs(i1 - 7) + Math.abs(j1 - 7);
         int dist2 = Math.abs(i2 - 7) + Math.abs(j2 - 7);
-        System.out.println("Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")");
-        controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Errore connessione " + direction + " tra (" + i1 + "," + j1 + ") e (" + i2 + "," + j2 + ")"));
+        System.out.println("Connection error " + direction + " between (" + i1 + "," + j1 + ") and (" + i2 + "," + j2 + ")");
+        controller.update(new GenericConfirmationMessage(player.getNickname(), false,"Connection error " + direction + " between (" + i1 + "," + j1 + ") and (" + i2 + "," + j2 + ")"));
         if (dist1 >= dist2 && !(i1 == 7 && j1 == 7)) {
             deleteTile(i1, j1);
         } else if (!(i2 == 7 && j2 == 7)) {
@@ -1335,7 +1335,7 @@ public class PlayerBoard implements Serializable {
         // Check for the left right direction
         if (direction == 1 || direction == 3) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 4 || dice == 10 || dice == 11 || dice == 12) {
-                System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (row " + dice + ").");
+                System.out.println("Ship not hit: the meteor passed outside the ship (row " + dice + ").");
                 controller.update(new GenericConfirmationMessage(player.getNickname(), true,"The ship wasn't hit: the meteor passed next to the ship (row " + dice + ")."));
                 return;
             }
@@ -1344,7 +1344,7 @@ public class PlayerBoard implements Serializable {
         // Check for uo down directions
         if (direction == 2 || direction == 4) {
             if (dice == 1 || dice == 2 || dice == 3 || dice == 11 || dice == 12) {
-                System.out.println("Nave non colpita: il meteorite ha colpito fuori dalla nave (col " + dice + ").");
+                System.out.println("Ship not hit: the meteor passed outside the ship (col " + dice + ").");
                 controller.update(new GenericConfirmationMessage(player.getNickname(),true, "The ship wasn't hit: the meteor passed next to the ship (row " + dice + ")."));
                 return;
             }
@@ -1377,7 +1377,7 @@ public class PlayerBoard implements Serializable {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[0] == 0) {
-                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            System.out.println("Ship not hit, the meteor bounces off.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return; // bounces off
                         }
@@ -1407,13 +1407,13 @@ public class PlayerBoard implements Serializable {
                         }
                     } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[0] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[0] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[0] == 1)) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true, "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[0] == 1 ) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
@@ -1431,7 +1431,7 @@ public class PlayerBoard implements Serializable {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[1] == 0) {
-                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            System.out.println("Ship not hit, the meteor bounces off.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true, "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
@@ -1461,7 +1461,7 @@ public class PlayerBoard implements Serializable {
                         }
                     } else if (size == 2 && tile instanceof Drill) {
                         if (((Drill) tile).getDirections()[1] == 1) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
@@ -1498,7 +1498,7 @@ public class PlayerBoard implements Serializable {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[2] == 0) {
-                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            System.out.println("Ship not hit, the meteor bounces off.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
@@ -1528,13 +1528,13 @@ public class PlayerBoard implements Serializable {
                         }
                     } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[2] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[2] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[2] == 1)) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     }else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[2] == 1 ) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(),true, "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
@@ -1545,7 +1545,7 @@ public class PlayerBoard implements Serializable {
                     break;
                 }
             }
-        } else if (direction == 4) { // giù
+        } else if (direction == 4) { // down
             col = dice;
             //looking for the first tile on the left col
             if (col-1 > 3){
@@ -1570,7 +1570,7 @@ public class PlayerBoard implements Serializable {
                 if (tile != null) {
                     if (size == 1) {
                         if (tile.getConnectors()[3] == 0) {
-                            System.out.println("Nave non colpita, il meteorite rimbalza.");
+                            System.out.println("Ship not hit, the meteor bounces off.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
@@ -1600,13 +1600,13 @@ public class PlayerBoard implements Serializable {
                         }
                     } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
                         if (((Drill) tile).getDirections()[3] == 1|| (tileUp != null && ((Drill) tileUp).getDirections()[3] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[3] == 1)) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }
                     } else if (size == 2 && controller.isLearningFlight() && (tile instanceof Drill)) {
                         if (((Drill) tile).getDirections()[3] == 1 ) {
-                            System.out.println("Nave non colpita, il meteorite viene distrutto dal cannone.");
+                            System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
                         }

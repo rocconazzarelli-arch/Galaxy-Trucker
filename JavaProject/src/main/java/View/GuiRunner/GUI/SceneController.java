@@ -22,7 +22,7 @@ public class SceneController extends ViewObservable {
     private static Scene activeScene;
     private static GenericSceneController activeController;
     public static Stage mainStage;
-    private static Gui gui;  // AGGIUNTO: riferimento globale alla GUI
+    private static Gui gui;  // ADDED: global reference to the GUI
 
     public static void setMainStage(Stage stage) {
         mainStage = stage;
@@ -46,7 +46,7 @@ public class SceneController extends ViewObservable {
         return activeController;
     }
     public static void setActiveController(GenericSceneController controller) {
-        System.out.println("✅ Controller attivo: " + controller.getClass().getSimpleName());
+        System.out.println("✅ Active controller: " + controller.getClass().getSimpleName());
         activeController = controller;
     }
 
@@ -80,7 +80,7 @@ public class SceneController extends ViewObservable {
     /**
     public static void switchToFlightScene(Gui,String [] pathArray, List<Player> playerArray, List<Card> cards) {
         FlightSceneController controller = new FlightSceneController( gui,pathArray, playerArray,  cards);
-        Scene = new Scene(controller.getRoot(), 600, 400);  // Dimensioni basate sulla scena costruita
+        Scene = new Scene(controller.getRoot(), 600, 400);  // Size based on the scene that was built
         mainStage.setTitle("Galaxy Trucker - Flight Phase");
         mainStage.setScene(scene);
         mainStage.show();

@@ -18,7 +18,7 @@ class HeaterTest {
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
 
-        // Simula un motore di tipo 1
+        // Simulates a type 1 engine
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, null,1);
 
         CompletableFuture<Double> future = heater.getValueAsync(controller);
@@ -32,13 +32,13 @@ class HeaterTest {
         PlayerBoard playerBoard= new PlayerBoard(player, controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un motore di tipo 2
+        // Simulates a type 2 engine
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard,  null,2);
         //Adding two batteries
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null, 2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 2.0
+        // Calls getPowerAsync and checks that the power is 2.0
         CompletableFuture<Double> future = heater.getValueAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", true), null);
         controller.onMessageReceived(new TileToDeleteFromResponse("Bob", 6, 6), null);
@@ -52,13 +52,13 @@ class HeaterTest {
         PlayerBoard playerBoard= new PlayerBoard(player,controller);
         player.setMyBoard(playerBoard);
         playerBoard.setPosVietate(false);
-        // Simula un motore di tipo 2
+        // Simulates a type 2 engine
         Heater heater = new Heater(new int[]{3,3,3,3}, 6, 7, playerBoard, null, 2);
         //Adding two batteries
         playerBoard.addTile(new PowerCenter(new int[]{3,3,3,3}, 6, 6, playerBoard, null, 2), 6, 6);
         playerBoard.setNumberBatteries();
 
-        // Chiama getPowerAsync e verifica che la potenza sia 0.0
+        // Calls getPowerAsync and checks that the power is 0.0
         CompletableFuture<Double> future = heater.getValueAsync(controller);
         controller.onMessageReceived(new BooleanResponseMessage("Bob", false), null);
         future.thenAccept(power -> System.out.println("Power calculated: " + power));
@@ -71,7 +71,7 @@ class HeaterTest {
         heater.rotate();
         int[] rotated = heater.getDirections();
 
-        assertEquals(original[3], rotated[0]); // ultima va in prima posizione
+        assertEquals(original[3], rotated[0]); // the last one goes first
         assertEquals(original[0], rotated[1]);
         assertEquals(original[1], rotated[2]);
         assertEquals(original[2], rotated[3]);

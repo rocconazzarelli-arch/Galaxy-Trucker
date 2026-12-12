@@ -26,7 +26,7 @@ public class HousingUnit extends Tile implements Serializable {
     private boolean alienAddOn;
 
     // The alien hosted in this unit, if any
-    private Alien alien; // L'alieno associato (se presente)
+    private Alien alien; // The associated alien (if any)
 
     /**
      * Creates an empty housing unit with no astronauts or alien.
@@ -207,7 +207,7 @@ public class HousingUnit extends Tile implements Serializable {
      *
      * @return null by default
      */
-    public AlienColor askColor() { //finto
+    public AlienColor askColor() { // stub
         return null;
     }
 

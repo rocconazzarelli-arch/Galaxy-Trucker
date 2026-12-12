@@ -10,7 +10,7 @@ class PowerCenterTest {
 
     @BeforeEach
     void setUp() {
-        // Inizializza un PowerCenter con capacità 2
+        // Creates a PowerCenter with capacity 2
         powerCenter = new PowerCenter(new int[]{1, 0, 2, 1}, 1, 1, new PlayerBoard(null,null), "power01", 2);
     }
 
@@ -38,10 +38,10 @@ class PowerCenterTest {
         powerCenter.removeBattery(); // da 1 → 0
         assertEquals(0, powerCenter.checkBattery());
 
-        powerCenter.addBattery(); // torna a 1
+        powerCenter.addBattery(); // back to 1
         assertEquals(1, powerCenter.checkBattery());
 
-        powerCenter.addBattery(); // torna a 2
+        powerCenter.addBattery(); // back to 2
         assertEquals(2, powerCenter.checkBattery());
 
     }

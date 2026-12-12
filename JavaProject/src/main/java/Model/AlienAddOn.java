@@ -21,7 +21,7 @@ public class AlienAddOn extends Tile implements Serializable {
     }
 
     /**
-     * Getter for the colo of the alien
+     * Getter for the colour of the alien
      * @return color of the alie
      */
     public AlienColor getColor() {

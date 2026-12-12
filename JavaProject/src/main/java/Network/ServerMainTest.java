@@ -19,33 +19,33 @@ import java.rmi.registry.LocateRegistry;
 public class ServerMainTest {
     public static void main(String[] args) {
         try {
-            // Configura l'indirizzo IP del server
+            // Sets the IP address of the server
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Inserisci l'indirizzo IP del server (es. 172.20.10.2): ");
+            System.out.print("Enter the IP address of the server (e.g. 172.20.10.2): ");
             String serverIp = scanner.nextLine();
             String port = "1098";
             int socketPort = 2727;
             System.setProperty("java.rmi.server.hostname", serverIp);
 
 
-            // Avvia RMI registry sulla porta 1099
+            // Starts the RMI registry on port 1099
             LocateRegistry.createRegistry(1098);
 
-            // Crea RoomManager condiviso
+            // Creates the shared RoomManager
             RoomManager roomManager = new RoomManager();
 
-            // Crea il server RMI e lo registra nel registry
+            // Creates the RMI server and registers it in the registry
             GameServerImpl rmiServer = new GameServerImpl(roomManager);
             Naming.rebind("//" + serverIp + ":" + port + "/GameServer", rmiServer);
-            System.out.println("[RMI] Server attivo su: " + serverIp + ":" + port + "/GameServer");
+            System.out.println("[RMI] Server running on: " + serverIp + ":" + port + "/GameServer");
 
-            // Avvia il server Socket
+            // Starts the Socket server
             SocketServerManager socketServer = new SocketServerManager(socketPort, roomManager);
             socketServer.start();
-            System.out.println("[Socket] Server attivo su porta: " + socketPort);
+            System.out.println("[Socket] Server running on port: " + socketPort);
 
         } catch (Exception e) {
-            System.err.println("❌ Errore avvio server: " + e.getMessage());
+            System.err.println("❌ Error while starting the server: " + e.getMessage());
             e.printStackTrace();
         }
 

@@ -8,7 +8,7 @@ class TileFactoryTest {
 
     @Test
     void testCreateDrillTile() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
         String filename = "GT-new_tiles_16_for web101.jpg"; // Drill
         Tile tile = TileFactory.createTile(filename, 2, 3, board);
 
@@ -22,7 +22,7 @@ class TileFactoryTest {
 
     @Test
     void testCreateStorageTile() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
         String filename = "GT-new_tiles_16_for web24.jpg"; // Storage
         Tile tile = TileFactory.createTile(filename, 1, 1, board);
@@ -30,13 +30,13 @@ class TileFactoryTest {
         assertNotNull(tile);
         assertTrue(tile instanceof Storage);
         Storage storage = (Storage) tile;
-        assertEquals(2, storage.checkCapacity() + storage.getCargoValues().size()); // Controllo la capacità iniziale
+        assertEquals(2, storage.checkCapacity() + storage.getCargoValues().size()); // Checks the starting capacity
         assertFalse(storage.checkRed());
     }
 
     @Test
     void testCreatePowerCenterTile() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
         String filename = "GT-new_tiles_16_for web4.jpg"; // PowerCenter
         Tile tile = TileFactory.createTile(filename, 0, 0, board);
@@ -48,7 +48,7 @@ class TileFactoryTest {
 
     @Test
     void testCreateAlienAddOnTile() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
         String filename = "GT-new_tiles_16_for web137.jpg"; // AlienAddOn
         Tile tile = TileFactory.createTile(filename, 4, 4, board);
@@ -61,7 +61,7 @@ class TileFactoryTest {
 
     @Test
     void testCreateTileUnsupportedFilename() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
         String invalidFilename = "non_existing_tile.jpg";
         Tile tile = TileFactory.createTile(invalidFilename, 0, 0, board);
@@ -71,15 +71,15 @@ class TileFactoryTest {
 
     @Test
     void testIsSupported() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
-        assertTrue(TileFactory.isSupported("GT-new_tiles_16_for web26.jpg")); // esiste
-        assertFalse(TileFactory.isSupported("invalid_name.jpg")); // non esiste
+        assertTrue(TileFactory.isSupported("GT-new_tiles_16_for web26.jpg")); // exists
+        assertFalse(TileFactory.isSupported("invalid_name.jpg")); // does not exist
     }
 
     @Test
     void testCloneConnectorsIndependently() {
-        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Costruttore vuoto funzionante
+        PlayerBoard board = new PlayerBoard(new Player("Anita",0.0, null,null,null),null); // Working empty constructor
 
         String filename = "GT-new_tiles_16_for web16.jpg";
         Tile original = TileFactory.createTile(filename, 0, 0, board);

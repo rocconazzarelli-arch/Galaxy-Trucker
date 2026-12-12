@@ -22,7 +22,7 @@ public class Stardust extends Card implements Serializable {
      * @param cardId    the unique ID of the card
      */
     public Stardust(Deck deck, int credit, int steps, int cardLevel, int cardId) {
-        super(deck, credit, steps, cardLevel, cardId); // Chiamata esplicita al costruttore di Card
+        super(deck, credit, steps, cardLevel, cardId); // Explicit call to the constructor of Card
     }
 
     /**

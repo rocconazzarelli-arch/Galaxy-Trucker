@@ -18,7 +18,7 @@ class GameTest {
 
         Tile drawnTile = game.drawTileFromFaceDown();
 
-        // Verifica che la tile pescata non sia nulla
+        // Checks that the drawn tile is not null
         assertNotNull(drawnTile);
 
         System.out.println("After) size: "+ game.getFaceDownTiles().size());
@@ -26,23 +26,23 @@ class GameTest {
 
     @Test
     void testGetPlayerByNickname_Found() {
-        // Creiamo un oggetto Game e aggiungiamo due giocatori
+        // Creates a Game and adds two players
         Game game = new Game(2, null, null);
 
         game.newPlayer("Alice");
         game.newPlayer("Bob");
 
-        // Testa se il metodo restituisce correttamente Alice
+        // Tests that the method returns Alice
         Player foundPlayer = game.getPlayerByNickname("Alice");
         assertEquals("Alice", foundPlayer.getNickname(), "The player should be Alice");
     }
 
     @Test
     void testGetPlayerByNickname_NotFound() throws NoSuchElementException {
-        // Creiamo un oggetto Game ma senza aggiungere giocatori
+        // Creates a Game without adding players
         Game game = new Game(2, null, null);
 
-        // Testa se il metodo solleva un'eccezione per un nickname inesistente
+        // Tests that the method throws an exception for a nickname that does not exist
         assertThrows(NoSuchElementException.class, () -> {
             game.getPlayerByNickname("Alice");
         }, "Expected to throw NoSuchElementException when player is not found");
@@ -54,10 +54,10 @@ class GameTest {
         game.newPlayer("Alice");
         game.newPlayer("Bob");
 
-        // Inizializza la board
+        // Initialises the board
         game.initializeGameBoard();
 
-        // Verifica che la board sia stata inizializzata correttamente
+        // Checks that the board was initialised correctly
         assertNotNull(game.getBoard(), "Game board should be initialized.");
         assertEquals(2, game.getBoard().getRocketArray().size(), "There should be 2 rockets in the rocket array.");
     }
@@ -68,7 +68,7 @@ class GameTest {
         String nickname = "Alice";
         Player player = game.newPlayer(nickname);
 
-        // Verifica che il giocatore sia stato creato correttamente
+        // Checks that the player was created correctly
         assertNotNull(player, "Player should not be null.");
         assertEquals(nickname, player.getNickname(), "Player's nickname should match the input.");
         assertNotNull(player.getMyRocket(), "Player's rocket should be initialized.");
@@ -81,7 +81,7 @@ class GameTest {
         game.newPlayer("Alice");
         Player p = game.getPlayerByNickname("Alice");
 
-        // Verifica che il colore di "Alice" sia escluso dalla lista dei colori disponibili
+        // Checks that Alice's colour is no longer in the list of available colours
         System.out.println("Alice color: "+ p.getColor());
         List<String> availableColors = game.getAvailableColors();
         System.out.println("Available colors: "+ availableColors);
@@ -92,7 +92,7 @@ class GameTest {
         Game game = new Game(2, null, null);
         game.addToLobby("Alice");
 
-        // Verifica che "Alice" sia un nickname già preso
+        // Checks that "Alice" is a nickname already taken
         assertTrue(game.isNicknameTaken("Alice"), "The nickname Alice should be taken.");
         assertFalse(game.isNicknameTaken("Bob"), "The nickname Bob should not be taken.");
     }
@@ -102,14 +102,14 @@ class GameTest {
         Game game = new Game(2, null, null);
         game.setMaxPlayers(2);
 
-        // Aggiungi giocatori alla lobby
+        // Adds players to the lobby
         game.addToLobby("Alice");
         game.addToLobby("Bob");
 
-        // Verifica che i giocatori vengano spostati nel gioco
+        // Checks that the players move into the game
         game.addFromLobbyToGame();
 
-        // Verifica che i giocatori siano ora nel gioco
+        // Checks that the players are now in the game
         assertEquals(2, game.getPlayersList().size(), "There should be 2 players in the game.");
         assertTrue(game.getPlayersList().stream().anyMatch(p -> p.getNickname().equals("Alice")), "Alice should be in the game.");
         assertTrue(game.getPlayersList().stream().anyMatch(p -> p.getNickname().equals("Bob")), "Bob should be in the game.");
@@ -119,19 +119,19 @@ class GameTest {
     void testAddFromLobbyToGame_LobbyNotFull() {
         Game game = new Game(2, null, null);
 
-        // Aggiungi solo un giocatore
+        // Adds only one player
         game.addToLobby("Alice");
 
-        // Verifica che un'eccezione venga sollevata
+        // Checks that an exception is thrown
         assertThrows(Exception.class, () -> game.addFromLobbyToGame(), "Exception should be thrown when the lobby is not full.");
     }
 
     @Test
     void isValidNickname() {
-        // Verifica che il nickname valido restituisca true
+        // Checks that a valid nickname returns true
         assertTrue(Game.isValidNickname("ValidNick1"), "Valid nickname should return true.");
 
-        // Verifica che il nickname non valido restituisca false
+        // Checks that an invalid nickname returns false
         assertFalse(Game.isValidNickname("a"), "Nickname too short should return false.");
         assertFalse(Game.isValidNickname("!nv@l1d"), "Nickname with special characters should return false.");
     }

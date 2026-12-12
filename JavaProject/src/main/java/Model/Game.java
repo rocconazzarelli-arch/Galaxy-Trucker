@@ -105,7 +105,7 @@ import java.util.Random;
         this.allTiles = new ArrayList<>();
         this.lobby = new ArrayList<>();
         this.random = new Random();
-        initializeFaceDownTiles(); //come gestiamo le CentralHousingUnit?
+        initializeFaceDownTiles(); // how do we handle the CentralHousingUnit?
     }
 
     /**
@@ -363,7 +363,7 @@ import java.util.Random;
             faceDownTiles.remove(0);
             return tile;
         }
-        return null; // mazzo finito
+        return null; // deck finished
     }
 
     /**
