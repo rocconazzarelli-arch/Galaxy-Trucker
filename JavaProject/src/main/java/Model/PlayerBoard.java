@@ -1047,6 +1047,17 @@ public class PlayerBoard implements Serializable {
     }
 
     /**
+     * Checks if a tile is a drill that fires towards a specific direction.
+     *
+     * @param tile the tile to check, may be null or of any other type
+     * @param direction the direction to check (1 = left, 2 = up, 3 = right, 4 = down)
+     * @return true if the tile is a drill facing that direction, false otherwise
+     */
+    private static boolean hasDrillFacing(Tile tile, int direction) {
+        return tile instanceof Drill drill && drill.getDirections()[direction - 1] == 1;
+    }
+
+    /**
      * Counts the total number of cargo units stored in all storage tiles on the board.
      *
      * @return the number of cargo currently stored
@@ -1381,7 +1392,7 @@ public class PlayerBoard implements Serializable {
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return; // bounces off
                         }
-                        if (hasShield(0) && numberBatteries > 0) {
+                        if (hasShield(direction) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
@@ -1405,8 +1416,8 @@ public class PlayerBoard implements Serializable {
                             }
                             return; // goes out to wait for async
                         }
-                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
-                        if (((Drill) tile).getDirections()[0] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[0] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[0] == 1)) {
+                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || tileUp instanceof Drill || tileLow instanceof Drill)) {
+                        if (hasDrillFacing(tile, direction) || hasDrillFacing(tileUp, direction) || hasDrillFacing(tileLow, direction)) {
                             System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true, "Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
@@ -1435,7 +1446,7 @@ public class PlayerBoard implements Serializable {
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true, "Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
-                        if (hasShield(1) && numberBatteries > 0) {
+                        if (hasShield(direction) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
@@ -1502,7 +1513,7 @@ public class PlayerBoard implements Serializable {
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
-                        if (hasShield(2) && numberBatteries > 0) {
+                        if (hasShield(direction) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
@@ -1526,8 +1537,8 @@ public class PlayerBoard implements Serializable {
                             }
                             return;
                         }
-                    } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
-                        if (((Drill) tile).getDirections()[2] == 1 || (tileUp != null && ((Drill) tileUp).getDirections()[2] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[2] == 1)) {
+                    } else if (size == 2 && !controller.isLearningFlight() &&  (tile instanceof Drill || tileUp instanceof Drill || tileLow instanceof Drill)) {
+                        if (hasDrillFacing(tile, direction) || hasDrillFacing(tileUp, direction) || hasDrillFacing(tileLow, direction)) {
                             System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
@@ -1574,7 +1585,7 @@ public class PlayerBoard implements Serializable {
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor bounces off."));
                             return;
                         }
-                        if (hasShield(3) && numberBatteries > 0) {
+                        if (hasShield(direction) && numberBatteries > 0) {
                             int finalRow = row;
                             int finalCol = col;
                             if(controller.getOfflinePlayers().contains(player)){
@@ -1598,8 +1609,8 @@ public class PlayerBoard implements Serializable {
                             }
                             return;
                         }
-                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || (tileUp != null && tileUp instanceof Drill) || (tileLow != null && tileLow instanceof Drill))) {
-                        if (((Drill) tile).getDirections()[3] == 1|| (tileUp != null && ((Drill) tileUp).getDirections()[3] == 1) || (tileLow != null && ((Drill) tileLow).getDirections()[3] == 1)) {
+                    } else if (size == 2 && !controller.isLearningFlight() && (tile instanceof Drill || tileUp instanceof Drill || tileLow instanceof Drill)) {
+                        if (hasDrillFacing(tile, direction) || hasDrillFacing(tileUp, direction) || hasDrillFacing(tileLow, direction)) {
                             System.out.println("Ship not hit, the cannon destroys the meteor.");
                             controller.update(new GenericConfirmationMessage(player.getNickname(), true,"Ship wasn't hit, the meteor gets hit by a drill."));
                             return;
