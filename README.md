@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg"><img src="docs/cover-light.svg" alt="A spaceship is built tile by tile, then four coloured ships race around the flight board while cards make them gain and lose ground" width="100%"></picture>
+<img src="docs/cover.svg" alt="A spaceship is built tile by tile, then four coloured ships race around the flight board while cards make them gain and lose ground" width="100%">
 
 # Galaxy Trucker
 
@@ -49,9 +49,13 @@ The JARs need Java 23 or later. Type `TUI` when the client asks: the graphical i
 because they lack the native part of JavaFX. At delivery the project was tested on macOS Sequoia 15.5 and Windows 11
 (23H2 and 24H2, 64 bit).
 
-## How a move travels
+## How a ship is checked
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/move-dark.svg"><img src="docs/move-light.svg" alt="A player places a tile from a terminal; the move goes to the server by socket or RMI, reaches the right game among three, is checked by the rules, and the new tile appears on the screens of the other three players" width="100%"></picture>
+<img src="docs/film.svg" alt="A player says the ship is finished and the message reaches the server. There the ship is read as a graph: a pair of tiles whose connectors do not match loses the tile farther from the cabin, then a search starts from the cabin and every tile it cannot reach falls away. The checked ship goes back to all four players" width="100%">
+
+When a player finishes building, the server runs `checkBoardConnections`. A pair of tiles that does not match loses the
+one farther from the cabin, then a search starts from the cabin and removes every tile it cannot reach. The same check
+runs again whenever a tile is lost in flight. With the Stardust card, each open connector moves the ship back.
 
 ## What is inside
 
