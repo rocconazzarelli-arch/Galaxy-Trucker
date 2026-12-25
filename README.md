@@ -49,14 +49,16 @@ The JARs need Java 23 or later. Type `TUI` when the client asks: the graphical i
 because they lack the native part of JavaFX. At delivery the project was tested on macOS Sequoia 15.5 and Windows 11
 (23H2 and 24H2, 64 bit).
 
+## How a move travels
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/move-dark.svg"><img src="docs/move-light.svg" alt="A player places a tile from a terminal; the move goes to the server by socket or RMI, reaches the right game among three, is checked by the rules, and the new tile appears on the screens of the other three players" width="100%"></picture>
+
 ## What is inside
 
 - The complete rules, plus the **trial flight** for a first, simpler game.
 - A terminal interface and a JavaFX interface on the same client.
 - Socket and RMI, chosen by each player: both can be used in the same game.
 - **Several games at once** on one server.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg"><img src="docs/flow-light.svg" alt="Both views talk to the client, which exchanges messages with the server over socket or RMI. Every game has its own controller and model" width="100%"></picture>
 
 | Path | Contents |
 |---|---|
